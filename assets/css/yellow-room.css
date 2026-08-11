@@ -1,0 +1,218 @@
+/* YELLOW ROOM — design system
+   Palette derived from photolithography safelight: fabs light their litho bays
+   amber because photoresist is blind to it. */
+
+:root{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C;
+  --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --disp:"Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --gut:clamp(14px,3.5vw,40px);
+  --max:1240px;
+}
+
+@media (prefers-color-scheme:light){
+  :root{
+    --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5;
+    --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+    --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+    --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+    --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+  }
+}
+:root[data-theme="dark"]{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C;
+  --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+}
+:root[data-theme="light"]{
+  --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5;
+  --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+  --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+  --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+  --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--void); color:var(--bone);
+  font-family:var(--body); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
+
+/* ---------- atoms ---------- */
+.eyebrow{
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--dim);
+}
+.mono,.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:var(--disp); font-weight:600; margin:0; text-wrap:balance}
+h2{font-size:clamp(19px,2.2vw,25px); text-transform:uppercase; letter-spacing:.02em}
+h3{font-size:15px; text-transform:uppercase; letter-spacing:.08em}
+p{margin:0}
+a{color:var(--plasma); text-decoration:none; border-bottom:1px solid transparent}
+a:hover{border-bottom-color:currentColor}
+a:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+
+/* reticle marks: photomask alignment crosshairs */
+.panel{position:relative; background:var(--panel); border:1px solid var(--hairline); padding:18px}
+.panel::before,.panel::after{
+  content:""; position:absolute; width:8px; height:8px;
+  border-color:var(--amber); opacity:.5; pointer-events:none;
+}
+.panel::before{top:-1px; left:-1px; border-top:1px solid; border-left:1px solid}
+.panel::after{bottom:-1px; right:-1px; border-bottom:1px solid; border-right:1px solid}
+
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:9px; letter-spacing:.12em;
+  text-transform:uppercase; padding:2px 6px; border:1px solid currentColor; white-space:nowrap;
+}
+.t-ok{color:var(--surge)} .t-drop{color:var(--drop)} .t-warn{color:var(--amber)} .t-neu{color:var(--dim)}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--hairline); position:sticky; top:0; z-index:20;
+  background:var(--void); backdrop-filter:saturate(1.2)}
+.mast .in{display:flex; align-items:center; gap:18px; padding:11px 0; flex-wrap:wrap}
+.mark{font-family:var(--disp); font-size:17px; text-transform:uppercase; letter-spacing:.14em;
+  color:var(--bone); white-space:nowrap}
+.mark b{color:var(--amber); font-weight:600}
+.mast .spacer{flex:1}
+.clock{font-family:var(--mono); font-size:11px; color:var(--pewter); letter-spacing:.06em}
+.healthdot{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--dim); cursor:pointer;
+  background:none; border:0; padding:0; font-weight:inherit}
+.healthdot .d{width:7px; height:7px; border-radius:50%; background:var(--dim); flex:0 0 7px}
+.healthdot.ok .d{background:var(--surge)}
+.healthdot.warn .d{background:var(--amber)}
+.healthdot.bad .d{background:var(--drop)}
+
+/* ---------- band scaffolding ---------- */
+.band{padding:34px 0 0}
+.band-head{display:flex; align-items:baseline; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+.band-head .spacer{flex:1}
+.band-head h2{color:var(--bone)}
+.stamp{font-family:var(--mono); font-size:10px; color:var(--dim); letter-spacing:.08em}
+
+.grid{display:grid; gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+
+/* ---------- state panel ---------- */
+.state{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,340px); gap:12px}
+@media (max-width:900px){.state{grid-template-columns:1fr}}
+
+.gauges{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--hairline);
+  border:1px solid var(--hairline)}
+@media (max-width:640px){.gauges{grid-template-columns:repeat(2,1fr)}}
+.g{background:var(--panel); padding:14px 12px 12px; display:flex; flex-direction:column; gap:9px;
+  min-width:0}
+.g .gn{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar{height:88px; background:var(--panel-2); position:relative; border:1px solid var(--hairline-2)}
+/* The fill is the readout, so it stays quiet: a wash with a bright cap line at
+   the value. Amber is the safelight, not a highlighter. */
+.bar .fill{position:absolute; left:0; right:0; bottom:0; background:var(--amber-glow);
+  border-top:2px solid var(--amber);
+  transition:height .6s cubic-bezier(.16,1,.3,1)}
+.bar .fill.low{border-top-color:var(--pewter); background:transparent}
+.bar .base{position:absolute; left:-1px; right:-1px; height:1px; background:var(--bone); opacity:.45}
+.bar.off{background:repeating-linear-gradient(45deg,transparent,transparent 4px,var(--hairline-2) 4px,var(--hairline-2) 5px)}
+.g .gv{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; color:var(--bone);
+  line-height:1.2}
+.g .gv.off{color:var(--dim); font-size:11px}
+.g .gs{font-family:var(--mono); font-size:9.5px; color:var(--dim); line-height:1.4}
+
+.regime{display:flex; flex-direction:column; gap:12px; justify-content:space-between}
+.regime .rl{font-family:var(--disp); font-size:clamp(26px,4vw,40px); text-transform:uppercase;
+  letter-spacing:.02em; color:var(--amber); line-height:.95}
+.regime .rr{font-size:14px; color:var(--pewter); line-height:1.5}
+.regime .conf{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--dim);
+  text-transform:uppercase}
+
+/* ---------- transmission ---------- */
+.tx{display:flex; flex-direction:column; gap:9px}
+.tx .txt{font-size:15.5px; line-height:1.5; color:var(--bone)}
+.tx .meta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+/* ---------- circadian ---------- */
+.circ-wrap{overflow-x:auto}
+#circadian{display:block; width:100%; height:auto; min-width:520px}
+
+/* ---------- stat tiles ---------- */
+.tile{background:var(--panel); border:1px solid var(--hairline); padding:14px;
+  display:flex; flex-direction:column; gap:5px; min-width:0}
+.tile .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--dim)}
+.tile .v{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:22px; color:var(--bone);
+  line-height:1.1; word-break:break-word}
+.tile .v.a{color:var(--amber)} .tile .v.up{color:var(--surge)} .tile .v.dn{color:var(--drop)}
+.tile .s{font-family:var(--mono); font-size:10px; color:var(--dim); line-height:1.45}
+
+/* ---------- entity cards ---------- */
+.ent{background:var(--panel); border:1px solid var(--hairline); padding:14px;
+  display:flex; flex-direction:column; gap:9px}
+.ent .top{display:flex; align-items:baseline; gap:8px}
+.ent h3{color:var(--bone); flex:1; min-width:0}
+.ent .kv{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono);
+  font-size:11.5px; border-bottom:1px solid var(--hairline-2); padding-bottom:5px}
+.ent .kv:last-child{border-bottom:0}
+.ent .kv span:first-child{color:var(--dim)}
+.ent .kv span:last-child{color:var(--bone); font-variant-numeric:tabular-nums; text-align:right}
+
+/* ---------- list rows ---------- */
+.rows{display:flex; flex-direction:column}
+.row{display:grid; grid-template-columns:86px 1fr auto; gap:12px; padding:9px 0;
+  border-bottom:1px solid var(--hairline-2); align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .d{font-family:var(--mono); font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums}
+.row .t{font-size:13.5px; color:var(--bone); min-width:0; overflow-wrap:anywhere}
+.row .t small{display:block; color:var(--pewter); font-size:11.5px; margin-top:2px}
+@media (max-width:560px){.row{grid-template-columns:1fr; gap:3px}}
+
+/* ---------- countdown ---------- */
+.cds{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:1px;
+  background:var(--hairline); border:1px solid var(--hairline)}
+.cd{background:var(--panel); padding:13px; display:flex; flex-direction:column; gap:5px}
+.cd .lb{font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cd .tm{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:19px; color:var(--amber)}
+.cd .ds{font-family:var(--mono); font-size:10px; color:var(--pewter); overflow-wrap:anywhere}
+
+/* ---------- states ---------- */
+.loading{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.1em;
+  text-transform:uppercase; padding:14px 0}
+.loading::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.err{font-family:var(--mono); font-size:11px; color:var(--drop); letter-spacing:.06em;
+  padding:12px 0; line-height:1.6}
+.empty{font-family:var(--mono); font-size:11px; color:var(--dim); padding:12px 0}
+
+/* ---------- health table ---------- */
+.health{width:100%; border-collapse:collapse; font-size:12.5px}
+.health th{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--dim); text-align:left; padding:8px 10px; border-bottom:1px solid var(--hairline);
+  font-weight:400}
+.health td{padding:7px 10px; border-bottom:1px solid var(--hairline-2); color:var(--pewter)}
+.health td:first-child{color:var(--bone); font-family:var(--mono); font-size:11.5px}
+.health tr:last-child td{border-bottom:0}
+.health-wrap{overflow-x:auto; border:1px solid var(--hairline); display:none}
+.health-wrap.open{display:block}
+
+footer{margin-top:52px; padding:20px 0 60px; border-top:1px solid var(--hairline);
+  display:flex; flex-direction:column; gap:9px}
+footer p{font-family:var(--mono); font-size:11px; color:var(--dim); line-height:1.7; max-width:86ch}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method · Elon Tracker</title>
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/css/yellow-room.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090A'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23FFB114' stroke-width='2'/><path d='M16 9v14M9 16h14' stroke='%23FFB114' stroke-width='1'/></svg>">
+<style>
+  .prose{max-width:74ch; display:flex; flex-direction:column; gap:14px}
+  .prose p{color:var(--pewter); font-size:15px; line-height:1.7}
+  .prose h3{margin-top:20px; color:var(--bone)}
+  .prose ul{margin:0; padding-left:18px; color:var(--pewter); font-size:14.5px; line-height:1.75}
+  .prose b{color:var(--bone); font-weight:600}
+  .prose code{font-family:var(--mono); font-size:12.5px; color:var(--plasma)}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap in">
+    <a href="index.html" class="mark" style="border:0">Elon <b>Tracker</b></a>
+    <span class="spacer"></span>
+    <span class="eyebrow">Method</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="band">
+    <div class="band-head"><h2>Method</h2></div>
+    <div class="prose">
+      <p>This page exists because the site makes quantitative claims about a real person, and a
+      quantitative claim without a published method is just an assertion with numbers on it.</p>
+
+      <h3>What the site will not do</h3>
+      <p>It does not diagnose. It contains no clinical vocabulary, and no gauge, badge or label
+      asserts anything about anyone's mental state. The words manic and depressed appear nowhere in
+      the interface, and the regime labels are deliberately behavioural: <b>NOMINAL, ELEVATED,
+      SUSTAINED BURN, NOCTURNAL, COMBAT, QUIET</b>.</p>
+      <p>A reader may well look at a set of readings and draw their own conclusion. That is the
+      reader's inference from public facts. The instrument's job is to report the facts accurately
+      and to stop there.</p>
+
+      <h3>Percentiles, not standard deviations</h3>
+      <p>Each axis is ranked <b>against his own trailing history</b>, not against other people and
+      not against an absolute threshold. "A lot of posts" is meaningless. "More than he managed on
+      99% of days in the past year" is checkable.</p>
+      <p>An earlier draft used z-scores, meaning standard deviations from his own mean. That was
+      wrong twice. It is unreadable, and an instrument nobody can parse is decoration. It also
+      overstates rarity: the familiar rule that three sigma is a one-in-a-thousand event only holds
+      for a bell curve, and posting and news behaviour are bursty and heavy-tailed, with long quiet
+      stretches broken by enormous days. Under that shape a z-score calls ordinary big days
+      extraordinary and the site cries wolf. So ranking is empirical, against the actual
+      distribution. Sigma appears nowhere on the face.</p>
+
+      <h3>The axes</h3>
+      <ul>
+        <li><b>VELOCITY</b> posts per day, seven-day average. Needs the harvester.</li>
+        <li><b>NOCTURNAL</b> posts between midnight and 05:00 US Central. Needs the harvester.</li>
+        <li><b>VALENCE</b> average tone of world news mentioning him, from GDELT. Higher is more
+        positive coverage. This measures how he is being written about, not how he feels.</li>
+        <li><b>COVERAGE</b> share of all monitored world news mentioning him, from GDELT.</li>
+        <li><b>ATTENTION</b> daily Wikipedia article views, from the Wikimedia REST API.</li>
+      </ul>
+      <p>Two further axes, COMBAT (reply and quote ratio) and SCOPE (civilizational against
+      operational vocabulary), are specified but not shipped. Both need post text rather than just
+      timestamps, and shipping a half-measured axis would be worse than shipping none.</p>
+
+      <h3>Smoothing and direction</h3>
+      <p>Each axis takes an exponentially weighted moving average over the trailing seven days
+      rather than the raw latest value, so one loud day does not move the readout. The arrow
+      compares that average against the preceding seven-day window.</p>
+
+      <h3>Confidence</h3>
+      <p>The regime panel reports how many axes are actually live. When a feed is unavailable its
+      axis reads <b>OFFLINE</b> and is excluded from the composite. It never contributes a zero,
+      because a missing measurement is not a low measurement. Confidence drops to
+      <b>partial</b> below four-fifths coverage and to <b>low</b> below half.</p>
+
+      <h3>The circadian chart</h3>
+      <p>Built from post timestamps only, never from post content. For each day it finds the longest
+      interval between consecutive posts and draws it as a band. A long overnight gap is consistent
+      with sleep and also with a flight, a meeting, or simply not posting. The chart reports silence.
+      It does not report sleep, and the axis is labelled accordingly.</p>
+
+      <h3>Provenance and staleness</h3>
+      <p>Every panel names its source. Anything the browser cannot reach directly is marked as
+      needing the harvester rather than being quietly filled with an estimate. Quotes are labelled
+      delayed because every free equity source is delayed. When a source fails, the last known good
+      value may be shown, and it is stamped stale when it is.</p>
+      <p>The data health table at the foot of the front page is generated from the requests that
+      actually happened on that page load, not from a hand-maintained list, so it cannot drift out
+      of date.</p>
+
+      <h3>The post feed problem</h3>
+      <p>X's API is priced beyond this project. Its unauthenticated widget backend is fresh for the
+      company accounts and returns years-old posts for his personal account while still answering
+      HTTP 200, so every entry is validated against wall clock before it is stored and anything
+      older than the freshness window is discarded. Until a reliable key-free source for his own
+      timeline exists, the transmission panel falls back to third-party coverage and labels it
+      <b>REPORTED</b>, which is not the same as his words and is never presented as such.</p>
+
+      <h3>Corrections</h3>
+      <p>Where sources disagree, the site shows the disagreement rather than picking a winner. The
+      Terafab capital figure has been reported as $20B, $25B, $55B, $16.8B and $119.4B at different
+      times by different documents. All five are displayed with their dates.</p>
+
+      <p style="margin-top:20px"><a href="index.html">Back to the tracker</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Not affiliated with, endorsed by, or connected to Tesla, SpaceX, xAI, X, Neuralink, The
+    Boring Company or Elon Musk. Public data only.</p>
+  </footer>
+</main>
+</body>
+</html>

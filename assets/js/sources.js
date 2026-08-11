@@ -1,0 +1,417 @@
+/* sources.js — one function per data source.
+   Every endpoint here was verified by direct request. See SOURCES.md for the
+   full reference including the ones that are dead and why.
+
+   All of these send usable CORS headers, so they run from the visitor's
+   browser with no backend and no API key. Sources that need a server (stock
+   quotes, his own timeline) are handled by the harvester and read from
+   data/*.json instead. */
+
+import { getJSON, getText } from './net.js';
+
+export const CIK = {
+  musk: '0001494730',
+  tesla: '0001318605',
+  spacex: '0001181412',
+  intel: '0000050863',
+};
+
+/* ---------------- SEC ---------------- */
+
+export async function secSubmissions(who) {
+  const cik = CIK[who];
+  return getJSON('sec:' + who, `https://data.sec.gov/submissions/CIK${cik}.json`, {
+    cacheMs: 30 * 60 * 1000,
+  });
+}
+
+/** Musk's own filings, newest first, decoded into readable rows. */
+export async function muskFilings(limit = 8) {
+  const r = await secSubmissions('musk');
+  if (!r.ok) return r;
+  const f = r.data?.filings?.recent;
+  if (!f) return { ok: false, error: 'unexpected shape' };
+  const out = [];
+  for (let i = 0; i < f.form.length && out.length < limit; i++) {
+    out.push({
+      form: f.form[i],
+      filed: f.filingDate[i],
+      accession: f.accessionNumber[i],
+      doc: f.primaryDocument[i],
+      url: `https://www.sec.gov/Archives/edgar/data/${Number(CIK.musk)}/${String(
+        f.accessionNumber[i]
+      ).replace(/-/g, '')}/${f.primaryDocument[i]}`,
+    });
+  }
+  return { ...r, data: out };
+}
+
+/** A single XBRL concept as a clean time series. */
+export async function xbrlConcept(who, tag, taxonomy = 'us-gaap') {
+  const cik = CIK[who];
+  const r = await getJSON(
+    `xbrl:${who}:${tag}`,
+    `https://data.sec.gov/api/xbrl/companyconcept/CIK${cik}/${taxonomy}/${tag}.json`,
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const units = r.data?.units || {};
+  const key = Object.keys(units)[0];
+  const rows = (units[key] || [])
+    .filter((x) => x.form && x.val != null)
+    .sort((a, b) => String(a.end).localeCompare(String(b.end)));
+  return { ...r, data: rows };
+}
+
+/* ---------------- CourtListener ---------------- */
+
+export async function litigation(query, limit = 8) {
+  const url =
+    'https://www.courtlistener.com/api/rest/v4/search/?q=' +
+    encodeURIComponent(query) +
+    '&type=r&order_by=dateFiled%20desc';
+  const r = await getJSON('courtlistener:' + query, url, { cacheMs: 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  const res = (r.data?.results || []).slice(0, limit).map((x) => ({
+    name: x.caseName,
+    court: x.court_id || x.court,
+    docket: x.docketNumber,
+    filed: x.dateFiled,
+    url: x.absolute_url ? 'https://www.courtlistener.com' + x.absolute_url : null,
+  }));
+  return { ...r, data: res, total: r.data?.count };
+}
+
+/* ---------------- NHTSA ---------------- */
+
+export async function teslaRecalls(model, year) {
+  const url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=${encodeURIComponent(
+    model
+  )}&modelYear=${year}`;
+  const r = await getJSON(`nhtsa:recalls:${model}:${year}`, url, { cacheMs: 12 * 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  return { ...r, data: r.data?.results || [] };
+}
+
+export async function teslaComplaints(model, year) {
+  const url = `https://api.nhtsa.gov/complaints/complaintsByVehicle?make=tesla&model=${encodeURIComponent(
+    model
+  )}&modelYear=${year}`;
+  const r = await getJSON(`nhtsa:cmpl:${model}:${year}`, url, { cacheMs: 6 * 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  return { ...r, data: r.data?.results || [] };
+}
+
+/* ---------------- Texas Comptroller JETI ---------------- */
+
+/** The Terafab incentive filings. Watching for a phase change here is the
+    highest-signal cheap alert on the whole site. */
+export async function jetiTerafab() {
+  const r = await getJSON(
+    'jeti',
+    'https://api.comptroller.texas.gov/open-data/v1/tables/jeti',
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const rows = Array.isArray(r.data) ? r.data : r.data?.data || [];
+  const tf = rows.filter((x) => JSON.stringify(x).toLowerCase().includes('terafab'));
+  const phases = new Set();
+  let docs = 0;
+  let newest = null;
+  for (const row of tf) {
+    for (const group of row.files || []) {
+      for (const [phase, list] of Object.entries(group || {})) {
+        phases.add(phase);
+        for (const d of list || []) {
+          docs++;
+          const p = parsePostedDate(d.posted_date);
+          if (p && (!newest || p > newest)) newest = p;
+        }
+      }
+    }
+  }
+  return {
+    ...r,
+    data: {
+      applications: tf.length,
+      ids: tf.map((x) => x.id).sort(),
+      phases: [...phases].sort(),
+      docs,
+      newestDoc: newest,
+      totalRows: rows.length,
+      districts: [...new Set(tf.map((x) => x.school_district))],
+    },
+  };
+}
+
+function parsePostedDate(s) {
+  if (!s) return null;
+  const m = String(s).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? new Date(`${m[3]}-${m[1]}-${m[2]}T00:00:00Z`) : null;
+}
+
+/* ---------------- Greenhouse (hiring as a leading indicator) ---------------- */
+
+export async function spacexJobs() {
+  const r = await getJSON('greenhouse:spacex', 'https://api.greenhouse.io/v1/boards/spacex/jobs', {
+    cacheMs: 12 * 60 * 60 * 1000,
+  });
+  if (!r.ok) return r;
+  const jobs = r.data?.jobs || [];
+  const re = /terafab|grimes|navasota|anderson\b|iola/i;
+  const matched = jobs.filter((j) =>
+    re.test((j.title || '') + ' ' + (j.location?.name || ''))
+  );
+  return {
+    ...r,
+    data: {
+      total: jobs.length,
+      terafab: matched.length,
+      matched: matched.slice(0, 6).map((j) => ({
+        title: j.title,
+        loc: j.location?.name,
+        url: j.absolute_url,
+      })),
+    },
+  };
+}
+
+/* ---------------- Launches ---------------- */
+
+/**
+ * Launch schedule, with a fallback ladder.
+ *
+ * Both providers advertise CORS, but rocketlaunch.live's free tier caps at five
+ * results and its throttled responses come back without CORS headers, which
+ * fails in the browser even though curl succeeds. So Launch Library 2 leads and
+ * rocketlaunch.live catches. The tier that answered is reported back so the UI
+ * can show which one is in use.
+ */
+export async function nextLaunches() {
+  const ll = await getJSON(
+    'launchlibrary2',
+    'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=10&hide_recent_previous=true',
+    { cacheMs: 30 * 60 * 1000, timeoutMs: 20000 }
+  );
+  if (ll.ok && ll.data?.results?.length) {
+    return {
+      ...ll,
+      tier: 'Launch Library 2',
+      data: ll.data.results.map((l) => ({
+        name: l.name,
+        provider: l.launch_service_provider?.name,
+        vehicle: l.rocket?.configuration?.name,
+        pad: l.pad?.location?.name,
+        t0: l.net ? new Date(l.net) : null,
+        precision: l.net_precision?.name,
+      })),
+    };
+  }
+
+  const rl = await getJSON(
+    'rocketlaunch.live',
+    'https://fdo.rocketlaunch.live/json/launches/next/5',
+    { cacheMs: 30 * 60 * 1000 }
+  );
+  if (!rl.ok) return { ok: false, error: 'both launch sources unreachable' };
+  return {
+    ...rl,
+    tier: 'rocketlaunch.live (fallback)',
+    data: (rl.data?.result || []).map((l) => ({
+      name: l.name,
+      provider: l.provider?.name,
+      vehicle: l.vehicle?.name,
+      pad: l.pad?.location?.name,
+      t0: l.sort_date ? new Date(Number(l.sort_date) * 1000) : null,
+      precision: l.date_str,
+    })),
+  };
+}
+
+/* ---------------- Starlink ---------------- */
+
+/**
+ * Starlink catalogue size.
+ *
+ * CelesTrak sends `Access-Control-Allow-Origin: *` but returns 403 to browser
+ * requests, and the raw element set is 4.6 MB, which is the wrong thing to pull
+ * into a page anyway. So the harvester fetches it server-side and commits a
+ * small derived count. Reading it here is a same-origin request.
+ */
+export async function starlinkCount() {
+  const h = await harvested('starlink');
+  if (h.ok && h.data?.objects) {
+    return { ok: true, data: { objects: h.data.objects, at: h.data.at }, stale: h.stale };
+  }
+  return { ok: false, error: 'needs harvester' };
+}
+
+/* ---------------- Weather at the launch sites ---------------- */
+
+export async function forecast(id, office, gx, gy) {
+  const r = await getJSON(
+    'nws:' + id,
+    `https://api.weather.gov/gridpoints/${office}/${gx},${gy}/forecast`,
+    { cacheMs: 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const p = r.data?.properties?.periods?.[0];
+  if (!p) return { ok: false, error: 'no periods' };
+  return {
+    ...r,
+    data: {
+      name: p.name,
+      temp: p.temperature,
+      unit: p.temperatureUnit,
+      wind: p.windSpeed,
+      dir: p.windDirection,
+      short: p.shortForecast,
+      pop: p.probabilityOfPrecipitation?.value,
+    },
+  };
+}
+
+/* ---------------- GDELT: news tone and volume ---------------- */
+
+/**
+ * GDELT allows one request every five seconds per IP, so calls are queued.
+ *
+ * Its throttled response is an HTTP 429 carrying a plaintext scolding and, more
+ * awkwardly, no CORS headers at all. The browser therefore reports a rate limit
+ * as a CORS failure, which is a genuinely misleading error to debug. The queue
+ * leaves a 6.5 second gap and retries once, because a reload landing inside the
+ * window is otherwise enough to blank the whole state panel.
+ */
+const GDELT_GAP = 6500;
+let gdeltChain = Promise.resolve();
+
+function gdeltQueue(fn) {
+  const run = gdeltChain.then(async () => {
+    let r = await fn();
+    if (!r.ok) {
+      await new Promise((res) => setTimeout(res, GDELT_GAP));
+      r = await fn();
+    }
+    return r;
+  });
+  gdeltChain = run.then(
+    () => new Promise((r) => setTimeout(r, GDELT_GAP)),
+    () => new Promise((r) => setTimeout(r, GDELT_GAP))
+  );
+  return run;
+}
+
+export function gdeltTimeline(id, query, mode = 'timelinetone', timespan = '6m') {
+  return gdeltQueue(() =>
+    getJSON(
+      'gdelt:' + id + ':' + mode,
+      `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(
+        query
+      )}&mode=${mode}&format=json&timespan=${timespan}`,
+      { cacheMs: 60 * 60 * 1000, timeoutMs: 30000 }
+    ).then((r) => {
+      if (!r.ok) return r;
+      const series = r.data?.timeline?.[0]?.data || [];
+      return {
+        ...r,
+        data: series.map((p) => ({
+          date: gdeltDate(p.date),
+          value: Number(p.value),
+        })),
+      };
+    })
+  );
+}
+
+export function gdeltArticles(id, query, max = 10, timespan = '3d') {
+  return gdeltQueue(() =>
+    getJSON(
+      'gdelt:' + id + ':artlist',
+      `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(
+        query
+      )}&mode=artlist&maxrecords=${max}&sort=datedesc&format=json&timespan=${timespan}`,
+      { cacheMs: 30 * 60 * 1000, timeoutMs: 30000 }
+    ).then((r) => {
+      if (!r.ok) return r;
+      const seen = new Set();
+      const arts = [];
+      for (const a of r.data?.articles || []) {
+        const t = (a.title || '').trim();
+        const k = t.toLowerCase().slice(0, 60);
+        if (!t || seen.has(k)) continue;
+        seen.add(k);
+        arts.push({ title: t, url: a.url, domain: a.domain, seen: gdeltDate(a.seendate) });
+      }
+      return { ...r, data: arts };
+    })
+  );
+}
+
+function gdeltDate(s) {
+  const m = String(s || '').match(/^(\d{4})(\d{2})(\d{2})T?(\d{2})?(\d{2})?/);
+  if (!m) return null;
+  return new Date(
+    Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))
+  );
+}
+
+/* ---------------- Wikipedia attention ---------------- */
+
+export async function pageviews(article, days = 365) {
+  const end = new Date(Date.now() - 36 * 60 * 60 * 1000);
+  const start = new Date(end.getTime() - days * 864e5);
+  const f = (d) =>
+    d.getUTCFullYear() +
+    String(d.getUTCMonth() + 1).padStart(2, '0') +
+    String(d.getUTCDate()).padStart(2, '0');
+  const r = await getJSON(
+    'wiki:' + article,
+    `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(
+      article
+    )}/daily/${f(start)}/${f(end)}`,
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const items = (r.data?.items || []).map((x) => ({
+    date: new Date(
+      `${x.timestamp.slice(0, 4)}-${x.timestamp.slice(4, 6)}-${x.timestamp.slice(6, 8)}T00:00:00Z`
+    ),
+    value: x.views,
+  }));
+  return { ...r, data: items };
+}
+
+/* ---------------- Crypto ---------------- */
+
+export async function doge() {
+  const r = await getJSON(
+    'coinbase:doge',
+    'https://api.exchange.coinbase.com/products/DOGE-USD/ticker',
+    { cacheMs: 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  return { ...r, data: { price: Number(r.data.price), time: r.data.time } };
+}
+
+/* ---------------- Harvester output (optional) ---------------- */
+
+/** Written by the GitHub Action. Absent on a fresh clone, which is fine:
+    every panel that depends on it degrades to a visible OFFLINE state. */
+export async function harvested(name) {
+  return getJSON('harvest:' + name, `data/${name}.json`, { cacheMs: 60 * 1000, timeoutMs: 8000 });
+}
+
+/** Delayed equity quotes. No keyless equity source sends CORS, so these can
+    only come from the harvester. Always labelled delayed, never "live". */
+export async function markets() {
+  const h = await harvested('markets');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Boca Chica beach and road status: the best free Starship launch predictor. */
+export async function starbase() {
+  const h = await harvested('starbase');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}

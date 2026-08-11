@@ -1,0 +1,737 @@
+/* main.js — orchestration.
+
+   Every panel loads independently. A source going down degrades its own panel
+   and nothing else. Nothing here blocks on anything else. */
+
+import * as S from './sources.js';
+import * as U from './ui.js';
+import { health } from './net.js';
+import { axisFromSeries, offlineAxis, regime, silenceWindows, percentile } from './state.js';
+
+const el = U.el;
+
+/* ---------------- masthead ---------------- */
+
+function startClock() {
+  const n = U.qs('#clock');
+  const tick = () => {
+    const d = new Date();
+    n.textContent =
+      d.toISOString().slice(0, 10) +
+      ' ' +
+      d.toISOString().slice(11, 19) +
+      'Z';
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function wireHealth() {
+  const dot = U.qs('#healthdot');
+  const wrap = U.qs('#healthwrap');
+  dot.addEventListener('click', () => {
+    wrap.classList.toggle('open');
+    dot.setAttribute('aria-expanded', wrap.classList.contains('open'));
+  });
+
+  window.addEventListener('health', () => {
+    const rows = [...health.values()].sort((a, b) => a.id.localeCompare(b.id));
+    const down = rows.filter((r) => r.status === 'down').length;
+    const stale = rows.filter((r) => r.status === 'stale').length;
+    const pending = rows.filter((r) => r.status === 'pending').length;
+
+    dot.className = 'healthdot ' + (down ? 'bad' : stale || pending ? 'warn' : 'ok');
+    U.qs('#healthlabel').textContent = down
+      ? `${down} source${down > 1 ? 's' : ''} down`
+      : stale
+      ? `${stale} stale`
+      : pending
+      ? `${pending} awaiting harvester`
+      : `${rows.length} sources nominal`;
+
+    U.mount(
+      '#healthbody',
+      rows.map((r) =>
+        el('tr', {}, [
+          el('td', { text: r.id }),
+          el('td', {}, [
+            el('span', {
+              class:
+                'tag ' +
+                (r.status === 'ok'
+                  ? 't-ok'
+                  : r.status === 'stale' || r.status === 'pending'
+                  ? 't-warn'
+                  : 't-drop'),
+              text: r.status,
+            }),
+          ]),
+          el('td', { text: r.detail || '' }),
+          el('td', { text: r.ms != null ? r.ms + ' ms' : '' }),
+          el('td', { text: U.ago(r.at) }),
+        ])
+      )
+    );
+  });
+}
+
+/* ---------------- state panel ---------------- */
+
+async function loadState() {
+  U.loading('#gauges', 'ranking against his own history');
+
+  const [tone, vol, views, posts] = await Promise.all([
+    S.gdeltTimeline('musk', '"elon musk"', 'timelinetone', '12m'),
+    S.gdeltTimeline('musk', '"elon musk"', 'timelinevol', '12m'),
+    S.pageviews('Elon_Musk', 365),
+    S.harvested('posts'),
+  ]);
+
+  const axes = [];
+
+  /* Behavioural axes need his post timestamps, which need the harvester. */
+  const stamps =
+    posts.ok && Array.isArray(posts.data?.posts)
+      ? posts.data.posts.map((p) => new Date(p.t)).filter((d) => Number.isFinite(d.getTime()))
+      : null;
+
+  if (stamps && stamps.length > 60) {
+    const daily = bucketByDay(stamps);
+    axes.push(
+      axisFromSeries('velocity', 'VELOCITY', daily, {
+        describe: (c) => `${c.toFixed(1)} posts/day, 7-day average`,
+      })
+    );
+    const night = bucketByDay(
+      stamps.filter((d) => {
+        const h = new Date(d.getTime() - 5 * 3600e3).getUTCHours();
+        return h >= 0 && h < 5;
+      }),
+      daily.map((p) => p.date)
+    );
+    axes.push(
+      axisFromSeries('nocturnal', 'NOCTURNAL', night, {
+        describe: (c) => `${c.toFixed(1)} posts/night between midnight and 05:00`,
+      })
+    );
+  } else {
+    axes.push(offlineAxis('velocity', 'VELOCITY', 'Needs the post harvester'));
+    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', 'Needs the post harvester'));
+  }
+
+  axes.push(
+    tone.ok
+      ? axisFromSeries('valence', 'VALENCE', tone.data, {
+          invertLow: true,
+          describe: (c, p) => `Average news tone ${c.toFixed(2)}; higher is more positive coverage`,
+        })
+      : offlineAxis('valence', 'VALENCE', 'GDELT unreachable')
+  );
+
+  axes.push(
+    vol.ok
+      ? axisFromSeries('coverage', 'COVERAGE', vol.data, {
+          describe: (c) => `${c.toFixed(3)}% of all monitored world coverage mentions him`,
+        })
+      : offlineAxis('coverage', 'COVERAGE', 'GDELT unreachable')
+  );
+
+  axes.push(
+    views.ok
+      ? axisFromSeries('attention', 'ATTENTION', views.data, {
+          describe: (c) => `${Math.round(c).toLocaleString()} Wikipedia views/day, 7-day average`,
+        })
+      : offlineAxis('attention', 'ATTENTION', 'Wikimedia unreachable')
+  );
+
+  U.mount('#gauges', axes.map(U.gauge));
+
+  const r = regime(axes);
+  U.mount('#regime', [
+    el('div', {}, [
+      el('div', { class: 'eyebrow', text: 'Current regime' }),
+      el('div', { class: 'rl', text: r.label }),
+    ]),
+    el('div', { class: 'rr', text: r.rationale }),
+    el('div', { class: 'conf' }, [
+      el('span', {
+        class: 'tag ' + (r.confidence === 'high' ? 't-ok' : r.confidence === 'partial' ? 't-warn' : 't-drop'),
+        text: r.confidence + ' confidence',
+      }),
+      el('span', {
+        text: ` ${r.liveCount}/${r.totalCount} axes live`,
+        style: 'margin-left:8px',
+      }),
+    ]),
+  ]);
+
+  if (views.ok && views.data.length > 30) {
+    U.mount('#attention-spark', U.sparkline(views.data.slice(-180).map((p) => p.value), 300, 44));
+  }
+  return { tone, views };
+}
+
+function bucketByDay(dates, template = null) {
+  const m = new Map();
+  if (template) for (const d of template) m.set(d.toISOString().slice(0, 10), 0);
+  for (const d of dates) {
+    const k = d.toISOString().slice(0, 10);
+    m.set(k, (m.get(k) || 0) + 1);
+  }
+  return [...m.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([k, v]) => ({ date: new Date(k + 'T00:00:00Z'), value: v }));
+}
+
+/* ---------------- latest transmission ---------------- */
+
+async function loadTransmission() {
+  U.loading('#transmission', 'acquiring');
+
+  const posts = await S.harvested('posts');
+  if (posts.ok && posts.data?.posts?.length) {
+    const p = posts.data.posts[0];
+    return U.mount('#transmission', [
+      el('div', { class: 'tx' }, [
+        el('div', { class: 'txt', text: p.text || '(no text)' }),
+        el('div', { class: 'meta' }, [
+          el('span', { class: 'tag t-ok', text: 'DIRECT' }),
+          el('span', { class: 'stamp', text: U.ago(new Date(p.t)) }),
+          p.url
+            ? el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', class: 'stamp', text: 'source' })
+            : null,
+        ]),
+      ]),
+    ]);
+  }
+
+  /* Tier 4: news-reported. Always available, lower resolution, labelled as such. */
+  const arts = await S.gdeltArticles('musk', '"elon musk"', 8, '2d');
+  if (!arts.ok || !arts.data.length) {
+    return U.failed('#transmission', arts.error || 'no recent coverage', 'GDELT');
+  }
+  const a = arts.data[0];
+  U.mount('#transmission', [
+    el('div', { class: 'tx' }, [
+      el('div', { class: 'txt' }, [
+        el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer', text: a.title }),
+      ]),
+      el('div', { class: 'meta' }, [
+        el('span', { class: 'tag t-warn', text: 'REPORTED' }),
+        el('span', { class: 'stamp', text: a.domain }),
+        el('span', { class: 'stamp', text: U.ago(a.seen) }),
+      ]),
+      el('div', {
+        class: 'stamp',
+        style: 'margin-top:6px;line-height:1.6',
+        text:
+          'His own timeline needs the harvester. Until it runs this panel shows third-party ' +
+          'coverage, which is not his words. Tier ladder is documented on the method page.',
+      }),
+    ]),
+  ]);
+
+  U.mount(
+    '#newsrows',
+    U.rowList(
+      arts.data.slice(1, 7).map((x) => ({
+        left: U.ago(x.seen),
+        title: x.title,
+        href: x.url,
+        sub: x.domain,
+      }))
+    )
+  );
+}
+
+/* ---------------- circadian ---------------- */
+
+async function loadCircadian() {
+  const posts = await S.harvested('posts');
+  const host = U.qs('#circadian-host');
+  if (!posts.ok || !posts.data?.posts?.length) {
+    return U.mount(host, [
+      el('div', { class: 'err' }, [
+        el('div', { text: 'CIRCADIAN CHART OFFLINE' }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:70ch',
+          text:
+            'This chart is built from post timestamps only, never post content. It needs the ' +
+            'harvester to have run at least once. Snowflake IDs encode their own creation time, ' +
+            'so once the archive exists this panel keeps working even if hydration breaks.',
+        }),
+      ]),
+    ]);
+  }
+  const stamps = posts.data.posts.map((p) => new Date(p.t));
+  drawCircadian(silenceWindows(stamps));
+}
+
+function drawCircadian(windows) {
+  const c = U.qs('#circadian');
+  if (!c || !windows.length) return;
+  const days = windows.slice(-90);
+  const W = 1100, rowH = 6, H = days.length * rowH + 26;
+  c.width = W * 2; c.height = H * 2;
+  c.style.height = H + 'px';
+  const ctx = c.getContext('2d');
+  ctx.scale(2, 2);
+
+  const cs = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const amber = cs('--amber'), hair = cs('--hairline'), dim = cs('--dim'), panel = cs('--panel-2');
+
+  ctx.fillStyle = panel;
+  ctx.fillRect(0, 0, W, H - 20);
+
+  const x = (h) => (h / 24) * W;
+  ctx.strokeStyle = hair; ctx.lineWidth = 1;
+  for (let h = 0; h <= 24; h += 3) {
+    ctx.beginPath(); ctx.moveTo(x(h), 0); ctx.lineTo(x(h), H - 20); ctx.stroke();
+    ctx.fillStyle = dim; ctx.font = '9px ui-monospace,monospace';
+    ctx.fillText(String(h).padStart(2, '0'), x(h) + 3, H - 8);
+  }
+
+  days.forEach((d, i) => {
+    if (d.startHour == null) return;
+    const y = i * rowH;
+    ctx.fillStyle = amber;
+    ctx.globalAlpha = 0.85;
+    if (d.endHour >= d.startHour) {
+      ctx.fillRect(x(d.startHour), y, x(d.endHour) - x(d.startHour), rowH - 1);
+    } else {
+      ctx.fillRect(x(d.startHour), y, W - x(d.startHour), rowH - 1);
+      ctx.fillRect(0, y, x(d.endHour), rowH - 1);
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+
+/* ---------------- personal rail ---------------- */
+
+async function loadPersonal() {
+  U.loading('#personal', 'reading filings');
+
+  const [filings, cases, views] = await Promise.all([
+    S.muskFilings(6),
+    S.litigation('"Elon Musk"', 6),
+    S.pageviews('Elon_Musk', 365),
+  ]);
+
+  const tiles = [];
+
+  if (filings.ok && filings.data.length) {
+    const f4 = filings.data.find((x) => x.form === '4') || filings.data[0];
+    tiles.push(
+      U.tile(
+        'Last SEC filing',
+        f4.form,
+        `${f4.filed} · ${U.ago(new Date(f4.filed + 'T21:00:00Z'))}`,
+        'a'
+      )
+    );
+  } else {
+    tiles.push(U.tile('Last SEC filing', 'OFFLINE', filings.error || 'unreachable'));
+  }
+
+  if (cases.ok) {
+    tiles.push(U.tile('Dockets naming him', U.compact(cases.total), 'CourtListener, all courts'));
+  } else {
+    tiles.push(U.tile('Dockets naming him', 'OFFLINE', cases.error || 'unreachable'));
+  }
+
+  if (views.ok && views.data.length) {
+    const last = views.data[views.data.length - 1];
+    const pct = percentile(views.data.map((v) => v.value), last.value);
+    tiles.push(
+      U.tile(
+        'Wikipedia views',
+        U.compact(last.value),
+        `${U.isoDay(last.date)} · higher than ${pct}% of his year`
+      )
+    );
+  } else {
+    tiles.push(U.tile('Wikipedia views', 'OFFLINE', 'unreachable'));
+  }
+
+  const dg = await S.doge();
+  tiles.push(
+    dg.ok
+      ? U.tile('DOGE', '$' + dg.data.price.toFixed(4), 'Coinbase, live')
+      : U.tile('DOGE', 'OFFLINE', 'unreachable')
+  );
+
+  U.mount('#personal', tiles);
+
+  U.mount(
+    '#filingrows',
+    filings.ok
+      ? U.rowList(
+          filings.data.map((f) => ({
+            left: f.filed,
+            title: describeForm(f.form),
+            href: f.url,
+            sub: 'Form ' + f.form,
+            tag: f.form,
+            tagClass: f.form === '4' ? 't-warn' : 't-neu',
+          }))
+        )
+      : el('div', { class: 'err', text: 'EDGAR OFFLINE' })
+  );
+
+  U.mount(
+    '#caserows',
+    cases.ok
+      ? U.rowList(
+          cases.data.map((c) => ({
+            left: c.filed || '',
+            title: c.name,
+            href: c.url,
+            sub: `${(c.court || '').toUpperCase()} · ${c.docket || ''}`,
+          })),
+          'no dockets returned'
+        )
+      : el('div', { class: 'err', text: 'COURTLISTENER OFFLINE' })
+  );
+}
+
+/** Form 4 transaction codes are routinely misreported as "sales". */
+function describeForm(form) {
+  const map = {
+    '4': 'Statement of changes in beneficial ownership',
+    '3': 'Initial statement of beneficial ownership',
+    '5': 'Annual statement of beneficial ownership',
+    'SC 13G/A': 'Amended passive ownership stake',
+    'SC 13D/A': 'Amended activist ownership stake',
+    '144': 'Notice of proposed sale of restricted securities',
+  };
+  return map[form] || 'Filing';
+}
+
+/* ---------------- Terafab program ---------------- */
+
+async function loadTerafab() {
+  U.loading('#terafab', 'reading Texas Comptroller');
+
+  const [jeti, jobs] = await Promise.all([S.jetiTerafab(), S.spacexJobs()]);
+  const tiles = [];
+
+  if (jeti.ok) {
+    const d = jeti.data;
+    const agreement = d.phases.some((p) => /agreement/i.test(p));
+    tiles.push(U.tile('JETI applications', String(d.applications), d.districts.join(' · '), 'a'));
+    tiles.push(
+      U.tile(
+        'Filing phase',
+        agreement ? 'AGREEMENT' : 'APPLICATION',
+        agreement ? 'Agreement documents have appeared' : 'No agreement documents yet',
+        agreement ? 'up' : ''
+      )
+    );
+    tiles.push(U.tile('Documents on file', String(d.docs), 'newest ' + U.isoDay(d.newestDoc)));
+  } else {
+    tiles.push(U.tile('JETI applications', 'OFFLINE', jeti.error || 'unreachable'));
+  }
+
+  if (jobs.ok) {
+    tiles.push(
+      U.tile(
+        'Terafab job posts',
+        String(jobs.data.terafab),
+        `of ${jobs.data.total} open SpaceX roles`,
+        jobs.data.terafab > 0 ? 'up' : ''
+      )
+    );
+  } else {
+    tiles.push(U.tile('Terafab job posts', 'OFFLINE', 'unreachable'));
+  }
+
+  U.mount('#terafab', tiles);
+
+  if (jeti.ok) {
+    const d = jeti.data;
+    U.mount('#terafab-note', [
+      el('p', {
+        style: 'font-size:13.5px;color:var(--pewter);line-height:1.6',
+        text:
+          `${d.applications} applications from TeraFab AI, LLC (${d.ids.join(', ')}) sit in the ` +
+          `Texas Comptroller's incentive table alongside ${d.totalRows - d.applications} others. ` +
+          `They currently carry ${d.phases.length} phase` +
+          `${d.phases.length === 1 ? '' : 's'}: ${d.phases.join(', ')}. ` +
+          `An "Agreement Phase" entry appearing here is a hard, dated milestone, and this page ` +
+          `checks for it on every load.`,
+      }),
+    ]);
+  }
+}
+
+/* ---------------- catalysts ---------------- */
+
+const SYNODIC_DAYS = 779.94;
+const MARS_REF = Date.UTC(2020, 6, 22);
+
+function nextMarsWindow() {
+  let t = MARS_REF;
+  while (t < Date.now()) t += SYNODIC_DAYS * 864e5;
+  return new Date(t);
+}
+
+async function loadCatalysts() {
+  U.loading('#catalysts', 'acquiring');
+
+  const launches = await S.nextLaunches();
+  const cds = [];
+
+  if (launches.ok && launches.data.length) {
+    const musk = launches.data.filter((l) => /spacex/i.test(l.provider || ''));
+    const list = (musk.length ? musk : launches.data).slice(0, 3);
+    for (const l of list) {
+      cds.push(
+        el('div', { class: 'cd' }, [
+          el('span', { class: 'lb', text: l.vehicle || 'Launch' }),
+          el('span', {
+            class: 'tm',
+            text: l.t0 ? U.tminus(l.t0) : 'TBD',
+            'data-t0': l.t0 ? l.t0.toISOString() : '',
+          }),
+          el('span', { class: 'ds', text: (l.name || '') + (l.pad ? ' · ' + l.pad : '') }),
+        ])
+      );
+    }
+    U.qs('#launch-tier').textContent = launches.tier || '';
+  } else {
+    U.qs('#launch-tier').textContent = 'launch sources offline';
+  }
+
+  const mars = nextMarsWindow();
+  cds.push(
+    el('div', { class: 'cd' }, [
+      el('span', { class: 'lb', text: 'Mars transfer window' }),
+      el('span', { class: 'tm', text: U.tminus(mars), 'data-t0': mars.toISOString() }),
+      el('span', { class: 'ds', text: 'Computed, never depends on an API' }),
+    ])
+  );
+
+  U.mount('#catalysts', cds);
+
+  setInterval(() => {
+    document.querySelectorAll('.cd .tm[data-t0]').forEach((n) => {
+      const iso = n.getAttribute('data-t0');
+      if (iso) n.textContent = U.tminus(new Date(iso));
+    });
+  }, 1000);
+}
+
+/* ---------------- empire board ---------------- */
+
+const ENTITIES = [
+  { k: 'tesla', n: 'Tesla', s: 'Public · TSLA' },
+  { k: 'spacex', n: 'SpaceX', s: 'Public · SPCX' },
+  { k: 'starship', n: 'Starship', s: 'Program' },
+  { k: 'starlink', n: 'Starlink', s: 'Program' },
+  { k: 'xai', n: 'xAI · Grok', s: 'Inside SpaceX' },
+  { k: 'x', n: 'X', s: 'Inside SpaceX' },
+  { k: 'terafab', n: 'Terafab', s: 'Tesla + SpaceX + Intel' },
+  { k: 'optimus', n: 'Optimus', s: 'Tesla program' },
+  { k: 'energy', n: 'Tesla Energy', s: 'Tesla segment' },
+  { k: 'neuralink', n: 'Neuralink', s: 'Private' },
+  { k: 'boring', n: 'Boring Company', s: 'Private' },
+  { k: 'musk', n: 'Musk, personally', s: 'CIK 1494730' },
+];
+
+const PLANNED = {
+  starship: 'FAA TFR + Starbase closures',
+  xai: 'EPA ECHO + CourtListener',
+  x: 'CourtListener + news',
+  optimus: 'Greenhouse + earnings calls',
+  energy: 'SEC XBRL',
+  neuralink: 'ClinicalTrials.gov',
+  boring: 'local permits',
+};
+
+async function loadEmpire() {
+  U.mount(
+    '#empire',
+    ENTITIES.map((e) =>
+      el('div', { class: 'ent', id: 'ent-' + e.k }, [
+        el('div', { class: 'top' }, [
+          el('h3', { text: e.n }),
+          el('span', { class: 'tag t-neu', text: 'loading' }),
+        ]),
+        el('div', { class: 'kv' }, [el('span', { text: e.s }), el('span', { text: '' })]),
+      ])
+    )
+  );
+
+  const [starlink, jeti, jobs, recalls, sx, filings, cases] = await Promise.all([
+    S.starlinkCount(),
+    S.jetiTerafab(),
+    S.spacexJobs(),
+    S.teslaRecalls('Model 3', 2025),
+    S.secSubmissions('spacex'),
+    S.muskFilings(1),
+    S.litigation('"Elon Musk"', 1),
+  ]);
+
+  setEnt('starlink', starlink.ok ? 'NOMINAL' : 'AWAITING HARVEST', starlink.ok ? 't-ok' : 't-warn', [
+    ['Catalogued objects', starlink.ok ? U.nf(starlink.data.objects) : '—'],
+    ['Source', starlink.ok ? 'CelesTrak via harvester' : 'CelesTrak blocks browsers'],
+  ]);
+
+  setEnt('musk', filings.ok ? 'TRACKED' : 'NO DATA', filings.ok ? 't-ok' : 't-neu', [
+    ['Latest filing', filings.ok && filings.data[0] ? 'Form ' + filings.data[0].form : '—'],
+    ['Filed', filings.ok && filings.data[0] ? filings.data[0].filed : '—'],
+    ['Dockets naming him', cases.ok ? U.compact(cases.total) : '—'],
+  ]);
+
+  setEnt('terafab', jeti.ok ? (jeti.data.phases.some((p) => /agreement/i.test(p)) ? 'ADVANCING' : 'FILED') : 'NO DATA',
+    jeti.ok ? 't-warn' : 't-neu', [
+    ['JETI applications', jeti.ok ? String(jeti.data.applications) : '—'],
+    ['Phase', jeti.ok ? jeti.data.phases.join(', ') : '—'],
+    ['Job posts', jobs.ok ? String(jobs.data.terafab) : '—'],
+  ]);
+
+  setEnt('spacex', sx.ok ? 'FILING' : 'NO DATA', sx.ok ? 't-ok' : 't-neu', [
+    ['Open SpaceX roles', jobs.ok ? U.nf(jobs.data.total) : '—'],
+    ['Latest SEC form', sx.ok ? sx.data?.filings?.recent?.form?.[0] || '—' : '—'],
+    ['Filed', sx.ok ? sx.data?.filings?.recent?.filingDate?.[0] || '—' : '—'],
+  ]);
+
+  setEnt('tesla', recalls.ok ? 'MONITORED' : 'NO DATA', recalls.ok ? 't-ok' : 't-neu', [
+    ['Model 3 2025 recalls', recalls.ok ? String(recalls.data.length) : '—'],
+    [
+      'Fixed over the air',
+      recalls.ok
+        ? String(recalls.data.filter((r) => r.overTheAirUpdate === 'Y' || r.overTheAirUpdate === true).length)
+        : '—',
+    ],
+    ['Source', 'NHTSA, live'],
+  ]);
+
+  for (const k of ['starship', 'xai', 'x', 'optimus', 'energy', 'neuralink', 'boring']) {
+    setEnt(k, 'NOT INSTRUMENTED', 't-neu', [
+      ['Status', 'no live feed wired yet'],
+      ['Planned source', PLANNED[k] || 'news'],
+    ]);
+  }
+}
+
+function setEnt(k, badge, cls, kvs) {
+  const node = U.qs('#ent-' + k);
+  if (!node) return;
+  const e = ENTITIES.find((x) => x.k === k);
+  U.mount(node, [
+    el('div', { class: 'top' }, [
+      el('h3', { text: e.n }),
+      el('span', { class: 'tag ' + cls, text: badge }),
+    ]),
+    ...kvs.map(([a, b]) => el('div', { class: 'kv' }, [el('span', { text: a }), el('span', { text: b })])),
+  ]);
+}
+
+/* ---------------- markets ---------------- */
+
+const TICKER_NAME = {
+  TSLA: 'Tesla', SPCX: 'SpaceX', INTC: 'Intel', TSM: 'TSMC',
+  NVDA: 'Nvidia', AMAT: 'Applied Materials', ASML: 'ASML',
+  SPY: 'S&P 500', QQQ: 'Nasdaq 100',
+};
+
+async function loadMarkets() {
+  const m = await S.markets();
+  if (!m.ok) {
+    return U.mount('#markets', [
+      el('div', { class: 'err' }, [
+        el('div', { text: 'QUOTES OFFLINE' }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:74ch',
+          text:
+            'No keyless equity source sends CORS headers, so quotes cannot come from the ' +
+            'browser at all. They require the harvester. This is a structural limit, not a bug.',
+        }),
+      ]),
+    ]);
+  }
+
+  const q = m.data.quotes || {};
+  const cards = Object.entries(q).map(([sym, v]) => {
+    const up = v.changePct > 0, dn = v.changePct < 0;
+    const node = el('div', { class: 'tile' }, [
+      el('span', { class: 'k', text: sym + ' · ' + (TICKER_NAME[sym] || '') }),
+      el('span', {
+        class: 'v ' + (up ? 'up' : dn ? 'dn' : ''),
+        text: v.price != null ? '$' + U.nf(v.price, 2) : '—',
+      }),
+      el('span', {
+        class: 's',
+        text:
+          (v.changePct != null ? (up ? '+' : '') + v.changePct.toFixed(2) + '%' : 'no change data') +
+          ' · delayed',
+      }),
+    ]);
+    if (v.spark?.length > 3) node.appendChild(U.sparkline(v.spark, 150, 30));
+    return node;
+  });
+
+  U.mount('#markets', cards.length ? cards : [el('div', { class: 'empty', text: 'no quotes in feed' })]);
+  U.qs('#markets-stamp').textContent =
+    `delayed · harvested ${U.ago(new Date(m.data.at))}` + (m.stale ? ' · stale' : '');
+}
+
+/* ---------------- Starship launch predictor ---------------- */
+
+async function loadStarbase() {
+  const [sb, tfr] = await Promise.all([S.starbase(), Promise.resolve(null)]);
+  if (!sb.ok) {
+    return U.mount('#starbase', [
+      el('div', { class: 'empty', text: 'Beach status needs the harvester.' }),
+    ]);
+  }
+  const closed = sb.data.beach === 'closed';
+  U.mount('#starbase', [
+    U.tile(
+      'Boca Chica beach',
+      closed ? 'CLOSED' : sb.data.beach === 'open' ? 'OPEN' : 'UNKNOWN',
+      closed ? 'Closures precede a flight or static fire' : 'No closure in effect',
+      closed ? 'a' : ''
+    ),
+    U.tile('Latest mayoral order', sb.data.latestOrder || '—', `${sb.data.orderCount} orders seen`),
+    U.tile('Checked', U.ago(new Date(sb.data.at)), 'starbase.texas.gov'),
+  ]);
+}
+
+/* ---------------- weather ---------------- */
+
+async function loadWeather() {
+  const [bro, mlb] = await Promise.all([
+    S.forecast('starbase', 'BRO', 91, 9),
+    S.forecast('cape', 'MLB', 58, 69),
+  ]);
+  const card = (name, r) =>
+    r.ok
+      ? U.tile(name, `${r.data.temp}°${r.data.unit}`, `${r.data.short} · wind ${r.data.wind} ${r.data.dir}`)
+      : U.tile(name, 'OFFLINE', 'NWS unreachable');
+  U.mount('#weather', [card('Starbase', bro), card('Cape Canaveral', mlb)]);
+}
+
+/* ---------------- boot ---------------- */
+
+startClock();
+wireHealth();
+
+loadState();
+loadTransmission();
+loadCircadian();
+loadPersonal();
+loadMarkets();
+loadTerafab();
+loadCatalysts();
+loadStarbase();
+loadEmpire();
+loadWeather();
+
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+if (mq.addEventListener) mq.addEventListener('change', () => loadCircadian());
+new MutationObserver(() => loadCircadian()).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme'],
+});

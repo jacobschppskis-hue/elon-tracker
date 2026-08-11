@@ -1,0 +1,1002 @@
+<title>YELLOW ROOM · Elon Tracker Program Plan</title>
+<style>
+:root{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C; --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --disp:"Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:clamp(16px,4vw,48px);
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5; --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+    --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+    --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+    --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+  }
+}
+:root[data-theme="dark"]{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C; --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+}
+:root[data-theme="light"]{
+  --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5; --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+  --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+  --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+  --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+}
+
+*{box-sizing:border-box}
+body{margin:0; background:var(--void); color:var(--bone); font-family:var(--body);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px; margin:0 auto; padding:0 var(--gut) 120px}
+
+.eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--dim)}
+.amber{color:var(--amber)}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+h1,h2,h3,h4{font-family:var(--disp); font-weight:600; text-wrap:balance; margin:0}
+h1{font-size:clamp(38px,7vw,76px); line-height:.94; text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,34px); line-height:1.05; text-transform:uppercase; letter-spacing:.015em}
+h3{font-size:17px; text-transform:uppercase; letter-spacing:.09em; color:var(--bone)}
+p{margin:0}
+
+.panel{position:relative; background:var(--panel); border:1px solid var(--hairline); padding:22px}
+.panel::before,.panel::after{content:""; position:absolute; width:9px; height:9px;
+  pointer-events:none; border-color:var(--amber); opacity:.55}
+.panel::before{top:-1px; left:-1px; border-top:1px solid; border-left:1px solid}
+.panel::after{bottom:-1px; right:-1px; border-bottom:1px solid; border-right:1px solid}
+
+header.mast{padding:56px 0 0}
+.mast-top{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:baseline;
+  border-bottom:1px solid var(--hairline); padding-bottom:12px}
+.mast-top .spacer{flex:1 1 40px}
+.title-block{padding:38px 0 30px; display:flex; flex-direction:column; gap:20px}
+.lede{font-size:clamp(17px,2vw,20px); line-height:1.5; color:var(--pewter); max-width:62ch}
+.lede b{color:var(--bone); font-weight:600}
+
+.statstrip{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border:1px solid var(--hairline); border-bottom:0}
+.stat{padding:14px 16px; border-bottom:1px solid var(--hairline); border-right:1px solid var(--hairline)}
+.stat:last-child{border-right:0}
+.stat .k{display:block; margin-bottom:6px}
+.stat .v{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:19px; color:var(--bone)}
+.stat .v.a{color:var(--amber)}
+.stat .v.d{color:var(--drop)}
+.stat .sub{font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-top:3px}
+
+section{padding:76px 0 0}
+.sec-head{display:flex; gap:18px; align-items:flex-start; margin-bottom:26px}
+.sec-num{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.1em;
+  padding-top:7px; min-width:34px}
+.sec-head .txt{display:flex; flex-direction:column; gap:8px}
+.sec-head p{color:var(--pewter); max-width:74ch; font-size:15.5px}
+
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:14px}
+.stack{display:flex; flex-direction:column; gap:14px}
+
+.tbl-wrap{overflow-x:auto; border:1px solid var(--hairline)}
+table{border-collapse:collapse; width:100%; min-width:580px; font-size:14px}
+th{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--dim); text-align:left; padding:11px 14px; border-bottom:1px solid var(--hairline);
+  background:var(--panel-2); font-weight:400; white-space:nowrap}
+td{padding:11px 14px; border-bottom:1px solid var(--hairline-2); vertical-align:top; color:var(--pewter)}
+tr:last-child td{border-bottom:0}
+td.key{color:var(--bone)}
+td code,code{font-family:var(--mono); font-size:12px; color:var(--plasma); word-break:break-all}
+
+.tag{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.13em;
+  text-transform:uppercase; padding:2.5px 7px; border:1px solid currentColor; white-space:nowrap}
+.t-ok{color:var(--surge)} .t-dead{color:var(--drop)} .t-warn{color:var(--amber)} .t-neu{color:var(--dim)}
+
+.callout{border:1px solid var(--amber); border-left-width:3px; background:var(--amber-glow);
+  padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.callout .eyebrow{color:var(--amber)}
+.callout p{font-size:15px; color:var(--bone)}
+
+.wafer-row{display:grid; grid-template-columns:minmax(230px,300px) 1fr; gap:24px; align-items:center}
+@media (max-width:720px){.wafer-row{grid-template-columns:1fr}}
+#wafer{width:100%; height:auto; display:block}
+.legend{display:flex; flex-direction:column; gap:9px}
+.legend .li{display:flex; gap:11px; align-items:baseline; font-size:13.5px; color:var(--pewter)}
+.legend .sw{width:11px; height:11px; flex:0 0 11px; border:1px solid var(--amber); margin-top:3px}
+.sw.done{background:var(--amber)}
+.sw.now{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 2px,transparent 2px,transparent 4px)}
+.sw.todo{border-color:var(--hairline)}
+.legend .li b{color:var(--bone); font-weight:600}
+
+.gauges{display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:1px; background:var(--hairline)}
+.g{background:var(--panel); padding:16px 14px 14px; display:flex; flex-direction:column; gap:11px}
+.g .gn{font-family:var(--mono); font-size:10px; letter-spacing:.15em; color:var(--dim)}
+.bar{height:74px; background:var(--panel-2); position:relative; border:1px solid var(--hairline-2)}
+.bar i{position:absolute; left:0; right:0; bottom:0; background:var(--amber); display:block}
+.bar u{position:absolute; left:-1px; right:-1px; height:1px; background:var(--bone); opacity:.5; text-decoration:none}
+.g .gv{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; color:var(--bone)}
+.g .gs{font-family:var(--mono); font-size:10px; color:var(--dim)}
+
+.capex{display:flex; flex-direction:column; gap:9px}
+.cx{display:grid; grid-template-columns:104px 1fr 74px; gap:12px; align-items:center; font-size:13px}
+@media (max-width:620px){.cx{grid-template-columns:84px 1fr 62px; font-size:12px}}
+.cx .lbl{color:var(--pewter); font-family:var(--mono); font-size:11px}
+.cx .track{height:15px; background:var(--panel-2); border:1px solid var(--hairline-2)}
+.cx .fill{height:100%; background:var(--hairline); display:block}
+.cx.hi .fill{background:var(--amber)}
+.cx.lo .fill{background:var(--drop); opacity:.65}
+.cx .val{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:12px; color:var(--dim)}
+.cx.hi .val{color:var(--amber)} .cx.lo .val{color:var(--drop)}
+
+.arch{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:12px; align-items:stretch}
+@media (max-width:820px){.arch{grid-template-columns:1fr}.arch .arrow{transform:rotate(90deg); padding:4px 0}}
+.plane{background:var(--panel-2); border:1px solid var(--hairline); padding:16px;
+  display:flex; flex-direction:column; gap:9px}
+.plane .pn{font-family:var(--mono); font-size:10px; letter-spacing:.15em; color:var(--amber)}
+.plane h4{font-size:14px; text-transform:uppercase; letter-spacing:.06em}
+.plane ul{margin:0; padding-left:15px; color:var(--pewter); font-size:13px; line-height:1.55}
+.arrow{display:flex; align-items:center; justify-content:center; color:var(--amber);
+  font-family:var(--mono); font-size:18px}
+
+.f{background:var(--panel); border:1px solid var(--hairline); padding:17px;
+  display:flex; flex-direction:column; gap:9px}
+.f h4{font-family:var(--disp); font-size:16px; text-transform:uppercase; letter-spacing:.05em; color:var(--bone)}
+.f p{font-size:13.5px; color:var(--pewter); line-height:1.55}
+.f .src{font-family:var(--mono); font-size:10px; color:var(--dim); letter-spacing:.05em;
+  margin-top:auto; padding-top:4px}
+.f.star{border-color:var(--amber-dim)}
+.f.star h4{color:var(--amber)}
+
+.sws{display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:1px; background:var(--hairline)}
+.sw2{background:var(--panel)}
+.sw2 .chip{height:56px; display:block}
+.sw2 .meta{padding:9px 11px; display:flex; flex-direction:column; gap:2px}
+.sw2 .nm{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--bone); text-transform:uppercase}
+.sw2 .hx{font-family:var(--mono); font-size:10px; color:var(--dim)}
+
+.ph{display:grid; grid-template-columns:44px 1fr; border:1px solid var(--hairline); border-bottom:0}
+.ph:last-of-type{border-bottom:1px solid var(--hairline)}
+.ph .pnum{background:var(--panel-2); border-right:1px solid var(--hairline); display:flex;
+  align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; color:var(--amber)}
+.ph .pbody{padding:15px 17px; display:flex; flex-direction:column; gap:5px; background:var(--panel)}
+.ph h4{font-size:15px; text-transform:uppercase; letter-spacing:.05em}
+.ph p{font-size:13.5px; color:var(--pewter)}
+
+.q{display:flex; gap:14px; padding:15px 0; border-bottom:1px solid var(--hairline-2)}
+.q:last-child{border-bottom:0}
+.q .qn{font-family:var(--mono); font-size:11px; color:var(--amber); padding-top:3px}
+.q .qb{display:flex; flex-direction:column; gap:5px}
+.q b{font-size:15px; color:var(--bone); font-weight:600}
+.q p{font-size:13.5px; color:var(--pewter)}
+
+footer{margin-top:84px; padding-top:22px; border-top:1px solid var(--hairline);
+  display:flex; flex-direction:column; gap:10px}
+footer p{font-size:12px; color:var(--dim); font-family:var(--mono); line-height:1.7; max-width:82ch}
+
+a{color:var(--plasma); text-decoration:none; border-bottom:1px solid transparent}
+a:hover{border-bottom-color:currentColor}
+a:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="mast-top">
+    <span class="eyebrow">Program Document</span>
+    <span class="eyebrow amber">Codename · Yellow Room</span>
+    <span class="spacer"></span>
+    <span class="eyebrow">Rev B · 2026-08-11</span>
+    <span class="eyebrow">Status · Planning</span>
+  </div>
+  <div class="title-block">
+    <h1>Elon<br>Tracker</h1>
+    <p class="lede">One instrument for the whole Musk system. Every company, every program, every
+    filing, every promise, and a measured read on the man himself. Built so a static page and a free
+    cron job do work that normally needs a paid backend, and so that <b>every number on screen can
+    name the document it came from</b>.</p>
+  </div>
+  <div class="statstrip">
+    <div class="stat"><span class="k eyebrow">Entities tracked</span><span class="v a">12</span><span class="sub">companies + programs</span></div>
+    <div class="stat"><span class="k eyebrow">Sources verified</span><span class="v">40+</span><span class="sub">curl-tested, not recalled</span></div>
+    <div class="stat"><span class="k eyebrow">Public tickers</span><span class="v">TSLA · SPCX</span><span class="sub">SpaceX listed 2026-06-12</span></div>
+    <div class="stat"><span class="k eyebrow">SPCX vs ATH</span><span class="v d">−41%</span><span class="sub">bounced off record low 08-03</span></div>
+    <div class="stat"><span class="k eyebrow">Recurring cost</span><span class="v a">$0</span><span class="sub">by construction</span></div>
+  </div>
+</header>
+
+<!-- 00 -->
+<section>
+  <div class="sec-head"><span class="sec-num">00</span><div class="txt">
+    <h2>What this is</h2>
+    <p>Not a news aggregator and not a fan page. An instrument. The premise is that Musk generates an
+    enormous, continuous public data exhaust (filings, permits, court dockets, launch notices, job
+    boards, satellite passes, posts, prices) and almost none of it is assembled in one place by
+    anyone. Assembling it is the product.</p>
+  </div></div>
+
+  <div class="grid3">
+    <div class="panel"><div class="eyebrow" style="margin-bottom:8px">Principle 01</div>
+      <h3 style="margin-bottom:7px">Cite or omit</h3>
+      <p style="font-size:13.5px;color:var(--pewter)">Every figure links to the filing, docket or
+      dataset it came from. No estimated progress bars, no vibes. Where a number is contested, show
+      both numbers and who said each.</p></div>
+    <div class="panel"><div class="eyebrow" style="margin-bottom:8px">Principle 02</div>
+      <h3 style="margin-bottom:7px">Degrade honestly</h3>
+      <p style="font-size:13.5px;color:var(--pewter)">Every tile carries its own age and its
+      provenance tier. When a source dies the tile says so. A tracker that admits uncertainty reads
+      as engineering. One that pretends reads as broken.</p></div>
+    <div class="panel"><div class="eyebrow" style="margin-bottom:8px">Principle 03</div>
+      <h3 style="margin-bottom:7px">Measure, do not diagnose</h3>
+      <p style="font-size:13.5px;color:var(--pewter)">The behavioural readouts report observable
+      quantities against his own baseline. The reader draws the conclusion. This is both the
+      defensible position and the more interesting one.</p></div>
+  </div>
+</section>
+
+<!-- 01 THE SUBJECT -->
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><div class="txt">
+    <h2>The subject</h2>
+    <p>The org chart moved under everyone's feet this year. SpaceX absorbed xAI in an all stock deal
+    (roughly 2026-02-02, combined valuation about $1.25T), which folded xAI, Grok and X into SpaceX
+    on one cap table. SpaceX then listed on Nasdaq as <span class="mono">SPCX</span> on 2026-06-12,
+    raising about $75B. Tesla was not part of that combination. Any tracker still modelling
+    "SpaceX private, xAI separate" is describing last year.</p>
+  </div></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Entity</th><th>Status</th><th>Headline metrics to track</th><th>Primary free source</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Tesla</td><td>Public, <span class="mono">TSLA</span>, CIK 1318605</td><td>Deliveries, energy storage deployed, capex, margin, recalls, FSD complaints, robotaxi footprint</td><td>SEC XBRL, NHTSA</td></tr>
+        <tr><td class="key">SpaceX</td><td>Public, <span class="mono">SPCX</span>, CIK 1181412</td><td>Launch cadence, revenue, federal award backlog, Starship flight number</td><td>SEC, Launch Library 2, USAspending</td></tr>
+        <tr><td class="key">Starship</td><td>Program</td><td>Next flight window, vehicle roster, static fires, road closures, schedule slip</td><td>FAA TFR, starbase.texas.gov</td></tr>
+        <tr><td class="key">Starlink</td><td>Program</td><td>On orbit count, launched vs deorbited, shell health, spectrum proceedings</td><td>CelesTrak, FCC ECFS</td></tr>
+        <tr><td class="key">xAI · Grok · Colossus</td><td>Inside SpaceX</td><td>Model releases, GPU count, Memphis turbine permits, litigation</td><td>EPA ECHO, CourtListener, news</td></tr>
+        <tr><td class="key">X</td><td>Inside SpaceX</td><td>Product changes, outages, advertiser and legal exposure</td><td>CourtListener, news</td></tr>
+        <tr><td class="key">Terafab</td><td>JV: Tesla + SpaceX + Intel</td><td>See section 05. The richest paper trail of any program</td><td>Texas Comptroller JETI</td></tr>
+        <tr><td class="key">Optimus</td><td>Tesla program</td><td>Production claims vs sightings, hiring, promise slip</td><td>Greenhouse, earnings calls</td></tr>
+        <tr><td class="key">Tesla Energy</td><td>Tesla segment</td><td>Megapack GWh deployed, Megafactory output</td><td>SEC XBRL</td></tr>
+        <tr><td class="key">Neuralink</td><td>Private</td><td>Trial registrations, implant count claims, FDA status</td><td>ClinicalTrials.gov, news</td></tr>
+        <tr><td class="key">The Boring Company</td><td>Private</td><td>Tunnel miles permitted vs built, Vegas loop stations</td><td>Local permits, news</td></tr>
+        <tr><td class="key">Musk, personally</td><td>Individual, CIK 1494730</td><td>Share sales, net worth, litigation, statements, posting behaviour, political activity</td><td>SEC Form 4, CourtListener</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 02 ARCHITECTURE -->
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><div class="txt">
+    <h2>The constraint, solved</h2>
+    <p>Your requirement was live data, independently publishable, no spending on APIs. The naive
+    reading, a static page fetching live APIs from the visitor's browser, only half works. I tested
+    it rather than assuming.</p>
+  </div></div>
+
+  <div class="stack">
+    <p style="color:var(--pewter);font-size:15px;max-width:76ch">A useful amount of the stack
+    <b style="color:var(--bone)">is</b> browser callable. Government and science endpoints are
+    unusually generous with CORS. What is not browser callable is, awkwardly, everything to do with
+    stock prices and his posts. So the design is a hybrid, and the hybrid is what makes it survivable:
+    if the cron job dies entirely, most of the site keeps working.</p>
+
+    <div class="arch">
+      <div class="plane"><span class="pn">PLANE 1</span><h4>Harvest</h4>
+        <ul><li>GitHub Actions cron</li><li>Server side, so CORS is irrelevant</li><li>Any free tier key stays a repo secret</li><li>Unlimited minutes on public repos</li></ul></div>
+      <div class="arrow">→</div>
+      <div class="plane"><span class="pn">PLANE 2</span><h4>Store</h4>
+        <ul><li>A <span class="mono">data</span> orphan branch</li><li>Live snapshot amended and force pushed, history depth 1</li><li>Append only daily history files</li><li>No repo bloat</li></ul></div>
+      <div class="arrow">→</div>
+      <div class="plane"><span class="pn">PLANE 3</span><h4>Serve</h4>
+        <ul><li>GitHub or Cloudflare Pages</li><li>Reads its own JSON</li><li>Plus direct browser calls to the CORS open sources</li><li>No keys, no cost</li></ul></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:11px">Why this survives</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:14px;line-height:1.7">
+          <li><b style="color:var(--bone)">Immune to traffic.</b> One fetch serves every visitor, so rate limits cannot scale with popularity. That is the usual killer of projects like this.</li>
+          <li><b style="color:var(--bone)">Two independent paths.</b> Cron dies, the CORS open half still updates live in the browser.</li>
+          <li><b style="color:var(--bone)">Portable.</b> One public repo, forkable, movable to any static host.</li>
+          <li><b style="color:var(--bone)">The archive becomes the moat.</b> In a year you own a Musk system time series nobody else has, including copies of documents that governments quietly reorganise away.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:11px">Cron reality, verified</h3>
+        <div class="tbl-wrap" style="border:0"><table style="min-width:0"><tbody>
+          <tr><td class="key mono" style="color:var(--amber)">FAST</td><td class="mono">10 min</td><td>quotes, posts, headlines, launch state</td></tr>
+          <tr><td class="key mono" style="color:var(--amber)">MEDIUM</td><td class="mono">1 hr</td><td>markets, sentiment, weather, tone</td></tr>
+          <tr><td class="key mono" style="color:var(--amber)">SLOW</td><td class="mono">6 hr</td><td>filings, permits, dockets, jobs</td></tr>
+          <tr><td class="key mono" style="color:var(--amber)">GLACIAL</td><td class="mono">daily</td><td>satellite, rollups, index recompute</td></tr>
+        </tbody></table></div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.6">
+        Actions cron has a 5 minute floor, frequently runs 5 to 20 minutes late, and is sometimes
+        skipped under load. <b style="color:var(--amber)">Scheduled workflows on public repos are also
+        auto disabled after 60 days without repository activity</b>, which is exactly how an
+        unattended tracker dies quietly. Mitigation: a monthly keepalive commit, plus Cloudflare
+        Workers cron triggers (1 minute floor, 100k requests a day free) for anything that genuinely
+        needs to be fresh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DATA ATLAS -->
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><div class="txt">
+    <h2>Data atlas</h2>
+    <p>Curl tested. Split by the only distinction that matters architecturally: can the browser call
+    it directly, or does it need the cron job. The dead entries are listed too, because a plan that
+    only lists wins is a plan that breaks in week two.</p>
+  </div></div>
+
+  <div class="stack">
+    <div>
+      <div class="eyebrow" style="margin-bottom:10px;color:var(--surge)">Browser callable · CORS open · no key · these work with no backend at all</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Source</th><th>What it gives</th><th>Signal</th></tr></thead>
+        <tbody>
+          <tr><td class="key">SEC EDGAR <span class="mono">data.sec.gov</span></td><td>Every filing for Tesla, SPCX, Intel and Musk personally. XBRL companyfacts gives 643 reported concepts as clean time series, deep linked to accession numbers</td><td>Revenue, capex, R&amp;D, insider sales</td></tr>
+          <tr><td class="key">CourtListener v4</td><td>Fully anonymous search with CORS. Already surfacing live 2026 xAI litigation</td><td>Every Musk lawsuit, no backend</td></tr>
+          <tr><td class="key">NHTSA <span class="mono">api.nhtsa.gov</span></td><td>Complaints (one filed 08-02 was live on 08-10), recalls with an <span class="mono">overTheAirUpdate</span> flag, NCAP ratings</td><td>Freshest regulatory feed in the stack</td></tr>
+          <tr><td class="key">Texas Comptroller JETI</td><td>39 rows, 8 of them TeraFab AI LLC, each with dated PDFs and an <span class="mono">updatedAt</span></td><td>See section 05. Best single endpoint found</td></tr>
+          <tr><td class="key">Greenhouse job board</td><td>All 2,140 open SpaceX roles with title, location, updated_at</td><td>Hiring as a leading indicator</td></tr>
+          <tr><td class="key">CelesTrak</td><td>Live Starlink elements, plus <span class="mono">satcat.csv</span> with launch and decay dates for every object</td><td>Constellation globe, fleet health</td></tr>
+          <tr><td class="key">Earth Search AWS (Sentinel-2)</td><td>10 m imagery STAC search, no key. A 1.59% cloud scene over the Terafab site exists for 2026-08-08</td><td>Construction monitoring</td></tr>
+          <tr><td class="key">GDELT DOC 2.0</td><td>News tone and volume timelines, worldwide</td><td>Backbone of the mood engine</td></tr>
+          <tr><td class="key">USAspending v2 · EPA ECHO</td><td>Federal awards to SpaceX; environmental permits, inspections, violations</td><td>Taxpayer exposure, Colossus turbines</td></tr>
+          <tr><td class="key">Launch Library 2 · rocketlaunch.live</td><td>Launch schedule. rocketlaunch.live has no rate limit, so use it client side and LL2 via cron</td><td>Countdowns</td></tr>
+          <tr><td class="key">NWS <span class="mono">api.weather.gov</span></td><td>Pre resolved grids: Starbase <span class="mono">BRO/91,9</span>, Cape <span class="mono">MLB/58,69</span></td><td>Scrub risk</td></tr>
+          <tr><td class="key">Wikipedia · Wikimedia</td><td>Pageviews back a decade, plus article revision feeds as a cheap "something happened" trigger</td><td>Attention index</td></tr>
+          <tr><td class="key">Polymarket · Manifold</td><td>Live crowd odds on Musk outcomes</td><td>Next moves board</td></tr>
+          <tr><td class="key">Crypto: Coinbase, Kraken, Binance.US</td><td>Coinbase gives true tick level DOGE at 10 requests a second</td><td>DOGE panel</td></tr>
+          <tr><td class="key">FINRA <span class="mono">cdn.finra.org</span></td><td>Next day short volume per symbol, every trading day</td><td>Fresher than anyone's short interest</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:10px;color:var(--amber)">Cron only · works without a key but sends no CORS</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Source</th><th>What it gives</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Yahoo <span class="mono">v7/finance/spark</span></td><td>One call returns TSLA, SPCX, INTC, TSM, NVDA, AMAT, LRCX, ASML, Samsung, SPY, QQQ, BTC, DOGE</td><td>Most efficient equity endpoint found. See the ToS warning below</td></tr>
+          <tr><td class="key">Nasdaq <span class="mono">api.nasdaq.com</span></td><td>Market cap, official short interest, history, insider rollups, index membership</td><td>Needs a browser like UA. Self declares not real time</td></tr>
+          <tr><td class="key">Cboe <span class="mono">cdn.cboe.com</span></td><td>518 byte quote with <span class="mono">iv30</span> built in; full option chain with greeks</td><td>Chain is 2.5 MB. Summarise server side, never commit raw</td></tr>
+          <tr><td class="key">SEC Archives · efts full text</td><td>Raw Form 4 XML, and full text search across filings back to 2001</td><td><span class="mono">data.sec.gov</span> has CORS, these two do not</td></tr>
+          <tr><td class="key">FAA TFR</td><td>Active restrictions plus detail XML with exact launch windows</td><td>Starbase TFRs are typed HAZARDS, not SPACE OPERATIONS. Filtering on type alone misses them</td></tr>
+          <tr><td class="key">starbase.texas.gov</td><td>Beach and road closure orders, the 2026 Starship predictor</td><td>Cameron County's old table has been stale since Oct 2025</td></tr>
+          <tr><td class="key">Google · Bing News RSS, trade feeds</td><td>Teslarati, Electrek, SpaceNews, NASASpaceflight, Ars all verified live</td><td>No official RSS exists from Tesla, SpaceX or xAI</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:10px;color:var(--drop)">Dead, blocked, or newly key walled · where instincts are wrong</div>
+      <div class="grid3">
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">Stooq</h3><p style="font-size:13px;color:var(--pewter)">404 on every symbol, and the history path now serves a JavaScript proof of work challenge. Every 2024 to 2025 tutorial recommending it is stale.</p></div>
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">PatentsView</h3><p style="font-size:13px;color:var(--pewter)">Gone. Migrated to data.uspto.gov in March 2026 and the successor returns 401 without a key. Patent counts are off the table for now.</p></div>
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">FCC HTML properties</h3><p style="font-size:13px;color:var(--pewter)">ELS and IBFS return 403 to datacenter IPs, which breaks Actions runners specifically. License View API is dead. ECFS via publicapi.fcc.gov still works.</p></div>
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">api.spacexdata.com</h3><p style="font-size:13px;color:var(--pewter)">HTTP 525. The community SpaceX API is abandoned. Launch Library 2 replaces it.</p></div>
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">Starlink coverage and status</h3><p style="font-size:13px;color:var(--pewter)">Coverage GeoJSON frozen since 2023. Status pages give nothing machine readable.</p></div>
+        <div class="panel"><h3 style="margin-bottom:7px;font-size:14px">ERCOT interconnect</h3><p style="font-size:13px;color:var(--pewter)">I had this in the first draft as a leading indicator. It does not apply here. Cut it. The right watch is TCEQ air permits for the on site gas plants.</p></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="eyebrow">Caveat found while testing · prediction markets are thinner than they look</span>
+      <p>Polymarket and Manifold both return 200 with CORS and both are genuinely free. But their
+      default search ranks by relevance, not recency, so a query for "Elon Musk" comes back dominated
+      by <b>resolved 2023 and 2024 markets</b>: "Will Musk fight Zuck in 2023?", "Will Elon Musk buy
+      Twitter this year?". Across the first 200 active Polymarket events only three were Musk adjacent
+      at all.</p>
+      <p>A naive build would proudly display a settled 2023 cage match as a live forecast. Filter hard
+      on unresolved and sort by recency, treat the panel as a garnish rather than a pillar, and lean
+      the next moves board on scheduled catalysts (earnings dates, launch windows, court dates,
+      contractual deadlines) which are dense, dated and never stale. Worth noting though:
+      <b style="color:var(--bone)">Polymarket has historically run markets on the number of Musk posts
+      in a given week</b>, which is decent outside evidence that the VELOCITY axis in section 04
+      measures something people already care enough about to bet on.</p>
+    </div>
+
+    <div class="callout">
+      <span class="eyebrow">Two real legal constraints on the market data</span>
+      <p>Yahoo's terms explicitly prohibit automated collection and building any "data feed, widget or
+      other aggregated data source". Cboe's market data policy, effective 2026-07-01, forbids external
+      redistribution of delayed data without a signed agreement. Neither is likely to produce a lawsuit
+      against a small non commercial site, but both argue for the same design: display Nasdaq and
+      derived metrics, keep Yahoo as an internal fallback, and publish aggregates such as an IV
+      percentile bar rather than republishing raw chains.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 STATE ENGINE -->
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><div class="txt">
+    <h2>The state engine</h2>
+    <p>You asked for a read on what mood he is in, manic or depressed, and on which companies are
+    surging or dropping. This is the most interesting part of the site and the part most likely to
+    get it in trouble, so it needs to be rigorous to be impressive and carefully framed to be
+    publishable.</p>
+  </div></div>
+
+  <div class="stack">
+    <div class="callout">
+      <span class="eyebrow">Framing decision</span>
+      <p><b>Do not ship a needle pointing at MANIC or DEPRESSED.</b> Publishing inferred clinical
+      states about a real and famously litigious person as apparent statements of fact is the single
+      highest risk element on the page. It is also the weaker product. "Manic" is a guess.</p>
+      <p>Ship instead a multi axis behavioural telemetry readout where every axis is a measured
+      quantity with a published formula and a visible input trail. A reader can still conclude he is
+      in a manic phase. The instrument simply never says it for them, which is both more defensible
+      and much closer to the mission control idiom you asked for.</p>
+    </div>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <span class="eyebrow">Five axes · ranked against his own trailing 12 months</span>
+        <span class="tag t-warn">illustrative values, not measurements</span>
+      </div>
+      <div class="gauges">
+        <div class="g"><span class="gn">VELOCITY</span><div class="bar"><u style="bottom:38%"></u><i style="height:72%"></i></div><span class="gv">Top 8%</span><span class="gs">of his days · posts/hr</span></div>
+        <div class="g"><span class="gn">NOCTURNAL</span><div class="bar"><u style="bottom:38%"></u><i style="height:81%"></i></div><span class="gv">Top 1%</span><span class="gs">of his days · 00:00–05:00</span></div>
+        <div class="g"><span class="gn">VALENCE</span><div class="bar"><u style="bottom:38%"></u><i style="height:26%"></i></div><span class="gv">Low 22%</span><span class="gs">of his days · tone</span></div>
+        <div class="g"><span class="gn">COMBAT</span><div class="bar"><u style="bottom:38%"></u><i style="height:64%"></i></div><span class="gv">Top 14%</span><span class="gs">of his days · replies</span></div>
+        <div class="g"><span class="gn">SCOPE</span><div class="bar"><u style="bottom:38%"></u><i style="height:55%"></i></div><span class="gv">Top 31%</span><span class="gs">of his days · vocabulary</span></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--dim);font-family:var(--mono);margin-top:9px;line-height:1.7">
+      White line is his median day. Composite output is a regime label,
+      <span style="color:var(--amber)">NOMINAL · ELEVATED · SUSTAINED BURN · NOCTURNAL · COMBAT · QUIET</span>,
+      plus one plain sentence naming which axes are unusual. Hovering any gauge reveals the underlying
+      figure, the raw count, and a link to the method page. Nothing on the face of the instrument
+      requires a statistics background to read.</p>
+    </div>
+
+    <div class="callout">
+      <span class="eyebrow">Methodology correction · percentiles, not sigma</span>
+      <p>The first draft of this plan expressed every axis as a z score, meaning standard deviations
+      above his own average. That is the conventional choice and it is wrong here for two reasons.</p>
+      <p><b>It is unreadable.</b> A dry instrument nobody can parse is decoration. "Top 1% of his
+      days" carries the same information and needs no explanation.</p>
+      <p><b>It also overstates rarity.</b> The familiar rule that 3σ is a one in a thousand event
+      only holds for a bell curve, and human posting behaviour is nothing like one. It is bursty and
+      heavy tailed: long quiet stretches broken by enormous days. Under that shape, a naive z score
+      calls ordinary big days extraordinary, and the site would cry wolf constantly. So rank each
+      day <b>empirically against his actual history</b> rather than against an assumed distribution.
+      Keep sigma in the tooltip for anyone who wants it, and never put it on the face.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:11px">What each axis measures</h3>
+        <div class="tbl-wrap" style="border:0"><table style="min-width:0"><tbody>
+          <tr><td class="key">Velocity</td><td>posts per hour, burstiness (Goh and Barabási parameter), inter post interval entropy</td></tr>
+          <tr><td class="key">Nocturnality</td><td>share of posts 00:00 to 05:00 local, mean posting hour drift, longest daily silence</td></tr>
+          <tr><td class="key">Valence</td><td>VADER and AFINN on posts, GDELT news tone, all caps ratio, exclamation density</td></tr>
+          <tr><td class="key">Combat</td><td>reply versus original ratio, named entity targeting, quote dunk rate</td></tr>
+          <tr><td class="key">Scope</td><td>civilizational vocabulary (Mars, species, terawatt) against operational vocabulary (delivery, quarter, ship)</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:11px">Statistical honesty</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:13.5px;line-height:1.7">
+          <li>Everything is a rolling z score against his own trailing baseline. "Manic" is meaningless. "3.1σ above his own 12 month posting rate" is a fact.</li>
+          <li>EWMA smoothing plus changepoint detection marks genuine regime shifts instead of reacting to one loud day.</li>
+          <li>When the post feed degrades, axes visibly de rate to <span class="mono">LOW CONFIDENCE</span> rather than lying.</li>
+          <li>A public <span class="mono">/method</span> page linked from every gauge, and the scorer open sourced. That is both the ethical move and the credibility move.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:8px">The sleep model</h3>
+        <p style="font-size:14px;color:var(--pewter)">Posting timestamps are public. The longest
+        daily gap is a serviceable proxy for a sleep window. Plot 90 days as a hypnogram style band
+        chart, one 24 hour strip per day, dark where he is silent. All nighters, timezone shifts from
+        travel and 3am runs become visible instantly. Zero inference about his mind, pure observable
+        behaviour, and nobody has built it.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Company regimes, earned not vibed</h3>
+        <p style="font-size:14px;color:var(--pewter)">Same machinery per entity. Price regime from
+        realized vol, drawdown and z scored volume. Narrative regime from GDELT article volume and
+        tone against a 90 day baseline. Execution regime from operational cadence, meaning launches
+        per month, deliveries, recalls, model releases. Badge reads
+        <span class="mono" style="color:var(--surge)">SURGE</span> ·
+        <span class="mono">NOMINAL</span> ·
+        <span class="mono">COOLING</span> ·
+        <span class="mono" style="color:var(--drop)">DROP</span> ·
+        <span class="mono" style="color:var(--amber)">ANOMALY</span>, and always names the metric that
+        triggered it. SPCX at 41% below its June high, having bounced off a record low on 08-03, is
+        the live test case on day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TERAFAB -->
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><div class="txt">
+    <h2>Program file: Terafab</h2>
+    <p>One program among twelve, but the flagship, because it has the richest public paper trail of
+    anything he is doing and because the reporting on it is contradictory in ways that are easy to
+    chart and hard to argue with.</p>
+  </div></div>
+
+  <div class="stack">
+    <div class="callout">
+      <span class="eyebrow">First correction: there are two Terafabs</span>
+      <p><b>Project A</b> is a Tesla led pilot fab at the Giga Texas North Campus in Austin. Ground
+      broken April 2026, equipment ordered. Musk revised its output down from 100,000 wafer starts a
+      month to "maybe a few thousand wafers per month, but it's really intended to try out ideas".</p>
+      <p><b>Project B</b> is the SpaceX led full scale campus at the former Gibbons Creek Steam
+      Electric Station in Grimes County, Texas (about 30.632, −96.039). This is the 100M square foot,
+      $16.8B first phase announced 2026-08-06. Coverage routinely conflates the two, which is exactly
+      the kind of thing a tracker exists to fix.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">The capex contradiction</h3>
+        <p style="font-size:13.5px;color:var(--pewter);margin-bottom:14px">The headline number has
+        moved five times in five months. Each point is sourced, so charting it is entirely defensible.
+        The gap between the $55B stated on the 08-04 earnings call and the $16.8B announced two days
+        later is publicly unreconciled.</p>
+        <div class="capex">
+          <div class="cx"><span class="lbl">2026-03</span><span class="track"><span class="fill" style="width:16.8%"></span></span><span class="val">$20B</span></div>
+          <div class="cx"><span class="lbl">2026-03</span><span class="track"><span class="fill" style="width:21%"></span></span><span class="val">$25B</span></div>
+          <div class="cx"><span class="lbl">2026-05 / 08-04</span><span class="track"><span class="fill" style="width:46.2%"></span></span><span class="val">$55B</span></div>
+          <div class="cx lo"><span class="lbl">2026-08-06</span><span class="track"><span class="fill" style="width:14.1%"></span></span><span class="val">$16.8B</span></div>
+          <div class="cx hi"><span class="lbl">JETI filings</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">$119.4B</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Promise against obligation</h3>
+        <p style="font-size:13.5px;color:var(--pewter);margin-bottom:12px">The most honest panel on
+        the site, and nobody else is building it. Put the press release number beside the number that
+        is actually contractually binding under the Chapter 312 agreement.</p>
+        <div class="tbl-wrap" style="border:0"><table style="min-width:0"><tbody>
+          <tr><td class="key">Jobs</td><td><span class="mono">3,000</span> announced</td><td><span class="mono" style="color:var(--amber)">1,800 FTE by 2035-12-31</span>, default floor 1,620</td></tr>
+          <tr><td class="key">Investment</td><td><span class="mono">$119.4B</span> in JETI filings</td><td><span class="mono" style="color:var(--amber)">$5B by 2030-12-31</span> is the actual trigger</td></tr>
+          <tr><td class="key">County take</td><td>100% abatement 2027 to 2036</td><td><span class="mono">$10M</span> upfront plus <span class="mono">$20M</span>/yr, <span class="mono">$210M</span> over ten years</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:12px">The scoop mechanism</h3>
+      <div class="wafer-row">
+        <canvas id="wafer" width="640" height="640" role="img"
+          aria-label="Wafer map of Terafab program milestones. Nine complete, one in progress, the remainder pending."></canvas>
+        <div class="legend">
+          <p style="font-size:14px;color:var(--pewter);line-height:1.6">The Texas Comptroller
+          publishes JETI at <code>api.comptroller.texas.gov/open-data/v1/tables/jeti</code>. No key,
+          CORS open, 39 rows, eight of them <span class="mono" style="color:var(--bone)">TeraFab AI, LLC</span>
+          (J0035 to J0042), each carrying dated PDFs grouped by phase and an <span class="mono">updatedAt</span>.</p>
+          <p style="font-size:14px;color:var(--pewter);line-height:1.6">I checked this myself rather
+          than taking it on trust. All eight rows currently hold
+          <b style="color:var(--bone)">a single <span class="mono">"Application Phase"</span> array</b>
+          and nothing else: Application, Supplement 1, Supplement 2, Recommendation Packet, newest
+          posted 06/16/2026, every row stamped <span class="mono">updatedAt 2026-06-08</span>.</p>
+          <p style="font-size:14px;color:var(--pewter);line-height:1.6">So the watcher is three lines
+          of logic. Poll daily, hash the phase keys, and fire the moment a second key such as
+          <b style="color:var(--amber)">"Agreement Phase"</b> appears on any of J0035 through J0042.
+          That is a hard, timestamped milestone you would very likely publish before any press outlet,
+          and it costs nothing to run.</p>
+          <div class="li"><span class="sw done"></span><div><b>Documented · 9</b><br>Announcement, Intel joins (Intel 8-K, 04-23), pilot groundbreaking, abatement filing, county Ch.312 and Ch.381 (06-03), eight JETI applications, Comptroller approval (06-15/16), both school boards 5&#8209;2 (07-14), site and first phase confirmed (08-06)</div></div>
+          <div class="li"><span class="sw now"></span><div><b>Watch · 1</b><br>JETI Agreement Phase documents</div></div>
+          <div class="li"><span class="sw todo"></span><div><b>Pending</b><br>TCEQ air permits, civil works, shell, cleanroom, tool move in, first wafer, qualification, volume</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="callout">
+        <span class="eyebrow">The verified negative, which is itself the story</span>
+        <p>SpaceX's Q2 2026 10-Q and its Q2 earnings release, both filed 2026-08-04, contain
+        <b>zero</b> mentions of Terafab, Grimes, semiconductor or fabrication. The full 2.27 MB
+        document was downloaded and searched.</p>
+        <p>The only real SEC disclosure lives in the S-1 and 424B4, which describe a non binding
+        "general framework" with Tesla and state plainly that "neither Tesla nor Intel are obligated
+        to remain a part of the project". A now public company announcing a $119B program two days
+        after filing a 10-Q that never mentions it is a legitimate, sourced observation. Display it.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Other live Terafab instruments</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:13.5px;line-height:1.75">
+          <li><b style="color:var(--bone)">Hiring, currently an honest zero.</b> The SpaceX Greenhouse board has 2,140 open roles and not one mentions Terafab or Grimes. A dated zero is more credible than an estimate, and the first Navasota or Anderson posting is a real event.</li>
+          <li><b style="color:var(--bone)">Satellite baseline.</b> Sentinel-2 has a 1.59% cloud scene over the site from 2026-08-08. Start the before slider now, before civil work begins.</li>
+          <li><b style="color:var(--bone)">Local opposition.</b> Both school board votes were 5 to 2, not unanimous, and the county paused an accountability resolution on 07-16. National coverage consistently misses this dimension.</li>
+          <li><b style="color:var(--bone)">Document vault.</b> Mirror the JETI PDFs and county agreements into the repo with checksums and diff them. Government sites reorganise and volunteer sites vanish.</li>
+          <li><b style="color:var(--bone)">Skeptic scoreboard.</b> Pin published analyst probabilities as fixed reference lines and let the milestone timeline run against them. Scoring the skeptics as well as the promises is what makes it an instrument rather than a fan page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 POSTS -->
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><div class="txt">
+    <h2>The hard problem</h2>
+    <p>You asked for his most recent post. This is the one part of the request I cannot promise
+    cleanly, and the plan should say so now rather than discover it in month two.</p>
+  </div></div>
+
+  <div class="stack">
+    <div class="callout">
+      <span class="eyebrow">The trap that would have sunk this</span>
+      <p>X still runs an unauthenticated widget backend at
+      <code>syndication.twitter.com/srv/timeline-profile/screen-name/{handle}</code>. It is alive, key
+      free and genuinely fresh for <span class="mono">@Tesla @SpaceX @Starlink @boringcompany
+      @neuralink</span>. Tesla's newest entry was three hours old at test time.</p>
+      <p>For <span class="mono">@elonmusk</span> it is <b style="color:var(--drop)">deliberately
+      crippled</b>. It returns HTTP 200 and 100 tweets that look fine, but 77 are from 2022 and 2024,
+      one is from 2026, and its <span class="mono">latest_tweet_id</span> was five days stale.
+      <b>A naive build ships a tracker presenting four year old posts as breaking news.</b> Any
+      implementation must check <span class="mono">created_at</span> against wall clock before
+      rendering anything.</p>
+    </div>
+
+    <p style="color:var(--pewter);font-size:15px;max-width:76ch">The ventures are solved. The man is
+    not. Of twelve Nitter instances probed, eleven are dead. RSSHub's X routes are dead on every
+    public instance and self hosting now requires a logged in auth cookie, which is a terms violation
+    with account suspension as the routine consequence, so it is out. There is no Bluesky mirror, the
+    ActivityPub bridge returns an empty collection, and the Telegram mirrors are three years stale.</p>
+
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Tier</th><th>Route</th><th>Gives</th><th>Durability</th></tr></thead>
+      <tbody>
+        <tr><td class="key mono" style="color:var(--amber)">1 · SANCTIONED</td><td><span class="mono">publish.twitter.com/oembed</span>, SEC EDGAR, YouTube channel RSS</td><td>Officially documented. oEmbed has reflective CORS, so the static page renders real posts client side with no backend, and rendering through oEmbed rather than reproducing text reduces the copyright exposure</td><td><span class="tag t-ok">solid</span></td></tr>
+        <tr><td class="key mono" style="color:var(--amber)">2 · INTERNAL</td><td>syndication timeline-profile, <span class="mono">cdn.syndication</span> tweet-result, fxtwitter, vxtwitter</td><td>Fresh venture timelines and rich per post hydration. <b style="color:var(--bone)">vxtwitter sends <span class="mono">ACAO: *</span></b>, the one post endpoint a pure static page can call directly</td><td><span class="tag t-warn">undocumented</span></td></tr>
+        <tr><td class="key mono" style="color:var(--amber)">3 · SCRAPE</td><td><span class="mono">xcancel.com/elonmusk</span>, the last living Nitter</td><td>The only verified live source for his own timeline. Returned posts minutes old and survived rapid fire requests</td><td><span class="tag t-dead">single point of failure</span></td></tr>
+        <tr><td class="key mono" style="color:var(--amber)">4 · REPORTED</td><td>Google and Bing News RSS, Teslarati, Electrek, SpaceNews, NASASpaceflight, Ars, Reddit RSS</td><td>What he said, within minutes, at lower resolution. All verified live</td><td><span class="tag t-ok">never breaks</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Recommended pipeline</h3>
+        <ol style="margin:0;padding-left:17px;color:var(--pewter);font-size:13.5px;line-height:1.7">
+          <li>Cron scrapes <span class="mono">xcancel</span> for post IDs and timestamps only.</li>
+          <li>Each new ID is hydrated through fxtwitter, with <span class="mono">cdn.syndication</span> as fallback.</li>
+          <li>Merged into an append only <span class="mono">posts.json</span>. Never delete, so the archive outlives the source.</li>
+          <li>Ventures come straight from the syndication endpoint, one handle per tick with sleeps to dodge the 429.</li>
+          <li>Page reads same origin JSON. No CORS, no keys, no cost.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Designed for xcancel dying</h3>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65">It is one volunteer's server
+        that X has every incentive to kill, and its search route is already broken, so you can only
+        pull whole profiles. <b style="color:var(--bone)">Poll every 10 to 15 minutes or you will miss
+        posts</b> on a heavy day.</p>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65;margin-top:9px">The saving
+        grace is that <b style="color:var(--bone)">Snowflake IDs encode their own creation time</b>.
+        The posting rate and circadian charts, meaning the entire backbone of section 04, can be
+        reconstructed from IDs alone with no text and no hydration. The most important feature is also
+        the most durable one.</p>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--dim);max-width:78ch;line-height:1.7">Legal note. X's terms
+    prohibit scraping without consent and X is widely understood to be why the Nitter network
+    collapsed. Practical risk to a small non commercial tracker is IP blocking rather than
+    litigation, but it is not zero. Never represent the site as officially sourced, prefer oEmbed for
+    display, keep quoted excerpts short, and always link the canonical post.</p>
+  </div>
+</section>
+
+<!-- 07 FEATURES -->
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><div class="txt">
+    <h2>Feature catalog</h2>
+    <p>Amber titles are the signature pieces, the ones that get the link sent to someone else. Every
+    entry is buildable from sources verified in section 03.</p>
+  </div></div>
+
+  <h3 style="margin-bottom:12px;color:var(--dim)">The man</h3>
+  <div class="grid3">
+    <div class="f star"><h4>Musk sold</h4><p>Poll his own EDGAR feed, CIK 1494730, parse the raw ownership XML, and decode the transaction code in plain English. S is an open market sale, G a gift, M an option exercise, F shares withheld for taxes. Most trackers report every Form 4 as a sale. Decoding it correctly is a real differentiator, and the index feed is CORS open so it needs no backend.</p><span class="src">SEC Form 4</span></div>
+    <div class="f star"><h4>Litigation wall</h4><p>CourtListener runs fully client side with no key and no proxy. Newest dockets for Musk, X.AI, SpaceX and Tesla with court, docket number and filing date. Live 2026 cases are already flowing.</p><span class="src">CourtListener v4</span></div>
+    <div class="f star"><h4>Sleep and circadian chart</h4><p>Ninety days of posting activity as a hypnogram band. Survives on timestamps alone.</p><span class="src">Snowflake IDs</span></div>
+    <div class="f"><h4>Net worth ticker</h4><p>Computed from disclosed holdings times live prices using SEC share counts. A calculation you can show your work on rather than a scraped number.</p><span class="src">SEC XBRL + quotes</span></div>
+    <div class="f"><h4>Latest transmission</h4><p>Freshest available statement stamped with its tier and age, visibly downgrading rather than going blank.</p><span class="src">tiered, section 06</span></div>
+    <div class="f"><h4>Attention index</h4><p>Wikipedia pageviews, GDELT volume and forum posting rate as one line, a decade deep.</p><span class="src">Wikimedia + GDELT</span></div>
+    <div class="f"><h4>Deleted post detector</h4><p>Because posts.json is append only, any ID seen once that later fails to hydrate is a probable deletion. Cross check against Wayback. Nobody does this for free.</p><span class="src">derived</span></div>
+    <div class="f"><h4>Appearance tracker</h4><p>YouTube channel RSS for the podcast circuit, filtered for his name, so interviews surface without manual watching.</p><span class="src">YouTube RSS</span></div>
+    <div class="f star"><h4>Elon Time calculator</h4><p>Mine his historical predictions against actual delivery, compute the empirical slip distribution, apply it to every outstanding promise. "He said late 2027. Median slip on comparable promises is 2.1x. Calibrated estimate Q3 2029, plus or minus 11 months." Rigorous, funny and genuinely useful.</p><span class="src">curated dataset</span></div>
+  </div>
+
+  <h3 style="margin:26px 0 12px;color:var(--dim)">The companies</h3>
+  <div class="grid3">
+    <div class="f star"><h4>FSD incident monitor</h4><p>Filter NHTSA complaint text for FSD, Autopilot, phantom braking, and chart complaints per month against crash, injury and death flags. The freshest feed in the whole stack and badly under used by existing trackers.</p><span class="src">api.nhtsa.gov</span></div>
+    <div class="f star"><h4>Software recall split</h4><p>NHTSA exposes an over the air boolean per recall. Charting what share of Tesla recalls are fixed by software over time is an original visualization that speaks straight to whether Tesla is a car company or a software company.</p><span class="src">api.nhtsa.gov</span></div>
+    <div class="f"><h4>Empire board</h4><p>One card per entity with regime badge, three to five KPIs, next catalyst and a last updated stamp.</p><span class="src">composite</span></div>
+    <div class="f"><h4>Dual ticker rail</h4><p>TSLA and SPCX with intraday spark, IV percentile and regime badge. Two public tickers is new since June and most trackers have not caught up.</p><span class="src">fallback ladder</span></div>
+    <div class="f"><h4>Financials from source</h4><p>Revenue, R&amp;D, capex and free cash flow straight from XBRL, each point deep linked to its accession number. Capex is the cleanest public proxy for whether the fabs are actually being built.</p><span class="src">SEC XBRL</span></div>
+    <div class="f"><h4>Taxpayer exposure</h4><p>SpaceX federal awards stacked by agency and year from USAspending, anchoring the "how much of this is public money" question in real numbers.</p><span class="src">USAspending v2</span></div>
+    <div class="f"><h4>Regulatory pressure index</h4><p>One composite per company from open NHTSA investigations, ECHO violation quarters, active labor cases and new filings. Cheap to compute from data already being fetched, and gives the site a number people cite.</p><span class="src">derived</span></div>
+    <div class="f"><h4>Short squeeze meter</h4><p>FINRA next day short volume, which is browser callable, against official bi monthly short interest. Your line updates every trading day while everyone else shows two week old data.</p><span class="src">FINRA + Nasdaq</span></div>
+    <div class="f"><h4>Environmental ledger</h4><p>ECHO permits, inspections and violations for Starbase and the Colossus turbines, plotted on the coordinates ECHO returns.</p><span class="src">EPA ECHO</span></div>
+  </div>
+
+  <h3 style="margin:26px 0 12px;color:var(--dim)">Space</h3>
+  <div class="grid3">
+    <div class="f star"><h4>Will they launch</h4><p>A confidence meter from four independent key free signals: an active FAA TFR at Brownsville with its exact window, a new mayoral closure order PDF, the live beach access string flipping to closed, and the launch database net time. Any one is weak. Together they are the best free launch predictor available.</p><span class="src">FAA + starbase.texas.gov</span></div>
+    <div class="f star"><h4>Starlink globe</h4><p>Live elements propagated in browser with satellite.js. Add a satellites overhead you right now counter from the visitor's geolocation. Real orbital mechanics, real current data, no backend.</p><span class="src">CelesTrak</span></div>
+    <div class="f"><h4>Fleet health</h4><p>Parse satcat launch and decay dates to plot cumulative launched against deorbited against currently on orbit, plus monthly deorbit rate. No free API exposes this directly.</p><span class="src">satcat.csv</span></div>
+    <div class="f"><h4>Closure order archive</h4><p>Orders are numbered sequentially, so a gap or a sudden burst is itself news. Extract the windows and chart closure hours per month. Nobody publishes this as structured data.</p><span class="src">starbase.texas.gov</span></div>
+    <div class="f"><h4>Schedule volatility</h4><p>Log every change to a launch net time, every amended or cancelled TFR, every withdrawn closure. How often the date moves is more interesting than the date, and it is a free by product of polling.</p><span class="src">derived</span></div>
+    <div class="f"><h4>Hazard airspace map</h4><p>Parse the TFR polygon into GeoJSON and draw the actual restricted airspace. Its downrange extent hints at trajectory and whether a droneship landing is planned, which is a decent substitute for the ship tracking that is no longer free.</p><span class="src">FAA TFR XML</span></div>
+    <div class="f"><h4>Dual site weather</h4><p>Starbase and the Cape side by side with wind, precipitation probability and cloud layers colour coded against typical scrub thresholds. The cheapest genuinely live widget on the site.</p><span class="src">api.weather.gov</span></div>
+    <div class="f"><h4>Mars window countdown</h4><p>Deterministic astronomy. Free forever, never breaks, and it keeps the page alive if every API dies at once.</p><span class="src">computed</span></div>
+    <div class="f"><h4>Construction time lapse</h4><p>Monthly least cloudy Sentinel-2 scene over any site, appended to a committed image strip and shown as a draggable slider. Works for Starbase, Giga Texas, Colossus and Terafab from one piece of code.</p><span class="src">Earth Search AWS</span></div>
+  </div>
+
+  <h3 style="margin:26px 0 12px;color:var(--dim)">Whole system</h3>
+  <div class="grid3">
+    <div class="f star"><h4>Flight recorder</h4><p>A scrubber that rewinds the entire dashboard to any past date. Only possible because of the append only history plane, and it is what turns a dashboard into an archive.</p><span class="src">own history</span></div>
+    <div class="f star"><h4>Promise ledger</h4><p>Every dated public commitment across every company with PENDING, DELIVERED, SLIPPED or ABANDONED and days since, auto surfacing whatever is coming due.</p><span class="src">curated + news</span></div>
+    <div class="f"><h4>Next moves board</h4><p>Scheduled catalysts and pattern mined precedent as probabilities with sources attached, never a bare guess. Weight it toward catalysts rather than markets: see the caveat below, live Musk markets are thinner than expected.</p><span class="src">catalysts + markets</span></div>
+    <div class="f"><h4>Data health page</h4><p>A public table of every source with last successful fetch, last data change and a staleness verdict. Given how many endpoints in this audit are quietly frozen, transparency about source health is itself a feature.</p><span class="src">self reported</span></div>
+    <div class="f"><h4>Document vault</h4><p>Mirror primary PDFs with checksums and diff them each run. Being the durable archive is a real moat and costs only git storage.</p><span class="src">derived</span></div>
+    <div class="f"><h4>Publish, do not just consume</h4><p>Your own RSS and JSON feeds, web push alerts and an open API surface so other people build on you. Costs nothing and makes the site a source.</p><span class="src">static</span></div>
+  </div>
+</section>
+
+<!-- 08 DESIGN -->
+<section>
+  <div class="sec-head"><span class="sec-num">08</span><div class="txt">
+    <h2>Visual system · Yellow Room</h2>
+    <p>You asked for cyber, like the SpaceX site. The trap is that cyber defaults to neon blue and
+    purple, which reads instantly as generated. So the palette comes from the subject's own world
+    instead, and this document is built in it so you can judge the look directly.</p>
+  </div></div>
+
+  <div class="stack">
+    <div class="callout">
+      <span class="eyebrow">The idea</span>
+      <p><b>A photolithography bay at 3am.</b> Fabs light their litho bays with yellow safelight
+      because photoresist is blind to it. That amber on black is the real, specific, unmistakable
+      colour of chip manufacturing, and almost nobody outside the industry knows it. It is
+      SpaceX adjacent in its restraint, unmistakably Musk in its origin, and it is not a colour
+      anyone else's tracker will land on by accident.</p>
+    </div>
+
+    <div class="sws">
+      <div class="sw2"><span class="chip" style="background:#08090A;border-bottom:1px solid var(--hairline)"></span><span class="meta"><span class="nm">Void</span><span class="hx">#08090A</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#14181C"></span><span class="meta"><span class="nm">Panel</span><span class="hx">#14181C</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#242A31"></span><span class="meta"><span class="nm">Hairline</span><span class="hx">#242A31</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#8B939C"></span><span class="meta"><span class="nm">Pewter</span><span class="hx">#8B939C</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#E7E9EB"></span><span class="meta"><span class="nm">Bone</span><span class="hx">#E7E9EB</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#FFB114"></span><span class="meta"><span class="nm">Litho</span><span class="hx">#FFB114</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#37D07F"></span><span class="meta"><span class="nm">Surge</span><span class="hx">#37D07F</span></span></div>
+      <div class="sw2"><span class="chip" style="background:#FF4A4A"></span><span class="meta"><span class="nm">Drop</span><span class="hx">#FF4A4A</span></span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:11px">Rules</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:13.5px;line-height:1.7">
+          <li>Amber is the safelight, not a highlighter. It appears where something is live or needs attention and nowhere else.</li>
+          <li>Greys are biased cool toward the ground, never neutral mid grey.</li>
+          <li>Light theme is a construction drawing on vellum rather than an inversion. Toggle your OS theme to see it.</li>
+          <li>Motion is linear and mechanical. Data ticks, it never bounces.</li>
+          <li>All numerals tabular, right aligned, monospaced.</li>
+          <li>Numbering appears only where content is genuinely sequential, such as process steps and build phases.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:11px">Deliberately not doing</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:13.5px;line-height:1.7">
+          <li>No purple to blue gradient hero, no glassmorphism, no neon glow.</li>
+          <li>No Inter and no Space Grotesk, the current default tells. This page pairs a condensed grotesk for display with a true monospace carrying every number.</li>
+          <li>No rounded cards with a coloured left rail.</li>
+          <li>No emoji as section markers.</li>
+          <li>No centred hero with three feature cards under it.</li>
+          <li>Structural devices are borrowed from the subject: reticle marks, which are the photomask alignment crosshairs at every panel corner, and wafer maps.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 BUILD -->
+<section>
+  <div class="sec-head"><span class="sec-num">09</span><div class="txt">
+    <h2>Build order</h2>
+    <p>Sequenced so the riskiest assumptions get tested first and something real is on screen early.
+    Each phase ends publishable.</p>
+  </div></div>
+  <div>
+    <div class="ph"><span class="pnum">1</span><div class="pbody"><h4>Prove the zero cost backend</h4><p>Harvest and store planes with three sources writing JSON to the orphan branch. No UI. If this does not hold nothing else matters.</p></div></div>
+    <div class="ph"><span class="pnum">2</span><div class="pbody"><h4>Shell, design system, and the CORS open half</h4><p>Static site reading real JSON plus live browser calls to EDGAR, CourtListener, NHTSA and JETI. Proves the look and gets genuinely live data on screen without the cron being finished.</p></div></div>
+    <div class="ph"><span class="pnum">3</span><div class="pbody"><h4>Market rail, fallback ladder, staleness UI</h4><p>The hardest reliability problem, done early rather than discovered late.</p></div></div>
+    <div class="ph"><span class="pnum">4</span><div class="pbody"><h4>Empire board and regime detection</h4><p>Breadth across all twelve entities. SPCX's live drawdown is the test case.</p></div></div>
+    <div class="ph"><span class="pnum">5</span><div class="pbody"><h4>Post pipeline and the state engine</h4><p>Highest risk features, built once the foundations hold and enough baseline data has accumulated for z scores to mean anything. Ship the method page with them, not after.</p></div></div>
+    <div class="ph"><span class="pnum">6</span><div class="pbody"><h4>Globe, Elon Time, promise ledger, flight recorder</h4><p>The signature pieces. These are what get it shared.</p></div></div>
+    <div class="ph"><span class="pnum">7</span><div class="pbody"><h4>Feeds, push, open API, document vault</h4><p>Turn it from a page into a source other people build on.</p></div></div>
+  </div>
+</section>
+
+<!-- 10 RISKS -->
+<section>
+  <div class="sec-head"><span class="sec-num">10</span><div class="txt">
+    <h2>Risks</h2>
+    <p>The failure mode is not a bug. It is looking abandoned in six weeks. Most of these mitigations
+    exist to prevent exactly that.</p>
+  </div></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td class="key">xcancel dies, taking his timeline with it</td><td>Append only archive, Snowflake derived timestamps keep the behavioural charts alive, and the panel downgrades visibly to news sourced coverage.</td></tr>
+      <tr><td class="key">Actions cron auto disabled after 60 days idle</td><td>A monthly keepalive commit, plus a Cloudflare Worker as the second independent scheduler.</td></tr>
+      <tr><td class="key">A source dies silently</td><td>Per source health check and a public data health page. Never a blank tile.</td></tr>
+      <tr><td class="key">Repo bloat</td><td>Orphan branch, amended commit, force push. Never commit the 2.5 MB option chain or the 4.6 MB element set raw, only derived summaries.</td></tr>
+      <tr><td class="key">Datacenter IP blocks</td><td>Several sources behave worse from CI than from a laptop. Retries with backoff, staggered requests, and never fail the whole job on one source.</td></tr>
+      <tr><td class="key">Site looks dead</td><td>Deterministic features never break. Mars window, orbital globe and scale comparators keep a pulse even in total API failure.</td></tr>
+      <tr><td class="key">Traffic driven rate limits</td><td>Structurally impossible for the cron half. One fetch serves every visitor. Client side calls need localStorage caching and polite intervals.</td></tr>
+      <tr><td class="key">Legal exposure on the state engine</td><td>Observable telemetry framing, published methodology, no clinical claims, explicit commentary framing and a no affiliation notice.</td></tr>
+      <tr><td class="key">Jet tracking</td><td>Recommend cutting it. It is the one feature in this space that historically drew legal action and it adds little the other panels do not.</td></tr>
+      <tr><td class="key">Maintenance</td><td>Health checks alert you, not visitors. Budget about an hour a week. Anything needing more gets automated or cut.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 11 DECISIONS -->
+<section>
+  <div class="sec-head"><span class="sec-num">11</span><div class="txt">
+    <h2>Decisions · locked</h2>
+    <p>Settled 2026-08-11. These are now constraints on the build rather than open questions.</p>
+  </div></div>
+  <div class="panel">
+    <div class="q"><span class="qn">01</span><div class="qb"><b>Front page is the man. <span class="tag t-ok">locked</span></b><p>He is the hero, companies are context below him. This is the thing nobody else has, and it makes the state engine load bearing rather than a novelty. Layout in section 12.</p></div></div>
+    <div class="q"><span class="qn">02</span><div class="qb"><b>Dry instrument. <span class="tag t-ok">locked</span></b><p>No jokes in the copy. Humour lives entirely in the choice of what to measure. Consequence: the writing must be plain and short, and anything a visitor cannot read at a glance gets rewritten or cut. The sigma change above is the first application of this.</p></div></div>
+    <div class="q"><span class="qn">03</span><div class="qb"><b>Jet tracking out. <span class="tag t-ok">locked</span></b><p>Removed entirely. Not a toggle, not a hidden page, no ADS-B ingest anywhere in the codebase.</p></div></div>
+    <div class="q"><span class="qn">04</span><div class="qb"><b>Free tier keys allowed, zero spend. <span class="tag t-ok">locked</span></b><p>Keys permitted only where the free tier is genuinely free and no card is on file. Enforcement: every keyed source needs a documented free quota, a hard request budget in the fetcher, and a keyless fallback beneath it. If a provider ever requires payment the source degrades to its fallback rather than failing, and nothing auto upgrades. No provider gets a payment method.</p></div></div>
+  </div>
+</section>
+
+<!-- 12 IA -->
+<section>
+  <div class="sec-head"><span class="sec-num">12</span><div class="txt">
+    <h2>Front page</h2>
+    <p>What decision 01 actually produces. One screen, scanned top to bottom, no carousel and no
+    tabs. Everything above the fold answers a single question: what is he doing right now.</p>
+  </div></div>
+
+  <div class="stack">
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Band</th><th>Contents</th><th>Why here</th></tr></thead>
+      <tbody>
+        <tr><td class="key">Masthead</td><td>Wordmark, live UTC clock, one data health dot that turns amber when any source is degraded</td><td>The dot is the honesty contract, visible before anything else</td></tr>
+        <tr><td class="key">State panel</td><td>Five axis gauges, regime label, one plain sentence of rationale</td><td>The hero. The thing nobody else has</td></tr>
+        <tr><td class="key">Latest transmission</td><td>Freshest statement with provenance tier and age stamp</td><td>Directly beneath the state readout, because it is the evidence for it</td></tr>
+        <tr><td class="key">Circadian strip</td><td>90 day hypnogram of posting and silence</td><td>Turns the state panel from a number into something you can see</td></tr>
+        <tr><td class="key">Personal rail</td><td>Net worth, last Form 4 decoded, open case count, attention index</td><td>Four facts about the man, each one click from its filing</td></tr>
+        <tr><td class="key">Empire board</td><td>Twelve entity cards with regime badges</td><td>Context. He is the subject, the companies are what he is doing</td></tr>
+        <tr><td class="key">Catalyst rail</td><td>Next launch, earnings, court date, contractual deadline, Mars window</td><td>Dense, dated, never stale, and it always has something in it</td></tr>
+        <tr><td class="key">Program files</td><td>Terafab, Starship, Starlink and the rest, on their own pages</td><td>Depth without cluttering the front page</td></tr>
+        <tr><td class="key">Footer</td><td>Data health table, method page, no affiliation notice</td><td>Every claim on the page traceable from one place</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">What "dry" now forbids</h3>
+        <ul style="margin:0;padding-left:16px;color:var(--pewter);font-size:13.5px;line-height:1.7">
+          <li>No jokes, no puns, no winking copy anywhere in the interface.</li>
+          <li>No adjectives on data. A tile says <span class="mono">Top 1% of his days</span>, never "wildly elevated".</li>
+          <li>No exclamation marks, no emoji, no meme imagery.</li>
+          <li>Nothing on the face of an instrument that needs a statistics background to read.</li>
+          <li>The site never characterises him. It reports what he did and when.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Why dry is also the safer build</h3>
+        <p style="font-size:14px;color:var(--pewter);line-height:1.65">The legal exposure flagged in
+        section 04 comes almost entirely from characterisation rather than from data. A site that
+        publishes measured quantities with sources attached and declines to editorialise is both the
+        more credible product and the harder target. Decision 02 and the legal guardrail turn out to
+        be the same decision, which is convenient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>YELLOW ROOM · Rev B · 2026-08-11 · planning document, nothing built yet</p>
+  <p>Endpoint behaviour, HTTP status codes and CORS headers in section 03 were verified by direct
+  request on 2026-08-10 and 2026-08-11. The four load bearing claims were re-tested independently:
+  Texas JETI returns 39 rows with 8 TeraFab entries and CORS <span class="mono">*</span>;
+  CourtListener returns 2,604 results with reflective CORS and live 2026 xAI dockets;
+  the SpaceX job board returns 2,129 open roles and zero Terafab or Grimes postings;
+  SEC full text search returns 26 filings mentioning Terafab. Terafab figures come from SEC filings,
+  Texas Comptroller JETI records and Grimes County agreements. Gauge values in section 04 are
+  illustrative, not measurements.</p>
+  <p>Outstanding, cut short by a spend limit: dedicated research on hosting free tiers, defamation
+  and jet tracking precedent, behavioural index methodology and prior art, the full portfolio KPI
+  sweep, and an adversarial verification pass over every endpoint above. Sections 02, 04 and 10 rest
+  partly on untested reasoning and should be treated as lower confidence than section 03.</p>
+  <p>The proposed site would not be affiliated with, endorsed by, or connected to Tesla, SpaceX, xAI,
+  X, Neuralink, The Boring Company or Elon Musk. All data would derive from public sources and be
+  linked at point of use.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('wafer'); if(!c) return;
+  var ctx=c.getContext('2d'); var S=640, R=290, CX=S/2, CY=S/2;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  var STATE=[2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0];
+
+  function draw(){
+    var amber=css('--amber')||'#FFB114', hair=css('--hairline')||'#242A31',
+        panel=css('--panel-2')||'#14181C', dim=css('--dim')||'#5A626B';
+    ctx.clearRect(0,0,S,S);
+    var flatY=CY+R*0.86, a0=Math.asin((flatY-CY)/R);
+    ctx.beginPath();
+    ctx.arc(CX,CY,R,Math.PI-a0,a0,false);
+    ctx.closePath();
+    ctx.fillStyle=panel; ctx.fill();
+    ctx.strokeStyle=hair; ctx.lineWidth=1.5; ctx.stroke();
+
+    var d=34, gap=2, cells=[];
+    for(var gy=-9;gy<=9;gy++){
+      for(var gx=-9;gx<=9;gx++){
+        var x=CX+gx*(d+gap), y=CY+gy*(d+gap);
+        var dist=Math.hypot(x-CX,y-CY);
+        if(dist+d*0.72>R) continue;
+        if(y+d/2>flatY) continue;
+        cells.push({x:x-d/2,y:y-d/2,dist:dist});
+      }
+    }
+    cells.sort(function(p,q){return p.dist-q.dist;});
+
+    cells.forEach(function(cell,i){
+      var st = i<STATE.length ? STATE[i] : -1;
+      if(st===2){
+        ctx.fillStyle=amber; ctx.globalAlpha=.92;
+        ctx.fillRect(cell.x,cell.y,d,d); ctx.globalAlpha=1;
+      } else if(st===1){
+        ctx.save();
+        ctx.beginPath(); ctx.rect(cell.x,cell.y,d,d); ctx.clip();
+        ctx.strokeStyle=amber; ctx.lineWidth=1.5; ctx.globalAlpha=.85;
+        for(var k=-d;k<d*2;k+=5){
+          ctx.beginPath(); ctx.moveTo(cell.x+k,cell.y); ctx.lineTo(cell.x+k-d,cell.y+d); ctx.stroke();
+        }
+        ctx.restore(); ctx.globalAlpha=1;
+        ctx.strokeStyle=amber; ctx.lineWidth=1.5;
+        ctx.strokeRect(cell.x+.75,cell.y+.75,d-1.5,d-1.5);
+      } else {
+        ctx.strokeStyle = st===0 ? dim : hair;
+        ctx.globalAlpha = st===0 ? .85 : .45;
+        ctx.lineWidth=1; ctx.strokeRect(cell.x+.5,cell.y+.5,d-1,d-1);
+        ctx.globalAlpha=1;
+      }
+    });
+
+    ctx.strokeStyle=amber; ctx.globalAlpha=.5; ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(CX-16,CY); ctx.lineTo(CX-5,CY); ctx.moveTo(CX+5,CY); ctx.lineTo(CX+16,CY);
+    ctx.moveTo(CX,CY-16); ctx.lineTo(CX,CY-5); ctx.moveTo(CX,CY+5); ctx.lineTo(CX,CY+16);
+    ctx.stroke(); ctx.globalAlpha=1;
+  }
+
+  draw();
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change',draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>

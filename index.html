@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elon Tracker</title>
+<meta name="description" content="A measured, sourced instrument for tracking Elon Musk and every company and program he runs. Public data only, linked at point of use.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/css/yellow-room.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090A'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23FFB114' stroke-width='2'/><path d='M16 9v14M9 16h14' stroke='%23FFB114' stroke-width='1'/></svg>">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap in">
+    <span class="mark">Elon <b>Tracker</b></span>
+    <span class="clock mono" id="clock">—</span>
+    <span class="spacer"></span>
+    <button class="healthdot" id="healthdot" aria-expanded="false" aria-controls="healthwrap">
+      <span class="d"></span><span id="healthlabel">initialising</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. STATE -->
+  <section class="band" id="band-state">
+    <div class="band-head">
+      <h2>State</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Each axis ranked against his own trailing year</span>
+    </div>
+    <div class="state">
+      <div class="gauges" id="gauges"><div class="loading">acquiring</div></div>
+      <div class="panel regime" id="regime"><div class="loading">computing</div></div>
+    </div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Nothing here is a claim about his mental state. Every axis is a count or a tone score from
+      public data, ranked against his own history, because "a lot" only means something relative to
+      him. Hover any gauge for the underlying figure. Method is documented in full on the
+      <a href="method.html">method page</a>.
+    </p>
+  </section>
+
+  <!-- 2. LATEST TRANSMISSION -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Latest transmission</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Provenance tier is always stamped</span>
+    </div>
+    <div class="panel" id="transmission"><div class="loading">acquiring</div></div>
+    <div style="margin-top:12px" id="newsrows"></div>
+  </section>
+
+  <!-- 3. CIRCADIAN -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Circadian</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Longest daily silence, 90 days, US Central</span>
+    </div>
+    <div class="panel">
+      <div id="circadian-host" class="circ-wrap">
+        <canvas id="circadian" role="img" aria-label="Ninety day chart of his longest daily silence window"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PERSONAL -->
+  <section class="band">
+    <div class="band-head">
+      <h2>The man</h2>
+      <span class="spacer"></span>
+      <span class="stamp">SEC · CourtListener · Wikimedia · Coinbase</span>
+    </div>
+    <div class="grid g4" id="personal"><div class="loading">acquiring</div></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">His own SEC filings</h3>
+        <div id="filingrows"><div class="loading">reading EDGAR</div></div>
+        <p class="stamp" style="margin-top:10px;line-height:1.6">
+          Form 4 is a change in beneficial ownership. It is not automatically a sale: the
+          transaction code inside distinguishes an open-market sale from a gift, an option
+          exercise, or shares withheld for tax.
+        </p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Dockets</h3>
+        <div id="caserows"><div class="loading">reading CourtListener</div></div>
+        <p class="stamp" style="margin-top:10px;line-height:1.6">
+          Full-text docket search returns any case whose text names him, so it includes matters he
+          is not a party to. Treat the count as coverage, not as cases against him.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MARKETS -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Markets</h2>
+      <span class="spacer"></span>
+      <span class="stamp" id="markets-stamp">acquiring</span>
+    </div>
+    <div class="grid g4" id="markets"><div class="loading">acquiring</div></div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Every free equity source is delayed, and exchange data policy makes claiming otherwise a
+      compliance problem as well as a factual one. Two Musk tickers are public: Tesla, and SpaceX
+      since it listed in June. Intel and TSMC are here because Terafab depends on them.
+    </p>
+  </section>
+
+  <!-- 6. EMPIRE -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Empire</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Twelve entities</span>
+    </div>
+    <div class="grid g3" id="empire"></div>
+  </section>
+
+  <!-- 6. CATALYSTS -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Catalysts</h2>
+      <span class="spacer"></span>
+      <span class="stamp" id="launch-tier">acquiring</span>
+    </div>
+    <div class="cds" id="catalysts"><div class="loading">acquiring</div></div>
+    <div class="grid g3" style="margin-top:12px" id="starbase"></div>
+    <div class="grid g2" style="margin-top:12px" id="weather"></div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Boca Chica beach closures are ordered days before a Starship flight or static fire, which
+      makes them the most reliable free launch predictor available. Cameron County's old closure
+      table has been stale since October 2025; the city of Starbase publishes the live one now.
+    </p>
+  </section>
+
+  <!-- 7. TERAFAB -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Program file · Terafab</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Texas Comptroller · Greenhouse</span>
+    </div>
+    <div class="grid g4" id="terafab"><div class="loading">acquiring</div></div>
+    <div class="panel" style="margin-top:12px" id="terafab-note"></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel">
+        <h3 style="margin-bottom:8px">The capex figure has moved five times</h3>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65">
+          $20B and $25B in March, $55B in a May filing and again on the 4 August earnings call,
+          $16.8B announced as a first phase on 6 August, and $119.4B across the incentive filings.
+          The gap between $55B and $16.8B, two days apart, is publicly unreconciled. Every figure
+          here is sourced, so the contradiction is reported rather than resolved.
+        </p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Announced against contractually binding</h3>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65">
+          The press number is 3,000 jobs and $119.4B. The Chapter 312 agreement binds 1,800
+          full-time equivalents by 31 December 2035, with a default floor of 1,620, and $5B invested
+          by 31 December 2030. Both are true. Only one of them is enforceable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HEALTH -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Data health</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Generated from what actually happened this page load</span>
+    </div>
+    <div class="health-wrap open" id="healthwrap">
+      <table class="health">
+        <thead><tr><th>Source</th><th>Status</th><th>Detail</th><th>Latency</th><th>Checked</th></tr></thead>
+        <tbody id="healthbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Public data only. Every figure links to the filing, docket or dataset it came from. Sources
+      that cannot be reached say so rather than showing a stale number as current. Stock quotes and
+      his own timeline require the harvester documented in the repository; until it runs, the panels
+      that depend on them read OFFLINE by design.
+    </p>
+    <p>
+      Not affiliated with, endorsed by, or connected to Tesla, SpaceX, xAI, X, Neuralink, The Boring
+      Company or Elon Musk. This site reports measured quantities and does not characterise any
+      person. <a href="method.html">Method</a> · <a href="https://github.com" rel="noopener">Source</a>
+    </p>
+  </footer>
+
+</main>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
