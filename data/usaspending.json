@@ -1,0 +1,72 @@
+{
+ "at": "2026-08-12T00:31:15.660Z",
+ "count": 25,
+ "total": 10926001588.97,
+ "byAgency": {
+  "National Aeronautics and Space Administration": 7112885799.6,
+  "Department of Defense": 3813115789.370001
+ },
+ "top": [
+  {
+   "id": "80MSFC20C0034",
+   "amount": 3055729526.07,
+   "agency": "National Aeronautics and Space Administration",
+   "start": "2020-05-13"
+  },
+  {
+   "id": "NNK17MA01T",
+   "amount": 3029850123.69,
+   "agency": "National Aeronautics and Space Administration",
+   "start": "2016-12-30"
+  },
+  {
+   "id": "FA881125FB001",
+   "amount": 540731341,
+   "agency": "Department of Defense",
+   "start": "2024-10-18"
+  },
+  {
+   "id": "80JSC024CA002",
+   "amount": 425568844.14,
+   "agency": "National Aeronautics and Space Administration",
+   "start": "2024-06-26"
+  },
+  {
+   "id": "FA881119C0004",
+   "amount": 313795536.3,
+   "agency": "Department of Defense",
+   "start": "2019-02-21"
+  },
+  {
+   "id": "FA881118C0001",
+   "amount": 243999312.05,
+   "agency": "Department of Defense",
+   "start": "2018-03-14"
+  },
+  {
+   "id": "NNK16MA58T",
+   "amount": 213984138,
+   "agency": "National Aeronautics and Space Administration",
+   "start": "2016-07-29"
+  },
+  {
+   "id": "NNK16MA03T",
+   "amount": 208378082,
+   "agency": "National Aeronautics and Space Administration",
+   "start": "2015-11-20"
+  },
+  {
+   "id": "FA881126FB006",
+   "amount": 204618632,
+   "agency": "Department of Defense",
+   "start": "2026-01-09"
+  },
+  {
+   "id": "HC101324F0144",
+   "amount": 198580260,
+   "agency": "Department of Defense",
+   "start": "2024-09-11"
+  }
+ ],
+ "source": "USAspending v2, prime awards, contracts only"
+}

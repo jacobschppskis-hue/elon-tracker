@@ -18,7 +18,10 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * Fetch with retries and backoff. Returns null rather than throwing, because a
  * single dead source must never fail the whole job.
  */
-export async function get(url, { ua = UA, tries = 3, timeoutMs = 30000, json = true, headers = {} } = {}) {
+export async function get(
+  url,
+  { ua = UA, tries = 3, timeoutMs = 30000, json = true, headers = {}, retryOn403 = false } = {}
+) {
   for (let i = 0; i < tries; i++) {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), timeoutMs);
@@ -29,6 +32,11 @@ export async function get(url, { ua = UA, tries = 3, timeoutMs = 30000, json = t
       });
       clearTimeout(timer);
       if (res.status === 429 || res.status >= 500) throw new Error('HTTP ' + res.status);
+      /* CelesTrak returns a transient 403 under load rather than a 429, so for
+         that host a 403 is worth one more try before giving up. Diagnosed with
+         harvest/doctor.mjs, which got a clean 200 from the same request shape
+         minutes after the harvester saw 403. */
+      if (res.status === 403 && retryOn403) throw new Error('HTTP 403 (retryable)');
       if (!res.ok) {
         console.warn(`  ${url} -> HTTP ${res.status}`);
         return null;

@@ -97,7 +97,13 @@ export function tile(k, v, s, cls = '') {
 }
 
 export function gauge(axis) {
-  const bar = el('div', { class: 'bar' + (axis.live ? '' : ' off') });
+  const bar = el('div', { class: 'bar' + (axis.live && !axis.building ? '' : ' off') });
+  if (axis.building) {
+    /* No ranking yet, so show progress toward a usable baseline rather than a
+       value that would imply one. */
+    const pctDone = Math.min(100, Math.round((axis.n / axis.needed) * 100));
+    bar.appendChild(el('div', { class: 'fill low', style: `height:${pctDone}%` }));
+  }
   if (axis.live && axis.pct != null) {
     bar.appendChild(el('div', { class: 'base', style: 'bottom:50%' }));
     const quiet = axis.pct < 40 ? ' low' : '';
@@ -115,7 +121,9 @@ export function gauge(axis) {
     ? el('span', { class: 'gv', text: axis.read.text + (arrow ? ' ' + arrow : '') })
     : el('span', { class: 'gv off', text: 'OFFLINE' });
 
-  const sub = axis.live
+  const sub = axis.building
+    ? `baseline ${axis.n}/${axis.needed} days`
+    : axis.live
     ? `of his last ${axis.n} days`
     : axis.note || 'no feed';
 
@@ -125,7 +133,7 @@ export function gauge(axis) {
     value,
     el('span', { class: 'gs', text: sub }),
   ]);
-  if (axis.live && axis.detail) node.title = axis.detail;
+  if (axis.detail) node.title = axis.detail;
   else if (!axis.live) node.title = axis.note || '';
   return node;
 }

@@ -156,29 +156,49 @@ disclosure is in the S-1 and 424B4, which call it a non binding "general framewo
 **Promise against obligation.** Press says 3,000 jobs and $119.4B. The Chapter 312 agreement binds
 1,800 FTE by 2035-12-31 (default floor 1,620) and $5B invested by 2030-12-31.
 
+## 4b. Diagnosing a source
+
+`node harvest/doctor.mjs` probes every source and, when one fails, retries it with five different
+request shapes to work out **why**: blocked by user agent, needs a referer, rate limited, geo
+blocked, or genuinely gone. `node harvest/doctor.mjs <id>` probes one.
+
+It also catches the failure mode that matters most here: an HTTP 200 that is not really a success.
+Bot interstitials, HTML served as JSON, and rate-limit messages delivered with a 200 body all get
+flagged rather than counted as working.
+
+Findings from the first full run, all of which changed the code:
+
+| Source | Finding |
+|---|---|
+| CelesTrak | The 403 is **transient**, not a permanent block. Same request succeeded minutes later. Now retried with `retryOn403`. |
+| Yahoo spark | Throttles the **browser** UA while accepting the contact UA. The harvester now tries the contact UA first. |
+| xcancel | First profile page is served freely. **Every `?cursor=` page returns an anti-bot interstitial**, so no historical backfill is possible. |
+| syndication | 429 from this IP, not broken. Back off rather than replace. |
+| ClinicalTrials, USAspending, FAA TFR | All working and key-free. Now instrument Neuralink, taxpayer exposure and Starship airspace. |
+
 ## 5. Gotchas that will cost you a day each
 
-1. **SEC requires a descriptive User-Agent with a contact email.** Generic `curl` or `python`
+5. **SEC requires a descriptive User-Agent with a contact email.** Generic `curl` or `python`
    user agents get 403. This is the most common cause of a dead EDGAR integration.
-2. **`data.sec.gov` sends CORS, `www.sec.gov` and `efts.sec.gov` do not.** The filing index is
+6. **`data.sec.gov` sends CORS, `www.sec.gov` and `efts.sec.gov` do not.** The filing index is
    browser readable, the documents themselves are not.
-3. **The X syndication endpoint lies about @elonmusk.** HTTP 200, 100 tweets, 77 of them from 2022
+7. **The X syndication endpoint lies about @elonmusk.** HTTP 200, 100 tweets, 77 of them from 2022
    and 2024. Always validate `created_at` against wall clock before rendering.
-4. **Starbase TFRs are typed HAZARDS, not SPACE OPERATIONS.** Filtering on type alone misses every
+8. **Starbase TFRs are typed HAZARDS, not SPACE OPERATIONS.** Filtering on type alone misses every
    Starship launch.
-5. **GDELT allows one request per 5 seconds.** Faster returns a plaintext scolding, not JSON.
-6. **CoinGecko keyless is ~5 to 15 calls/min on a shared IP bucket.** A handful of concurrent
+9. **GDELT allows one request per 5 seconds.** Faster returns a plaintext scolding, not JSON.
+10. **CoinGecko keyless is ~5 to 15 calls/min on a shared IP bucket.** A handful of concurrent
    visitors will 429 each other. Use Coinbase for price, CoinGecko only for market cap.
-7. **`api.binance.com` is 451 from US IPs including Actions runners.** Use `api.binance.us`.
-8. **Kraken's Dogecoin pair is `XDGUSD`.**
-9. **Nasdaq returns dollar formatted strings** like `'$330.88'` and `'25,003,810'`. De-format them.
-10. **Cboe greeks are garbage for deep ITM and expiring contracts.** Filter to non zero open interest
+11. **`api.binance.com` is 451 from US IPs including Actions runners.** Use `api.binance.us`.
+12. **Kraken's Dogecoin pair is `XDGUSD`.**
+13. **Nasdaq returns dollar formatted strings** like `'$330.88'` and `'25,003,810'`. De-format them.
+14. **Cboe greeks are garbage for deep ITM and expiring contracts.** Filter to non zero open interest
     and IV between 0.05 and 3.0 before aggregating.
-11. **FINRA Reg SHO files 404 on weekends and holidays.** Walk backwards to the last trading day.
-12. **`publish.twitter.com/oembed` 301s if `url` is not percent encoded.**
-13. **Prediction market search ranks by relevance, not recency.** Filter hard on unresolved or you
+15. **FINRA Reg SHO files 404 on weekends and holidays.** Walk backwards to the last trading day.
+16. **`publish.twitter.com/oembed` 301s if `url` is not percent encoded.**
+17. **Prediction market search ranks by relevance, not recency.** Filter hard on unresolved or you
     will display settled 2023 markets as live forecasts.
-14. **GitHub Actions schedules are disabled after 60 days of repo inactivity**, run 5 to 20 minutes
+18. **GitHub Actions schedules are disabled after 60 days of repo inactivity**, run 5 to 20 minutes
     late, and have a 5 minute floor. Add a monthly keepalive commit.
-15. **Several sources behave worse from CI than from a laptop** because Actions runners share
+19. **Several sources behave worse from CI than from a laptop** because Actions runners share
     heavily abused IP ranges. Stagger requests, back off, never fail the whole job on one source.

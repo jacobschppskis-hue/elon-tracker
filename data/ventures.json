@@ -1,0 +1,350 @@
+{
+ "at": "2026-08-12T00:31:14.612Z",
+ "note": "Company accounts, from the X syndication widget backend.",
+ "handles": [
+  "SpaceX",
+  "Tesla",
+  "Starlink",
+  "boringcompany",
+  "neuralink"
+ ],
+ "count": 42,
+ "posts": [
+  {
+   "id": "2087321174519001129",
+   "handle": "Tesla",
+   "t": "2026-08-11T23:32:03.000Z",
+   "text": "Model Y w/ FSD Supervised replacing Lincoln Navigator",
+   "url": "https://x.com/Tesla/status/2087321174519001129",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087296412530946490",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:53:39.000Z",
+   "text": "Being driven by your car w/ FSD Supervised is the ultimate luxury",
+   "url": "https://x.com/Tesla/status/2087296412530946490",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289420588384499",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:25:52.000Z",
+   "text": "RT @kaizzi7: @Tesla I have MS and was fully dependent on family as I couldn’t drive anymore. \n\nGot a Model Y and now take my grandsons to t…",
+   "url": "https://x.com/Tesla/status/2087289420588384499",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289361717162031",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:25:38.000Z",
+   "text": "RT @BeaAUrias: @Tesla FSD Supervised has been such a blessing to me and my family! I just got my Model Y this July!  It gives me the comfor…",
+   "url": "https://x.com/Tesla/status/2087289361717162031",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289159799210209",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:24:50.000Z",
+   "text": "RT @MstrHappyJustin: @Tesla When I was a baby I was diagnosed with Cerebral Palsy (right hemiplegia). At 15 I had to get a left-foot accele…",
+   "url": "https://x.com/Tesla/status/2087289159799210209",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087046652007965122",
+   "handle": "Tesla",
+   "t": "2026-08-11T05:21:11.000Z",
+   "text": "RT @robotaxi: First Cybercab with @Starlink integration https://t.co/8TI6LYSFjl",
+   "url": "https://x.com/Tesla/status/2087046652007965122",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086912909142290901",
+   "handle": "Tesla",
+   "t": "2026-08-10T20:29:45.000Z",
+   "text": "If FSD Supervised has changed your life for the better, come share your story by replying to this post\n\nCan be yours or that of a friend or family member",
+   "url": "https://x.com/Tesla/status/2086912909142290901",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086806400605503871",
+   "handle": "boringcompany",
+   "t": "2026-08-10T13:26:31.000Z",
+   "text": "Thanks to @CISAgov for the great partnership in maximizing safety and security in Vegas Loop.",
+   "url": "https://x.com/boringcompany/status/2086806400605503871",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086665346988314818",
+   "handle": "Tesla",
+   "t": "2026-08-10T04:06:01.000Z",
+   "text": "FSD Supervised can drive you for over 25,000 miles without you having to touch the wheel",
+   "url": "https://x.com/Tesla/status/2086665346988314818",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086554724652998764",
+   "handle": "Tesla",
+   "t": "2026-08-09T20:46:27.000Z",
+   "text": "RT @slye: My Tesla sees more than me.\n\nI was confused when FSD started to slow down.\n\nNothing was in the road.\n\nThen I realized the right p…",
+   "url": "https://x.com/Tesla/status/2086554724652998764",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086542238159663544",
+   "handle": "Tesla",
+   "t": "2026-08-09T19:56:50.000Z",
+   "text": "RT @SawyerMerritt: This is 80-year-old Ed from Atlanta. He just sold his $200k Mercedes S-Class and bought a brand new Frost Blue @Tesla Mo…",
+   "url": "https://x.com/Tesla/status/2086542238159663544",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086223358450901095",
+   "handle": "boringcompany",
+   "t": "2026-08-08T22:49:43.000Z",
+   "text": "RT @elonmusk: Boring upgrades",
+   "url": "https://x.com/boringcompany/status/2086223358450901095",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086182038596415978",
+   "handle": "boringcompany",
+   "t": "2026-08-08T20:05:32.000Z",
+   "text": "Prufrock builds tunnel rings fully autonomously.\n\nSix concrete segments (~3,750 lb each), are lifted, translated and placed into final position.\n\nThat's the weight of a Tesla Model 3, placed with millimeter precision in &lt; 1 minute, monitored remotely from the Global OCC in Texas. https://t.co/n8qYBiqoom",
+   "url": "https://x.com/boringcompany/status/2086182038596415978",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086074788699656330",
+   "handle": "boringcompany",
+   "t": "2026-08-08T12:59:21.000Z",
+   "text": "Great opening week for Vegas Loop at @SAHARALasVegas on the Strip! https://t.co/yL8xLHivnd",
+   "url": "https://x.com/boringcompany/status/2086074788699656330",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086074132689453517",
+   "handle": "boringcompany",
+   "t": "2026-08-08T12:56:45.000Z",
+   "text": "RT @reviewjournal: The Boring Co.’s Vegas Loop transportation system has reached the northernmost point of the Strip. A Vegas Loop station…",
+   "url": "https://x.com/boringcompany/status/2086074132689453517",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085849477307654360",
+   "handle": "Tesla",
+   "t": "2026-08-07T22:04:03.000Z",
+   "text": "There’s life before FSD Supervised \n\nAnd then there’s life after",
+   "url": "https://x.com/Tesla/status/2085849477307654360",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085838411672227996",
+   "handle": "boringcompany",
+   "t": "2026-08-07T21:20:05.000Z",
+   "text": "Introducing Vertical Cassette 7 (VC7), our latest generation of continuous conveyor which transports muck/rock from the TBM to the surface.\n\n- Height: 37 ft\n- Weight: ~220,000 lb\n- Max muck conveyance rate: 990 tons/hour (w/ 50% loaded belt)\n- Max supported TBM advance rate: 4 https://t.co/kvJi71xZAu",
+   "url": "https://x.com/boringcompany/status/2085838411672227996",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085784415154651577",
+   "handle": "boringcompany",
+   "t": "2026-08-07T17:45:31.000Z",
+   "text": "Introducing Liner Truck 3 — our latest fully electric tunnel vehicle. \n\n- Tesla Model 3 battery and drive units\n- Transports 22,000+ lb of concrete segments to the boring machine\n- 28 miles of range\n- 12 mph max operating speed\n- Remotely piloted from Global OCC in Texas, with https://t.co/XB7FgSXnpy",
+   "url": "https://x.com/boringcompany/status/2085784415154651577",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085633360874102955",
+   "handle": "Tesla",
+   "t": "2026-08-07T07:45:17.000Z",
+   "text": "RT @teslaeurope: FSD Supervised has been trained &amp; tested on 2.2 million km across 19 EU countries, handling edge cases most people wouldn’…",
+   "url": "https://x.com/Tesla/status/2085633360874102955",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085455288090689883",
+   "handle": "Tesla",
+   "t": "2026-08-06T19:57:41.000Z",
+   "text": "RT @cybertruck: Cybertruck &amp; FSD Supervised win over lifelong car guy",
+   "url": "https://x.com/Tesla/status/2085455288090689883",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440737299280056",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:59:52.000Z",
+   "text": "RT @wholemars: Tesla Self-Driving 14.2.2.6 in Amsterdam at night\n\nThe diversity of driving scenarios this model can handle blows my mind ht…",
+   "url": "https://x.com/Tesla/status/2085440737299280056",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440421950529650",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:58:36.000Z",
+   "text": "RT @elonmusk: Terafab https://t.co/ot8vASZnBc",
+   "url": "https://x.com/Tesla/status/2085440421950529650",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440393861292496",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:58:30.000Z",
+   "text": "RT @tesla_na: Our goal is for no Tesla battery to end up in a landfill.\n\nAcross our US operations, we’re recovering more than 90% of key ba…",
+   "url": "https://x.com/Tesla/status/2085440393861292496",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085374261980696845",
+   "handle": "Tesla",
+   "t": "2026-08-06T14:35:43.000Z",
+   "text": "RT @SpaceX: The foundations for an exciting future are being built in Texas. Next up: Terafab → https://t.co/jGg52Zhn5I https://t.co/SNfSXN…",
+   "url": "https://x.com/Tesla/status/2085374261980696845",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085365278276284803",
+   "handle": "Tesla",
+   "t": "2026-08-06T14:00:01.000Z",
+   "text": "Terafab will be built in Grimes County, Texas\n\nIn April, we broke ground on our research fab on the North Campus of Giga Texas – the precursor to Terafab.\n\nBoth Tesla &amp; SpaceX will need far more chips than current &amp; future global production can supply.\n\nThis is why we're building https://t.co/je4jKXuQrY",
+   "url": "https://x.com/Tesla/status/2085365278276284803",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085174994485571601",
+   "handle": "boringcompany",
+   "t": "2026-08-06T01:23:54.000Z",
+   "text": "Prufrock-MB1 and Prufrock-MB2 mining  at the same time in Nashville.\n\nTunnels are side-by-side, currently separated by ~20 feet laterally. https://t.co/mJKE1grCJB",
+   "url": "https://x.com/boringcompany/status/2085174994485571601",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085096173359243386",
+   "handle": "Tesla",
+   "t": "2026-08-05T20:10:41.000Z",
+   "text": "The brain vs the body https://t.co/prKUqYTYb0",
+   "url": "https://x.com/Tesla/status/2085096173359243386",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084639452941414666",
+   "handle": "boringcompany",
+   "t": "2026-08-04T13:55:50.000Z",
+   "text": "RT @Mike__Baier: One of the more novel pieces of equipment we run is The Monster — conceived, designed, and built right here in Bastrop.\nIt…",
+   "url": "https://x.com/boringcompany/status/2084639452941414666",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084426387948290127",
+   "handle": "Tesla",
+   "t": "2026-08-03T23:49:12.000Z",
+   "text": "Humans can't look everywhere at once, but FSD Supervised can",
+   "url": "https://x.com/Tesla/status/2084426387948290127",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084417810818617350",
+   "handle": "boringcompany",
+   "t": "2026-08-03T23:15:07.000Z",
+   "text": "https://t.co/fHLiVEZ5Nj",
+   "url": "https://x.com/boringcompany/status/2084417810818617350",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084417205593141471",
+   "handle": "boringcompany",
+   "t": "2026-08-03T23:12:43.000Z",
+   "text": "Vegas Loop Station at SAHARA Las Vegas is open!  \n\n@SAHARALasVegas",
+   "url": "https://x.com/boringcompany/status/2084417205593141471",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2083789039648268774",
+   "handle": "boringcompany",
+   "t": "2026-08-02T05:36:36.000Z",
+   "text": "Midnight on Saturday at Boring Factory in Bastrop, TX!  \n\nTeam is welding Prufrock-MB3, which ships to Nashville in September. https://t.co/Wu7EjimvCL",
+   "url": "https://x.com/boringcompany/status/2083789039648268774",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2083289308178342081",
+   "handle": "boringcompany",
+   "t": "2026-07-31T20:30:51.000Z",
+   "text": "RT @FutureJurvetson: Just went for a Boring drive  ⚫️\nThe game controller interface makes it easy for beginners. The Mission Control room f…",
+   "url": "https://x.com/boringcompany/status/2083289308178342081",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080087667119898780",
+   "handle": "Tesla",
+   "t": "2026-07-23T00:28:40.000Z",
+   "text": "FSD Supervised helps save lives https://t.co/3P7URqnQgO",
+   "url": "https://x.com/Tesla/status/2080087667119898780",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2079040141252079776",
+   "handle": "boringcompany",
+   "t": "2026-07-20T03:06:11.000Z",
+   "text": "Thanks to @farzyness for a great day in Vegas Loop.  Come back anytime - was our pleasure hosting you. \n\nOur favorite quote:\n“So we are going to {the Encore Resort} right there…in less than one minute…in a self-driving car. That sounds cool.”  We agree!",
+   "url": "https://x.com/boringcompany/status/2079040141252079776",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078700742899277932",
+   "handle": "boringcompany",
+   "t": "2026-07-19T04:37:32.000Z",
+   "text": "Part 1 of the Boring Factory tour:\n\nhttps://t.co/vtW8ldvljP",
+   "url": "https://x.com/boringcompany/status/2078700742899277932",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078700588393705958",
+   "handle": "boringcompany",
+   "t": "2026-07-19T04:36:55.000Z",
+   "text": "Part 2 of the 3+ hour Boring Factory tour. \n\nEspecially love when John drives a loaded 40,000+ lb Liner Truck with a PS5 controller (1:13:35). \n\nThanks to @teslaownersSV for spending the day with us!",
+   "url": "https://x.com/boringcompany/status/2078700588393705958",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078532047547834540",
+   "handle": "boringcompany",
+   "t": "2026-07-18T17:27:12.000Z",
+   "text": "In-depth Vegas Loop tour - thanks for visiting!",
+   "url": "https://x.com/boringcompany/status/2078532047547834540",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2074964131082596734",
+   "handle": "boringcompany",
+   "t": "2026-07-08T21:09:34.000Z",
+   "text": "TBC is hiring for the Global Operations Control Center in Bastrop, Texas. \n\nHere, the team operates and monitors boring machines in Bastrop, Las Vegas, Nashville, and soon Dubai. 24/7!\n\nApply here!\nhttps://t.co/ZHKeRCg4Bb https://t.co/fGvcpgAtJ8",
+   "url": "https://x.com/boringcompany/status/2074964131082596734",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2073072460761808912",
+   "handle": "boringcompany",
+   "t": "2026-07-03T15:52:45.000Z",
+   "text": "Precast concrete operation at TBC Dubai. The first phase of Dubai Loop will utilize ~25,000 segments, each weighing ~4,000 pounds.  Total tunnel weight: ~100 million pounds! https://t.co/QPvOYGHq67",
+   "url": "https://x.com/boringcompany/status/2073072460761808912",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2071388998019465264",
+   "handle": "boringcompany",
+   "t": "2026-06-29T00:23:16.000Z",
+   "text": "Thanks to @secduffy for visiting Nashville to see progress on Music City Loop!\n\nTBC is honored to work alongside @USDOT to build inspiring and safe infrastructure in the USA.",
+   "url": "https://x.com/boringcompany/status/2071388998019465264",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2058222522215063708",
+   "handle": "boringcompany",
+   "t": "2026-05-23T16:24:23.000Z",
+   "text": "See how Prufrock continuously mines - pushing and building at the same time. \nThe machines, from Las Vegas to Dubai, are remotely controlled from our Bastrop Operations Center.\n\nThese advances help TBC deliver more miles each year in the battle against soul-destroying traffic. https://t.co/Cy7CHptJzz",
+   "url": "https://x.com/boringcompany/status/2058222522215063708",
+   "tier": "INTERNAL"
+  }
+ ]
+}

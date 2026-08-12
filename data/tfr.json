@@ -1,0 +1,106 @@
+{
+ "at": "2026-08-12T00:31:16.217Z",
+ "activeTotal": 139,
+ "starbase": [
+  {
+   "id": "6/3405",
+   "type": "HAZARDS",
+   "desc": "BROWNSVILLE, TX, Monday, August 10, 2026 through Thursday, August 20, 2026 UTC",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "08/10/2026"
+  },
+  {
+   "id": "6/3203",
+   "type": "UAS PUBLIC GATHERING",
+   "desc": "Houston, TX, Saturday, August 15, 2026 through Sunday, August 16, 2026 UTC",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "08/10/2026"
+  },
+  {
+   "id": "6/4240",
+   "type": "SECURITY",
+   "desc": "SAN ANGELO, TX, Sunday, March 8, 2026 through Sunday, November 1, 2026 Local",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "03/05/2026"
+  },
+  {
+   "id": "6/0543",
+   "type": "SECURITY",
+   "desc": "MCGREGOR, TX",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "01/05/2026"
+  },
+  {
+   "id": "5/3679",
+   "type": "SECURITY",
+   "desc": "Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/30/2025"
+  },
+  {
+   "id": "5/3678",
+   "type": "SECURITY",
+   "desc": "Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/30/2025"
+  },
+  {
+   "id": "5/6914",
+   "type": "SECURITY",
+   "desc": "South Padre Island, TX, Tuesday, May 6, 2025 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "05/06/2025"
+  },
+  {
+   "id": "9/2934",
+   "type": "VIP",
+   "desc": "DALLAS, TX",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "10/08/2015"
+  }
+ ],
+ "cape": [
+  {
+   "id": "6/2968",
+   "type": "SECURITY",
+   "desc": "MAYPORT, FL, Monday, August 10, 2026 through Saturday, August 15, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/08/2026"
+  },
+  {
+   "id": "6/0299",
+   "type": "SECURITY",
+   "desc": "Key West, FL, Friday, June 26, 2026 through Saturday, October 17, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "06/24/2026"
+  },
+  {
+   "id": "5/2809",
+   "type": "SECURITY",
+   "desc": "Palm Beach, FL, Monday, October 20, 2025 through Tuesday, October 20, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "10/18/2025"
+  },
+  {
+   "id": "4/3634",
+   "type": "SECURITY",
+   "desc": "DISNEY WORLD THEME PARK, ORLANDO, FL",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "10/08/2015"
+  }
+ ],
+ "note": "Starbase restrictions are typed HAZARDS, not SPACE OPERATIONS.",
+ "source": "tfr.faa.gov"
+}

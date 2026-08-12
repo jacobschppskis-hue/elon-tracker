@@ -415,3 +415,32 @@ export async function starbase() {
   if (!h.ok) return { ok: false, error: 'needs harvester' };
   return { ok: true, data: h.data, stale: h.stale };
 }
+
+/** Active flight restrictions. Starbase ones are typed HAZARDS, not SPACE
+    OPERATIONS, so they are selected by location rather than by type. */
+export async function tfr() {
+  const h = await harvested('tfr');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Neuralink's only hard, dated, official record. */
+export async function neuralink() {
+  const h = await harvested('neuralink');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** SpaceX federal awards: how much of it is taxpayer money. */
+export async function federalAwards() {
+  const h = await harvested('usaspending');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Company account posts, from the syndication widget backend. */
+export async function venturePosts() {
+  const h = await harvested('ventures');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}

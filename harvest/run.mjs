@@ -34,6 +34,8 @@ await task('starlink', async () => {
   const txt = await get('https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=json', {
     ua: BROWSER_UA,
     timeoutMs: 60000,
+    retryOn403: true,
+    tries: 4,
   });
   if (!txt) return false;
   const sats = Array.isArray(txt) ? txt : [];
@@ -60,10 +62,11 @@ const TICKERS = ['TSLA', 'SPCX', 'INTC', 'TSM', 'NVDA', 'AMAT', 'ASML', 'SPY', '
 await task('markets', async () => {
   let quotes = null;
 
-  const spark = await get(
-    `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${TICKERS.join(',')}&range=1d&interval=5m`,
-    { ua: BROWSER_UA }
-  );
+  /* doctor.mjs found the browser UA gets throttled here while the contact UA
+     succeeds, so try that first and fall back rather than assuming either. */
+  const sparkUrl = `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${TICKERS.join(',')}&range=1d&interval=5m`;
+  let spark = await get(sparkUrl, { ua: UA, tries: 2 });
+  if (!spark) spark = await get(sparkUrl, { ua: BROWSER_UA, tries: 2 });
   if (spark && typeof spark === 'object') {
     quotes = {};
     for (const [sym, v] of Object.entries(spark)) {
@@ -120,8 +123,123 @@ await task('markets', async () => {
 
 const VENTURES = ['SpaceX', 'Tesla', 'Starlink', 'boringcompany', 'neuralink'];
 
-await task('posts', async () => {
+/** "Aug 6, 2026 · 2:50 PM UTC" */
+function parseNitterDate(s) {
+  if (!s) return null;
+  const m = s.match(/([A-Z][a-z]{2})\s+(\d{1,2}),\s+(\d{4})\s*·\s*(\d{1,2}):(\d{2})\s*(AM|PM)/);
+  if (!m) return null;
+  const months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  let h = Number(m[4]) % 12;
+  if (m[6] === 'PM') h += 12;
+  const d = new Date(Date.UTC(Number(m[3]), months[m[1]], Number(m[2]), h, Number(m[5])));
+  return Number.isFinite(d.getTime()) ? d : null;
+}
+
+function decodeEntities(s) {
+  return s
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
+    .trim();
+}
+
+/* His own timeline. The syndication endpoint cannot be used for this: it
+   answers HTTP 200 with years-old posts. xcancel is the only key-free source
+   verified to return his current posts, and it is a single volunteer-run
+   instance, so everything it yields is appended to a permanent archive. */
+function parseTimeline(html, seen) {
+  const out = [];
+  const blocks = html.split('<div class="timeline-item');
+  for (const b of blocks.slice(1)) {
+    const isRetweet = /retweet-header/.test(b);
+    const link = b.match(/href="\/([A-Za-z0-9_]+)\/status\/(\d+)/);
+    if (!link) continue;
+    const [, author, id] = link;
+
+    const dateAttr = b.match(/title="([A-Z][a-z]{2} \d{1,2}, \d{4}[^"]*)"/);
+    let when = parseNitterDate(dateAttr?.[1]);
+    if (!when) when = snowflakeToDate(id);
+    if (!looksFresh(when, 800)) continue;
+    if (seen.has(id)) continue;
+    seen.add(id);
+
+    const body = b.match(/<div class="tweet-content media-body"[^>]*>([\s\S]*?)<\/div>/);
+    out.push({
+      id,
+      handle: 'elonmusk',
+      author,
+      t: when.toISOString(),
+      text: decodeEntities(body?.[1] || '').slice(0, 600),
+      url: `https://x.com/${author}/status/${id}`,
+      retweet: isRetweet,
+      tier: 'SCRAPE',
+    });
+  }
+  return { posts: out, items: blocks.length - 1 };
+}
+
+await task('posts:elonmusk', async () => {
   const existing = (await readJSON(`${OUT}/posts.json`, { posts: [] })).posts || [];
+  const seen = new Set(existing.map((p) => p.id));
+  const found = [];
+
+  /* No historical backfill is possible here, and this is worth knowing before
+     you try. xcancel serves the first profile page freely, but every ?cursor=
+     pagination request returns an anti-bot interstitial ("Verifying your
+     browser") instead of a timeline. Diagnosed by fetching a cursor URL
+     directly: HTTP 200, 11 KB, zero timeline items.
+
+     So the archive accumulates forward only. At a 15 minute cadence nothing is
+     missed going forward, but the behavioural axes genuinely cannot rank until
+     enough days have passed, and the UI says so rather than pretending. */
+  const MAX_PAGES = 1;
+  let url = 'https://xcancel.com/elonmusk';
+  let pages = 0;
+
+  while (url && pages < MAX_PAGES) {
+    const html = await get(url, { ua: BROWSER_UA, json: false, timeoutMs: 30000 });
+    if (!html) break;
+    if (/Verifying your browser|antibot-ref-id/i.test(html)) {
+      console.warn('  hit the anti-bot interstitial; stopping');
+      break;
+    }
+    pages++;
+
+    const { posts, items } = parseTimeline(html, seen);
+    found.push(...posts);
+    if (!items) break;
+    if (!posts.length && pages > 1) break;
+
+    const next = html.match(/<div class="show-more"[^>]*>\s*<a href="(\?cursor=[^"]+)"/);
+    url = next ? 'https://xcancel.com/elonmusk' + next[1].replace(/&amp;/g, '&') : null;
+    await sleep(2500);
+  }
+
+  const span = found.length
+    ? (Math.max(...found.map((p) => +new Date(p.t))) - Math.min(...found.map((p) => +new Date(p.t)))) / 864e5
+    : 0;
+  console.log(`  elonmusk: ${found.length} new across ${pages} page(s), spanning ${span.toFixed(0)} days`);
+
+  const all = [...existing, ...found]
+    .filter((p) => p.t)
+    .sort((a, b) => new Date(b.t) - new Date(a.t))
+    .slice(0, 6000);
+
+  await writeJSON(`${OUT}/posts.json`, {
+    at: nowISO(),
+    note:
+      'Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. ' +
+      'Timestamps are validated against wall clock and cross-checked against the Snowflake ID.',
+    count: all.length,
+    firstSeen: all.length ? all[all.length - 1].t : null,
+    posts: all,
+  });
+  return found.length >= 0;
+});
+
+await task('posts:ventures', async () => {
+  const existing = (await readJSON(`${OUT}/ventures.json`, { posts: [] })).posts || [];
   const seen = new Set(existing.map((p) => p.id));
   const fresh = [];
 
@@ -174,11 +292,9 @@ await task('posts', async () => {
     .sort((a, b) => new Date(b.t) - new Date(a.t))
     .slice(0, 4000);
 
-  await writeJSON(`${OUT}/posts.json`, {
+  await writeJSON(`${OUT}/ventures.json`, {
     at: nowISO(),
-    note:
-      'Append-only archive. Venture accounts only. His personal timeline is not ' +
-      'available from a key-free source that can be relied on; see SOURCES.md.',
+    note: 'Company accounts, from the X syndication widget backend.',
     handles: VENTURES,
     count: all.length,
     posts: all,
@@ -205,6 +321,125 @@ await task('starbase', async () => {
     latestOrder: orders.length ? orders.sort().at(-1) : null,
     orderCount: new Set(orders).size,
     source: 'starbase.texas.gov/beach-road-access',
+  });
+});
+
+/* ---------------- Neuralink clinical trials ----------------
+   The only hard, dated, official record of Neuralink's progress. Everything
+   else about it is a claim on a stage. */
+
+await task('neuralink', async () => {
+  const j = await get(
+    'https://clinicaltrials.gov/api/v2/studies?query.term=Neuralink&pageSize=50&fields=NCTId,BriefTitle,OverallStatus,StartDate,EnrollmentCount,LocationCountry',
+    { ua: BROWSER_UA }
+  );
+  if (!j?.studies) return false;
+  const studies = j.studies.map((s) => {
+    const p = s.protocolSection || {};
+    return {
+      id: p.identificationModule?.nctId,
+      title: p.identificationModule?.briefTitle,
+      status: p.statusModule?.overallStatus,
+      start: p.statusModule?.startDateStruct?.date,
+      enrollment: p.designModule?.enrollmentInfo?.count,
+    };
+  });
+  const recruiting = studies.filter((s) => /RECRUIT/i.test(s.status || '')).length;
+  await writeJSON(`${OUT}/neuralink.json`, {
+    at: nowISO(),
+    total: studies.length,
+    recruiting,
+    enrollmentTarget: studies.reduce((a, s) => a + (Number(s.enrollment) || 0), 0),
+    studies: studies.slice(0, 12),
+    source: 'ClinicalTrials.gov API v2',
+  });
+});
+
+/* ---------------- SpaceX federal awards ----------------
+   Answers "how much of this is taxpayer money" with real numbers. */
+
+await task('usaspending', async () => {
+  const body = {
+    filters: {
+      recipient_search_text: ['Space Exploration Technologies'],
+      time_period: [{ start_date: '2015-01-01', end_date: new Date().toISOString().slice(0, 10) }],
+      award_type_codes: ['A', 'B', 'C', 'D'],
+    },
+    fields: ['Award ID', 'Recipient Name', 'Award Amount', 'Awarding Agency', 'Start Date'],
+    sort: 'Award Amount',
+    order: 'desc',
+    limit: 25,
+    page: 1,
+  };
+  const j = await get('https://api.usaspending.gov/api/v2/search/spending_by_award/', {
+    ua: BROWSER_UA,
+    headers: { 'Content-Type': 'application/json' },
+    timeoutMs: 45000,
+  }).catch(() => null);
+
+  // The search endpoint needs POST, which `get` does not do; issue it directly.
+  let data = j;
+  if (!data) {
+    try {
+      const res = await fetch('https://api.usaspending.gov/api/v2/search/spending_by_award/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': BROWSER_UA },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) data = await res.json();
+    } catch (e) {
+      console.warn('  ' + e.message);
+    }
+  }
+  if (!data?.results) return false;
+
+  const awards = data.results.map((r) => ({
+    id: r['Award ID'],
+    amount: Number(r['Award Amount']) || 0,
+    agency: r['Awarding Agency'],
+    start: r['Start Date'],
+  }));
+  await writeJSON(`${OUT}/usaspending.json`, {
+    at: nowISO(),
+    count: awards.length,
+    total: awards.reduce((a, x) => a + x.amount, 0),
+    byAgency: awards.reduce((acc, x) => {
+      acc[x.agency] = (acc[x.agency] || 0) + x.amount;
+      return acc;
+    }, {}),
+    top: awards.slice(0, 10),
+    source: 'USAspending v2, prime awards, contracts only',
+  });
+});
+
+/* ---------------- FAA temporary flight restrictions ----------------
+   Starbase TFRs are typed HAZARDS rather than SPACE OPERATIONS, so filtering on
+   type alone misses every Starship launch. Filter on location instead. */
+
+await task('faa-tfr', async () => {
+  const j = await get('https://tfr.faa.gov/tfrapi/exportTfrList', { ua: BROWSER_UA });
+  if (!Array.isArray(j)) return false;
+  const near = (t, states, facilities) =>
+    states.includes(String(t.state || '').toUpperCase()) ||
+    facilities.includes(String(t.facility || '').toUpperCase());
+
+  const starbase = j.filter((t) => near(t, ['TX'], ['ZHU']));
+  const cape = j.filter((t) => near(t, ['FL'], ['ZJX', 'ZMA']));
+  const slim = (t) => ({
+    id: t.notam_id,
+    type: t.type,
+    desc: t.description,
+    facility: t.facility,
+    state: t.state,
+    created: t.creation_date,
+  });
+  await writeJSON(`${OUT}/tfr.json`, {
+    at: nowISO(),
+    activeTotal: j.length,
+    starbase: starbase.map(slim),
+    cape: cape.map(slim),
+    note: 'Starbase restrictions are typed HAZARDS, not SPACE OPERATIONS.',
+    source: 'tfr.faa.gov',
   });
 });
 

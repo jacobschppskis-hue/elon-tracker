@@ -92,22 +92,39 @@ async function loadState() {
   /* Behavioural axes need his post timestamps, which need the harvester. */
   const stamps =
     posts.ok && Array.isArray(posts.data?.posts)
-      ? posts.data.posts.map((p) => new Date(p.t)).filter((d) => Number.isFinite(d.getTime()))
+      ? posts.data.posts
+          .filter((p) => p.handle === 'elonmusk' && !p.retweet)
+          .map((p) => new Date(p.t))
+          .filter((d) => Number.isFinite(d.getTime()))
       : null;
 
-  if (stamps && stamps.length > 60) {
+  /* The archive accumulates forward only (xcancel blocks pagination), so on a
+     new deployment these axes are genuinely not rankable yet. Say how far along
+     the baseline is and when it will be usable, rather than a bare OFFLINE. */
+  const archiveDays = stamps && stamps.length
+    ? Math.ceil((Date.now() - Math.min(...stamps.map((d) => d.getTime()))) / 864e5)
+    : 0;
+  const shortNote = `archive ${archiveDays}/8 days`;
+  const notEnough =
+    `Archive is ${archiveDays} day${archiveDays === 1 ? '' : 's'} deep. Needs 8 days to show a ` +
+    `value and 30 to rank. No historical backfill is possible: xcancel serves the first profile ` +
+    `page but blocks cursor pagination with an anti-bot challenge.`;
+
+  if (stamps && stamps.length >= 8 && archiveDays >= 8) {
     const daily = bucketByDay(stamps);
     axes.push(
       axisFromSeries('velocity', 'VELOCITY', daily, {
         describe: (c) => `${c.toFixed(1)} posts/day, 7-day average`,
       })
     );
+    /* Pass the full stamp range so nights with no posts count as zero rather
+       than disappearing from the series. */
     const night = bucketByDay(
       stamps.filter((d) => {
         const h = new Date(d.getTime() - 5 * 3600e3).getUTCHours();
         return h >= 0 && h < 5;
       }),
-      daily.map((p) => p.date)
+      stamps
     );
     axes.push(
       axisFromSeries('nocturnal', 'NOCTURNAL', night, {
@@ -115,8 +132,10 @@ async function loadState() {
       })
     );
   } else {
-    axes.push(offlineAxis('velocity', 'VELOCITY', 'Needs the post harvester'));
-    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', 'Needs the post harvester'));
+    const n = stamps?.length ? shortNote : 'needs harvester';
+    const d = stamps?.length ? notEnough : 'The post harvester has not run yet.';
+    axes.push(offlineAxis('velocity', 'VELOCITY', n, d));
+    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', n, d));
   }
 
   axes.push(
@@ -171,16 +190,31 @@ async function loadState() {
   return { tone, views };
 }
 
-function bucketByDay(dates, template = null) {
-  const m = new Map();
-  if (template) for (const d of template) m.set(d.toISOString().slice(0, 10), 0);
-  for (const d of dates) {
-    const k = d.toISOString().slice(0, 10);
-    m.set(k, (m.get(k) || 0) + 1);
+/**
+ * Daily counts over a continuous date range.
+ *
+ * A day he posted nothing is a real observation worth zero, not a missing day.
+ * Counting only the days that happen to contain posts both shortens the series
+ * and biases every average upward, because the quiet days silently vanish.
+ */
+function bucketByDay(dates, range = null) {
+  if (!dates.length && !range) return [];
+  const key = (d) => d.toISOString().slice(0, 10);
+  const counts = new Map();
+  for (const d of dates) counts.set(key(d), (counts.get(key(d)) || 0) + 1);
+
+  const stamps = range || dates;
+  const first = new Date(Math.min(...stamps.map((d) => d.getTime())));
+  const last = new Date(Math.max(...stamps.map((d) => d.getTime())));
+
+  const out = [];
+  for (let t = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
+       t <= last.getTime();
+       t += 864e5) {
+    const d = new Date(t);
+    out.push({ date: d, value: counts.get(key(d)) || 0 });
   }
-  return [...m.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([k, v]) => ({ date: new Date(k + 'T00:00:00Z'), value: v }));
+  return out;
 }
 
 /* ---------------- latest transmission ---------------- */
@@ -263,8 +297,25 @@ async function loadCircadian() {
       ]),
     ]);
   }
-  const stamps = posts.data.posts.map((p) => new Date(p.t));
-  drawCircadian(silenceWindows(stamps));
+  const stamps = posts.data.posts
+    .filter((p) => p.handle === 'elonmusk')
+    .map((p) => new Date(p.t));
+  const windows = silenceWindows(stamps);
+  if (windows.length < 3) {
+    return U.mount(host, [
+      el('div', { class: 'err' }, [
+        el('div', { text: `CIRCADIAN CHART BUILDING · ${windows.length} day(s) of history` }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:74ch',
+          text:
+            'Built from post timestamps only, never content. The archive grows forward at every ' +
+            'harvest; no historical backfill is possible because xcancel serves the first profile ' +
+            'page but blocks cursor pagination with an anti-bot challenge.',
+        }),
+      ]),
+    ]);
+  }
+  drawCircadian(windows);
 }
 
 function drawCircadian(windows) {
@@ -400,8 +451,10 @@ function describeForm(form) {
     '4': 'Statement of changes in beneficial ownership',
     '3': 'Initial statement of beneficial ownership',
     '5': 'Annual statement of beneficial ownership',
-    'SC 13G/A': 'Amended passive ownership stake',
-    'SC 13D/A': 'Amended activist ownership stake',
+    'SCHEDULE 13G': 'Passive ownership stake',
+    'SCHEDULE 13G/A': 'Amended passive ownership stake',
+    'SCHEDULE 13D': 'Activist ownership stake',
+    'SCHEDULE 13D/A': 'Amended activist ownership stake',
     '144': 'Notice of proposed sale of restricted securities',
   };
   return map[form] || 'Filing';
@@ -562,15 +615,22 @@ async function loadEmpire() {
     )
   );
 
-  const [starlink, jeti, jobs, recalls, sx, filings, cases] = await Promise.all([
-    S.starlinkCount(),
-    S.jetiTerafab(),
-    S.spacexJobs(),
-    S.teslaRecalls('Model 3', 2025),
-    S.secSubmissions('spacex'),
-    S.muskFilings(1),
-    S.litigation('"Elon Musk"', 1),
-  ]);
+  const [starlink, jeti, jobs, recalls, sx, filings, cases, nl, awards, tfrData, sb, xai, ventures] =
+    await Promise.all([
+      S.starlinkCount(),
+      S.jetiTerafab(),
+      S.spacexJobs(),
+      S.teslaRecalls('Model 3', 2025),
+      S.secSubmissions('spacex'),
+      S.muskFilings(1),
+      S.litigation('"Elon Musk"', 1),
+      S.neuralink(),
+      S.federalAwards(),
+      S.tfr(),
+      S.starbase(),
+      S.litigation('"X.AI"', 5),
+      S.venturePosts(),
+    ]);
 
   setEnt('starlink', starlink.ok ? 'NOMINAL' : 'AWAITING HARVEST', starlink.ok ? 't-ok' : 't-warn', [
     ['Catalogued objects', starlink.ok ? U.nf(starlink.data.objects) : '—'],
@@ -607,11 +667,64 @@ async function loadEmpire() {
     ['Source', 'NHTSA, live'],
   ]);
 
-  for (const k of ['starship', 'xai', 'x', 'optimus', 'energy', 'neuralink', 'boring']) {
-    setEnt(k, 'NOT INSTRUMENTED', 't-neu', [
-      ['Status', 'no live feed wired yet'],
-      ['Planned source', PLANNED[k] || 'news'],
-    ]);
+  /* Starship: an active hazard restriction over Brownsville plus a beach
+     closure is the strongest free signal that a flight is near. */
+  const starbaseTfrs = tfrData.ok ? tfrData.data.starbase.filter((t) => /HAZARD/i.test(t.type || '')) : [];
+  const beachClosed = sb.ok && sb.data.beach === 'closed';
+  const flightSoon = starbaseTfrs.length > 0 && beachClosed;
+  setEnt(
+    'starship',
+    tfrData.ok ? (flightSoon ? 'FLIGHT LIKELY' : starbaseTfrs.length ? 'AIRSPACE ACTIVE' : 'QUIET') : 'NO DATA',
+    flightSoon ? 't-warn' : tfrData.ok ? 't-ok' : 't-neu',
+    [
+      ['Hazard restrictions', tfrData.ok ? String(starbaseTfrs.length) : '—'],
+      ['Boca Chica beach', sb.ok ? sb.data.beach : '—'],
+      ['Latest closure order', sb.ok ? sb.data.latestOrder || '—' : '—'],
+    ]
+  );
+
+  setEnt('neuralink', nl.ok ? 'RECRUITING' : 'NO DATA', nl.ok ? 't-ok' : 't-neu', [
+    ['Registered trials', nl.ok ? String(nl.data.total) : '—'],
+    ['Currently recruiting', nl.ok ? String(nl.data.recruiting) : '—'],
+    ['Enrollment target', nl.ok ? String(nl.data.enrollmentTarget) : '—'],
+  ]);
+
+  setEnt('xai', xai.ok ? 'LITIGATION' : 'NO DATA', xai.ok ? 't-warn' : 't-neu', [
+    ['Dockets naming X.AI', xai.ok ? U.compact(xai.total) : '—'],
+    ['Newest', xai.ok && xai.data[0] ? xai.data[0].filed : '—'],
+    ['Case', xai.ok && xai.data[0] ? String(xai.data[0].name).slice(0, 30) : '—'],
+  ]);
+
+  const vPosts = ventures.ok ? ventures.data.posts || [] : [];
+  setEnt('x', vPosts.length ? 'MIRRORED' : 'AWAITING HARVEST', vPosts.length ? 't-ok' : 't-warn', [
+    ['Company posts archived', vPosts.length ? String(vPosts.length) : '—'],
+    ['Accounts followed', ventures.ok ? String((ventures.data.handles || []).length) : '—'],
+  ]);
+
+  setEnt('optimus', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'no official metric exists'],
+    ['Planned source', PLANNED.optimus],
+  ]);
+
+  setEnt('energy', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'quarterly only'],
+    ['Planned source', PLANNED.energy],
+  ]);
+
+  setEnt('boring', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'no machine-readable source found'],
+    ['Planned source', PLANNED.boring],
+  ]);
+
+  /* Federal awards belong on the SpaceX card. */
+  if (awards.ok) {
+    const node = U.qs('#ent-spacex .kv:last-child');
+    if (node) {
+      node.replaceChildren(
+        el('span', { text: 'Federal awards' }),
+        el('span', { text: '$' + U.compact(awards.data.total) })
+      );
+    }
   }
 }
 
@@ -680,7 +793,7 @@ async function loadMarkets() {
 /* ---------------- Starship launch predictor ---------------- */
 
 async function loadStarbase() {
-  const [sb, tfr] = await Promise.all([S.starbase(), Promise.resolve(null)]);
+  const sb = await S.starbase();
   if (!sb.ok) {
     return U.mount('#starbase', [
       el('div', { class: 'empty', text: 'Beach status needs the harvester.' }),

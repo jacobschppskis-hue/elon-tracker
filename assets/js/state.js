@@ -8,6 +8,14 @@
       statistics background to read.
    3. An axis with no feed reads OFFLINE. It never silently contributes zero. */
 
+function fmtShort(n) {
+  if (n == null || !Number.isFinite(n)) return '—';
+  if (Math.abs(n) >= 10000) return Math.round(n / 1000) + 'k';
+  if (Math.abs(n) >= 100) return String(Math.round(n));
+  if (Math.abs(n) >= 10) return n.toFixed(1);
+  return n.toFixed(2);
+}
+
 /** Percentile rank of `v` within `arr`, 0..100. */
 export function percentile(arr, v) {
   const xs = arr.filter((x) => Number.isFinite(x));
@@ -41,10 +49,31 @@ export function readPct(p, { invertLow = false } = {}) {
  * series: [{date, value}] oldest first. Returns an axis descriptor.
  */
 export function axisFromSeries(key, label, series, opts = {}) {
-  const { unit = '', window = 7, invertLow = false, describe = () => '' } = opts;
+  const { unit = '', window = 7, invertLow = false, describe = () => '', minBaseline = 30 } = opts;
   if (!series || series.length < 8) {
     return { key, label, live: false, note: 'Awaiting feed' };
   }
+
+  /* A percentile is only meaningful against enough history to rank within. The
+     archive starts empty and grows, so rather than pretending, an axis with a
+     short baseline reports the raw value and says how far it has to go. This is
+     the honest state for the first month after deployment. */
+  if (series.length < minBaseline) {
+    const recentAvg = ewma(series.slice(-window).map((p) => p.value));
+    return {
+      key,
+      label,
+      live: true,
+      building: true,
+      pct: null,
+      current: recentAvg,
+      n: series.length,
+      needed: minBaseline,
+      read: { text: fmtShort(recentAvg) + (unit ? ' ' + unit : ''), tone: 'mid' },
+      detail: `Baseline building: ${series.length} of ${minBaseline} days needed before ranking is meaningful`,
+    };
+  }
+
   const values = series.map((p) => p.value);
   const recent = values.slice(-window);
   const current = ewma(recent);
@@ -65,9 +94,10 @@ export function axisFromSeries(key, label, series, opts = {}) {
   };
 }
 
-/** An axis we cannot compute yet because its feed needs the harvester. */
-export function offlineAxis(key, label, why) {
-  return { key, label, live: false, note: why };
+/** An axis we cannot compute yet. `note` is the short caption shown under the
+    gauge; `detail` is the full explanation, revealed on hover. */
+export function offlineAxis(key, label, note, detail = '') {
+  return { key, label, live: false, note, detail: detail || note };
 }
 
 /**
@@ -76,7 +106,7 @@ export function offlineAxis(key, label, why) {
  * nothing more. It never uses a clinical word.
  */
 export function regime(axes) {
-  const live = axes.filter((a) => a.live && a.pct != null);
+  const live = axes.filter((a) => a.live && a.pct != null && !a.building);
   if (!live.length) {
     return {
       label: 'NO SIGNAL',
@@ -87,6 +117,7 @@ export function regime(axes) {
 
   const high = live.filter((a) => a.pct >= 85);
   const low = live.filter((a) => a.pct <= 15);
+  const building = axes.filter((a) => a.building).length;
   const coverage = live.length / axes.length;
   const confidence = coverage >= 0.8 ? 'high' : coverage >= 0.5 ? 'partial' : 'low';
 
@@ -109,9 +140,11 @@ export function regime(axes) {
   return {
     label,
     confidence,
-    rationale,
+    rationale:
+      rationale + (building ? ` ${building} axis${building > 1 ? 'es' : ''} still building a baseline.` : ''),
     liveCount: live.length,
     totalCount: axes.length,
+    building,
   };
 }
 

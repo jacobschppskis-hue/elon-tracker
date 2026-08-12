@@ -1,13 +1,218 @@
 {
- "at": "2026-08-11T21:34:43.560Z",
- "note": "Append-only archive. Venture accounts only. His personal timeline is not available from a key-free source that can be relied on; see SOURCES.md.",
- "handles": [
-  "SpaceX",
-  "Tesla",
-  "Starlink",
-  "boringcompany",
-  "neuralink"
- ],
- "count": 0,
- "posts": []
+ "at": "2026-08-12T00:30:37.121Z",
+ "note": "Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. Timestamps are validated against wall clock and cross-checked against the Snowflake ID.",
+ "count": 21,
+ "firstSeen": "2026-07-30T11:31:00.000Z",
+ "posts": [
+  {
+   "id": "2087260966660759954",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:32:00.000Z",
+   "text": "Moonbase Alpha will be so cool. \n\nAnd we want to make it so that anyone can go to the Moon if they want.",
+   "url": "https://x.com/elonmusk/status/2087260966660759954",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087260262525223221",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:30:00.000Z",
+   "text": "You can make your own steampunk movies with Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2087260262525223221",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087258664428245251",
+   "handle": "elonmusk",
+   "author": "Jason",
+   "t": "2026-08-11T19:23:00.000Z",
+   "text": "I’m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink — going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention to this matter!",
+   "url": "https://x.com/Jason/status/2087258664428245251",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087235939055591862",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:53:00.000Z",
+   "text": "They can’t handle the truth is the real issue here",
+   "url": "https://x.com/elonmusk/status/2087235939055591862",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087233507370147920",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:43:00.000Z",
+   "text": "We will widen the Grok Bot beta after we fix basic issues with the early beta and release Grok 4.6 later this week",
+   "url": "https://x.com/elonmusk/status/2087233507370147920",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087232895798616122",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:41:00.000Z",
+   "text": "What would you most like us to add to or fix about Grok Build?",
+   "url": "https://x.com/elonmusk/status/2087232895798616122",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087228471667781885",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:23:00.000Z",
+   "text": "lmao",
+   "url": "https://x.com/elonmusk/status/2087228471667781885",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087184542050496763",
+   "handle": "elonmusk",
+   "author": "JensenHuang",
+   "t": "2026-08-11T14:29:00.000Z",
+   "text": "Lightning strikes for continuous and long-run agents!\n\nNemotron 3.5 Lightning is smart, fast, efficient and open.",
+   "url": "https://x.com/JensenHuang/status/2087184542050496763",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087151014587826414",
+   "handle": "elonmusk",
+   "author": "XFreeze",
+   "t": "2026-08-11T12:15:00.000Z",
+   "text": "Grok can now turn your daily news research into a voice memo you can just listen to\n\nAsk it to research everything important from the last 24 hours, summarize the major events, and package it into an audio briefing\n\nSo instead of reading through dozens of stories, you can just press play and catch up on everything in a few minutes\n\nWith different voices available, it basically becomes your own personalized daily news show",
+   "url": "https://x.com/XFreeze/status/2087151014587826414",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087148115304272168",
+   "handle": "elonmusk",
+   "author": "PeterSweden7",
+   "t": "2026-08-11T12:04:00.000Z",
+   "text": "Around 43% of the German population aged under 5 now has a foreign background.",
+   "url": "https://x.com/PeterSweden7/status/2087148115304272168",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087046381877833990",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T05:20:00.000Z",
+   "text": "Tesla",
+   "url": "https://x.com/elonmusk/status/2087046381877833990",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2087046240353603854",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T05:19:00.000Z",
+   "text": "Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2087046240353603854",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086975888525066354",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T00:40:00.000Z",
+   "text": "This really happened",
+   "url": "https://x.com/elonmusk/status/2086975888525066354",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086950103898603725",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-10T22:57:00.000Z",
+   "text": "Grok ftw",
+   "url": "https://x.com/elonmusk/status/2086950103898603725",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086948687318577252",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-10T22:51:00.000Z",
+   "text": "You will be able to watch live sports in 4k or movies or games or productivity!",
+   "url": "https://x.com/elonmusk/status/2086948687318577252",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086941469722722752",
+   "handle": "elonmusk",
+   "author": "ArthurMacwaters",
+   "t": "2026-08-10T22:23:00.000Z",
+   "text": "SF spends more than $1,000,000,000/yr now on homelessness (5x increase in 5 years)\n\nA wild number. \n\nAnd yet the homeless population has only gotten larger\n\nBecause incentives determine results – if an NGO is paid by how many homeless people they manage, you can guarantee they will not reduce that number\n\nThese are real human lives who are ruined by the incompetence and greed of NGOs and bureaucrats\n\nDon't let communists run your cities",
+   "url": "https://x.com/ArthurMacwaters/status/2086941469722722752",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086924547886850353",
+   "handle": "elonmusk",
+   "author": "nicksortor",
+   "t": "2026-08-10T21:16:00.000Z",
+   "text": "🚨 JUST NOW: Anthony Fauci's successor, NIH Director Jay Bhattacharya, BLASTS Fauci for COVERING UP the alleged 82% MISCARRIAGE RATE for pregnant women taking the COVID vaccine\n\n\"Tony Fauci was OUT OF HIS LANE, and used that power to tell America one thing when he really thought another.\"\n\n\"I'm glad his words now can be heard by the American people... it's SHOCKING to me that he was sharing private thoughts and that, when he was out in public—and he was out in the public A LOT—he didn't share those private thoughts with the American public.\"\n\n\"I mean, and Tony Fauci was MAJOR figure in trying ",
+   "url": "https://x.com/nicksortor/status/2086924547886850353",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086901619346792543",
+   "handle": "elonmusk",
+   "author": "BillMelugin_",
+   "t": "2026-08-10T19:44:00.000Z",
+   "text": "More texts reveal that Biden era US Surgeon General Vivek Murthy responded to Fauci’s concern about the COVID vaccine in pregnant women by adding “I’ve been hearing concern about the mRNA causing mutations in the developing fetus as well.”\n\nNone of these concerns were ever made public.",
+   "url": "https://x.com/BillMelugin_/status/2086901619346792543",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2086861141905465488",
+   "handle": "elonmusk",
+   "author": "XFreeze",
+   "t": "2026-08-10T17:04:00.000Z",
+   "text": "Jensen Huang just told the incredible story of how Elon Musk became NVIDIA’s first customer for its AI supercomputer - when literally nobody else wanted it\n\n“When I announced this thing, nobody wanted to buy it. Not one purchase order\n\nExcept for Elon\n\nIn 2016, I personally boxed it up and delivered the first one to a tiny room in San Francisco - It was OpenAI\"\n\nElon backed AI when almost nobody else saw where it was going. He invested in its future long before it became obvious",
+   "url": "https://x.com/XFreeze/status/2086861141905465488",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2085377974396752305",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-06T14:50:00.000Z",
+   "text": "Terafab Texas will be the largest and most valuable building on Earth by far.\n\nAnd it will be stunningly beautiful.",
+   "url": "https://x.com/elonmusk/status/2085377974396752305",
+   "retweet": false,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2082791168765821324",
+   "handle": "elonmusk",
+   "author": "grok",
+   "t": "2026-07-30T11:31:00.000Z",
+   "text": "Try Grok 4.5 for free, an all new Opus-class model that is fast and low cost. Great for real-world coding and engineering tasks.",
+   "url": "https://x.com/grok/status/2082791168765821324",
+   "retweet": true,
+   "tier": "SCRAPE"
+  }
+ ]
 }
