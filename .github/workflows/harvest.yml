@@ -1,26 +1,26 @@
 name: harvest
 
-# The half of the stack the browser cannot reach: sources with no CORS headers,
-# sources that block browsers, and payloads too large to pull into a page.
+# Fetches the half of the stack the browser cannot reach, then publishes the
+# site with that data baked in.
 #
-# Runs on a public repo, so Actions minutes are free. No secrets are required:
-# every source is key-free. HARVEST_CONTACT is a plain email string, not a
-# credential, and exists only because SEC policy requires a contact in the
-# User-Agent.
+# Free on a public repo. No secrets: every source is key-free. HARVEST_CONTACT
+# is a plain email string, not a credential, and exists only because SEC policy
+# requires a contact address in the User-Agent.
 
 on:
   schedule:
-    # Every 15 minutes. Actions cron has a 5 minute floor, frequently runs 5 to
-    # 20 minutes late, and is skipped under load, so the site always displays
-    # real data age rather than assuming this fired on time.
+    # Actions cron has a 5 minute floor, frequently runs 5 to 20 minutes late,
+    # and is skipped under load, so the site always shows real data age rather
+    # than assuming this fired on time.
     - cron: '*/15 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['harvest/**', '.github/workflows/harvest.yml']
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: harvest
@@ -29,7 +29,10 @@ concurrency:
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,25 +40,29 @@ jobs:
         with:
           node-version: '20'
 
-      # Carry the previous run's data forward so the archive stays append-only
-      # and a single failed fetch never erases history.
-      - name: Restore previous data
+      # The archive is append-only and accumulates forward, so the previous
+      # run's data must be restored before harvesting or every run would start
+      # from empty and the behavioural axes would never build a baseline.
+      - name: Restore the archive
         run: |
-          git fetch origin data:data 2>/dev/null || true
-          if git rev-parse --verify data >/dev/null 2>&1; then
-            git checkout data -- data 2>/dev/null || true
-          fi
           mkdir -p data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data --depth=1
+            git checkout FETCH_HEAD -- data || echo "no data directory on the branch yet"
+          else
+            echo "no data branch yet, starting fresh"
+          fi
+          ls -la data || true
 
       - name: Harvest
         env:
           HARVEST_CONTACT: ${{ vars.HARVEST_CONTACT || 'elon-tracker maintainer' }}
         run: node harvest/run.mjs
 
-      # The data branch is orphaned and force pushed with a single amended
-      # commit, so history depth stays at 1. Committing every 15 minutes to main
-      # would add roughly 35,000 commits a year and eventually refuse to clone.
-      - name: Publish to the data branch
+      # Durable store. Orphan branch, single amended commit, force pushed, so
+      # history depth stays at 1. Committing every 15 minutes to main would add
+      # roughly 35,000 commits a year and eventually refuse to clone.
+      - name: Persist the archive
         run: |
           git config user.name  "harvest"
           git config user.email "harvest@users.noreply.github.com"
@@ -63,18 +70,39 @@ jobs:
           git rm -rf --cached . >/dev/null 2>&1 || true
           git add -f data
           if git diff --cached --quiet; then
-            echo "no change, nothing to publish"
-            exit 0
+            echo "no change to persist"
+          else
+            git commit -q -m "data $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push -f origin data-tmp:data
           fi
-          git commit -m "data $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push -f origin data-tmp:data
+          git checkout -f "$GITHUB_SHA" -- . 2>/dev/null || true
+
+      # Serving is the part that is easy to get wrong. The site reads
+      # data/*.json relative to the page, so if Pages were deployed from `main`
+      # it would serve the data committed on main and never see a harvest.
+      # Deploying an artifact built from the working tree means the freshly
+      # harvested files are the ones actually served, and it adds no commits.
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r index.html method.html assets data _site/
+          echo "harvested $(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/.build
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
 
   # A scheduled workflow on a public repo is disabled after 60 days without
-  # repository activity, which is exactly how an unattended tracker dies
-  # quietly. This keeps the repo alive without touching the site.
+  # repository activity, which is how an unattended tracker dies quietly.
   keepalive:
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule'
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Touch the repo monthly
@@ -86,5 +114,5 @@ jobs:
           git config user.email "harvest@users.noreply.github.com"
           date -u +%Y-%m-%dT%H:%M:%SZ > .keepalive
           git add .keepalive
-          git commit -m "keepalive" || exit 0
+          git commit -q -m "keepalive" || exit 0
           git push

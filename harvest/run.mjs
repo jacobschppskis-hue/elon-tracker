@@ -324,6 +324,98 @@ await task('starbase', async () => {
   });
 });
 
+/* ---------------- GDELT news tone and volume ----------------
+   Moved here from the browser deliberately.
+
+   GDELT allows one request every 5 seconds PER IP, and its throttled reply is a
+   429 with no CORS header, so a browser reports a rate limit as "unreachable".
+   Two tabs open on one home connection are enough to knock an axis offline,
+   which made the state panel look broken when it was not.
+
+   Fetching once here and serving a static file removes the failure mode
+   entirely: one request per 15 minutes regardless of how many people are
+   looking. The browser keeps a direct GDELT path as a fallback for a fresh
+   clone with no harvester. */
+
+/* The documented limit is one request per 5 seconds, but a busy IP earns a
+   longer penalty than that: after a burst of testing, a 6.5 second gap kept
+   failing while a 45 second cooldown recovered immediately. The harvester runs
+   every 15 minutes and has time to be patient, so back off generously rather
+   than giving up and leaving an axis dark. */
+const GDELT_GAP = 8000;
+
+async function gdelt(mode, query, timespan) {
+  const url =
+    `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}` +
+    `&mode=${mode}&format=json&timespan=${timespan}`;
+  for (let i = 0; i < 4; i++) {
+    const j = await get(url, { ua: BROWSER_UA, tries: 1, timeoutMs: 45000 });
+    if (j && typeof j === 'object') return j;
+    const wait = GDELT_GAP * Math.pow(2, i); // 8s, 16s, 32s, then give up
+    console.warn(`  ${mode}: throttled, waiting ${wait / 1000}s`);
+    await sleep(wait);
+  }
+  return null;
+}
+
+await task('gdelt', async () => {
+  const toDate = (s) => {
+    const m = String(s || '').match(/^(\d{4})(\d{2})(\d{2})T?(\d{2})?(\d{2})?/);
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))).toISOString() : null;
+  };
+  const series = (j) =>
+    (j?.timeline?.[0]?.data || []).map((p) => ({ date: toDate(p.date), value: Number(p.value) }));
+
+  const tone = await gdelt('timelinetone', '"elon musk"', '12m');
+  await sleep(GDELT_GAP);
+  const vol = await gdelt('timelinevol', '"elon musk"', '12m');
+  await sleep(GDELT_GAP);
+  const arts = await gdelt('artlist&maxrecords=12&sort=datedesc', '"elon musk"', '2d');
+
+  const seen = new Set();
+  const articles = [];
+  for (const a of arts?.articles || []) {
+    const t = (a.title || '').trim();
+    const k = t.toLowerCase().slice(0, 60);
+    if (!t || seen.has(k)) continue;
+    seen.add(k);
+    articles.push({ title: t, url: a.url, domain: a.domain, seen: toDate(a.seendate) });
+  }
+
+  /* Never let a throttled run destroy a good one. A failed fetch used to write
+     an empty array over a year of tone history, which is worse than not writing
+     at all: the axis would go dark until a later run happened to succeed.
+     Each series is kept only if the new fetch actually returned something. */
+  const prev = await readJSON(`${OUT}/gdelt.json`, {});
+  const keep = (fresh, old, name) => {
+    const f = series(fresh);
+    if (f.length) return { data: f, from: 'fresh' };
+    if (old?.length) {
+      console.warn(`  ${name}: throttled, keeping ${old.length} points from the last good run`);
+      return { data: old, from: 'retained' };
+    }
+    return { data: [], from: 'none' };
+  };
+
+  const toneOut = keep(tone, prev.tone, 'timelinetone');
+  const volOut = keep(vol, prev.volume, 'timelinevol');
+  const artOut = articles.length ? articles : prev.articles || [];
+
+  if (!toneOut.data.length && !volOut.data.length && !artOut.length) return false;
+
+  await writeJSON(`${OUT}/gdelt.json`, {
+    at: nowISO(),
+    toneAt: toneOut.from === 'fresh' ? nowISO() : prev.toneAt || null,
+    volumeAt: volOut.from === 'fresh' ? nowISO() : prev.volumeAt || null,
+    retained: [toneOut, volOut].some((x) => x.from === 'retained'),
+    tone: toneOut.data,
+    volume: volOut.data,
+    articles: artOut,
+    source: 'GDELT DOC 2.0',
+  });
+  return toneOut.from !== 'none' || volOut.from !== 'none';
+});
+
 /* ---------------- Neuralink clinical trials ----------------
    The only hard, dated, official record of Neuralink's progress. Everything
    else about it is a claim on a stage. */

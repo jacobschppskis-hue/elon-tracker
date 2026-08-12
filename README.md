@@ -44,10 +44,16 @@ usually what kills projects like this.
 ## Setup
 
 1. Push to a **public** GitHub repo. Actions minutes are free on public repos.
-2. Settings → Pages → deploy from `main`.
+2. Settings → Pages → Source: **GitHub Actions**. Not "deploy from a branch".
+   This matters. The site reads `data/*.json` relative to the page, so serving from `main` would
+   serve whatever data was committed to `main` and never show a single harvest.
 3. Settings → Secrets and variables → Actions → Variables → add `HARVEST_CONTACT` with your email.
    Not a credential. SEC policy requires a contact address in the User-Agent and blocks generic ones.
 4. Actions → harvest → Run workflow.
+
+The workflow harvests, persists the archive to a `data` branch (single force-pushed commit, so
+history stays at depth 1), then deploys the site with the fresh data baked into the Pages artifact.
+No data is ever committed to `main`.
 
 The site works immediately without step 4. Panels that need the harvester say so.
 

@@ -301,6 +301,43 @@ function gdeltQueue(fn) {
   return run;
 }
 
+/**
+ * News tone or volume series.
+ *
+ * Prefers the harvested file, because GDELT throttles per IP and its 429 has no
+ * CORS header, so two open tabs are enough to knock an axis offline. Falls back
+ * to calling GDELT directly so a fresh clone with no harvester still works.
+ */
+export async function gdeltSeries(kind) {
+  const h = await harvested('gdelt');
+  if (h.ok && Array.isArray(h.data?.[kind]) && h.data[kind].length) {
+    return {
+      ok: true,
+      via: 'harvester',
+      stale: h.stale,
+      data: h.data[kind].map((p) => ({ date: new Date(p.date), value: p.value })),
+    };
+  }
+  const mode = kind === 'tone' ? 'timelinetone' : 'timelinevol';
+  const r = await gdeltTimeline('musk', '"elon musk"', mode, '12m');
+  return { ...r, via: 'live' };
+}
+
+/** Recent coverage, harvested first for the same reason. */
+export async function gdeltRecent() {
+  const h = await harvested('gdelt');
+  if (h.ok && h.data?.articles?.length) {
+    return {
+      ok: true,
+      via: 'harvester',
+      stale: h.stale,
+      data: h.data.articles.map((a) => ({ ...a, seen: new Date(a.seen) })),
+    };
+  }
+  const r = await gdeltArticles('musk', '"elon musk"', 8, '2d');
+  return { ...r, via: 'live' };
+}
+
 export function gdeltTimeline(id, query, mode = 'timelinetone', timespan = '6m') {
   return gdeltQueue(() =>
     getJSON(

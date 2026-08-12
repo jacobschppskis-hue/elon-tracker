@@ -1,29 +1,29 @@
 {
- "at": "2026-08-12T00:30:34.115Z",
+ "at": "2026-08-12T01:21:44.668Z",
  "delayed": true,
  "note": "Delayed quotes. Not real time. Never presented as real time.",
  "quotes": {
   "TSLA": {
-   "price": 332.99,
-   "changePct": 0.05,
+   "price": 332.81,
+   "changePct": 0.58,
    "prevClose": null,
    "spark": []
   },
   "SPCX": {
-   "price": 132.97,
-   "changePct": -0.24,
+   "price": 133.29,
+   "changePct": -3.93,
    "prevClose": null,
    "spark": []
   },
   "INTC": {
-   "price": 97.9299,
-   "changePct": 0.23,
+   "price": 97.71,
+   "changePct": 0.19,
    "prevClose": null,
    "spark": []
   },
   "TSM": {
-   "price": 422,
-   "changePct": -0.04,
+   "price": 422.06,
+   "changePct": 0.86,
    "prevClose": null,
    "spark": []
   }

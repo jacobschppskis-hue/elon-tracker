@@ -75,14 +75,20 @@ function wireHealth() {
   });
 }
 
+const GDELT_NOTE =
+  'GDELT allows one request every 5 seconds per IP and its throttled reply carries no CORS ' +
+  'header, so the browser reports a rate limit as unreachable. Normally this comes from the ' +
+  'harvested file instead; seeing this means the harvester has not run and another tab beat ' +
+  'this one to the live endpoint.';
+
 /* ---------------- state panel ---------------- */
 
 async function loadState() {
   U.loading('#gauges', 'ranking against his own history');
 
   const [tone, vol, views, posts] = await Promise.all([
-    S.gdeltTimeline('musk', '"elon musk"', 'timelinetone', '12m'),
-    S.gdeltTimeline('musk', '"elon musk"', 'timelinevol', '12m'),
+    S.gdeltSeries('tone'),
+    S.gdeltSeries('volume'),
     S.pageviews('Elon_Musk', 365),
     S.harvested('posts'),
   ]);
@@ -144,7 +150,7 @@ async function loadState() {
           invertLow: true,
           describe: (c, p) => `Average news tone ${c.toFixed(2)}; higher is more positive coverage`,
         })
-      : offlineAxis('valence', 'VALENCE', 'GDELT unreachable')
+      : offlineAxis('valence', 'VALENCE', 'GDELT throttled', GDELT_NOTE)
   );
 
   axes.push(
@@ -152,7 +158,7 @@ async function loadState() {
       ? axisFromSeries('coverage', 'COVERAGE', vol.data, {
           describe: (c) => `${c.toFixed(3)}% of all monitored world coverage mentions him`,
         })
-      : offlineAxis('coverage', 'COVERAGE', 'GDELT unreachable')
+      : offlineAxis('coverage', 'COVERAGE', 'GDELT throttled', GDELT_NOTE)
   );
 
   axes.push(
@@ -240,7 +246,7 @@ async function loadTransmission() {
   }
 
   /* Tier 4: news-reported. Always available, lower resolution, labelled as such. */
-  const arts = await S.gdeltArticles('musk', '"elon musk"', 8, '2d');
+  const arts = await S.gdeltRecent();
   if (!arts.ok || !arts.data.length) {
     return U.failed('#transmission', arts.error || 'no recent coverage', 'GDELT');
   }
