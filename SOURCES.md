@@ -176,6 +176,35 @@ Findings from the first full run, all of which changed the code:
 | syndication | 429 from this IP, not broken. Back off rather than replace. |
 | ClinicalTrials, USAspending, FAA TFR | All working and key-free. Now instrument Neuralink, taxpayer exposure and Starship airspace. |
 
+## 4b. His personal timeline: the mirror ladder
+
+Status as of 2026-08-18: **collection offline**. Every Nitter-class mirror failed.
+
+| Mirror | Result |
+|---|---|
+| xcancel.com | connection reset (TCP connects, then RST) |
+| nitter.tiekoetter.com | HTTP 200 serving an **Anubis proof-of-work wall** |
+| nitter.poast.org | HTTP 503 |
+| lightbrd.com | HTTP 403 |
+| nitter.privacydev.net | unreachable |
+
+The harvester walks this list and takes the first that returns real timeline
+markup. Two rules make the failure safe:
+
+**A 200 is not a success.** Anubis and Cloudflare both answer 200 with a
+challenge page. A parser pointed at one finds zero posts, and zero posts is
+indistinguishable from him having gone quiet. So a page counts only if it
+contains `timeline-item` markup; otherwise the run is recorded as a collection
+failure and the archive is left untouched.
+
+**`at` only advances on success.** It marks the last *successful* collection and
+is the right edge of the observed window. A failed run that advanced it would
+turn collector downtime into days of apparent silence, which is a claim about
+him the data cannot support. This was a real bug: a failed run advanced `at` by
+six days before the guard existed.
+
+Adding a mirror is a one-line change to `MIRRORS` in `harvest/run.mjs`.
+
 ## 5. Gotchas that will cost you a day each
 
 5. **SEC requires a descriptive User-Agent with a contact email.** Generic `curl` or `python`

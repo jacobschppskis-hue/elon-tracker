@@ -1,6 +1,6 @@
 {
  "at": "2026-08-12T01:21:47.673Z",
- "note": "Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. Timestamps are validated against wall clock and cross-checked against the Snowflake ID.",
+ "note": "Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. Timestamps are validated against wall clock and cross-checked against the Snowflake ID. The `at` field is the last SUCCESSFUL collection and never advances on a failed run, because the window between collections is unobserved, not quiet.",
  "count": 21,
  "firstSeen": "2026-07-30T11:31:00.000Z",
  "posts": [
@@ -29,7 +29,7 @@
    "handle": "elonmusk",
    "author": "Jason",
    "t": "2026-08-11T19:23:00.000Z",
-   "text": "I’m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink — going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention to this matter!",
+   "text": "I\u2019m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink \u2014 going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention\u00a0to this matter!",
    "url": "https://x.com/Jason/status/2087258664428245251",
    "retweet": true,
    "tier": "SCRAPE"
@@ -39,7 +39,7 @@
    "handle": "elonmusk",
    "author": "elonmusk",
    "t": "2026-08-11T17:53:00.000Z",
-   "text": "They can’t handle the truth is the real issue here",
+   "text": "They can\u2019t handle the truth is the real issue here",
    "url": "https://x.com/elonmusk/status/2087235939055591862",
    "retweet": false,
    "tier": "SCRAPE"
@@ -159,7 +159,7 @@
    "handle": "elonmusk",
    "author": "ArthurMacwaters",
    "t": "2026-08-10T22:23:00.000Z",
-   "text": "SF spends more than $1,000,000,000/yr now on homelessness (5x increase in 5 years)\n\nA wild number. \n\nAnd yet the homeless population has only gotten larger\n\nBecause incentives determine results – if an NGO is paid by how many homeless people they manage, you can guarantee they will not reduce that number\n\nThese are real human lives who are ruined by the incompetence and greed of NGOs and bureaucrats\n\nDon't let communists run your cities",
+   "text": "SF spends more than $1,000,000,000/yr now on homelessness (5x increase in 5 years)\n\nA wild number. \n\nAnd yet the homeless population has only gotten larger\n\nBecause incentives determine results \u2013\u00a0if an NGO is paid by how many homeless people they manage, you can guarantee they will not reduce that number\n\nThese are real human lives who are ruined by the incompetence and greed of NGOs and bureaucrats\n\nDon't let communists run your cities",
    "url": "https://x.com/ArthurMacwaters/status/2086941469722722752",
    "retweet": true,
    "tier": "SCRAPE"
@@ -169,7 +169,7 @@
    "handle": "elonmusk",
    "author": "nicksortor",
    "t": "2026-08-10T21:16:00.000Z",
-   "text": "🚨 JUST NOW: Anthony Fauci's successor, NIH Director Jay Bhattacharya, BLASTS Fauci for COVERING UP the alleged 82% MISCARRIAGE RATE for pregnant women taking the COVID vaccine\n\n\"Tony Fauci was OUT OF HIS LANE, and used that power to tell America one thing when he really thought another.\"\n\n\"I'm glad his words now can be heard by the American people... it's SHOCKING to me that he was sharing private thoughts and that, when he was out in public—and he was out in the public A LOT—he didn't share those private thoughts with the American public.\"\n\n\"I mean, and Tony Fauci was MAJOR figure in trying ",
+   "text": "\ud83d\udea8 JUST NOW: Anthony Fauci's successor, NIH Director Jay Bhattacharya, BLASTS Fauci for COVERING UP the alleged 82% MISCARRIAGE RATE for pregnant women taking the COVID vaccine\n\n\"Tony Fauci was OUT OF HIS LANE, and used that power to tell America one thing when he really thought another.\"\n\n\"I'm glad his words now can be heard by the American people... it's SHOCKING to me that he was sharing private thoughts and that, when he was out in public\u2014and he was out in the public A LOT\u2014he didn't share those private thoughts with the American public.\"\n\n\"I mean, and Tony Fauci was MAJOR figure in trying ",
    "url": "https://x.com/nicksortor/status/2086924547886850353",
    "retweet": true,
    "tier": "SCRAPE"
@@ -179,7 +179,7 @@
    "handle": "elonmusk",
    "author": "BillMelugin_",
    "t": "2026-08-10T19:44:00.000Z",
-   "text": "More texts reveal that Biden era US Surgeon General Vivek Murthy responded to Fauci’s concern about the COVID vaccine in pregnant women by adding “I’ve been hearing concern about the mRNA causing mutations in the developing fetus as well.”\n\nNone of these concerns were ever made public.",
+   "text": "More texts reveal that Biden era US Surgeon General Vivek Murthy responded to Fauci\u2019s concern about the COVID vaccine in pregnant women by adding \u201cI\u2019ve been hearing concern about the mRNA causing mutations in the developing fetus as well.\u201d\n\nNone of these concerns were ever made public.",
    "url": "https://x.com/BillMelugin_/status/2086901619346792543",
    "retweet": true,
    "tier": "SCRAPE"
@@ -189,7 +189,7 @@
    "handle": "elonmusk",
    "author": "XFreeze",
    "t": "2026-08-10T17:04:00.000Z",
-   "text": "Jensen Huang just told the incredible story of how Elon Musk became NVIDIA’s first customer for its AI supercomputer - when literally nobody else wanted it\n\n“When I announced this thing, nobody wanted to buy it. Not one purchase order\n\nExcept for Elon\n\nIn 2016, I personally boxed it up and delivered the first one to a tiny room in San Francisco - It was OpenAI\"\n\nElon backed AI when almost nobody else saw where it was going. He invested in its future long before it became obvious",
+   "text": "Jensen Huang just told the incredible story of how Elon Musk became NVIDIA\u2019s first customer for its AI supercomputer - when literally nobody else wanted it\n\n\u201cWhen I announced this thing, nobody wanted to buy it. Not one purchase order\n\nExcept for Elon\n\nIn 2016, I personally boxed it up and delivered the first one to a tiny room in San Francisco - It was OpenAI\"\n\nElon backed AI when almost nobody else saw where it was going. He invested in its future long before it became obvious",
    "url": "https://x.com/XFreeze/status/2086861141905465488",
    "retweet": true,
    "tier": "SCRAPE"
@@ -214,5 +214,7 @@
    "retweet": true,
    "tier": "SCRAPE"
   }
- ]
+ ],
+ "collectionFailedAt": "2026-08-18T21:16:52.947Z",
+ "collectionError": "https://xcancel.com: unreachable; https://nitter.tiekoetter.com: anti-bot wall; https://nitter.poast.org: unreachable; https://lightbrd.com: unreachable; https://nitter.privacydev.net: unreachable"
 }

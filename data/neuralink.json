@@ -1,16 +1,9 @@
 {
- "at": "2026-08-12T01:29:11.674Z",
+ "at": "2026-08-18T21:23:22.040Z",
  "total": 7,
  "recruiting": 6,
  "enrollmentTarget": 107,
  "studies": [
-  {
-   "id": "NCT06700304",
-   "title": "CAN-PRIME: Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
-   "status": "RECRUITING",
-   "start": "2024-11-20",
-   "enrollment": 6
-  },
   {
    "id": "NCT07407725",
    "title": "Clinical Outcome Assessment for AT & BCI",
@@ -19,18 +12,11 @@
    "enrollment": 60
   },
   {
-   "id": "NCT06429735",
-   "title": "Precise Robotically IMplanted Brain-Computer InterfacE",
+   "id": "NCT06992596",
+   "title": "UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
    "status": "RECRUITING",
-   "start": "2024-01-09",
-   "enrollment": 15
-  },
-  {
-   "id": "NCT07127172",
-   "title": "GB-PRIME: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
-   "status": "RECRUITING",
-   "start": "2025-07-31",
-   "enrollment": 7
+   "start": "2025-05-09",
+   "enrollment": 10
   },
   {
    "id": "NCT06710626",
@@ -40,11 +26,25 @@
    "enrollment": 3
   },
   {
-   "id": "NCT06992596",
-   "title": "UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+   "id": "NCT06429735",
+   "title": "Precise Robotically IMplanted Brain-Computer InterfacE",
    "status": "RECRUITING",
-   "start": "2025-05-09",
-   "enrollment": 10
+   "start": "2024-01-09",
+   "enrollment": 15
+  },
+  {
+   "id": "NCT06700304",
+   "title": "CAN-PRIME: Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+   "status": "RECRUITING",
+   "start": "2024-11-20",
+   "enrollment": 6
+  },
+  {
+   "id": "NCT07127172",
+   "title": "GB-PRIME: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+   "status": "RECRUITING",
+   "start": "2025-07-31",
+   "enrollment": 7
   },
   {
    "id": "NCT07224256",

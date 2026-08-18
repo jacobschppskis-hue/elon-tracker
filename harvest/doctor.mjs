@@ -46,6 +46,9 @@ const SOURCES = [
   { id: 'starlink', url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=json', want: 'Starlink element set' },
   { id: 'satcat', url: 'https://celestrak.org/pub/satcat.csv', want: 'launch and decay dates' },
   { id: 'xcancel', url: 'https://xcancel.com/elonmusk', want: 'his personal timeline' },
+  { id: 'nitter-tiekoetter', url: 'https://nitter.tiekoetter.com/elonmusk', want: 'timeline mirror 2' },
+  { id: 'nitter-poast', url: 'https://nitter.poast.org/elonmusk', want: 'timeline mirror 3' },
+  { id: 'lightbrd', url: 'https://lightbrd.com/elonmusk', want: 'timeline mirror 4' },
   { id: 'syndication', url: 'https://syndication.twitter.com/srv/timeline-profile/screen-name/SpaceX', want: 'venture timelines' },
   { id: 'yahoo-spark', url: 'https://query1.finance.yahoo.com/v7/finance/spark?symbols=TSLA,SPCX&range=1d&interval=5m', want: 'batch quotes' },
   { id: 'nasdaq', url: 'https://api.nasdaq.com/api/quote/TSLA/info?assetclass=stocks', want: 'quote fallback' },
@@ -89,7 +92,7 @@ async function probe(url, headers, timeoutMs = 25000) {
 function contentLooksWrong(r) {
   if (!r.ok) return null;
   const h = (r.head || '').toLowerCase();
-  if (/enable javascript|checking your browser|verifying your browser|antibot-ref-id|proof of work|captcha/.test(h))
+  if (/enable javascript|checking your browser|verifying your browser|antibot-ref-id|proof of work|captcha|making sure you.?re not a bot|anubis|just a moment/.test(h))
     return 'JS/bot challenge';
   if (/<!doctype html/.test(h) && /json/.test(r.type)) return 'HTML served as JSON';
   if (r.bytes < 200 && !/json/.test(r.type)) return 'suspiciously empty';

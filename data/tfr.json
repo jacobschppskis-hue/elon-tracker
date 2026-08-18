@@ -1,19 +1,19 @@
 {
- "at": "2026-08-12T01:29:12.900Z",
- "activeTotal": 141,
+ "at": "2026-08-18T21:23:23.268Z",
+ "activeTotal": 119,
  "starbase": [
+  {
+   "id": "6/4962",
+   "type": "HAZARDS",
+   "desc": "YOUNGSPORT, TX, Thursday, August 13, 2026 through Thursday, August 20, 2026 UTC",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "08/13/2026"
+  },
   {
    "id": "6/3405",
    "type": "HAZARDS",
    "desc": "BROWNSVILLE, TX, Monday, August 10, 2026 through Thursday, August 20, 2026 UTC",
-   "facility": "ZHU",
-   "state": "TX",
-   "created": "08/10/2026"
-  },
-  {
-   "id": "6/3203",
-   "type": "UAS PUBLIC GATHERING",
-   "desc": "Houston, TX, Saturday, August 15, 2026 through Sunday, August 16, 2026 UTC",
    "facility": "ZHU",
    "state": "TX",
    "created": "08/10/2026"
@@ -69,12 +69,76 @@
  ],
  "cape": [
   {
-   "id": "6/2968",
+   "id": "6/6090",
    "type": "SECURITY",
-   "desc": "MAYPORT, FL, Monday, August 10, 2026 through Saturday, August 15, 2026 Local",
+   "desc": "Destin, FL, Wednesday, August 19, 2026 Local",
    "facility": "ZJX",
    "state": "FL",
-   "created": "08/08/2026"
+   "created": "08/18/2026"
+  },
+  {
+   "id": "6/5481",
+   "type": "UAS PUBLIC GATHERING",
+   "desc": "Jacksonville, FL, Friday, August 21, 2026 through Saturday, August 22, 2026 UTC",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/17/2026"
+  },
+  {
+   "id": "6/5452",
+   "type": "SECURITY",
+   "desc": "MAYPORT, FL, Monday, August 17, 2026 through Saturday, August 22, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5399",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Saturday, August 22, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5398",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Saturday, August 22, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5397",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Friday, August 21, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5396",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Friday, August 21, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5395",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Thursday, August 20, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "08/16/2026"
+  },
+  {
+   "id": "6/5393",
+   "type": "SPACE OPERATIONS",
+   "desc": "Cape Canaveral, FL, Thursday, August 20, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "08/16/2026"
   },
   {
    "id": "6/0299",

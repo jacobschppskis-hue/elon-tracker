@@ -193,33 +193,73 @@ await task('posts:elonmusk', async () => {
      So the archive accumulates forward only. At a 15 minute cadence nothing is
      missed going forward, but the behavioural axes genuinely cannot rank until
      enough days have passed, and the UI says so rather than pretending. */
-  const MAX_PAGES = 1;
-  let url = 'https://xcancel.com/elonmusk';
-  let pages = 0;
+  /* One mirror is not a source, it is a coin flip. xcancel began resetting
+     connections outright, and the fallbacks fail in three different ways, so
+     the harvester walks a ladder and takes the first that returns a real
+     timeline. Mirrors come and go; add to this list rather than editing logic. */
+  const MIRRORS = [
+    'https://xcancel.com',
+    'https://nitter.tiekoetter.com',
+    'https://nitter.poast.org',
+    'https://lightbrd.com',
+    'https://nitter.privacydev.net',
+  ];
 
-  while (url && pages < MAX_PAGES) {
-    const html = await get(url, { ua: BROWSER_UA, json: false, timeoutMs: 30000 });
-    if (!html) break;
-    if (/Verifying your browser|antibot-ref-id/i.test(html)) {
-      console.warn('  hit the anti-bot interstitial; stopping');
-      break;
+  /* A mirror that is up is not a mirror that works. Anubis and Cloudflare both
+     answer HTTP 200 with a proof-of-work page, and a parser pointed at one
+     finds zero posts and reports it as him having gone quiet. Silence and
+     failure must never produce the same output, so a page only counts if it
+     actually contains timeline markup. */
+  const isChallenge = (h) =>
+    /making sure you'?re not a bot|anubis|verifying your browser|antibot-ref-id|just a moment|enable javascript/i.test(
+      h.slice(0, 4000)
+    );
+
+  let html = null;
+  let usedMirror = null;
+  const attempts = [];
+
+  for (const base of MIRRORS) {
+    const body = await get(`${base}/elonmusk`, { ua: BROWSER_UA, json: false, timeoutMs: 25000, tries: 1 });
+    if (!body) {
+      attempts.push(`${base}: unreachable`);
+      continue;
     }
-    pages++;
-
-    const { posts, items } = parseTimeline(html, seen);
-    found.push(...posts);
-    if (!items) break;
-    if (!posts.length && pages > 1) break;
-
-    const next = html.match(/<div class="show-more"[^>]*>\s*<a href="(\?cursor=[^"]+)"/);
-    url = next ? 'https://xcancel.com/elonmusk' + next[1].replace(/&amp;/g, '&') : null;
-    await sleep(2500);
+    if (isChallenge(body)) {
+      attempts.push(`${base}: anti-bot wall`);
+      continue;
+    }
+    if (!body.includes('timeline-item')) {
+      attempts.push(`${base}: no timeline markup (${(body.length / 1024).toFixed(0)} KB)`);
+      continue;
+    }
+    html = body;
+    usedMirror = base;
+    attempts.push(`${base}: ok`);
+    break;
   }
 
-  const span = found.length
-    ? (Math.max(...found.map((p) => +new Date(p.t))) - Math.min(...found.map((p) => +new Date(p.t)))) / 864e5
-    : 0;
-  console.log(`  elonmusk: ${found.length} new across ${pages} page(s), spanning ${span.toFixed(0)} days`);
+  for (const a of attempts) console.log(`  ${a}`);
+
+  if (!html) {
+    /* Collection failed. Write nothing to the archive and say so, so the page
+       can report the collector as offline instead of implying he stopped
+       posting. Returning false marks the task degraded in health.json. */
+    console.warn('  every mirror failed; archive left untouched');
+    const prev = await readJSON(`${OUT}/posts.json`, null);
+    if (prev) {
+      await writeJSON(`${OUT}/posts.json`, {
+        ...prev,
+        collectionFailedAt: nowISO(),
+        collectionError: attempts.join('; '),
+      });
+    }
+    return false;
+  }
+
+  const { posts } = parseTimeline(html, seen);
+  found.push(...posts);
+  console.log(`  elonmusk: ${found.length} new via ${usedMirror}`);
 
   const all = [...existing, ...found]
     .filter((p) => p.t)
@@ -228,14 +268,19 @@ await task('posts:elonmusk', async () => {
 
   await writeJSON(`${OUT}/posts.json`, {
     at: nowISO(),
+    collectedVia: usedMirror,
+    mirrorAttempts: attempts,
+    collectionFailedAt: null,
     note:
-      'Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. ' +
-      'Timestamps are validated against wall clock and cross-checked against the Snowflake ID.',
+      'Append-only archive. His own posts come from Nitter-class mirrors, tried in order. ' +
+      'A page counts only if it contains real timeline markup, so an anti-bot wall is recorded ' +
+      'as a collection failure rather than as an absence of posts. Timestamps are validated ' +
+      'against wall clock and cross-checked against the Snowflake ID.',
     count: all.length,
     firstSeen: all.length ? all[all.length - 1].t : null,
     posts: all,
   });
-  return found.length >= 0;
+  return true;
 });
 
 await task('posts:ventures', async () => {

@@ -13,11 +13,14 @@
  * containing the word "all" or a comment containing the word "markets". Scoping
  * sidesteps the whole problem: no identifier is ever touched.
  *
- * Panels that depend on the harvester find no data/ directory and report
- * OFFLINE, which is the same behaviour as a fresh clone.
+ * The current harvester output is baked in as a snapshot, because a single
+ * shared file has no data/ directory beside it to fetch. The page still tries
+ * the network first, so a real deployment gets live data; the snapshot is only
+ * the floor, and it is stamped with its own age so it is never mistaken for
+ * current.
  */
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 
 /* Dependency order, since each module is evaluated as it is defined. */
 /* Dependency order matters: each module is emitted as an IIFE that reads the
@@ -60,7 +63,25 @@ for (const m of MODULES) {
   );
 }
 
-const bundle = parts.join('\n\n');
+/* Bake in the harvester output. Without this a shared single file has no
+   data/ directory to fetch, so markets, his posts, the circadian chart and the
+   promise ledger would all be dead in the one place the site gets seen most. */
+let snapshot = {};
+try {
+  const files = (await readdir('data')).filter((f) => f.endsWith('.json'));
+  for (const f of files) {
+    snapshot[f.replace(/\.json$/, '')] = JSON.parse(await readFile(`data/${f}`, 'utf8'));
+  }
+  console.log(`  snapshot: ${files.length} files, ${(JSON.stringify(snapshot).length / 1024).toFixed(0)} KB`);
+} catch {
+  console.log('  snapshot: no data/ directory, building without one');
+}
+
+const snapshotJs =
+  `globalThis.__YR_SNAPSHOT = ${JSON.stringify(snapshot)};\n` +
+  `globalThis.__YR_SNAPSHOT_AT = ${JSON.stringify(new Date().toISOString())};\n`;
+
+const bundle = snapshotJs + parts.join('\n\n');
 const css = await readFile('assets/css/yellow-room.css', 'utf8');
 let html = await readFile('index.html', 'utf8');
 

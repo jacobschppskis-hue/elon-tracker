@@ -106,32 +106,33 @@ async function loadState() {
       : null;
 
   /* The archive accumulates forward only (xcancel blocks pagination), so on a
-     new deployment these axes are genuinely not rankable yet. Say how far along
-     the baseline is and when it will be usable, rather than a bare OFFLINE. */
-  const archiveDays = stamps && stamps.length
-    ? Math.ceil((Date.now() - Math.min(...stamps.map((d) => d.getTime()))) / 864e5)
-    : 0;
-  const shortNote = `archive ${archiveDays}/8 days`;
-  const notEnough =
-    `Archive is ${archiveDays} day${archiveDays === 1 ? '' : 's'} deep. Needs 8 days to show a ` +
-    `value and 30 to rank. No historical backfill is possible: xcancel serves the first profile ` +
-    `page but blocks cursor pagination with an anti-bot challenge.`;
+     new deployment these axes are genuinely not rankable yet.
 
-  if (stamps && stamps.length >= 8 && archiveDays >= 8) {
-    const daily = bucketByDay(stamps);
+     The gate below is deliberately derived from the SAME window the series is
+     built over. Checking one span here and building the series over a different
+     one is how these gauges ended up showing the generic "Awaiting feed"
+     instead of the specific reason: the gate measured to today while the
+     bucketer stopped at the last post. */
+  const win = stamps && stamps.length ? observedWindow(stamps, posts.data?.at) : null;
+  const MIN_DAYS = 8;
+
+  const staleDays = win?.lastRun
+    ? Math.floor((Date.now() - win.lastRun.getTime()) / 864e5)
+    : null;
+
+  if (win && stamps.length >= MIN_DAYS && win.days >= MIN_DAYS) {
+    const daily = bucketByDay(stamps, win);
     axes.push(
       axisFromSeries('velocity', 'VELOCITY', daily, {
         describe: (c) => `${c.toFixed(1)} posts/day, 7-day average`,
       })
     );
-    /* Pass the full stamp range so nights with no posts count as zero rather
-       than disappearing from the series. */
     const night = bucketByDay(
       stamps.filter((d) => {
         const h = new Date(d.getTime() - 5 * 3600e3).getUTCHours();
         return h >= 0 && h < 5;
       }),
-      stamps
+      win
     );
     axes.push(
       axisFromSeries('nocturnal', 'NOCTURNAL', night, {
@@ -139,10 +140,51 @@ async function loadState() {
       })
     );
   } else {
-    const n = stamps?.length ? shortNote : 'needs harvester';
-    const d = stamps?.length ? notEnough : 'The post harvester has not run yet.';
-    axes.push(offlineAxis('velocity', 'VELOCITY', n, d));
-    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', n, d));
+    const short = posts.data?.collectionFailedAt
+      ? 'collection offline'
+      : win
+      ? `archive ${win.days}/${MIN_DAYS} days`
+      : posts.ok
+      ? 'archive empty'
+      : 'needs harvester';
+
+    /* Collection failing and him being quiet produce the same shaped data and
+       must never produce the same message. */
+    const failedAt = posts.data?.collectionFailedAt;
+    const failedDays = failedAt ? Math.floor((Date.now() - new Date(failedAt).getTime()) / 864e5) : null;
+
+    let why;
+    if (failedAt) {
+      why =
+        `Collection is offline. Every timeline mirror failed on the last run` +
+        (failedDays ? `, ${failedDays} day${failedDays === 1 ? '' : 's'} ago` : '') +
+        `: ${posts.data.collectionError || 'no mirror returned a timeline'}. ` +
+        `The archive is intact and the window ends at the last successful collection, so the ` +
+        `days since are not counted as silence. He may well have been posting the whole time; ` +
+        `nothing was watching.`;
+    } else if (!posts.ok) {
+      why =
+        'The post harvester has not run yet. These two axes are the only ones that need it; ' +
+        'everything else on this page is fetched directly by your browser.';
+    } else if (!win) {
+      why = 'The archive loaded but holds no posts of his yet.';
+    } else {
+      why =
+        `The archive covers ${win.days} day${win.days === 1 ? '' : 's'} of collection ` +
+        `(${win.from.toISOString().slice(0, 10)} to ${win.to.toISOString().slice(0, 10)}). ` +
+        `It needs ${MIN_DAYS} to show a value and 30 to rank. No backfill is possible: xcancel ` +
+        `serves the first profile page but blocks cursor pagination with an anti-bot challenge, ` +
+        `so the record can only grow forward.`;
+    }
+    if (staleDays != null && staleDays >= 1) {
+      why +=
+        ` The last successful harvest was ${staleDays} day${staleDays === 1 ? '' : 's'} ago, so ` +
+        `the window stops there. Days since then are not counted as silence, because the ` +
+        `collector was not running to observe them.`;
+    }
+
+    axes.push(offlineAxis('velocity', 'VELOCITY', short, why));
+    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', short, why));
   }
 
   axes.push(
@@ -204,24 +246,40 @@ async function loadState() {
  * Counting only the days that happen to contain posts both shortens the series
  * and biases every average upward, because the quiet days silently vanish.
  */
-function bucketByDay(dates, range = null) {
-  if (!dates.length && !range) return [];
+function bucketByDay(dates, { from, to }) {
+  if (!from || !to) return [];
   const key = (d) => d.toISOString().slice(0, 10);
   const counts = new Map();
   for (const d of dates) counts.set(key(d), (counts.get(key(d)) || 0) + 1);
 
-  const stamps = range || dates;
-  const first = new Date(Math.min(...stamps.map((d) => d.getTime())));
-  const last = new Date(Math.max(...stamps.map((d) => d.getTime())));
-
   const out = [];
-  for (let t = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
-       t <= last.getTime();
+  const end = Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate());
+  for (let t = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate());
+       t <= end;
        t += 864e5) {
     const d = new Date(t);
     out.push({ date: d, value: counts.get(key(d)) || 0 });
   }
   return out;
+}
+
+/**
+ * The window the archive can actually speak for.
+ *
+ * A day with no posts is a real zero, but only if the harvester was running
+ * that day. The range therefore ends at the last successful harvest, not at the
+ * last post and not at today. Ending it at the last post silently deletes every
+ * quiet day, which biases the averages upward. Running it to today does the
+ * opposite and worse: it reports harvester downtime as him having gone silent,
+ * which is a claim about him that the data does not support.
+ */
+function observedWindow(stamps, harvestedAt) {
+  if (!stamps.length) return null;
+  const from = new Date(Math.min(...stamps.map((d) => d.getTime())));
+  const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
+  const lastRun = harvestedAt ? new Date(harvestedAt) : null;
+  const to = lastRun && Number.isFinite(lastRun.getTime()) && lastRun > newest ? lastRun : newest;
+  return { from, to, days: Math.round((to - from) / 864e5) + 1, lastRun, newest };
 }
 
 /* ---------------- latest transmission ---------------- */

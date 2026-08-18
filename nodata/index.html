@@ -1,0 +1,3082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elon Tracker</title>
+<meta name="description" content="A measured, sourced instrument for tracking Elon Musk and every company and program he runs. Public data only, linked at point of use.">
+<meta name="color-scheme" content="dark light">
+<style>
+/* YELLOW ROOM — design system
+   Palette derived from photolithography safelight: fabs light their litho bays
+   amber because photoresist is blind to it. */
+
+:root{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C;
+  --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --disp:"Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --gut:clamp(14px,3.5vw,40px);
+  --max:1240px;
+}
+
+@media (prefers-color-scheme:light){
+  :root{
+    --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5;
+    --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+    --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+    --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+    --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+  }
+}
+:root[data-theme="dark"]{
+  --void:#08090A; --panel:#0F1215; --panel-2:#14181C;
+  --hairline:#242A31; --hairline-2:#1A1F25;
+  --bone:#E7E9EB; --pewter:#8B939C; --dim:#5A626B;
+  --amber:#FFB114; --amber-dim:#7A5406; --amber-glow:rgba(255,177,20,.10);
+  --surge:#37D07F; --drop:#FF4A4A; --plasma:#79B0DC;
+}
+:root[data-theme="light"]{
+  --void:#F1EFE9; --panel:#E9E6DE; --panel-2:#E3DFD5;
+  --hairline:#CFC9BA; --hairline-2:#DCD7CA;
+  --bone:#12151A; --pewter:#5C636B; --dim:#8A8878;
+  --amber:#8A5A00; --amber-dim:#D8C79A; --amber-glow:rgba(138,90,0,.07);
+  --surge:#0E7A45; --drop:#B01C1C; --plasma:#2B5C82;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--void); color:var(--bone);
+  font-family:var(--body); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
+
+/* ---------- atoms ---------- */
+.eyebrow{
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--dim);
+}
+.mono,.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:var(--disp); font-weight:600; margin:0; text-wrap:balance}
+h2{font-size:clamp(19px,2.2vw,25px); text-transform:uppercase; letter-spacing:.02em}
+h3{font-size:15px; text-transform:uppercase; letter-spacing:.08em}
+p{margin:0}
+a{color:var(--plasma); text-decoration:none; border-bottom:1px solid transparent}
+a:hover{border-bottom-color:currentColor}
+a:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+
+/* reticle marks: photomask alignment crosshairs */
+.panel{position:relative; background:var(--panel); border:1px solid var(--hairline); padding:18px}
+.panel::before,.panel::after{
+  content:""; position:absolute; width:8px; height:8px;
+  border-color:var(--amber); opacity:.5; pointer-events:none;
+}
+.panel::before{top:-1px; left:-1px; border-top:1px solid; border-left:1px solid}
+.panel::after{bottom:-1px; right:-1px; border-bottom:1px solid; border-right:1px solid}
+
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:9px; letter-spacing:.12em;
+  text-transform:uppercase; padding:2px 6px; border:1px solid currentColor; white-space:nowrap;
+}
+.t-ok{color:var(--surge)} .t-drop{color:var(--drop)} .t-warn{color:var(--amber)} .t-neu{color:var(--dim)}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--hairline); position:sticky; top:0; z-index:20;
+  background:var(--void); backdrop-filter:saturate(1.2)}
+.mast .in{display:flex; align-items:center; gap:18px; padding:11px 0; flex-wrap:wrap}
+.mark{font-family:var(--disp); font-size:17px; text-transform:uppercase; letter-spacing:.14em;
+  color:var(--bone); white-space:nowrap}
+.mark b{color:var(--amber); font-weight:600}
+.mast .spacer{flex:1}
+.clock{font-family:var(--mono); font-size:11px; color:var(--pewter); letter-spacing:.06em}
+.healthdot{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--dim); cursor:pointer;
+  background:none; border:0; padding:0; font-weight:inherit}
+.healthdot .d{width:7px; height:7px; border-radius:50%; background:var(--dim); flex:0 0 7px}
+.healthdot.ok .d{background:var(--surge)}
+.healthdot.warn .d{background:var(--amber)}
+.healthdot.bad .d{background:var(--drop)}
+
+/* ---------- band scaffolding ---------- */
+.band{padding:34px 0 0}
+.band-head{display:flex; align-items:baseline; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+.band-head .spacer{flex:1}
+.band-head h2{color:var(--bone)}
+.stamp{font-family:var(--mono); font-size:10px; color:var(--dim); letter-spacing:.08em}
+
+.grid{display:grid; gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+
+/* ---------- state panel ---------- */
+.state{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,340px); gap:12px}
+@media (max-width:900px){.state{grid-template-columns:1fr}}
+
+.gauges{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--hairline);
+  border:1px solid var(--hairline)}
+@media (max-width:640px){.gauges{grid-template-columns:repeat(2,1fr)}}
+.g{background:var(--panel); padding:14px 12px 12px; display:flex; flex-direction:column; gap:9px;
+  min-width:0}
+.g .gn{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar{height:88px; background:var(--panel-2); position:relative; border:1px solid var(--hairline-2)}
+/* The fill is the readout, so it stays quiet: a wash with a bright cap line at
+   the value. Amber is the safelight, not a highlighter. */
+.bar .fill{position:absolute; left:0; right:0; bottom:0; background:var(--amber-glow);
+  border-top:2px solid var(--amber);
+  transition:height .6s cubic-bezier(.16,1,.3,1)}
+.bar .fill.low{border-top-color:var(--pewter); background:transparent}
+.bar .base{position:absolute; left:-1px; right:-1px; height:1px; background:var(--bone); opacity:.45}
+.bar.off{background:repeating-linear-gradient(45deg,transparent,transparent 4px,var(--hairline-2) 4px,var(--hairline-2) 5px)}
+.g .gv{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; color:var(--bone);
+  line-height:1.2}
+.g .gv.off{color:var(--dim); font-size:11px}
+.g .gs{font-family:var(--mono); font-size:9.5px; color:var(--dim); line-height:1.4}
+
+.regime{display:flex; flex-direction:column; gap:12px; justify-content:space-between}
+.regime .rl{font-family:var(--disp); font-size:clamp(26px,4vw,40px); text-transform:uppercase;
+  letter-spacing:.02em; color:var(--amber); line-height:.95}
+.regime .rr{font-size:14px; color:var(--pewter); line-height:1.5}
+.regime .conf{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--dim);
+  text-transform:uppercase}
+
+/* ---------- transmission ---------- */
+.tx{display:flex; flex-direction:column; gap:9px}
+.tx .txt{font-size:15.5px; line-height:1.5; color:var(--bone)}
+.tx .meta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+/* ---------- circadian ---------- */
+.circ-wrap{overflow-x:auto}
+#circadian{display:block; width:100%; height:auto; min-width:520px}
+
+/* ---------- stat tiles ---------- */
+.tile{background:var(--panel); border:1px solid var(--hairline); padding:14px;
+  display:flex; flex-direction:column; gap:5px; min-width:0}
+.tile .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--dim)}
+.tile .v{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:22px; color:var(--bone);
+  line-height:1.1; word-break:break-word}
+.tile .v.a{color:var(--amber)} .tile .v.up{color:var(--surge)} .tile .v.dn{color:var(--drop)}
+.tile .s{font-family:var(--mono); font-size:10px; color:var(--dim); line-height:1.45}
+
+/* ---------- entity cards ---------- */
+.ent{background:var(--panel); border:1px solid var(--hairline); padding:14px;
+  display:flex; flex-direction:column; gap:9px}
+.ent .top{display:flex; align-items:baseline; gap:8px}
+.ent h3{color:var(--bone); flex:1; min-width:0}
+.ent .kv{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono);
+  font-size:11.5px; border-bottom:1px solid var(--hairline-2); padding-bottom:5px}
+.ent .kv:last-child{border-bottom:0}
+.ent .kv span:first-child{color:var(--dim)}
+.ent .kv span:last-child{color:var(--bone); font-variant-numeric:tabular-nums; text-align:right}
+
+/* ---------- list rows ---------- */
+.rows{display:flex; flex-direction:column}
+.row{display:grid; grid-template-columns:86px 1fr auto; gap:12px; padding:9px 0;
+  border-bottom:1px solid var(--hairline-2); align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .d{font-family:var(--mono); font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums}
+.row .t{font-size:13.5px; color:var(--bone); min-width:0; overflow-wrap:anywhere}
+.row .t small{display:block; color:var(--pewter); font-size:11.5px; margin-top:2px}
+@media (max-width:560px){.row{grid-template-columns:1fr; gap:3px}}
+
+/* ---------- countdown ---------- */
+.cds{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:1px;
+  background:var(--hairline); border:1px solid var(--hairline)}
+.cd{background:var(--panel); padding:13px; display:flex; flex-direction:column; gap:5px}
+.cd .lb{font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cd .tm{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:19px; color:var(--amber)}
+.cd .ds{font-family:var(--mono); font-size:10px; color:var(--pewter); overflow-wrap:anywhere}
+
+/* ---------- states ---------- */
+.loading{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.1em;
+  text-transform:uppercase; padding:14px 0}
+.loading::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.err{font-family:var(--mono); font-size:11px; color:var(--drop); letter-spacing:.06em;
+  padding:12px 0; line-height:1.6}
+.empty{font-family:var(--mono); font-size:11px; color:var(--dim); padding:12px 0}
+
+/* ---------- health table ---------- */
+.health{width:100%; border-collapse:collapse; font-size:12.5px}
+.health th{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--dim); text-align:left; padding:8px 10px; border-bottom:1px solid var(--hairline);
+  font-weight:400}
+.health td{padding:7px 10px; border-bottom:1px solid var(--hairline-2); color:var(--pewter)}
+.health td:first-child{color:var(--bone); font-family:var(--mono); font-size:11.5px}
+.health tr:last-child td{border-bottom:0}
+.health-wrap{overflow-x:auto; border:1px solid var(--hairline); display:none}
+.health-wrap.open{display:block}
+
+footer{margin-top:52px; padding:20px 0 60px; border-top:1px solid var(--hairline);
+  display:flex; flex-direction:column; gap:9px}
+footer p{font-family:var(--mono); font-size:11px; color:var(--dim); line-height:1.7; max-width:86ch}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+
+/* ---------- ledger ---------- */
+/* Wide content scrolls inside its own container so the page body never does. */
+.tbl-wrap{overflow-x:auto; max-width:100%}
+.ledger-main{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(268px,1fr); gap:12px}
+/* Grid and flex items default to min-width:auto, which refuses to shrink below
+   their content, so the scroll container above would never engage. */
+.ledger-main > .panel{min-width:0}
+@media (max-width:900px){.ledger-main{grid-template-columns:1fr}}
+.km-wrap{overflow-x:auto}
+#km{display:block; width:100%; height:auto; min-width:560px}
+
+.kvrow{display:flex; justify-content:space-between; gap:12px; font-family:var(--mono);
+  font-size:11.5px; border-bottom:1px solid var(--hairline-2); padding-bottom:5px}
+.kvrow:last-child{border-bottom:0}
+.kvrow span:first-child{color:var(--dim)}
+.kvrow span:last-child{color:var(--bone); font-variant-numeric:tabular-nums}
+
+table.ledger{border-collapse:collapse; width:100%; min-width:720px; font-size:13px}
+table.ledger th{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dim); text-align:left; padding:8px 10px;
+  border-bottom:1px solid var(--hairline); font-weight:400; white-space:nowrap}
+table.ledger td{padding:9px 10px; border-bottom:1px solid var(--hairline-2);
+  color:var(--pewter); vertical-align:top}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.key{color:var(--bone); min-width:210px}
+table.ledger td.key small{display:block; color:var(--dim); font-size:11px; margin-top:3px;
+  line-height:1.45; font-family:var(--mono)}
+table.ledger td.num{font-family:var(--mono); font-variant-numeric:tabular-nums;
+  white-space:nowrap; color:var(--bone)}
+table.ledger tbody tr:hover td{background:var(--panel-2)}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308090A'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23FFB114' stroke-width='2'/><path d='M16 9v14M9 16h14' stroke='%23FFB114' stroke-width='1'/></svg>">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap in">
+    <span class="mark">Elon <b>Tracker</b></span>
+    <span class="clock mono" id="clock">—</span>
+    <span class="spacer"></span>
+    <button class="healthdot" id="healthdot" aria-expanded="false" aria-controls="healthwrap">
+      <span class="d"></span><span id="healthlabel">initialising</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. STATE -->
+  <section class="band" id="band-state">
+    <div class="band-head">
+      <h2>State</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Each axis ranked against his own trailing year</span>
+    </div>
+    <div class="state">
+      <div class="gauges" id="gauges"><div class="loading">acquiring</div></div>
+      <div class="panel regime" id="regime"><div class="loading">computing</div></div>
+    </div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Nothing here is a claim about his mental state. Every axis is a count or a tone score from
+      public data, ranked against his own history, because "a lot" only means something relative to
+      him. Hover any gauge for the underlying figure. Method is documented in full on the
+      <a href="method.html">method page</a>.
+    </p>
+  </section>
+
+  <!-- 2. LATEST TRANSMISSION -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Latest transmission</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Provenance tier is always stamped</span>
+    </div>
+    <div class="panel" id="transmission"><div class="loading">acquiring</div></div>
+    <div style="margin-top:12px" id="newsrows"></div>
+  </section>
+
+  <!-- 3. CIRCADIAN -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Circadian</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Longest daily silence, 90 days, US Central</span>
+    </div>
+    <div class="panel">
+      <div id="circadian-host" class="circ-wrap">
+        <canvas id="circadian" role="img" aria-label="Ninety day chart of his longest daily silence window"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PERSONAL -->
+  <section class="band">
+    <div class="band-head">
+      <h2>The man</h2>
+      <span class="spacer"></span>
+      <span class="stamp">SEC · CourtListener · Wikimedia · Coinbase</span>
+    </div>
+    <div class="grid g4" id="personal"><div class="loading">acquiring</div></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">His own SEC filings</h3>
+        <div id="filingrows"><div class="loading">reading EDGAR</div></div>
+        <p class="stamp" style="margin-top:10px;line-height:1.6">
+          Form 4 is a change in beneficial ownership. It is not automatically a sale: the
+          transaction code inside distinguishes an open-market sale from a gift, an option
+          exercise, or shares withheld for tax.
+        </p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">Dockets</h3>
+        <div id="caserows"><div class="loading">reading CourtListener</div></div>
+        <p class="stamp" style="margin-top:10px;line-height:1.6">
+          Full-text docket search returns any case whose text names him, so it includes matters he
+          is not a party to. Treat the count as coverage, not as cases against him.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MARKETS -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Markets</h2>
+      <span class="spacer"></span>
+      <span class="stamp" id="markets-stamp">acquiring</span>
+    </div>
+    <div class="grid g4" id="markets"><div class="loading">acquiring</div></div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Every free equity source is delayed, and exchange data policy makes claiming otherwise a
+      compliance problem as well as a factual one. Two Musk tickers are public: Tesla, and SpaceX
+      since it listed in June. Intel and TSMC are here because Terafab depends on them.
+    </p>
+  </section>
+
+  <!-- 6. EMPIRE -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Empire</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Twelve entities</span>
+    </div>
+    <div class="grid g3" id="empire"></div>
+  </section>
+
+  <!-- 6. CATALYSTS -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Catalysts</h2>
+      <span class="spacer"></span>
+      <span class="stamp" id="launch-tier">acquiring</span>
+    </div>
+    <div class="cds" id="catalysts"><div class="loading">acquiring</div></div>
+    <div class="grid g3" style="margin-top:12px" id="starbase"></div>
+    <div class="grid g2" style="margin-top:12px" id="weather"></div>
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      Boca Chica beach closures are ordered days before a Starship flight or static fire, which
+      makes them the most reliable free launch predictor available. Cameron County's old closure
+      table has been stale since October 2025; the city of Starbase publishes the live one now.
+    </p>
+  </section>
+
+  <!-- 7. LEDGER -->
+  <section class="band" id="band-ledger">
+    <div class="band-head">
+      <h2>Ledger</h2>
+      <span class="spacer"></span>
+      <span class="stamp">28 dated commitments · survival analysis</span>
+    </div>
+
+    <div class="grid g4" id="ledger-tiles"><div class="loading">computing</div></div>
+
+    <div class="ledger-main" style="margin-top:12px">
+      <div class="panel">
+        <div class="eyebrow" style="margin-bottom:4px">Slip distribution</div>
+        <p class="stamp" style="line-height:1.6;margin-bottom:10px">
+          Share of commitments still undelivered, against how far past the promised date they are.
+          Reading down to the halfway line gives the typical multiplier.
+        </p>
+        <div class="km-wrap"><canvas id="km" width="1000" height="440" role="img"
+          aria-label="Kaplan-Meier curve of the share of commitments still undelivered against slip ratio."></canvas></div>
+      </div>
+      <div class="panel" id="ledger-note"></div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <div class="eyebrow" style="margin-bottom:9px">Outstanding, with calibrated dates</div>
+      <div class="tbl-wrap"><table class="ledger" id="ledger-pending"></table></div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <div class="eyebrow" style="margin-bottom:9px">The record</div>
+      <div class="tbl-wrap"><table class="ledger" id="ledger-done"></table></div>
+    </div>
+
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      A calibrated date is not a prediction of what he will do. It is what his own track record
+      implies for a commitment of this age, given it has not landed yet. Every row links to the
+      source for the original statement. Method on the
+      <a href="method.html#ledger">method page</a>.
+    </p>
+  </section>
+
+  <!-- 8. TERAFAB -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Program file · Terafab</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Texas Comptroller · Greenhouse</span>
+    </div>
+    <div class="grid g4" id="terafab"><div class="loading">acquiring</div></div>
+    <div class="panel" style="margin-top:12px" id="terafab-note"></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel">
+        <h3 style="margin-bottom:8px">The capex figure has moved five times</h3>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65">
+          $20B and $25B in March, $55B in a May filing and again on the 4 August earnings call,
+          $16.8B announced as a first phase on 6 August, and $119.4B across the incentive filings.
+          The gap between $55B and $16.8B, two days apart, is publicly unreconciled. Every figure
+          here is sourced, so the contradiction is reported rather than resolved.
+        </p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Announced against contractually binding</h3>
+        <p style="font-size:13.5px;color:var(--pewter);line-height:1.65">
+          The press number is 3,000 jobs and $119.4B. The Chapter 312 agreement binds 1,800
+          full-time equivalents by 31 December 2035, with a default floor of 1,620, and $5B invested
+          by 31 December 2030. Both are true. Only one of them is enforceable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HEALTH -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Data health</h2>
+      <span class="spacer"></span>
+      <span class="stamp">Generated from what actually happened this page load</span>
+    </div>
+    <div class="health-wrap open" id="healthwrap">
+      <table class="health">
+        <thead><tr><th>Source</th><th>Status</th><th>Detail</th><th>Latency</th><th>Checked</th></tr></thead>
+        <tbody id="healthbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Public data only. Every figure links to the filing, docket or dataset it came from. Sources
+      that cannot be reached say so rather than showing a stale number as current. Stock quotes and
+      his own timeline require the harvester documented in the repository; until it runs, the panels
+      that depend on them read OFFLINE by design.
+    </p>
+    <p>
+      Not affiliated with, endorsed by, or connected to Tesla, SpaceX, xAI, X, Neuralink, The Boring
+      Company or Elon Musk. This site reports measured quantities and does not characterise any
+      person. <a href="method.html">Method</a> · <a href="https://github.com" rel="noopener">Source</a>
+    </p>
+  </footer>
+
+</main>
+
+<script type="module">
+globalThis.__YR_SNAPSHOT = {"gdelt":{"at":"2026-08-18T21:23:21.844Z","toneAt":"2026-08-18T21:23:21.844Z","volumeAt":"2026-08-18T21:23:21.844Z","retained":false,"tone":[{"date":"2025-08-24T00:00:00.000Z","value":-0.4651},{"date":"2025-08-25T00:00:00.000Z","value":-1.6235},{"date":"2025-08-26T00:00:00.000Z","value":-2.2872},{"date":"2025-08-27T00:00:00.000Z","value":-0.8084},{"date":"2025-08-28T00:00:00.000Z","value":-1.3337},{"date":"2025-08-29T00:00:00.000Z","value":-1.5788},{"date":"2025-08-30T00:00:00.000Z","value":-3.4908},{"date":"2025-08-31T00:00:00.000Z","value":-0.9933},{"date":"2025-09-01T00:00:00.000Z","value":-0.9141},{"date":"2025-09-02T00:00:00.000Z","value":-2.4338},{"date":"2025-09-03T00:00:00.000Z","value":-1.4809},{"date":"2025-09-04T00:00:00.000Z","value":-0.8124},{"date":"2025-09-05T00:00:00.000Z","value":-0.1823},{"date":"2025-09-06T00:00:00.000Z","value":-0.6675},{"date":"2025-09-07T00:00:00.000Z","value":-2.011},{"date":"2025-09-08T00:00:00.000Z","value":-2.6446},{"date":"2025-09-09T00:00:00.000Z","value":-4.1444},{"date":"2025-09-10T00:00:00.000Z","value":-0.4027},{"date":"2025-09-11T00:00:00.000Z","value":-2.0735},{"date":"2025-09-12T00:00:00.000Z","value":-2.0176},{"date":"2025-09-13T00:00:00.000Z","value":-3.0502},{"date":"2025-09-14T00:00:00.000Z","value":-4.4272},{"date":"2025-09-15T00:00:00.000Z","value":-2.6068},{"date":"2025-09-16T00:00:00.000Z","value":-2.386},{"date":"2025-09-17T00:00:00.000Z","value":-2.8939},{"date":"2025-09-18T00:00:00.000Z","value":-2.2482},{"date":"2025-09-19T00:00:00.000Z","value":-1.518},{"date":"2025-09-20T00:00:00.000Z","value":-0.8512},{"date":"2025-09-21T00:00:00.000Z","value":-2.6305},{"date":"2025-09-22T00:00:00.000Z","value":-1.4884},{"date":"2025-09-23T00:00:00.000Z","value":-1.0832},{"date":"2025-09-24T00:00:00.000Z","value":-2.8409},{"date":"2025-09-25T00:00:00.000Z","value":-1.7159},{"date":"2025-09-26T00:00:00.000Z","value":-1.5854},{"date":"2025-09-27T00:00:00.000Z","value":-2.1559},{"date":"2025-09-28T00:00:00.000Z","value":-1.5153},{"date":"2025-09-29T00:00:00.000Z","value":-1.5089},{"date":"2025-09-30T00:00:00.000Z","value":-2.5257},{"date":"2025-10-01T00:00:00.000Z","value":-2.5601},{"date":"2025-10-02T00:00:00.000Z","value":-1.5507},{"date":"2025-10-03T00:00:00.000Z","value":-2.4314},{"date":"2025-10-04T00:00:00.000Z","value":-2.4318},{"date":"2025-10-05T00:00:00.000Z","value":-2.0689},{"date":"2025-10-06T00:00:00.000Z","value":-1.2302},{"date":"2025-10-07T00:00:00.000Z","value":-0.0002},{"date":"2025-10-08T00:00:00.000Z","value":-0.1174},{"date":"2025-10-09T00:00:00.000Z","value":-1.5614},{"date":"2025-10-10T00:00:00.000Z","value":-1.471},{"date":"2025-10-11T00:00:00.000Z","value":-0.6312},{"date":"2025-10-12T00:00:00.000Z","value":-1.5723},{"date":"2025-10-13T00:00:00.000Z","value":-1.8519},{"date":"2025-10-14T00:00:00.000Z","value":-0.2356},{"date":"2025-10-15T00:00:00.000Z","value":-1.7587},{"date":"2025-10-16T00:00:00.000Z","value":-1.3087},{"date":"2025-10-17T00:00:00.000Z","value":-0.9617},{"date":"2025-10-18T00:00:00.000Z","value":-1.9249},{"date":"2025-10-19T00:00:00.000Z","value":-2.8726},{"date":"2025-10-20T00:00:00.000Z","value":-1.3011},{"date":"2025-10-21T00:00:00.000Z","value":-1.901},{"date":"2025-10-22T00:00:00.000Z","value":-1.4183},{"date":"2025-10-23T00:00:00.000Z","value":-0.9518},{"date":"2025-10-24T00:00:00.000Z","value":-0.2793},{"date":"2025-10-25T00:00:00.000Z","value":-2.0802},{"date":"2025-10-26T00:00:00.000Z","value":-0.8852},{"date":"2025-10-27T00:00:00.000Z","value":-0.6871},{"date":"2025-10-28T00:00:00.000Z","value":-0.734},{"date":"2025-10-29T00:00:00.000Z","value":-0.8135},{"date":"2025-10-30T00:00:00.000Z","value":-1.2538},{"date":"2025-10-31T00:00:00.000Z","value":-0.4803},{"date":"2025-11-01T00:00:00.000Z","value":-0.6247},{"date":"2025-11-02T00:00:00.000Z","value":-0.712},{"date":"2025-11-03T00:00:00.000Z","value":-0.7696},{"date":"2025-11-04T00:00:00.000Z","value":-1.9062},{"date":"2025-11-05T00:00:00.000Z","value":-0.4604},{"date":"2025-11-06T00:00:00.000Z","value":-0.4791},{"date":"2025-11-07T00:00:00.000Z","value":-0.2927},{"date":"2025-11-08T00:00:00.000Z","value":0.212},{"date":"2025-11-09T00:00:00.000Z","value":-0.4039},{"date":"2025-11-10T00:00:00.000Z","value":-0.3804},{"date":"2025-11-11T00:00:00.000Z","value":-0.512},{"date":"2025-11-12T00:00:00.000Z","value":-0.9346},{"date":"2025-11-13T00:00:00.000Z","value":-0.6698},{"date":"2025-11-14T00:00:00.000Z","value":-0.6302},{"date":"2025-11-15T00:00:00.000Z","value":-0.2552},{"date":"2025-11-16T00:00:00.000Z","value":-0.7602},{"date":"2025-11-17T00:00:00.000Z","value":-1.0291},{"date":"2025-11-18T00:00:00.000Z","value":-0.4822},{"date":"2025-11-19T00:00:00.000Z","value":0.8614},{"date":"2025-11-20T00:00:00.000Z","value":-1.1889},{"date":"2025-11-21T00:00:00.000Z","value":-1.106},{"date":"2025-11-22T00:00:00.000Z","value":-0.4652},{"date":"2025-11-23T00:00:00.000Z","value":-2.1713},{"date":"2025-11-24T00:00:00.000Z","value":-1.0555},{"date":"2025-11-25T00:00:00.000Z","value":-1.2234},{"date":"2025-11-26T00:00:00.000Z","value":-1.5427},{"date":"2025-11-27T00:00:00.000Z","value":-1.5637},{"date":"2025-11-28T00:00:00.000Z","value":-2.1423},{"date":"2025-11-29T00:00:00.000Z","value":-0.3763},{"date":"2025-11-30T00:00:00.000Z","value":-0.8159},{"date":"2025-12-01T00:00:00.000Z","value":-0.4137},{"date":"2025-12-02T00:00:00.000Z","value":-0.9974},{"date":"2025-12-03T00:00:00.000Z","value":-1.0102},{"date":"2025-12-04T00:00:00.000Z","value":-1.1239},{"date":"2025-12-05T00:00:00.000Z","value":-1.5515},{"date":"2025-12-06T00:00:00.000Z","value":-1.6926},{"date":"2025-12-07T00:00:00.000Z","value":-2.5979},{"date":"2025-12-08T00:00:00.000Z","value":-2.6552},{"date":"2025-12-09T00:00:00.000Z","value":-2.5254},{"date":"2025-12-10T00:00:00.000Z","value":-1.2378},{"date":"2025-12-11T00:00:00.000Z","value":-0.4984},{"date":"2025-12-12T00:00:00.000Z","value":-0.651},{"date":"2025-12-13T00:00:00.000Z","value":-0.4944},{"date":"2025-12-14T00:00:00.000Z","value":-1.602},{"date":"2025-12-15T00:00:00.000Z","value":-1.8526},{"date":"2025-12-16T00:00:00.000Z","value":-1.6035},{"date":"2025-12-17T00:00:00.000Z","value":-1.2233},{"date":"2025-12-18T00:00:00.000Z","value":-1.3851},{"date":"2025-12-19T00:00:00.000Z","value":-1.2222},{"date":"2025-12-20T00:00:00.000Z","value":-0.795},{"date":"2025-12-21T00:00:00.000Z","value":-0.1981},{"date":"2025-12-22T00:00:00.000Z","value":-1.2359},{"date":"2025-12-23T00:00:00.000Z","value":-1.037},{"date":"2025-12-24T00:00:00.000Z","value":-3.2768},{"date":"2025-12-25T00:00:00.000Z","value":-2.0909},{"date":"2025-12-26T00:00:00.000Z","value":-3.749},{"date":"2025-12-27T00:00:00.000Z","value":-2.3928},{"date":"2025-12-28T00:00:00.000Z","value":-3.0894},{"date":"2025-12-29T00:00:00.000Z","value":-1.3051},{"date":"2025-12-30T00:00:00.000Z","value":-1.9223},{"date":"2025-12-31T00:00:00.000Z","value":-2.3324},{"date":"2026-01-01T00:00:00.000Z","value":-2.4297},{"date":"2026-01-02T00:00:00.000Z","value":-0.7961},{"date":"2026-01-03T00:00:00.000Z","value":-2.2747},{"date":"2026-01-04T00:00:00.000Z","value":-2.3137},{"date":"2026-01-05T00:00:00.000Z","value":-1.4714},{"date":"2026-01-06T00:00:00.000Z","value":-2.6982},{"date":"2026-01-07T00:00:00.000Z","value":-2.036},{"date":"2026-01-08T00:00:00.000Z","value":-2.2754},{"date":"2026-01-09T00:00:00.000Z","value":-2.9154},{"date":"2026-01-10T00:00:00.000Z","value":-4.0018},{"date":"2026-01-11T00:00:00.000Z","value":-3.4831},{"date":"2026-01-12T00:00:00.000Z","value":-3.1251},{"date":"2026-01-13T00:00:00.000Z","value":-2.8185},{"date":"2026-01-14T00:00:00.000Z","value":-2.2479},{"date":"2026-01-15T00:00:00.000Z","value":-2.2474},{"date":"2026-01-16T00:00:00.000Z","value":-2.877},{"date":"2026-01-17T00:00:00.000Z","value":-2.7825},{"date":"2026-01-18T00:00:00.000Z","value":-1.3285},{"date":"2026-01-19T00:00:00.000Z","value":-1.4457},{"date":"2026-01-20T00:00:00.000Z","value":-1.3027},{"date":"2026-01-21T00:00:00.000Z","value":-1.7707},{"date":"2026-01-22T00:00:00.000Z","value":-0.978},{"date":"2026-01-23T00:00:00.000Z","value":-1.1816},{"date":"2026-01-24T00:00:00.000Z","value":-1.2718},{"date":"2026-01-25T00:00:00.000Z","value":-0.8961},{"date":"2026-01-26T00:00:00.000Z","value":-2.3152},{"date":"2026-01-27T00:00:00.000Z","value":-1.3015},{"date":"2026-01-28T00:00:00.000Z","value":-1.3253},{"date":"2026-01-29T00:00:00.000Z","value":-0.0063},{"date":"2026-01-30T00:00:00.000Z","value":-2.0514},{"date":"2026-01-31T00:00:00.000Z","value":-1.9416},{"date":"2026-02-01T00:00:00.000Z","value":-1.9198},{"date":"2026-02-02T00:00:00.000Z","value":-1.3473},{"date":"2026-02-03T00:00:00.000Z","value":-2.0135},{"date":"2026-02-04T00:00:00.000Z","value":-2.7269},{"date":"2026-02-05T00:00:00.000Z","value":-1.5661},{"date":"2026-02-06T00:00:00.000Z","value":-1.5449},{"date":"2026-02-07T00:00:00.000Z","value":-1.6853},{"date":"2026-02-08T00:00:00.000Z","value":-1.5161},{"date":"2026-02-09T00:00:00.000Z","value":-0.9463},{"date":"2026-02-10T00:00:00.000Z","value":-1.2505},{"date":"2026-02-11T00:00:00.000Z","value":-1.7667},{"date":"2026-02-12T00:00:00.000Z","value":-1.3251},{"date":"2026-02-13T00:00:00.000Z","value":-0.5595},{"date":"2026-02-14T00:00:00.000Z","value":-1.3291},{"date":"2026-02-15T00:00:00.000Z","value":-0.9904},{"date":"2026-02-16T00:00:00.000Z","value":-1.7695},{"date":"2026-02-17T00:00:00.000Z","value":-0.8273},{"date":"2026-02-18T00:00:00.000Z","value":-1.844},{"date":"2026-02-19T00:00:00.000Z","value":-1.4662},{"date":"2026-02-20T00:00:00.000Z","value":-0.0634},{"date":"2026-02-21T00:00:00.000Z","value":-1.9779},{"date":"2026-02-22T00:00:00.000Z","value":-1.579},{"date":"2026-02-23T00:00:00.000Z","value":-1.3096},{"date":"2026-02-24T00:00:00.000Z","value":-2.0985},{"date":"2026-02-25T00:00:00.000Z","value":-2.2002},{"date":"2026-02-26T00:00:00.000Z","value":-1.715},{"date":"2026-02-27T00:00:00.000Z","value":-1.9107},{"date":"2026-02-28T00:00:00.000Z","value":0},{"date":"2026-03-01T00:00:00.000Z","value":-1.7983},{"date":"2026-03-02T00:00:00.000Z","value":-1.4806},{"date":"2026-03-03T00:00:00.000Z","value":-1.3543},{"date":"2026-03-04T00:00:00.000Z","value":-1.9692},{"date":"2026-03-05T00:00:00.000Z","value":-2.3275},{"date":"2026-03-06T00:00:00.000Z","value":-1.6984},{"date":"2026-03-07T00:00:00.000Z","value":-2.1288},{"date":"2026-03-08T00:00:00.000Z","value":-1.8983},{"date":"2026-03-09T00:00:00.000Z","value":-2.8462},{"date":"2026-03-10T00:00:00.000Z","value":-1.8551},{"date":"2026-03-11T00:00:00.000Z","value":-0.9761},{"date":"2026-03-12T00:00:00.000Z","value":-1.0387},{"date":"2026-03-13T00:00:00.000Z","value":-1.4356},{"date":"2026-03-14T00:00:00.000Z","value":-0.9615},{"date":"2026-03-15T00:00:00.000Z","value":-1.0855},{"date":"2026-03-16T00:00:00.000Z","value":-0.7574},{"date":"2026-03-17T00:00:00.000Z","value":-3.481},{"date":"2026-03-18T00:00:00.000Z","value":-1.8757},{"date":"2026-03-19T00:00:00.000Z","value":-0.9696},{"date":"2026-03-20T00:00:00.000Z","value":-2.9184},{"date":"2026-03-21T00:00:00.000Z","value":-3.0379},{"date":"2026-03-22T00:00:00.000Z","value":-1.9353},{"date":"2026-03-23T00:00:00.000Z","value":-1.5575},{"date":"2026-03-24T00:00:00.000Z","value":-1.7158},{"date":"2026-03-25T00:00:00.000Z","value":-0.4138},{"date":"2026-03-26T00:00:00.000Z","value":-1.4359},{"date":"2026-03-27T00:00:00.000Z","value":-1.2909},{"date":"2026-03-28T00:00:00.000Z","value":-1.0556},{"date":"2026-03-29T00:00:00.000Z","value":-1.5464},{"date":"2026-03-30T00:00:00.000Z","value":-1.3056},{"date":"2026-03-31T00:00:00.000Z","value":-2.101},{"date":"2026-04-01T00:00:00.000Z","value":-4.2175},{"date":"2026-04-02T00:00:00.000Z","value":-0.3594},{"date":"2026-04-03T00:00:00.000Z","value":-1.2095},{"date":"2026-04-04T00:00:00.000Z","value":-0.5566},{"date":"2026-04-05T00:00:00.000Z","value":-1.655},{"date":"2026-04-06T00:00:00.000Z","value":-0.7618},{"date":"2026-04-07T00:00:00.000Z","value":-0.476},{"date":"2026-04-08T00:00:00.000Z","value":-0.0129},{"date":"2026-04-09T00:00:00.000Z","value":-0.4635},{"date":"2026-04-10T00:00:00.000Z","value":-1.1514},{"date":"2026-04-11T00:00:00.000Z","value":-0.1404},{"date":"2026-04-12T00:00:00.000Z","value":0.0186},{"date":"2026-04-13T00:00:00.000Z","value":-0.5122},{"date":"2026-04-14T00:00:00.000Z","value":-0.5962},{"date":"2026-04-15T00:00:00.000Z","value":-0.5754},{"date":"2026-04-16T00:00:00.000Z","value":-1.0827},{"date":"2026-04-17T00:00:00.000Z","value":-1.4045},{"date":"2026-04-18T00:00:00.000Z","value":-0.685},{"date":"2026-04-19T00:00:00.000Z","value":-0.3378},{"date":"2026-04-20T00:00:00.000Z","value":-3.5972},{"date":"2026-04-21T00:00:00.000Z","value":-1.5044},{"date":"2026-04-22T00:00:00.000Z","value":-0.7095},{"date":"2026-04-23T00:00:00.000Z","value":0.3615},{"date":"2026-04-24T00:00:00.000Z","value":-0.5131},{"date":"2026-04-25T00:00:00.000Z","value":-1.3062},{"date":"2026-04-26T00:00:00.000Z","value":-0.7915},{"date":"2026-04-27T00:00:00.000Z","value":-1.1301},{"date":"2026-04-28T00:00:00.000Z","value":-1.0694},{"date":"2026-04-29T00:00:00.000Z","value":-0.8876},{"date":"2026-04-30T00:00:00.000Z","value":-1.0283},{"date":"2026-05-01T00:00:00.000Z","value":-0.3928},{"date":"2026-05-02T00:00:00.000Z","value":-1.108},{"date":"2026-05-03T00:00:00.000Z","value":-1.17},{"date":"2026-05-04T00:00:00.000Z","value":-1.0394},{"date":"2026-05-05T00:00:00.000Z","value":-0.953},{"date":"2026-05-06T00:00:00.000Z","value":-0.9623},{"date":"2026-05-07T00:00:00.000Z","value":-2.4667},{"date":"2026-05-08T00:00:00.000Z","value":-1.6094},{"date":"2026-05-09T00:00:00.000Z","value":-1.6364},{"date":"2026-05-10T00:00:00.000Z","value":-3.4547},{"date":"2026-05-11T00:00:00.000Z","value":-0.5078},{"date":"2026-05-12T00:00:00.000Z","value":-1.0854},{"date":"2026-05-13T00:00:00.000Z","value":-0.1952},{"date":"2026-05-14T00:00:00.000Z","value":-0.3035},{"date":"2026-05-15T00:00:00.000Z","value":-0.6312},{"date":"2026-05-16T00:00:00.000Z","value":-2.076},{"date":"2026-05-17T00:00:00.000Z","value":-1.8283},{"date":"2026-05-18T00:00:00.000Z","value":-2.2196},{"date":"2026-05-19T00:00:00.000Z","value":-1.2789},{"date":"2026-05-20T00:00:00.000Z","value":-0.695},{"date":"2026-05-21T00:00:00.000Z","value":-0.4184},{"date":"2026-05-22T00:00:00.000Z","value":-0.5745},{"date":"2026-05-23T00:00:00.000Z","value":-0.2539},{"date":"2026-05-24T00:00:00.000Z","value":-0.0663},{"date":"2026-05-25T00:00:00.000Z","value":-0.7552},{"date":"2026-05-26T00:00:00.000Z","value":-0.6789},{"date":"2026-05-27T00:00:00.000Z","value":-0.617},{"date":"2026-05-28T00:00:00.000Z","value":-2.6151},{"date":"2026-05-29T00:00:00.000Z","value":-2.44},{"date":"2026-05-30T00:00:00.000Z","value":-2.2279},{"date":"2026-05-31T00:00:00.000Z","value":-1.4611},{"date":"2026-06-01T00:00:00.000Z","value":-1.8786},{"date":"2026-06-02T00:00:00.000Z","value":-1.2813},{"date":"2026-06-03T00:00:00.000Z","value":-1.7764},{"date":"2026-06-04T00:00:00.000Z","value":-1.7688},{"date":"2026-06-05T00:00:00.000Z","value":-3.0211},{"date":"2026-06-06T00:00:00.000Z","value":-1.7938},{"date":"2026-06-07T00:00:00.000Z","value":-2.544},{"date":"2026-06-08T00:00:00.000Z","value":-0.0753},{"date":"2026-06-09T00:00:00.000Z","value":-0.569},{"date":"2026-06-10T00:00:00.000Z","value":-2.7933},{"date":"2026-06-11T00:00:00.000Z","value":-1.8599},{"date":"2026-06-12T00:00:00.000Z","value":-0.1242},{"date":"2026-06-13T00:00:00.000Z","value":-0.7871},{"date":"2026-06-14T00:00:00.000Z","value":-0.5219},{"date":"2026-06-15T00:00:00.000Z","value":-0.3635},{"date":"2026-06-16T00:00:00.000Z","value":-1.0175},{"date":"2026-06-17T00:00:00.000Z","value":-1.1512},{"date":"2026-06-18T00:00:00.000Z","value":-1.0272},{"date":"2026-06-19T00:00:00.000Z","value":-1.4421},{"date":"2026-06-20T00:00:00.000Z","value":-1.1386},{"date":"2026-06-21T00:00:00.000Z","value":-0.826},{"date":"2026-06-22T00:00:00.000Z","value":-0.6059},{"date":"2026-06-23T00:00:00.000Z","value":-1.9751},{"date":"2026-06-24T00:00:00.000Z","value":-1.5726},{"date":"2026-06-25T00:00:00.000Z","value":-1.363},{"date":"2026-06-26T00:00:00.000Z","value":-1.2212},{"date":"2026-06-27T00:00:00.000Z","value":-0.8849},{"date":"2026-06-28T00:00:00.000Z","value":-2.6071},{"date":"2026-06-29T00:00:00.000Z","value":-0.7744},{"date":"2026-06-30T00:00:00.000Z","value":-2.1954},{"date":"2026-07-05T00:00:00.000Z","value":-0.1579},{"date":"2026-07-06T00:00:00.000Z","value":-0.2929},{"date":"2026-07-07T00:00:00.000Z","value":-0.6922},{"date":"2026-07-08T00:00:00.000Z","value":-0.7876},{"date":"2026-07-09T00:00:00.000Z","value":-1.514},{"date":"2026-07-10T00:00:00.000Z","value":-2.9539},{"date":"2026-07-11T00:00:00.000Z","value":-1.0301},{"date":"2026-07-12T00:00:00.000Z","value":0.12},{"date":"2026-07-13T00:00:00.000Z","value":-0.2972},{"date":"2026-07-14T00:00:00.000Z","value":-1.2004},{"date":"2026-07-15T00:00:00.000Z","value":-0.871},{"date":"2026-07-16T00:00:00.000Z","value":-1.2696},{"date":"2026-07-17T00:00:00.000Z","value":-0.4819},{"date":"2026-07-18T00:00:00.000Z","value":-1.0522},{"date":"2026-07-19T00:00:00.000Z","value":-1.1006},{"date":"2026-07-20T00:00:00.000Z","value":-0.7164},{"date":"2026-07-21T00:00:00.000Z","value":-0.6628},{"date":"2026-07-22T00:00:00.000Z","value":-1.7813},{"date":"2026-07-23T00:00:00.000Z","value":-0.5727},{"date":"2026-07-24T00:00:00.000Z","value":-1.6676},{"date":"2026-07-25T00:00:00.000Z","value":-0.5088},{"date":"2026-07-26T00:00:00.000Z","value":-1.6018},{"date":"2026-07-27T00:00:00.000Z","value":-0.8434},{"date":"2026-07-28T00:00:00.000Z","value":-0.6701},{"date":"2026-07-29T00:00:00.000Z","value":-1.5699},{"date":"2026-07-30T00:00:00.000Z","value":-1.4646},{"date":"2026-07-31T00:00:00.000Z","value":-1.4784},{"date":"2026-08-01T00:00:00.000Z","value":-2.0667},{"date":"2026-08-02T00:00:00.000Z","value":-1.2005},{"date":"2026-08-03T00:00:00.000Z","value":-1.6635},{"date":"2026-08-04T00:00:00.000Z","value":-0.8013},{"date":"2026-08-05T00:00:00.000Z","value":-1.1281},{"date":"2026-08-06T00:00:00.000Z","value":-1.3873},{"date":"2026-08-07T00:00:00.000Z","value":-1.0136},{"date":"2026-08-08T00:00:00.000Z","value":-4.1199},{"date":"2026-08-09T00:00:00.000Z","value":-2.8924},{"date":"2026-08-10T00:00:00.000Z","value":0.4131},{"date":"2026-08-11T00:00:00.000Z","value":-0.0972},{"date":"2026-08-12T00:00:00.000Z","value":-0.5885},{"date":"2026-08-13T00:00:00.000Z","value":-0.7785},{"date":"2026-08-14T00:00:00.000Z","value":-0.4918},{"date":"2026-08-15T00:00:00.000Z","value":-0.6412},{"date":"2026-08-16T00:00:00.000Z","value":-0.6821},{"date":"2026-08-17T00:00:00.000Z","value":-0.7871},{"date":"2026-08-18T00:00:00.000Z","value":-2.9748}],"volume":[{"date":"2025-08-24T00:00:00.000Z","value":0.1475},{"date":"2025-08-25T00:00:00.000Z","value":0.2896},{"date":"2025-08-26T00:00:00.000Z","value":0.1737},{"date":"2025-08-27T00:00:00.000Z","value":0.2171},{"date":"2025-08-28T00:00:00.000Z","value":0.1613},{"date":"2025-08-29T00:00:00.000Z","value":0.177},{"date":"2025-08-30T00:00:00.000Z","value":0.1602},{"date":"2025-08-31T00:00:00.000Z","value":0.0884},{"date":"2025-09-01T00:00:00.000Z","value":0.0938},{"date":"2025-09-02T00:00:00.000Z","value":0.1405},{"date":"2025-09-03T00:00:00.000Z","value":0.1555},{"date":"2025-09-04T00:00:00.000Z","value":0.1891},{"date":"2025-09-05T00:00:00.000Z","value":0.2905},{"date":"2025-09-06T00:00:00.000Z","value":0.1297},{"date":"2025-09-07T00:00:00.000Z","value":0.1148},{"date":"2025-09-08T00:00:00.000Z","value":0.2402},{"date":"2025-09-09T00:00:00.000Z","value":0.2528},{"date":"2025-09-10T00:00:00.000Z","value":0.2072},{"date":"2025-09-11T00:00:00.000Z","value":0.3132},{"date":"2025-09-12T00:00:00.000Z","value":0.2083},{"date":"2025-09-13T00:00:00.000Z","value":0.3451},{"date":"2025-09-14T00:00:00.000Z","value":0.548},{"date":"2025-09-15T00:00:00.000Z","value":0.4211},{"date":"2025-09-16T00:00:00.000Z","value":0.3022},{"date":"2025-09-17T00:00:00.000Z","value":0.1825},{"date":"2025-09-18T00:00:00.000Z","value":0.1401},{"date":"2025-09-19T00:00:00.000Z","value":0.0943},{"date":"2025-09-20T00:00:00.000Z","value":0.3368},{"date":"2025-09-21T00:00:00.000Z","value":0.4364},{"date":"2025-09-22T00:00:00.000Z","value":0.4129},{"date":"2025-09-23T00:00:00.000Z","value":0.2087},{"date":"2025-09-24T00:00:00.000Z","value":0.242},{"date":"2025-09-25T00:00:00.000Z","value":0.163},{"date":"2025-09-26T00:00:00.000Z","value":0.2143},{"date":"2025-09-27T00:00:00.000Z","value":0.2108},{"date":"2025-09-28T00:00:00.000Z","value":0.0866},{"date":"2025-09-29T00:00:00.000Z","value":0.1141},{"date":"2025-09-30T00:00:00.000Z","value":0.3668},{"date":"2025-10-01T00:00:00.000Z","value":0.1833},{"date":"2025-10-02T00:00:00.000Z","value":0.2961},{"date":"2025-10-03T00:00:00.000Z","value":0.2714},{"date":"2025-10-04T00:00:00.000Z","value":0.2085},{"date":"2025-10-05T00:00:00.000Z","value":0.1014},{"date":"2025-10-06T00:00:00.000Z","value":0.168},{"date":"2025-10-07T00:00:00.000Z","value":0.1712},{"date":"2025-10-08T00:00:00.000Z","value":0.1782},{"date":"2025-10-09T00:00:00.000Z","value":0.1425},{"date":"2025-10-10T00:00:00.000Z","value":0.1563},{"date":"2025-10-11T00:00:00.000Z","value":0.1489},{"date":"2025-10-12T00:00:00.000Z","value":0.0847},{"date":"2025-10-13T00:00:00.000Z","value":0.1155},{"date":"2025-10-14T00:00:00.000Z","value":0.2337},{"date":"2025-10-15T00:00:00.000Z","value":0.1111},{"date":"2025-10-16T00:00:00.000Z","value":0.1648},{"date":"2025-10-17T00:00:00.000Z","value":0.1242},{"date":"2025-10-18T00:00:00.000Z","value":0.2656},{"date":"2025-10-19T00:00:00.000Z","value":0.2838},{"date":"2025-10-20T00:00:00.000Z","value":0.1072},{"date":"2025-10-21T00:00:00.000Z","value":0.1648},{"date":"2025-10-22T00:00:00.000Z","value":0.1708},{"date":"2025-10-23T00:00:00.000Z","value":0.2585},{"date":"2025-10-24T00:00:00.000Z","value":0.1218},{"date":"2025-10-25T00:00:00.000Z","value":0.1657},{"date":"2025-10-26T00:00:00.000Z","value":0.0922},{"date":"2025-10-27T00:00:00.000Z","value":0.1219},{"date":"2025-10-28T00:00:00.000Z","value":0.1858},{"date":"2025-10-29T00:00:00.000Z","value":0.1817},{"date":"2025-10-30T00:00:00.000Z","value":0.1039},{"date":"2025-10-31T00:00:00.000Z","value":0.1008},{"date":"2025-11-01T00:00:00.000Z","value":0.1058},{"date":"2025-11-02T00:00:00.000Z","value":0.1785},{"date":"2025-11-03T00:00:00.000Z","value":0.1094},{"date":"2025-11-04T00:00:00.000Z","value":0.3358},{"date":"2025-11-05T00:00:00.000Z","value":0.2244},{"date":"2025-11-06T00:00:00.000Z","value":0.2415},{"date":"2025-11-07T00:00:00.000Z","value":0.4489},{"date":"2025-11-08T00:00:00.000Z","value":0.1566},{"date":"2025-11-09T00:00:00.000Z","value":0.1234},{"date":"2025-11-10T00:00:00.000Z","value":0.1111},{"date":"2025-11-11T00:00:00.000Z","value":0.0967},{"date":"2025-11-12T00:00:00.000Z","value":0.1345},{"date":"2025-11-13T00:00:00.000Z","value":0.1422},{"date":"2025-11-14T00:00:00.000Z","value":0.2394},{"date":"2025-11-15T00:00:00.000Z","value":0.1353},{"date":"2025-11-16T00:00:00.000Z","value":0.1151},{"date":"2025-11-17T00:00:00.000Z","value":0.1048},{"date":"2025-11-18T00:00:00.000Z","value":0.1444},{"date":"2025-11-19T00:00:00.000Z","value":0.3541},{"date":"2025-11-20T00:00:00.000Z","value":0.1809},{"date":"2025-11-21T00:00:00.000Z","value":0.1434},{"date":"2025-11-22T00:00:00.000Z","value":0.1218},{"date":"2025-11-23T00:00:00.000Z","value":0.1318},{"date":"2025-11-24T00:00:00.000Z","value":0.2297},{"date":"2025-11-25T00:00:00.000Z","value":0.1516},{"date":"2025-11-26T00:00:00.000Z","value":0.1271},{"date":"2025-11-27T00:00:00.000Z","value":0.0905},{"date":"2025-11-28T00:00:00.000Z","value":0.0962},{"date":"2025-11-29T00:00:00.000Z","value":0.0711},{"date":"2025-11-30T00:00:00.000Z","value":0.1187},{"date":"2025-12-01T00:00:00.000Z","value":0.1344},{"date":"2025-12-02T00:00:00.000Z","value":0.107},{"date":"2025-12-03T00:00:00.000Z","value":0.0877},{"date":"2025-12-04T00:00:00.000Z","value":0.0966},{"date":"2025-12-05T00:00:00.000Z","value":0.1046},{"date":"2025-12-06T00:00:00.000Z","value":0.4049},{"date":"2025-12-07T00:00:00.000Z","value":0.1249},{"date":"2025-12-08T00:00:00.000Z","value":0.1182},{"date":"2025-12-09T00:00:00.000Z","value":0.1576},{"date":"2025-12-10T00:00:00.000Z","value":0.24},{"date":"2025-12-11T00:00:00.000Z","value":0.1663},{"date":"2025-12-12T00:00:00.000Z","value":0.1443},{"date":"2025-12-13T00:00:00.000Z","value":0.1652},{"date":"2025-12-14T00:00:00.000Z","value":0.1073},{"date":"2025-12-15T00:00:00.000Z","value":0.1376},{"date":"2025-12-16T00:00:00.000Z","value":0.2155},{"date":"2025-12-17T00:00:00.000Z","value":0.2371},{"date":"2025-12-18T00:00:00.000Z","value":0.1911},{"date":"2025-12-19T00:00:00.000Z","value":0.1214},{"date":"2025-12-20T00:00:00.000Z","value":0.1888},{"date":"2025-12-21T00:00:00.000Z","value":0.1371},{"date":"2025-12-22T00:00:00.000Z","value":0.1689},{"date":"2025-12-23T00:00:00.000Z","value":0.1633},{"date":"2025-12-24T00:00:00.000Z","value":0.3627},{"date":"2025-12-25T00:00:00.000Z","value":0.208},{"date":"2025-12-26T00:00:00.000Z","value":0.2433},{"date":"2025-12-27T00:00:00.000Z","value":0.1783},{"date":"2025-12-28T00:00:00.000Z","value":0.2033},{"date":"2025-12-29T00:00:00.000Z","value":0.1506},{"date":"2025-12-30T00:00:00.000Z","value":0.2044},{"date":"2025-12-31T00:00:00.000Z","value":0.2663},{"date":"2026-01-01T00:00:00.000Z","value":0.2215},{"date":"2026-01-02T00:00:00.000Z","value":0.4192},{"date":"2026-01-03T00:00:00.000Z","value":0.2497},{"date":"2026-01-04T00:00:00.000Z","value":0.1962},{"date":"2026-01-05T00:00:00.000Z","value":0.2084},{"date":"2026-01-06T00:00:00.000Z","value":0.2289},{"date":"2026-01-07T00:00:00.000Z","value":0.1878},{"date":"2026-01-08T00:00:00.000Z","value":0.1759},{"date":"2026-01-09T00:00:00.000Z","value":0.3291},{"date":"2026-01-10T00:00:00.000Z","value":0.2961},{"date":"2026-01-11T00:00:00.000Z","value":0.2079},{"date":"2026-01-12T00:00:00.000Z","value":0.4648},{"date":"2026-01-13T00:00:00.000Z","value":0.5775},{"date":"2026-01-14T00:00:00.000Z","value":0.313},{"date":"2026-01-15T00:00:00.000Z","value":0.3937},{"date":"2026-01-16T00:00:00.000Z","value":0.2704},{"date":"2026-01-17T00:00:00.000Z","value":0.2229},{"date":"2026-01-18T00:00:00.000Z","value":0.2002},{"date":"2026-01-19T00:00:00.000Z","value":0.1906},{"date":"2026-01-20T00:00:00.000Z","value":0.2079},{"date":"2026-01-21T00:00:00.000Z","value":0.2888},{"date":"2026-01-22T00:00:00.000Z","value":0.1696},{"date":"2026-01-23T00:00:00.000Z","value":0.2299},{"date":"2026-01-24T00:00:00.000Z","value":0.142},{"date":"2026-01-25T00:00:00.000Z","value":0.1144},{"date":"2026-01-26T00:00:00.000Z","value":0.1874},{"date":"2026-01-27T00:00:00.000Z","value":0.2154},{"date":"2026-01-28T00:00:00.000Z","value":0.1303},{"date":"2026-01-29T00:00:00.000Z","value":0.3342},{"date":"2026-01-30T00:00:00.000Z","value":0.286},{"date":"2026-01-31T00:00:00.000Z","value":0.4163},{"date":"2026-02-01T00:00:00.000Z","value":0.3585},{"date":"2026-02-02T00:00:00.000Z","value":0.3003},{"date":"2026-02-03T00:00:00.000Z","value":0.6337},{"date":"2026-02-04T00:00:00.000Z","value":0.2657},{"date":"2026-02-05T00:00:00.000Z","value":0.284},{"date":"2026-02-06T00:00:00.000Z","value":0.1844},{"date":"2026-02-07T00:00:00.000Z","value":0.2153},{"date":"2026-02-08T00:00:00.000Z","value":0.1459},{"date":"2026-02-09T00:00:00.000Z","value":0.188},{"date":"2026-02-10T00:00:00.000Z","value":0.2635},{"date":"2026-02-11T00:00:00.000Z","value":0.1439},{"date":"2026-02-12T00:00:00.000Z","value":0.1289},{"date":"2026-02-13T00:00:00.000Z","value":0.1849},{"date":"2026-02-14T00:00:00.000Z","value":0.1025},{"date":"2026-02-15T00:00:00.000Z","value":0.1167},{"date":"2026-02-16T00:00:00.000Z","value":0.1584},{"date":"2026-02-17T00:00:00.000Z","value":0.2001},{"date":"2026-02-18T00:00:00.000Z","value":0.1422},{"date":"2026-02-19T00:00:00.000Z","value":0.2235},{"date":"2026-02-20T00:00:00.000Z","value":0.2025},{"date":"2026-02-21T00:00:00.000Z","value":0.1334},{"date":"2026-02-22T00:00:00.000Z","value":0.0903},{"date":"2026-02-23T00:00:00.000Z","value":0.1197},{"date":"2026-02-24T00:00:00.000Z","value":0.1599},{"date":"2026-02-25T00:00:00.000Z","value":0.1233},{"date":"2026-02-26T00:00:00.000Z","value":0.1025},{"date":"2026-02-27T00:00:00.000Z","value":0.2292},{"date":"2026-02-28T00:00:00.000Z","value":0},{"date":"2026-03-01T00:00:00.000Z","value":0.0564},{"date":"2026-03-02T00:00:00.000Z","value":0.0604},{"date":"2026-03-03T00:00:00.000Z","value":0.0642},{"date":"2026-03-04T00:00:00.000Z","value":0.1401},{"date":"2026-03-05T00:00:00.000Z","value":0.1783},{"date":"2026-03-06T00:00:00.000Z","value":0.1228},{"date":"2026-03-07T00:00:00.000Z","value":0.0935},{"date":"2026-03-08T00:00:00.000Z","value":0.0618},{"date":"2026-03-09T00:00:00.000Z","value":0.1405},{"date":"2026-03-10T00:00:00.000Z","value":0.0796},{"date":"2026-03-11T00:00:00.000Z","value":0.097},{"date":"2026-03-12T00:00:00.000Z","value":0.1251},{"date":"2026-03-13T00:00:00.000Z","value":0.1268},{"date":"2026-03-14T00:00:00.000Z","value":0.0834},{"date":"2026-03-15T00:00:00.000Z","value":0.1078},{"date":"2026-03-16T00:00:00.000Z","value":0.088},{"date":"2026-03-17T00:00:00.000Z","value":0.1481},{"date":"2026-03-18T00:00:00.000Z","value":0.0743},{"date":"2026-03-19T00:00:00.000Z","value":0.0997},{"date":"2026-03-20T00:00:00.000Z","value":0.1342},{"date":"2026-03-21T00:00:00.000Z","value":0.2926},{"date":"2026-03-22T00:00:00.000Z","value":0.1394},{"date":"2026-03-23T00:00:00.000Z","value":0.0883},{"date":"2026-03-24T00:00:00.000Z","value":0.1076},{"date":"2026-03-25T00:00:00.000Z","value":0.157},{"date":"2026-03-26T00:00:00.000Z","value":0.1525},{"date":"2026-03-27T00:00:00.000Z","value":0.1102},{"date":"2026-03-28T00:00:00.000Z","value":0.1542},{"date":"2026-03-29T00:00:00.000Z","value":0.1291},{"date":"2026-03-30T00:00:00.000Z","value":0.0804},{"date":"2026-03-31T00:00:00.000Z","value":0.1207},{"date":"2026-04-01T00:00:00.000Z","value":0.3278},{"date":"2026-04-02T00:00:00.000Z","value":0.2013},{"date":"2026-04-03T00:00:00.000Z","value":0.1975},{"date":"2026-04-04T00:00:00.000Z","value":0.0769},{"date":"2026-04-05T00:00:00.000Z","value":0.0771},{"date":"2026-04-06T00:00:00.000Z","value":0.0788},{"date":"2026-04-07T00:00:00.000Z","value":0.13},{"date":"2026-04-08T00:00:00.000Z","value":0.1408},{"date":"2026-04-09T00:00:00.000Z","value":0.1301},{"date":"2026-04-10T00:00:00.000Z","value":0.1873},{"date":"2026-04-11T00:00:00.000Z","value":0.1065},{"date":"2026-04-12T00:00:00.000Z","value":0.1463},{"date":"2026-04-13T00:00:00.000Z","value":0.1195},{"date":"2026-04-14T00:00:00.000Z","value":0.1091},{"date":"2026-04-15T00:00:00.000Z","value":0.1534},{"date":"2026-04-16T00:00:00.000Z","value":0.1324},{"date":"2026-04-17T00:00:00.000Z","value":0.1357},{"date":"2026-04-18T00:00:00.000Z","value":0.0921},{"date":"2026-04-19T00:00:00.000Z","value":0.1145},{"date":"2026-04-20T00:00:00.000Z","value":0.1483},{"date":"2026-04-21T00:00:00.000Z","value":0.1014},{"date":"2026-04-22T00:00:00.000Z","value":0.1442},{"date":"2026-04-23T00:00:00.000Z","value":0.1824},{"date":"2026-04-24T00:00:00.000Z","value":0.1161},{"date":"2026-04-25T00:00:00.000Z","value":0.1228},{"date":"2026-04-26T00:00:00.000Z","value":0.0946},{"date":"2026-04-27T00:00:00.000Z","value":0.217},{"date":"2026-04-28T00:00:00.000Z","value":0.2124},{"date":"2026-04-29T00:00:00.000Z","value":0.2257},{"date":"2026-04-30T00:00:00.000Z","value":0.1607},{"date":"2026-05-01T00:00:00.000Z","value":0.1082},{"date":"2026-05-02T00:00:00.000Z","value":0.084},{"date":"2026-05-03T00:00:00.000Z","value":0.0696},{"date":"2026-05-04T00:00:00.000Z","value":0.1137},{"date":"2026-05-05T00:00:00.000Z","value":0.1323},{"date":"2026-05-06T00:00:00.000Z","value":0.139},{"date":"2026-05-07T00:00:00.000Z","value":0.1364},{"date":"2026-05-08T00:00:00.000Z","value":0.0943},{"date":"2026-05-09T00:00:00.000Z","value":0.0795},{"date":"2026-05-10T00:00:00.000Z","value":0.1557},{"date":"2026-05-11T00:00:00.000Z","value":0.216},{"date":"2026-05-12T00:00:00.000Z","value":0.3272},{"date":"2026-05-13T00:00:00.000Z","value":0.5086},{"date":"2026-05-14T00:00:00.000Z","value":0.4835},{"date":"2026-05-15T00:00:00.000Z","value":0.2908},{"date":"2026-05-16T00:00:00.000Z","value":0.2351},{"date":"2026-05-17T00:00:00.000Z","value":0.2273},{"date":"2026-05-18T00:00:00.000Z","value":0.3832},{"date":"2026-05-19T00:00:00.000Z","value":0.2684},{"date":"2026-05-20T00:00:00.000Z","value":0.2386},{"date":"2026-05-21T00:00:00.000Z","value":0.4332},{"date":"2026-05-22T00:00:00.000Z","value":0.2836},{"date":"2026-05-23T00:00:00.000Z","value":0.3264},{"date":"2026-05-24T00:00:00.000Z","value":0.124},{"date":"2026-05-25T00:00:00.000Z","value":0.1008},{"date":"2026-05-26T00:00:00.000Z","value":0.0995},{"date":"2026-05-27T00:00:00.000Z","value":0.2264},{"date":"2026-05-28T00:00:00.000Z","value":0.2008},{"date":"2026-05-29T00:00:00.000Z","value":0.2773},{"date":"2026-05-30T00:00:00.000Z","value":0.1379},{"date":"2026-05-31T00:00:00.000Z","value":0.0982},{"date":"2026-06-01T00:00:00.000Z","value":0.2248},{"date":"2026-06-02T00:00:00.000Z","value":0.2006},{"date":"2026-06-03T00:00:00.000Z","value":0.1909},{"date":"2026-06-04T00:00:00.000Z","value":0.2959},{"date":"2026-06-05T00:00:00.000Z","value":0.2365},{"date":"2026-06-06T00:00:00.000Z","value":0.1788},{"date":"2026-06-07T00:00:00.000Z","value":0.1699},{"date":"2026-06-08T00:00:00.000Z","value":0.1769},{"date":"2026-06-09T00:00:00.000Z","value":0.3389},{"date":"2026-06-10T00:00:00.000Z","value":0.3644},{"date":"2026-06-11T00:00:00.000Z","value":0.3582},{"date":"2026-06-12T00:00:00.000Z","value":0.794},{"date":"2026-06-13T00:00:00.000Z","value":0.4816},{"date":"2026-06-14T00:00:00.000Z","value":0.2644},{"date":"2026-06-15T00:00:00.000Z","value":0.3036},{"date":"2026-06-16T00:00:00.000Z","value":0.366},{"date":"2026-06-17T00:00:00.000Z","value":0.2825},{"date":"2026-06-18T00:00:00.000Z","value":0.1894},{"date":"2026-06-19T00:00:00.000Z","value":0.214},{"date":"2026-06-20T00:00:00.000Z","value":0.1519},{"date":"2026-06-21T00:00:00.000Z","value":0.181},{"date":"2026-06-22T00:00:00.000Z","value":0.1636},{"date":"2026-06-23T00:00:00.000Z","value":0.2573},{"date":"2026-06-24T00:00:00.000Z","value":0.2375},{"date":"2026-06-25T00:00:00.000Z","value":0.1472},{"date":"2026-06-26T00:00:00.000Z","value":0.141},{"date":"2026-06-27T00:00:00.000Z","value":0.1444},{"date":"2026-06-28T00:00:00.000Z","value":0.1537},{"date":"2026-06-29T00:00:00.000Z","value":0.1997},{"date":"2026-06-30T00:00:00.000Z","value":0.168},{"date":"2026-07-05T00:00:00.000Z","value":0.1161},{"date":"2026-07-06T00:00:00.000Z","value":0.1121},{"date":"2026-07-07T00:00:00.000Z","value":0.1198},{"date":"2026-07-08T00:00:00.000Z","value":0.0968},{"date":"2026-07-09T00:00:00.000Z","value":0.1599},{"date":"2026-07-10T00:00:00.000Z","value":0.1493},{"date":"2026-07-11T00:00:00.000Z","value":0.0986},{"date":"2026-07-12T00:00:00.000Z","value":0.132},{"date":"2026-07-13T00:00:00.000Z","value":0.1113},{"date":"2026-07-14T00:00:00.000Z","value":0.0895},{"date":"2026-07-15T00:00:00.000Z","value":0.1389},{"date":"2026-07-16T00:00:00.000Z","value":0.2286},{"date":"2026-07-17T00:00:00.000Z","value":0.2968},{"date":"2026-07-18T00:00:00.000Z","value":0.1585},{"date":"2026-07-19T00:00:00.000Z","value":0.2127},{"date":"2026-07-20T00:00:00.000Z","value":0.1365},{"date":"2026-07-21T00:00:00.000Z","value":0.1509},{"date":"2026-07-22T00:00:00.000Z","value":0.1882},{"date":"2026-07-23T00:00:00.000Z","value":0.1928},{"date":"2026-07-24T00:00:00.000Z","value":0.1357},{"date":"2026-07-25T00:00:00.000Z","value":0.1506},{"date":"2026-07-26T00:00:00.000Z","value":0.1134},{"date":"2026-07-27T00:00:00.000Z","value":0.1089},{"date":"2026-07-28T00:00:00.000Z","value":0.1304},{"date":"2026-07-29T00:00:00.000Z","value":0.1345},{"date":"2026-07-30T00:00:00.000Z","value":0.1419},{"date":"2026-07-31T00:00:00.000Z","value":0.2108},{"date":"2026-08-01T00:00:00.000Z","value":0.1315},{"date":"2026-08-02T00:00:00.000Z","value":0.1018},{"date":"2026-08-03T00:00:00.000Z","value":0.1342},{"date":"2026-08-04T00:00:00.000Z","value":0.1998},{"date":"2026-08-05T00:00:00.000Z","value":0.2586},{"date":"2026-08-06T00:00:00.000Z","value":0.2236},{"date":"2026-08-07T00:00:00.000Z","value":0.1806},{"date":"2026-08-08T00:00:00.000Z","value":0.199},{"date":"2026-08-09T00:00:00.000Z","value":0.2056},{"date":"2026-08-10T00:00:00.000Z","value":0.1216},{"date":"2026-08-11T00:00:00.000Z","value":0.1365},{"date":"2026-08-12T00:00:00.000Z","value":0.1232},{"date":"2026-08-13T00:00:00.000Z","value":0.0989},{"date":"2026-08-14T00:00:00.000Z","value":0.0978},{"date":"2026-08-15T00:00:00.000Z","value":0.0748},{"date":"2026-08-16T00:00:00.000Z","value":0.1435},{"date":"2026-08-17T00:00:00.000Z","value":0.1041},{"date":"2026-08-18T00:00:00.000Z","value":0.3054}],"articles":[{"title":"Woman Claims Stepdad Used AI To Turn Photos Of Her As A Kid Into Child Porn","url":"https://v1011sacramento.iheart.com/content/2026-08-18-woman-claims-stepdad-used-ai-to-turn-photos-of-her-as-a-kid-into-child-porn/","domain":"v1011sacramento.iheart.com","seen":"2026-08-18T21:00:00.000Z"},{"title":"Profits won . The child safety trial against Meta kicks off in federal court","url":"https://www.wnmufm.org/2026-08-18/profits-won-the-child-safety-trial-against-meta-kicks-off-in-federal-court","domain":"wnmufm.org","seen":"2026-08-18T21:00:00.000Z"}],"source":"GDELT DOC 2.0"},"health":{"at":"2026-08-18T21:23:23.270Z","tasks":[{"name":"starlink","ok":false,"ms":16598},{"name":"markets","ok":true,"ms":5600},{"name":"posts:elonmusk","ok":false,"ms":801},{"name":"posts:ventures","ok":true,"ms":187360},{"name":"starbase","ok":true,"ms":281},{"name":"gdelt","ok":true,"ms":201255},{"name":"neuralink","ok":true,"ms":195},{"name":"usaspending","ok":true,"ms":644},{"name":"faa-tfr","ok":true,"ms":585}]},"markets":{"at":"2026-08-18T21:16:52.137Z","delayed":true,"note":"Delayed quotes. Not real time. Never presented as real time.","quotes":{"TSLA":{"price":336.1,"changePct":-0.23,"prevClose":null,"spark":[]},"SPCX":{"price":142.8924,"changePct":-0.31,"prevClose":null,"spark":[]},"INTC":{"price":96.34,"changePct":-0.36,"prevClose":null,"spark":[]},"TSM":{"price":413.11,"changePct":-0.06,"prevClose":null,"spark":[]}}},"neuralink":{"at":"2026-08-18T21:23:22.040Z","total":7,"recruiting":6,"enrollmentTarget":107,"studies":[{"id":"NCT07407725","title":"Clinical Outcome Assessment for AT & BCI","status":"RECRUITING","start":"2026-01-08","enrollment":60},{"id":"NCT06992596","title":"UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices","status":"RECRUITING","start":"2025-05-09","enrollment":10},{"id":"NCT06710626","title":"Control of Assistive Devices Via Brain-Computer Interface Technology","status":"ENROLLING_BY_INVITATION","start":"2024-11-25","enrollment":3},{"id":"NCT06429735","title":"Precise Robotically IMplanted Brain-Computer InterfacE","status":"RECRUITING","start":"2024-01-09","enrollment":15},{"id":"NCT06700304","title":"CAN-PRIME: Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices","status":"RECRUITING","start":"2024-11-20","enrollment":6},{"id":"NCT07127172","title":"GB-PRIME: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices","status":"RECRUITING","start":"2025-07-31","enrollment":7},{"id":"NCT07224256","title":"VOICE: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for Communication Restoration","status":"RECRUITING","start":"2025-10-03","enrollment":6}],"source":"ClinicalTrials.gov API v2"},"posts":{"at":"2026-08-12T01:21:47.673Z","note":"Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. Timestamps are validated against wall clock and cross-checked against the Snowflake ID. The `at` field is the last SUCCESSFUL collection and never advances on a failed run, because the window between collections is unobserved, not quiet.","count":21,"firstSeen":"2026-07-30T11:31:00.000Z","posts":[{"id":"2087260966660759954","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T19:32:00.000Z","text":"Moonbase Alpha will be so cool. \n\nAnd we want to make it so that anyone can go to the Moon if they want.","url":"https://x.com/elonmusk/status/2087260966660759954","retweet":false,"tier":"SCRAPE"},{"id":"2087260262525223221","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T19:30:00.000Z","text":"You can make your own steampunk movies with Grok Imagine","url":"https://x.com/elonmusk/status/2087260262525223221","retweet":false,"tier":"SCRAPE"},{"id":"2087258664428245251","handle":"elonmusk","author":"Jason","t":"2026-08-11T19:23:00.000Z","text":"I’m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink — going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention to this matter!","url":"https://x.com/Jason/status/2087258664428245251","retweet":true,"tier":"SCRAPE"},{"id":"2087235939055591862","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T17:53:00.000Z","text":"They can’t handle the truth is the real issue here","url":"https://x.com/elonmusk/status/2087235939055591862","retweet":false,"tier":"SCRAPE"},{"id":"2087233507370147920","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T17:43:00.000Z","text":"We will widen the Grok Bot beta after we fix basic issues with the early beta and release Grok 4.6 later this week","url":"https://x.com/elonmusk/status/2087233507370147920","retweet":false,"tier":"SCRAPE"},{"id":"2087232895798616122","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T17:41:00.000Z","text":"What would you most like us to add to or fix about Grok Build?","url":"https://x.com/elonmusk/status/2087232895798616122","retweet":false,"tier":"SCRAPE"},{"id":"2087228471667781885","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T17:23:00.000Z","text":"lmao","url":"https://x.com/elonmusk/status/2087228471667781885","retweet":false,"tier":"SCRAPE"},{"id":"2087184542050496763","handle":"elonmusk","author":"JensenHuang","t":"2026-08-11T14:29:00.000Z","text":"Lightning strikes for continuous and long-run agents!\n\nNemotron 3.5 Lightning is smart, fast, efficient and open.","url":"https://x.com/JensenHuang/status/2087184542050496763","retweet":true,"tier":"SCRAPE"},{"id":"2087151014587826414","handle":"elonmusk","author":"XFreeze","t":"2026-08-11T12:15:00.000Z","text":"Grok can now turn your daily news research into a voice memo you can just listen to\n\nAsk it to research everything important from the last 24 hours, summarize the major events, and package it into an audio briefing\n\nSo instead of reading through dozens of stories, you can just press play and catch up on everything in a few minutes\n\nWith different voices available, it basically becomes your own personalized daily news show","url":"https://x.com/XFreeze/status/2087151014587826414","retweet":true,"tier":"SCRAPE"},{"id":"2087148115304272168","handle":"elonmusk","author":"PeterSweden7","t":"2026-08-11T12:04:00.000Z","text":"Around 43% of the German population aged under 5 now has a foreign background.","url":"https://x.com/PeterSweden7/status/2087148115304272168","retweet":true,"tier":"SCRAPE"},{"id":"2087046381877833990","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T05:20:00.000Z","text":"Tesla","url":"https://x.com/elonmusk/status/2087046381877833990","retweet":false,"tier":"SCRAPE"},{"id":"2087046240353603854","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T05:19:00.000Z","text":"Grok Imagine","url":"https://x.com/elonmusk/status/2087046240353603854","retweet":false,"tier":"SCRAPE"},{"id":"2086975888525066354","handle":"elonmusk","author":"elonmusk","t":"2026-08-11T00:40:00.000Z","text":"This really happened","url":"https://x.com/elonmusk/status/2086975888525066354","retweet":false,"tier":"SCRAPE"},{"id":"2086950103898603725","handle":"elonmusk","author":"elonmusk","t":"2026-08-10T22:57:00.000Z","text":"Grok ftw","url":"https://x.com/elonmusk/status/2086950103898603725","retweet":false,"tier":"SCRAPE"},{"id":"2086948687318577252","handle":"elonmusk","author":"elonmusk","t":"2026-08-10T22:51:00.000Z","text":"You will be able to watch live sports in 4k or movies or games or productivity!","url":"https://x.com/elonmusk/status/2086948687318577252","retweet":false,"tier":"SCRAPE"},{"id":"2086941469722722752","handle":"elonmusk","author":"ArthurMacwaters","t":"2026-08-10T22:23:00.000Z","text":"SF spends more than $1,000,000,000/yr now on homelessness (5x increase in 5 years)\n\nA wild number. \n\nAnd yet the homeless population has only gotten larger\n\nBecause incentives determine results – if an NGO is paid by how many homeless people they manage, you can guarantee they will not reduce that number\n\nThese are real human lives who are ruined by the incompetence and greed of NGOs and bureaucrats\n\nDon't let communists run your cities","url":"https://x.com/ArthurMacwaters/status/2086941469722722752","retweet":true,"tier":"SCRAPE"},{"id":"2086924547886850353","handle":"elonmusk","author":"nicksortor","t":"2026-08-10T21:16:00.000Z","text":"🚨 JUST NOW: Anthony Fauci's successor, NIH Director Jay Bhattacharya, BLASTS Fauci for COVERING UP the alleged 82% MISCARRIAGE RATE for pregnant women taking the COVID vaccine\n\n\"Tony Fauci was OUT OF HIS LANE, and used that power to tell America one thing when he really thought another.\"\n\n\"I'm glad his words now can be heard by the American people... it's SHOCKING to me that he was sharing private thoughts and that, when he was out in public—and he was out in the public A LOT—he didn't share those private thoughts with the American public.\"\n\n\"I mean, and Tony Fauci was MAJOR figure in trying ","url":"https://x.com/nicksortor/status/2086924547886850353","retweet":true,"tier":"SCRAPE"},{"id":"2086901619346792543","handle":"elonmusk","author":"BillMelugin_","t":"2026-08-10T19:44:00.000Z","text":"More texts reveal that Biden era US Surgeon General Vivek Murthy responded to Fauci’s concern about the COVID vaccine in pregnant women by adding “I’ve been hearing concern about the mRNA causing mutations in the developing fetus as well.”\n\nNone of these concerns were ever made public.","url":"https://x.com/BillMelugin_/status/2086901619346792543","retweet":true,"tier":"SCRAPE"},{"id":"2086861141905465488","handle":"elonmusk","author":"XFreeze","t":"2026-08-10T17:04:00.000Z","text":"Jensen Huang just told the incredible story of how Elon Musk became NVIDIA’s first customer for its AI supercomputer - when literally nobody else wanted it\n\n“When I announced this thing, nobody wanted to buy it. Not one purchase order\n\nExcept for Elon\n\nIn 2016, I personally boxed it up and delivered the first one to a tiny room in San Francisco - It was OpenAI\"\n\nElon backed AI when almost nobody else saw where it was going. He invested in its future long before it became obvious","url":"https://x.com/XFreeze/status/2086861141905465488","retweet":true,"tier":"SCRAPE"},{"id":"2085377974396752305","handle":"elonmusk","author":"elonmusk","t":"2026-08-06T14:50:00.000Z","text":"Terafab Texas will be the largest and most valuable building on Earth by far.\n\nAnd it will be stunningly beautiful.","url":"https://x.com/elonmusk/status/2085377974396752305","retweet":false,"tier":"SCRAPE"},{"id":"2082791168765821324","handle":"elonmusk","author":"grok","t":"2026-07-30T11:31:00.000Z","text":"Try Grok 4.5 for free, an all new Opus-class model that is fast and low cost. Great for real-world coding and engineering tasks.","url":"https://x.com/grok/status/2082791168765821324","retweet":true,"tier":"SCRAPE"}],"collectionFailedAt":"2026-08-18T21:16:52.947Z","collectionError":"https://xcancel.com: unreachable; https://nitter.tiekoetter.com: anti-bot wall; https://nitter.poast.org: unreachable; https://lightbrd.com: unreachable; https://nitter.privacydev.net: unreachable"},"promises":{"note":"Hand-built dataset. Every row is a dated public commitment with a source. Because it is committed rather than fetched, this panel cannot break when an API dies. Slip is measured from the date the statement was made, not from an arbitrary zero, so a two-year promise and a ten-year promise are comparable. Rows marked judgement:true involve a call about what counts as delivered; they are listed separately in the method page and can be excluded from the fit.","updated":"2026-08-12","fields":{"made":"date the commitment was stated publicly","promised":"the target date or period committed to","delivered":"date the thing actually happened, null if it has not","status":"delivered | pending | abandoned","judgement":"true when 'delivered' required a call about scope"},"promises":[{"id":"falcon-heavy","entity":"SpaceX","what":"Falcon Heavy first flight","made":"2011-04-05","promised":"2013-12-31","delivered":"2018-02-06","status":"delivered","context":"Two Falcon 9 failures in 2015 and 2016 consumed engineering attention.","source":"https://www.space.com/39607-spacex-falcon-heavy-first-test-flight-launch.html","confidence":"high"},{"id":"crew-dragon","entity":"SpaceX","what":"Crew Dragon first crewed flight","made":"2014-09-16","promised":"2017-12-31","delivered":"2020-05-30","status":"delivered","context":"NASA Commercial Crew contract award. Certification requirements were outside SpaceX's control.","source":"https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/","confidence":"high"},{"id":"cybertruck","entity":"Tesla","what":"Cybertruck customer deliveries","made":"2019-11-21","promised":"2021-12-31","delivered":"2023-11-30","status":"delivered","source":"https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk","confidence":"high"},{"id":"semi","entity":"Tesla","what":"Tesla Semi first deliveries","made":"2017-11-16","promised":"2019-12-31","delivered":"2022-12-01","status":"delivered","source":"https://www.cnbc.com/2022/12/01/tesla-ceo-elon-musk-kicks-off-semi-truck-deliveries.html","confidence":"high"},{"id":"model3-35k","entity":"Tesla","what":"$35,000 Model 3 on sale","made":"2016-03-31","promised":"2017-12-31","delivered":"2019-02-28","status":"delivered","context":"Offered briefly, then withdrawn from the online configurator.","source":"https://www.tesla.com/blog/35000-tesla-model-3-available-now","confidence":"high","judgement":true},{"id":"neuralink-human","entity":"Neuralink","what":"First human implant","made":"2019-07-16","promised":"2020-12-31","delivered":"2024-01-28","status":"delivered","source":"https://clinicaltrials.gov/study/NCT06429735","confidence":"high"},{"id":"starship-space","entity":"SpaceX","what":"Starship reaches space","made":"2019-09-28","promised":"2020-09-30","delivered":"2024-03-14","status":"delivered","context":"Musk said orbit within six months at the Starbase presentation. Counted here at IFT-3, the first flight to reach space.","source":"https://www.space.com/spacex-starship-third-test-flight-launch-success","confidence":"medium","judgement":true},{"id":"vegas-loop","entity":"Boring Company","what":"Las Vegas Convention Center Loop open","made":"2019-03-01","promised":"2021-01-31","delivered":"2021-06-09","status":"delivered","source":"https://www.boringcompany.com/lvcc","confidence":"high"},{"id":"starlink-beta","entity":"Starlink","what":"Public beta service","made":"2019-05-15","promised":"2020-12-31","delivered":"2020-10-26","status":"delivered","context":"Delivered ahead of the stated target.","source":"https://www.starlink.com","confidence":"high"},{"id":"model-y","entity":"Tesla","what":"Model Y first deliveries","made":"2019-03-14","promised":"2020-09-30","delivered":"2020-03-13","status":"delivered","context":"Delivered roughly six months early. The clearest counterexample in the dataset.","source":"https://www.tesla.com/modely","confidence":"high"},{"id":"giga-shanghai","entity":"Tesla","what":"Gigafactory Shanghai producing cars","made":"2018-07-10","promised":"2019-12-31","delivered":"2019-10-14","status":"delivered","context":"Built and producing in under 12 months. Delivered early.","source":"https://www.reuters.com/article/us-tesla-china-idUSKBN1WT0GG","confidence":"high"},{"id":"gigafactory-nevada","entity":"Tesla","what":"Gigafactory 1 cell production","made":"2014-09-04","promised":"2017-12-31","delivered":"2017-01-04","status":"delivered","context":"Delivered ahead of target.","source":"https://www.tesla.com/gigafactory","confidence":"medium"},{"id":"fsd-coast-to-coast","entity":"Tesla","what":"Autonomous Los Angeles to New York drive","made":"2016-10-19","promised":"2017-12-31","delivered":null,"status":"abandoned","context":"Never attempted publicly. Quietly dropped from Tesla messaging.","source":"https://www.tesla.com/blog/all-tesla-cars-being-produced-now-have-full-self-driving-hardware","confidence":"high"},{"id":"hyperloop","entity":"Musk","what":"Hyperloop passenger system","made":"2013-08-12","promised":"2020-12-31","delivered":null,"status":"abandoned","context":"Published as an open proposal rather than a company commitment. The Hawthorne test tunnel was filled in.","source":"https://www.tesla.com/blog/hyperloop","confidence":"medium"},{"id":"roadster2","entity":"Tesla","what":"Roadster second generation in production","made":"2017-11-16","promised":"2020-12-31","delivered":null,"status":"pending","context":"Re-targeted repeatedly: 2021, 2022, 2023, 2024, 2025, now 2027. The longest-running open commitment.","source":"https://electrek.co/2026/04/22/tesla-roadster-unveil-delayed-again-earnings-call/","confidence":"high"},{"id":"robotaxi-fleet","entity":"Tesla","what":"One million robotaxis on the road","made":"2019-04-22","promised":"2020-12-31","delivered":null,"status":"pending","context":"A paid robotaxi service launched in Austin in June 2025 with safety monitors, but at a scale far below the commitment.","source":"https://www.tesla.com/AI","confidence":"high"},{"id":"fsd-unsupervised","entity":"Tesla","what":"Unsupervised Full Self-Driving for owners","made":"2024-04-23","promised":"2025-12-31","delivered":null,"status":"pending","context":"The most-repeated commitment in the dataset. Restated in some form every year since 2014.","source":"https://www.tesla.com/AI","confidence":"high"},{"id":"optimus-production","entity":"Optimus","what":"Optimus V3 volume production","made":"2026-03-12","promised":"2026-08-31","delivered":null,"status":"pending","context":"Stated at the Abundance Summit. Reveal already pushed once within 2026.","source":"https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/","confidence":"medium"},{"id":"optimus-consumer","entity":"Optimus","what":"Optimus on sale to consumers at $20-30k","made":"2026-03-12","promised":"2027-12-31","delivered":null,"status":"pending","source":"https://www.tesla.com/optimus","confidence":"medium"},{"id":"mars-uncrewed","entity":"SpaceX","what":"Uncrewed Starships depart for Mars","made":"2025-03-15","promised":"2026-12-31","delivered":null,"status":"pending","context":"Musk himself put this at 50-50 in May 2025. The transfer window closes in December 2026 and does not reopen for 26 months.","source":"https://www.space.com/spacex-starship-mars-launches-2026-elon-musk","confidence":"high"},{"id":"mars-crewed","entity":"SpaceX","what":"First crewed Mars landing","made":"2025-03-15","promised":"2029-12-31","delivered":null,"status":"pending","context":"Musk gave 2029 as possible and 2031 as more probable.","source":"https://www.teslaoracle.com/2025/03/16/first-starship-mars-mission-to-leave-with-tesla-optimus-by-end-of-2026-musk-gives-timeline-for-human-missions/","confidence":"high"},{"id":"starship-moon","entity":"SpaceX","what":"Starship HLS crewed Moon landing","made":"2021-04-16","promised":"2024-12-31","delivered":null,"status":"pending","context":"NASA Artemis contract. Requires orbital propellant transfer, not yet demonstrated at scale.","source":"https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/","confidence":"high"},{"id":"terafab-wafer","entity":"Terafab","what":"First chips out of Terafab","made":"2026-08-06","promised":"2027-12-31","delivered":null,"status":"pending","context":"Volume production stated for 2028. Site confirmed but not yet under construction.","source":"https://techcrunch.com/2026/08/06/tesla-and-spacex-will-invest-16-8b-to-start-building-terafab-chip-factory-in-texas/","confidence":"high"},{"id":"neuralink-blindsight","entity":"Neuralink","what":"Blindsight first human trial","made":"2025-09-01","promised":"2026-12-31","delivered":null,"status":"pending","source":"https://neuralink.com/updates/","confidence":"medium"},{"id":"cheap-car","entity":"Tesla","what":"$25,000 Tesla","made":"2020-09-22","promised":"2023-09-30","delivered":null,"status":"pending","context":"Stated at Battery Day as roughly three years away. Later deprioritised in favour of robotaxi.","source":"https://www.tesla.com/impact","confidence":"medium"},{"id":"semi-volume","entity":"Tesla","what":"Tesla Semi volume production","made":"2022-12-01","promised":"2024-12-31","delivered":null,"status":"pending","source":"https://insideevs.com/news/720980/tesla-semi-first-ride-spec/","confidence":"medium"},{"id":"starship-refuel","entity":"SpaceX","what":"Orbital propellant transfer between two Starships","made":"2024-03-01","promised":"2025-12-31","delivered":null,"status":"pending","context":"The gating technical milestone for both Moon and Mars.","source":"https://www.nasa.gov/artemis","confidence":"medium"},{"id":"moon-city","entity":"SpaceX","what":"Self-sustaining Moon base","made":"2026-02-08","promised":"2036-12-31","delivered":null,"status":"pending","context":"Stated as achievable in under ten years, with Mars framed as 20+.","source":"https://www.spacex.com","confidence":"medium"}]},"starbase":{"at":"2026-08-18T21:20:00.588Z","beach":"open","latestOrder":"2026-9","orderCount":9,"source":"starbase.texas.gov/beach-road-access"},"starlink":{"at":"2026-08-18T21:08:59.326Z","objects":10924,"shells":{"43":3622,"53":5076,"70":737,"97":1451,"98":38},"source":"celestrak.org GP element set"},"tfr":{"at":"2026-08-18T21:23:23.268Z","activeTotal":119,"starbase":[{"id":"6/4962","type":"HAZARDS","desc":"YOUNGSPORT, TX, Thursday, August 13, 2026 through Thursday, August 20, 2026 UTC","facility":"ZHU","state":"TX","created":"08/13/2026"},{"id":"6/3405","type":"HAZARDS","desc":"BROWNSVILLE, TX, Monday, August 10, 2026 through Thursday, August 20, 2026 UTC","facility":"ZHU","state":"TX","created":"08/10/2026"},{"id":"6/4240","type":"SECURITY","desc":"SAN ANGELO, TX, Sunday, March 8, 2026 through Sunday, November 1, 2026 Local","facility":"ZFW","state":"TX","created":"03/05/2026"},{"id":"6/0543","type":"SECURITY","desc":"MCGREGOR, TX","facility":"ZFW","state":"TX","created":"01/05/2026"},{"id":"5/3679","type":"SECURITY","desc":"Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local","facility":"ZHU","state":"TX","created":"12/30/2025"},{"id":"5/3678","type":"SECURITY","desc":"Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local","facility":"ZHU","state":"TX","created":"12/30/2025"},{"id":"5/6914","type":"SECURITY","desc":"South Padre Island, TX, Tuesday, May 6, 2025 Local","facility":"ZHU","state":"TX","created":"05/06/2025"},{"id":"9/2934","type":"VIP","desc":"DALLAS, TX","facility":"ZFW","state":"TX","created":"10/08/2015"}],"cape":[{"id":"6/6090","type":"SECURITY","desc":"Destin, FL, Wednesday, August 19, 2026 Local","facility":"ZJX","state":"FL","created":"08/18/2026"},{"id":"6/5481","type":"UAS PUBLIC GATHERING","desc":"Jacksonville, FL, Friday, August 21, 2026 through Saturday, August 22, 2026 UTC","facility":"ZJX","state":"FL","created":"08/17/2026"},{"id":"6/5452","type":"SECURITY","desc":"MAYPORT, FL, Monday, August 17, 2026 through Saturday, August 22, 2026 Local","facility":"ZJX","state":"FL","created":"08/16/2026"},{"id":"6/5399","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Saturday, August 22, 2026 Local","facility":"ZJX","state":"FL","created":"08/16/2026"},{"id":"6/5398","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Saturday, August 22, 2026 Local","facility":"ZMA","state":"FL","created":"08/16/2026"},{"id":"6/5397","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Friday, August 21, 2026 Local","facility":"ZMA","state":"FL","created":"08/16/2026"},{"id":"6/5396","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Friday, August 21, 2026 Local","facility":"ZJX","state":"FL","created":"08/16/2026"},{"id":"6/5395","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Thursday, August 20, 2026 Local","facility":"ZJX","state":"FL","created":"08/16/2026"},{"id":"6/5393","type":"SPACE OPERATIONS","desc":"Cape Canaveral, FL, Thursday, August 20, 2026 Local","facility":"ZMA","state":"FL","created":"08/16/2026"},{"id":"6/0299","type":"SECURITY","desc":"Key West, FL, Friday, June 26, 2026 through Saturday, October 17, 2026 Local","facility":"ZMA","state":"FL","created":"06/24/2026"},{"id":"5/2809","type":"SECURITY","desc":"Palm Beach, FL, Monday, October 20, 2025 through Tuesday, October 20, 2026 Local","facility":"ZMA","state":"FL","created":"10/18/2025"},{"id":"4/3634","type":"SECURITY","desc":"DISNEY WORLD THEME PARK, ORLANDO, FL","facility":"ZJX","state":"FL","created":"10/08/2015"}],"note":"Starbase restrictions are typed HAZARDS, not SPACE OPERATIONS.","source":"tfr.faa.gov"},"usaspending":{"at":"2026-08-18T21:23:22.683Z","count":25,"total":10926001588.97,"byAgency":{"National Aeronautics and Space Administration":7112885799.6,"Department of Defense":3813115789.370001},"top":[{"id":"80MSFC20C0034","amount":3055729526.07,"agency":"National Aeronautics and Space Administration","start":"2020-05-13"},{"id":"NNK17MA01T","amount":3029850123.69,"agency":"National Aeronautics and Space Administration","start":"2016-12-30"},{"id":"FA881125FB001","amount":540731341,"agency":"Department of Defense","start":"2024-10-18"},{"id":"80JSC024CA002","amount":425568844.14,"agency":"National Aeronautics and Space Administration","start":"2024-06-26"},{"id":"FA881119C0004","amount":313795536.3,"agency":"Department of Defense","start":"2019-02-21"},{"id":"FA881118C0001","amount":243999312.05,"agency":"Department of Defense","start":"2018-03-14"},{"id":"NNK16MA58T","amount":213984138,"agency":"National Aeronautics and Space Administration","start":"2016-07-29"},{"id":"NNK16MA03T","amount":208378082,"agency":"National Aeronautics and Space Administration","start":"2015-11-20"},{"id":"FA881126FB006","amount":204618632,"agency":"Department of Defense","start":"2026-01-09"},{"id":"HC101324F0144","amount":198580260,"agency":"Department of Defense","start":"2024-09-11"}],"source":"USAspending v2, prime awards, contracts only"},"ventures":{"at":"2026-08-18T21:20:00.304Z","note":"Company accounts, from the X syndication widget backend.","handles":["SpaceX","Tesla","Starlink","boringcompany","neuralink"],"count":42,"posts":[{"id":"2087321174519001129","handle":"Tesla","t":"2026-08-11T23:32:03.000Z","text":"Model Y w/ FSD Supervised replacing Lincoln Navigator","url":"https://x.com/Tesla/status/2087321174519001129","tier":"INTERNAL"},{"id":"2087296412530946490","handle":"Tesla","t":"2026-08-11T21:53:39.000Z","text":"Being driven by your car w/ FSD Supervised is the ultimate luxury","url":"https://x.com/Tesla/status/2087296412530946490","tier":"INTERNAL"},{"id":"2087289420588384499","handle":"Tesla","t":"2026-08-11T21:25:52.000Z","text":"RT @kaizzi7: @Tesla I have MS and was fully dependent on family as I couldn’t drive anymore. \n\nGot a Model Y and now take my grandsons to t…","url":"https://x.com/Tesla/status/2087289420588384499","tier":"INTERNAL"},{"id":"2087289361717162031","handle":"Tesla","t":"2026-08-11T21:25:38.000Z","text":"RT @BeaAUrias: @Tesla FSD Supervised has been such a blessing to me and my family! I just got my Model Y this July!  It gives me the comfor…","url":"https://x.com/Tesla/status/2087289361717162031","tier":"INTERNAL"},{"id":"2087289159799210209","handle":"Tesla","t":"2026-08-11T21:24:50.000Z","text":"RT @MstrHappyJustin: @Tesla When I was a baby I was diagnosed with Cerebral Palsy (right hemiplegia). At 15 I had to get a left-foot accele…","url":"https://x.com/Tesla/status/2087289159799210209","tier":"INTERNAL"},{"id":"2087046652007965122","handle":"Tesla","t":"2026-08-11T05:21:11.000Z","text":"RT @robotaxi: First Cybercab with @Starlink integration https://t.co/8TI6LYSFjl","url":"https://x.com/Tesla/status/2087046652007965122","tier":"INTERNAL"},{"id":"2086912909142290901","handle":"Tesla","t":"2026-08-10T20:29:45.000Z","text":"If FSD Supervised has changed your life for the better, come share your story by replying to this post\n\nCan be yours or that of a friend or family member","url":"https://x.com/Tesla/status/2086912909142290901","tier":"INTERNAL"},{"id":"2086806400605503871","handle":"boringcompany","t":"2026-08-10T13:26:31.000Z","text":"Thanks to @CISAgov for the great partnership in maximizing safety and security in Vegas Loop.","url":"https://x.com/boringcompany/status/2086806400605503871","tier":"INTERNAL"},{"id":"2086665346988314818","handle":"Tesla","t":"2026-08-10T04:06:01.000Z","text":"FSD Supervised can drive you for over 25,000 miles without you having to touch the wheel","url":"https://x.com/Tesla/status/2086665346988314818","tier":"INTERNAL"},{"id":"2086554724652998764","handle":"Tesla","t":"2026-08-09T20:46:27.000Z","text":"RT @slye: My Tesla sees more than me.\n\nI was confused when FSD started to slow down.\n\nNothing was in the road.\n\nThen I realized the right p…","url":"https://x.com/Tesla/status/2086554724652998764","tier":"INTERNAL"},{"id":"2086542238159663544","handle":"Tesla","t":"2026-08-09T19:56:50.000Z","text":"RT @SawyerMerritt: This is 80-year-old Ed from Atlanta. He just sold his $200k Mercedes S-Class and bought a brand new Frost Blue @Tesla Mo…","url":"https://x.com/Tesla/status/2086542238159663544","tier":"INTERNAL"},{"id":"2086223358450901095","handle":"boringcompany","t":"2026-08-08T22:49:43.000Z","text":"RT @elonmusk: Boring upgrades","url":"https://x.com/boringcompany/status/2086223358450901095","tier":"INTERNAL"},{"id":"2086182038596415978","handle":"boringcompany","t":"2026-08-08T20:05:32.000Z","text":"Prufrock builds tunnel rings fully autonomously.\n\nSix concrete segments (~3,750 lb each), are lifted, translated and placed into final position.\n\nThat's the weight of a Tesla Model 3, placed with millimeter precision in &lt; 1 minute, monitored remotely from the Global OCC in Texas. https://t.co/n8qYBiqoom","url":"https://x.com/boringcompany/status/2086182038596415978","tier":"INTERNAL"},{"id":"2086074788699656330","handle":"boringcompany","t":"2026-08-08T12:59:21.000Z","text":"Great opening week for Vegas Loop at @SAHARALasVegas on the Strip! https://t.co/yL8xLHivnd","url":"https://x.com/boringcompany/status/2086074788699656330","tier":"INTERNAL"},{"id":"2086074132689453517","handle":"boringcompany","t":"2026-08-08T12:56:45.000Z","text":"RT @reviewjournal: The Boring Co.’s Vegas Loop transportation system has reached the northernmost point of the Strip. A Vegas Loop station…","url":"https://x.com/boringcompany/status/2086074132689453517","tier":"INTERNAL"},{"id":"2085849477307654360","handle":"Tesla","t":"2026-08-07T22:04:03.000Z","text":"There’s life before FSD Supervised \n\nAnd then there’s life after","url":"https://x.com/Tesla/status/2085849477307654360","tier":"INTERNAL"},{"id":"2085838411672227996","handle":"boringcompany","t":"2026-08-07T21:20:05.000Z","text":"Introducing Vertical Cassette 7 (VC7), our latest generation of continuous conveyor which transports muck/rock from the TBM to the surface.\n\n- Height: 37 ft\n- Weight: ~220,000 lb\n- Max muck conveyance rate: 990 tons/hour (w/ 50% loaded belt)\n- Max supported TBM advance rate: 4 https://t.co/kvJi71xZAu","url":"https://x.com/boringcompany/status/2085838411672227996","tier":"INTERNAL"},{"id":"2085784415154651577","handle":"boringcompany","t":"2026-08-07T17:45:31.000Z","text":"Introducing Liner Truck 3 — our latest fully electric tunnel vehicle. \n\n- Tesla Model 3 battery and drive units\n- Transports 22,000+ lb of concrete segments to the boring machine\n- 28 miles of range\n- 12 mph max operating speed\n- Remotely piloted from Global OCC in Texas, with https://t.co/XB7FgSXnpy","url":"https://x.com/boringcompany/status/2085784415154651577","tier":"INTERNAL"},{"id":"2085633360874102955","handle":"Tesla","t":"2026-08-07T07:45:17.000Z","text":"RT @teslaeurope: FSD Supervised has been trained &amp; tested on 2.2 million km across 19 EU countries, handling edge cases most people wouldn’…","url":"https://x.com/Tesla/status/2085633360874102955","tier":"INTERNAL"},{"id":"2085455288090689883","handle":"Tesla","t":"2026-08-06T19:57:41.000Z","text":"RT @cybertruck: Cybertruck &amp; FSD Supervised win over lifelong car guy","url":"https://x.com/Tesla/status/2085455288090689883","tier":"INTERNAL"},{"id":"2085440737299280056","handle":"Tesla","t":"2026-08-06T18:59:52.000Z","text":"RT @wholemars: Tesla Self-Driving 14.2.2.6 in Amsterdam at night\n\nThe diversity of driving scenarios this model can handle blows my mind ht…","url":"https://x.com/Tesla/status/2085440737299280056","tier":"INTERNAL"},{"id":"2085440421950529650","handle":"Tesla","t":"2026-08-06T18:58:36.000Z","text":"RT @elonmusk: Terafab https://t.co/ot8vASZnBc","url":"https://x.com/Tesla/status/2085440421950529650","tier":"INTERNAL"},{"id":"2085440393861292496","handle":"Tesla","t":"2026-08-06T18:58:30.000Z","text":"RT @tesla_na: Our goal is for no Tesla battery to end up in a landfill.\n\nAcross our US operations, we’re recovering more than 90% of key ba…","url":"https://x.com/Tesla/status/2085440393861292496","tier":"INTERNAL"},{"id":"2085374261980696845","handle":"Tesla","t":"2026-08-06T14:35:43.000Z","text":"RT @SpaceX: The foundations for an exciting future are being built in Texas. Next up: Terafab → https://t.co/jGg52Zhn5I https://t.co/SNfSXN…","url":"https://x.com/Tesla/status/2085374261980696845","tier":"INTERNAL"},{"id":"2085365278276284803","handle":"Tesla","t":"2026-08-06T14:00:01.000Z","text":"Terafab will be built in Grimes County, Texas\n\nIn April, we broke ground on our research fab on the North Campus of Giga Texas – the precursor to Terafab.\n\nBoth Tesla &amp; SpaceX will need far more chips than current &amp; future global production can supply.\n\nThis is why we're building https://t.co/je4jKXuQrY","url":"https://x.com/Tesla/status/2085365278276284803","tier":"INTERNAL"},{"id":"2085174994485571601","handle":"boringcompany","t":"2026-08-06T01:23:54.000Z","text":"Prufrock-MB1 and Prufrock-MB2 mining  at the same time in Nashville.\n\nTunnels are side-by-side, currently separated by ~20 feet laterally. https://t.co/mJKE1grCJB","url":"https://x.com/boringcompany/status/2085174994485571601","tier":"INTERNAL"},{"id":"2085096173359243386","handle":"Tesla","t":"2026-08-05T20:10:41.000Z","text":"The brain vs the body https://t.co/prKUqYTYb0","url":"https://x.com/Tesla/status/2085096173359243386","tier":"INTERNAL"},{"id":"2084639452941414666","handle":"boringcompany","t":"2026-08-04T13:55:50.000Z","text":"RT @Mike__Baier: One of the more novel pieces of equipment we run is The Monster — conceived, designed, and built right here in Bastrop.\nIt…","url":"https://x.com/boringcompany/status/2084639452941414666","tier":"INTERNAL"},{"id":"2084426387948290127","handle":"Tesla","t":"2026-08-03T23:49:12.000Z","text":"Humans can't look everywhere at once, but FSD Supervised can","url":"https://x.com/Tesla/status/2084426387948290127","tier":"INTERNAL"},{"id":"2084417810818617350","handle":"boringcompany","t":"2026-08-03T23:15:07.000Z","text":"https://t.co/fHLiVEZ5Nj","url":"https://x.com/boringcompany/status/2084417810818617350","tier":"INTERNAL"},{"id":"2084417205593141471","handle":"boringcompany","t":"2026-08-03T23:12:43.000Z","text":"Vegas Loop Station at SAHARA Las Vegas is open!  \n\n@SAHARALasVegas","url":"https://x.com/boringcompany/status/2084417205593141471","tier":"INTERNAL"},{"id":"2083789039648268774","handle":"boringcompany","t":"2026-08-02T05:36:36.000Z","text":"Midnight on Saturday at Boring Factory in Bastrop, TX!  \n\nTeam is welding Prufrock-MB3, which ships to Nashville in September. https://t.co/Wu7EjimvCL","url":"https://x.com/boringcompany/status/2083789039648268774","tier":"INTERNAL"},{"id":"2083289308178342081","handle":"boringcompany","t":"2026-07-31T20:30:51.000Z","text":"RT @FutureJurvetson: Just went for a Boring drive  ⚫️\nThe game controller interface makes it easy for beginners. The Mission Control room f…","url":"https://x.com/boringcompany/status/2083289308178342081","tier":"INTERNAL"},{"id":"2080087667119898780","handle":"Tesla","t":"2026-07-23T00:28:40.000Z","text":"FSD Supervised helps save lives https://t.co/3P7URqnQgO","url":"https://x.com/Tesla/status/2080087667119898780","tier":"INTERNAL"},{"id":"2079040141252079776","handle":"boringcompany","t":"2026-07-20T03:06:11.000Z","text":"Thanks to @farzyness for a great day in Vegas Loop.  Come back anytime - was our pleasure hosting you. \n\nOur favorite quote:\n“So we are going to {the Encore Resort} right there…in less than one minute…in a self-driving car. That sounds cool.”  We agree!","url":"https://x.com/boringcompany/status/2079040141252079776","tier":"INTERNAL"},{"id":"2078700742899277932","handle":"boringcompany","t":"2026-07-19T04:37:32.000Z","text":"Part 1 of the Boring Factory tour:\n\nhttps://t.co/vtW8ldvljP","url":"https://x.com/boringcompany/status/2078700742899277932","tier":"INTERNAL"},{"id":"2078700588393705958","handle":"boringcompany","t":"2026-07-19T04:36:55.000Z","text":"Part 2 of the 3+ hour Boring Factory tour. \n\nEspecially love when John drives a loaded 40,000+ lb Liner Truck with a PS5 controller (1:13:35). \n\nThanks to @teslaownersSV for spending the day with us!","url":"https://x.com/boringcompany/status/2078700588393705958","tier":"INTERNAL"},{"id":"2078532047547834540","handle":"boringcompany","t":"2026-07-18T17:27:12.000Z","text":"In-depth Vegas Loop tour - thanks for visiting!","url":"https://x.com/boringcompany/status/2078532047547834540","tier":"INTERNAL"},{"id":"2074964131082596734","handle":"boringcompany","t":"2026-07-08T21:09:34.000Z","text":"TBC is hiring for the Global Operations Control Center in Bastrop, Texas. \n\nHere, the team operates and monitors boring machines in Bastrop, Las Vegas, Nashville, and soon Dubai. 24/7!\n\nApply here!\nhttps://t.co/ZHKeRCg4Bb https://t.co/fGvcpgAtJ8","url":"https://x.com/boringcompany/status/2074964131082596734","tier":"INTERNAL"},{"id":"2073072460761808912","handle":"boringcompany","t":"2026-07-03T15:52:45.000Z","text":"Precast concrete operation at TBC Dubai. The first phase of Dubai Loop will utilize ~25,000 segments, each weighing ~4,000 pounds.  Total tunnel weight: ~100 million pounds! https://t.co/QPvOYGHq67","url":"https://x.com/boringcompany/status/2073072460761808912","tier":"INTERNAL"},{"id":"2071388998019465264","handle":"boringcompany","t":"2026-06-29T00:23:16.000Z","text":"Thanks to @secduffy for visiting Nashville to see progress on Music City Loop!\n\nTBC is honored to work alongside @USDOT to build inspiring and safe infrastructure in the USA.","url":"https://x.com/boringcompany/status/2071388998019465264","tier":"INTERNAL"},{"id":"2058222522215063708","handle":"boringcompany","t":"2026-05-23T16:24:23.000Z","text":"See how Prufrock continuously mines - pushing and building at the same time. \nThe machines, from Las Vegas to Dubai, are remotely controlled from our Bastrop Operations Center.\n\nThese advances help TBC deliver more miles each year in the battle against soul-destroying traffic. https://t.co/Cy7CHptJzz","url":"https://x.com/boringcompany/status/2058222522215063708","tier":"INTERNAL"}]}};
+globalThis.__YR_SNAPSHOT_AT = "2026-08-18T21:24:15.794Z";
+/* ---- net.js ---- */
+const __mod_net = (function () {
+/* net.js — fetching, caching, and the source health registry.
+   Every request that reaches the network is recorded here, so the data health
+   table in the footer is generated from what actually happened rather than
+   from a hand-maintained list. */
+
+const health = new Map();
+
+function record(id, status, detail, ms) {
+  health.set(id, { id, status, detail, ms, at: Date.now() });
+  window.dispatchEvent(new CustomEvent('health'));
+}
+
+const MEM = new Map();
+
+function cacheGet(key, maxAgeMs) {
+  const m = MEM.get(key);
+  if (m && Date.now() - m.at < maxAgeMs) return m.v;
+  try {
+    const raw = sessionStorage.getItem('yr:' + key);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (Date.now() - o.at >= maxAgeMs) return null;
+    MEM.set(key, o);
+    return o.v;
+  } catch { return null; }
+}
+
+function cacheSet(key, v) {
+  const o = { at: Date.now(), v };
+  MEM.set(key, o);
+  try { sessionStorage.setItem('yr:' + key, JSON.stringify(o)); } catch { /* quota, ignore */ }
+}
+
+/** Last-known-good store. Survives a source going down mid-session. */
+function lkgSet(key, v) {
+  try { localStorage.setItem('yr:lkg:' + key, JSON.stringify({ at: Date.now(), v })); } catch {}
+}
+function lkgGet(key) {
+  try {
+    const raw = localStorage.getItem('yr:lkg:' + key);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+/**
+ * Fetch JSON with a timeout, session cache, and last-known-good fallback.
+ * Never throws. Returns {ok, data, stale, ageMs, error}.
+ */
+async function getJSON(id, url, opts = {}) {
+  const {
+    cacheMs = 5 * 60 * 1000,
+    timeoutMs = 15000,
+    init = {},
+    parse = (r) => r.json(),
+  } = opts;
+
+  const key = id;
+  const cached = cacheGet(key, cacheMs);
+  if (cached !== null) {
+    record(id, 'ok', 'cached', 0);
+    return { ok: true, data: cached, stale: false, ageMs: 0 };
+  }
+
+  const t0 = performance.now();
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(url, { ...init, signal: ctl.signal, mode: 'cors' });
+    clearTimeout(timer);
+    const ms = Math.round(performance.now() - t0);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await parse(res);
+    cacheSet(key, data);
+    lkgSet(key, data);
+    record(id, 'ok', 'HTTP ' + res.status, ms);
+    return { ok: true, data, stale: false, ageMs: 0 };
+  } catch (e) {
+    clearTimeout(timer);
+    const ms = Math.round(performance.now() - t0);
+    const reason = e.name === 'AbortError' ? 'timeout' : (e.message || 'failed');
+    const lkg = lkgGet(key);
+    if (lkg) {
+      record(id, 'stale', reason + ', showing last known good', ms);
+      return { ok: true, data: lkg.v, stale: true, ageMs: Date.now() - lkg.at, error: reason };
+    }
+    /* A harvester file that has never been written is an expected state on a
+       fresh clone, not a broken source. Reporting it as DOWN would make the
+       health dot cry wolf on day one. */
+    const pending = id.startsWith('harvest:') && /404/.test(reason);
+    record(id, pending ? 'pending' : 'down', pending ? 'harvester has not run yet' : reason, ms);
+    return { ok: false, data: null, stale: false, error: reason, pending };
+  }
+}
+
+const getText = (id, url, opts = {}) =>
+  getJSON(id, url, { ...opts, parse: (r) => r.text() });
+
+/** Fetch several sources concurrently. One failure never blocks the others. */
+function all(tasks) {
+  return Promise.all(tasks.map((t) => t.catch(() => ({ ok: false, data: null }))));
+}
+
+return { health, getJSON, getText, all };
+})();
+
+/* ---- state.js ---- */
+const __mod_state = (function () {
+/* state.js — the state engine.
+
+   Design rules, from the plan:
+   1. Never characterise him. Report measured quantities against his own history.
+   2. Rank empirically, not by z-score. Posting and news behaviour is bursty and
+      heavy-tailed, so a z-score calls ordinary big days extraordinary. A
+      percentile against his actual history says what we mean and needs no
+      statistics background to read.
+   3. An axis with no feed reads OFFLINE. It never silently contributes zero. */
+
+function fmtShort(n) {
+  if (n == null || !Number.isFinite(n)) return '—';
+  if (Math.abs(n) >= 10000) return Math.round(n / 1000) + 'k';
+  if (Math.abs(n) >= 100) return String(Math.round(n));
+  if (Math.abs(n) >= 10) return n.toFixed(1);
+  return n.toFixed(2);
+}
+
+/** Percentile rank of `v` within `arr`, 0..100. */
+function percentile(arr, v) {
+  const xs = arr.filter((x) => Number.isFinite(x));
+  if (xs.length < 8) return null;
+  let below = 0;
+  for (const x of xs) if (x < v) below++;
+  return Math.round((below / xs.length) * 100);
+}
+
+/** Exponentially weighted moving average, for the trend arrow. */
+function ewma(values, alpha = 0.25) {
+  let acc = null;
+  for (const v of values) acc = acc === null ? v : alpha * v + (1 - alpha) * acc;
+  return acc;
+}
+
+/** Plain-language label for a percentile. Nothing here needs a stats background. */
+function readPct(p, { invertLow = false } = {}) {
+  if (p == null) return { text: 'No baseline', tone: 'off' };
+  if (p >= 99) return { text: 'Top 1%', tone: 'high' };
+  if (p >= 95) return { text: 'Top ' + (100 - p) + '%', tone: 'high' };
+  if (p >= 85) return { text: 'Top ' + (100 - p) + '%', tone: 'high' };
+  if (p >= 60) return { text: 'Top ' + (100 - p) + '%', tone: 'mid' };
+  if (p > 40) return { text: 'Typical', tone: 'mid' };
+  if (p > 15) return { text: 'Low ' + p + '%', tone: invertLow ? 'high' : 'mid' };
+  return { text: 'Low ' + p + '%', tone: invertLow ? 'high' : 'low' };
+}
+
+/**
+ * Build one axis from a daily series.
+ * series: [{date, value}] oldest first. Returns an axis descriptor.
+ */
+function axisFromSeries(key, label, series, opts = {}) {
+  const { unit = '', window = 7, invertLow = false, describe = () => '', minBaseline = 30 } = opts;
+  if (!series || series.length < 8) {
+    return { key, label, live: false, note: 'Awaiting feed' };
+  }
+
+  /* A percentile is only meaningful against enough history to rank within. The
+     archive starts empty and grows, so rather than pretending, an axis with a
+     short baseline reports the raw value and says how far it has to go. This is
+     the honest state for the first month after deployment. */
+  if (series.length < minBaseline) {
+    const recentAvg = ewma(series.slice(-window).map((p) => p.value));
+    return {
+      key,
+      label,
+      live: true,
+      building: true,
+      pct: null,
+      current: recentAvg,
+      n: series.length,
+      needed: minBaseline,
+      read: { text: fmtShort(recentAvg) + (unit ? ' ' + unit : ''), tone: 'mid' },
+      detail: `Baseline building: ${series.length} of ${minBaseline} days needed before ranking is meaningful`,
+    };
+  }
+
+  const values = series.map((p) => p.value);
+  const recent = values.slice(-window);
+  const current = ewma(recent);
+  const pct = percentile(values, current);
+  const prev = ewma(values.slice(-window * 2, -window));
+  const dir = prev == null ? 0 : Math.sign(current - prev);
+  return {
+    key,
+    label,
+    live: true,
+    pct,
+    current,
+    dir,
+    unit,
+    n: values.length,
+    read: readPct(pct, { invertLow }),
+    detail: describe(current, pct, values),
+  };
+}
+
+/** An axis we cannot compute yet. `note` is the short caption shown under the
+    gauge; `detail` is the full explanation, revealed on hover. */
+function offlineAxis(key, label, note, detail = '') {
+  return { key, label, live: false, note, detail: detail || note };
+}
+
+/**
+ * Composite regime from whatever axes are live.
+ * Deliberately conservative: it names the axes that are unusual and says
+ * nothing more. It never uses a clinical word.
+ */
+function regime(axes) {
+  const live = axes.filter((a) => a.live && a.pct != null && !a.building);
+  if (!live.length) {
+    return {
+      label: 'NO SIGNAL',
+      confidence: 'none',
+      rationale: 'No axis has enough history to rank yet.',
+    };
+  }
+
+  const high = live.filter((a) => a.pct >= 85);
+  const low = live.filter((a) => a.pct <= 15);
+  const building = axes.filter((a) => a.building).length;
+  const coverage = live.length / axes.length;
+  const confidence = coverage >= 0.8 ? 'high' : coverage >= 0.5 ? 'partial' : 'low';
+
+  let label = 'NOMINAL';
+  const names = (xs) => xs.map((a) => a.label.toLowerCase()).join(' and ');
+
+  if (high.length >= 3) label = 'SUSTAINED BURN';
+  else if (high.some((a) => a.key === 'nocturnal')) label = 'NOCTURNAL';
+  else if (high.some((a) => a.key === 'combat')) label = 'COMBAT';
+  else if (high.length >= 1) label = 'ELEVATED';
+  else if (low.length >= Math.max(2, Math.ceil(live.length / 2))) label = 'QUIET';
+
+  const parts = [];
+  if (high.length) parts.push(`${names(high)} unusually high for him`);
+  if (low.length) parts.push(`${names(low)} unusually low`);
+  const rationale = parts.length
+    ? parts.join('; ') + '.'
+    : 'Every measured axis sits inside his normal range.';
+
+  return {
+    label,
+    confidence,
+    rationale:
+      rationale + (building ? ` ${building} axis${building > 1 ? 'es' : ''} still building a baseline.` : ''),
+    liveCount: live.length,
+    totalCount: axes.length,
+    building,
+  };
+}
+
+/**
+ * Infer nightly silence windows from post timestamps.
+ * The longest gap in each local day is a serviceable proxy for a sleep window.
+ * Pure observable behaviour: no claim is made about what he was doing.
+ */
+function silenceWindows(timestamps, tzOffsetHours = -5) {
+  if (!timestamps || timestamps.length < 2) return [];
+  const ts = [...timestamps].sort((a, b) => a - b);
+  const byDay = new Map();
+  for (const t of ts) {
+    const local = new Date(t.getTime() + tzOffsetHours * 3600e3);
+    const key = local.toISOString().slice(0, 10);
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(local);
+  }
+  const out = [];
+  for (const [day, list] of byDay) {
+    list.sort((a, b) => a - b);
+    let best = null;
+    for (let i = 1; i < list.length; i++) {
+      const gap = list[i] - list[i - 1];
+      if (!best || gap > best.gap) {
+        best = { gap, from: list[i - 1], to: list[i] };
+      }
+    }
+    if (best && best.gap > 2 * 3600e3) {
+      out.push({
+        day,
+        hours: best.gap / 3600e3,
+        startHour: best.from.getUTCHours() + best.from.getUTCMinutes() / 60,
+        endHour: best.to.getUTCHours() + best.to.getUTCMinutes() / 60,
+        posts: list.length,
+      });
+    } else if (best) {
+      out.push({ day, hours: best.gap / 3600e3, startHour: null, endHour: null, posts: list.length });
+    }
+  }
+  return out.sort((a, b) => a.day.localeCompare(b.day));
+}
+
+return { percentile, ewma, readPct, axisFromSeries, offlineAxis, regime, silenceWindows };
+})();
+
+/* ---- promises.js ---- */
+const __mod_promises = (function () {
+/* promises.js — the ledger and the calibrated forecast.
+ *
+ * The question this answers: when he says a thing will happen on a date, what
+ * does history say actually happens?
+ *
+ * The naive version of this is to average the slip on everything he has
+ * delivered. That is wrong, and wrong in a direction that flatters him. The
+ * commitments that slip worst are the ones still outstanding, so they are
+ * missing from any average over delivered items. Restricting to completed
+ * promises is survivorship bias, and it can understate the true slip by a wide
+ * margin.
+ *
+ * The correct treatment is survival analysis. A pending promise is not missing
+ * data, it is right-censored: we know its slip is AT LEAST what has elapsed so
+ * far. Kaplan-Meier uses exactly that information without inventing a
+ * completion date, and the estimator stays unbiased under censoring.
+ *
+ * Everything is measured on a slip ratio rather than in months, so a two-year
+ * promise and a ten-year promise are comparable:
+ *
+ *     r = (actual elapsed) / (originally promised elapsed), from the date said
+ *
+ * r = 1 means on time. r = 2 means it took twice as long as promised.
+ */
+
+const DAY = 86400e3;
+
+/** Slip ratio for one promise. Censored when it has not happened yet. */
+function slip(p, now = new Date()) {
+  const made = new Date(p.made);
+  const promised = new Date(p.promised);
+  const horizonMs = promised - made;
+  if (!(horizonMs > 0)) return null;
+
+  if (p.status === 'delivered' && p.delivered) {
+    return {
+      id: p.id,
+      r: (new Date(p.delivered) - made) / horizonMs,
+      censored: false,
+      horizonDays: horizonMs / DAY,
+      p,
+    };
+  }
+  // Pending or abandoned: still not delivered, so r is at least this.
+  return {
+    id: p.id,
+    r: Math.max((now - made) / horizonMs, 0),
+    censored: true,
+    horizonDays: horizonMs / DAY,
+    p,
+  };
+}
+
+/**
+ * Kaplan-Meier estimator with Greenwood variance.
+ * obs: [{r, censored}]. Returns steps of {r, s, lo, hi, atRisk, events}.
+ */
+function kaplanMeier(obs) {
+  const xs = obs.filter((o) => Number.isFinite(o.r)).sort((a, b) => a.r - b.r);
+  if (!xs.length) return [];
+
+  const steps = [{ r: 0, s: 1, lo: 1, hi: 1, atRisk: xs.length, events: 0 }];
+  let s = 1;
+  let greenwood = 0;
+  let i = 0;
+
+  while (i < xs.length) {
+    const r = xs[i].r;
+    let events = 0;
+    let tied = 0;
+    while (i + tied < xs.length && xs[i + tied].r === r) {
+      if (!xs[i + tied].censored) events++;
+      tied++;
+    }
+    const atRisk = xs.length - i;
+    if (events > 0) {
+      s *= 1 - events / atRisk;
+      greenwood += events / (atRisk * (atRisk - events) || 1);
+      // Log-log confidence interval: stays inside [0,1], unlike the plain one.
+      let lo = s;
+      let hi = s;
+      if (s > 0 && s < 1) {
+        const se = Math.sqrt(greenwood) / Math.abs(Math.log(s));
+        const z = 1.96;
+        lo = Math.pow(s, Math.exp(z * se));
+        hi = Math.pow(s, Math.exp(-z * se));
+      }
+      steps.push({ r, s, lo, hi, atRisk, events });
+    }
+    i += tied;
+  }
+  return steps;
+}
+
+/** Smallest r where survival drops to or below q. Null if never reached. */
+function quantile(steps, q) {
+  for (const st of steps) if (st.s <= q) return st.r;
+  return null;
+}
+
+/**
+ * Forecast for a promise that is still outstanding.
+ * Conditions on what we already know: it has survived to r0 without landing,
+ * so the relevant distribution is S(r)/S(r0), not S(r).
+ */
+function forecast(steps, r0, made, promised) {
+  const sAt = (r) => {
+    let cur = 1;
+    for (const st of steps) {
+      if (st.r > r) break;
+      cur = st.s;
+    }
+    return cur;
+  };
+  const s0 = sAt(r0);
+  if (!(s0 > 0)) {
+    return { possible: false, reason: 'already past every observed slip in the record' };
+  }
+
+  const condQ = (q) => {
+    for (const st of steps) {
+      if (st.r < r0) continue;
+      if (st.s / s0 <= q) return st.r;
+    }
+    return null;
+  };
+
+  const horizonMs = new Date(promised) - new Date(made);
+  const toDate = (r) => (r == null ? null : new Date(new Date(made).getTime() + r * horizonMs));
+
+  const med = condQ(0.5);
+  return {
+    possible: true,
+    r0,
+    survivedShare: s0,
+    medianR: med,
+    p25R: condQ(0.75),
+    p75R: condQ(0.25),
+    medianDate: toDate(med),
+    p25Date: toDate(condQ(0.75)),
+    p75Date: toDate(condQ(0.25)),
+    beyondRecord: med == null,
+  };
+}
+
+/** Everything the panel needs, computed once. */
+function analyse(dataset, now = new Date()) {
+  const all = (dataset.promises || []).map((p) => slip(p, now)).filter(Boolean);
+
+  const delivered = all.filter((o) => o.p.status === 'delivered');
+  const pending = all.filter((o) => o.p.status === 'pending');
+  const abandoned = all.filter((o) => o.p.status === 'abandoned');
+
+  /* Abandoned commitments are censored here rather than dropped, because
+     dropping them would flatter the record. Strictly they are a competing risk:
+     they will never be delivered, so treating them as merely late is the
+     optimistic reading. The abandonment rate is reported separately so the
+     reader can apply their own discount. */
+  const steps = kaplanMeier(all);
+
+  const medianR = quantile(steps, 0.5);
+  const p25R = quantile(steps, 0.75);
+  const p75R = quantile(steps, 0.25);
+
+  // Delivered-only median, kept solely to show how much the naive method flatters.
+  const deliveredRs = delivered.map((o) => o.r).sort((a, b) => a - b);
+  const naiveMedian = deliveredRs.length
+    ? deliveredRs[Math.floor(deliveredRs.length / 2)]
+    : null;
+
+  const onTime = delivered.filter((o) => o.r <= 1).length;
+
+  const byEntity = {};
+  for (const o of all) {
+    const k = o.p.entity;
+    (byEntity[k] ||= []).push(o);
+  }
+  const entityStats = Object.entries(byEntity)
+    .map(([entity, list]) => {
+      const st = kaplanMeier(list);
+      return {
+        entity,
+        n: list.length,
+        delivered: list.filter((o) => !o.censored).length,
+        medianR: quantile(st, 0.5),
+      };
+    })
+    .filter((e) => e.n >= 3)
+    .sort((a, b) => (a.medianR ?? 99) - (b.medianR ?? 99));
+
+  /* Does he slip more on longer promises? Rank correlation between the length
+     of the original promise and its slip, over delivered items only, since a
+     censored r is a lower bound and would distort the ranking. */
+  const horizonEffect = spearman(
+    delivered.map((o) => o.horizonDays),
+    delivered.map((o) => o.r)
+  );
+
+  const forecasts = pending
+    .map((o) => ({
+      ...o,
+      f: forecast(steps, o.r, o.p.made, o.p.promised),
+    }))
+    .sort((a, b) => {
+      const ad = a.f.medianDate ? +a.f.medianDate : Infinity;
+      const bd = b.f.medianDate ? +b.f.medianDate : Infinity;
+      return ad - bd;
+    });
+
+  return {
+    steps,
+    all,
+    delivered,
+    pending,
+    abandoned,
+    medianR,
+    p25R,
+    p75R,
+    naiveMedian,
+    onTime,
+    entityStats,
+    horizonEffect,
+    forecasts,
+    counts: {
+      total: all.length,
+      delivered: delivered.length,
+      pending: pending.length,
+      abandoned: abandoned.length,
+    },
+    abandonRate: all.length ? abandoned.length / all.length : 0,
+  };
+}
+
+function spearman(xs, ys) {
+  if (xs.length < 5) return null;
+  const rank = (arr) => {
+    const idx = arr.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+    const r = new Array(arr.length);
+    idx.forEach(([, i], k) => (r[i] = k + 1));
+    return r;
+  };
+  const rx = rank(xs);
+  const ry = rank(ys);
+  const n = xs.length;
+  const d2 = rx.reduce((a, v, i) => a + (v - ry[i]) ** 2, 0);
+  return 1 - (6 * d2) / (n * (n * n - 1));
+}
+
+return { slip, kaplanMeier, quantile, forecast, analyse };
+})();
+
+/* ---- ui.js ---- */
+const __mod_ui = (function () {
+/* ui.js — rendering helpers. No framework, no build step. */
+
+const qs = (sel, root = document) => root.querySelector(sel);
+
+function el(tag, attrs = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2).toLowerCase(), v);
+    else n.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) {
+    if (c == null || c === false) continue;
+    n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return n;
+}
+
+function mount(slot, node) {
+  const host = typeof slot === 'string' ? qs(slot) : slot;
+  if (!host) return;
+  host.replaceChildren(...[].concat(node));
+}
+
+function loading(slot, what = 'acquiring') {
+  mount(slot, el('div', { class: 'loading', text: what }));
+}
+
+function failed(slot, why, source) {
+  mount(
+    slot,
+    el('div', { class: 'err' }, [
+      el('div', { text: `SOURCE OFFLINE${source ? ' · ' + source : ''}` }),
+      el('div', { text: String(why || 'unreachable'), style: 'color:var(--dim);margin-top:4px' }),
+    ])
+  );
+}
+
+/* ---------------- formatting ---------------- */
+
+const nf = (n, d = 0) =>
+  n == null || !Number.isFinite(n)
+    ? '—'
+    : n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function compact(n) {
+  if (n == null || !Number.isFinite(n)) return '—';
+  const a = Math.abs(n);
+  if (a >= 1e12) return (n / 1e12).toFixed(2) + 'T';
+  if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+  if (a >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (a >= 1e3) return (n / 1e3).toFixed(1) + 'k';
+  return String(Math.round(n));
+}
+
+function ago(d) {
+  if (!d) return '—';
+  const t = d instanceof Date ? d.getTime() : new Date(d).getTime();
+  if (!Number.isFinite(t)) return '—';
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 90) return Math.round(s) + 's ago';
+  if (s < 5400) return Math.round(s / 60) + 'm ago';
+  if (s < 172800) return Math.round(s / 3600) + 'h ago';
+  return Math.round(s / 86400) + 'd ago';
+}
+
+function isoDay(d) {
+  if (!d) return '—';
+  const x = d instanceof Date ? d : new Date(d);
+  return Number.isFinite(x.getTime()) ? x.toISOString().slice(0, 10) : '—';
+}
+
+/** T-minus / T-plus, always signed, always monospaced. */
+function tminus(target) {
+  if (!target) return '—';
+  const ms = target.getTime() - Date.now();
+  const sign = ms >= 0 ? 'T-' : 'T+';
+  let s = Math.abs(ms) / 1000;
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s = Math.floor(s - m * 60);
+  const p = (n) => String(n).padStart(2, '0');
+  return d > 0 ? `${sign}${d}d ${p(h)}:${p(m)}` : `${sign}${p(h)}:${p(m)}:${p(s)}`;
+}
+
+/* ---------------- components ---------------- */
+
+function tile(k, v, s, cls = '') {
+  return el('div', { class: 'tile' }, [
+    el('span', { class: 'k', text: k }),
+    el('span', { class: 'v ' + cls, text: v }),
+    s ? el('span', { class: 's', text: s }) : null,
+  ]);
+}
+
+function gauge(axis) {
+  const bar = el('div', { class: 'bar' + (axis.live && !axis.building ? '' : ' off') });
+  if (axis.building) {
+    /* No ranking yet, so show progress toward a usable baseline rather than a
+       value that would imply one. */
+    const pctDone = Math.min(100, Math.round((axis.n / axis.needed) * 100));
+    bar.appendChild(el('div', { class: 'fill low', style: `height:${pctDone}%` }));
+  }
+  if (axis.live && axis.pct != null) {
+    bar.appendChild(el('div', { class: 'base', style: 'bottom:50%' }));
+    const quiet = axis.pct < 40 ? ' low' : '';
+    const fill = el('div', { class: 'fill' + quiet, style: 'height:0%' });
+    bar.appendChild(fill);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        fill.style.height = Math.max(2, Math.min(100, axis.pct)) + '%';
+      })
+    );
+  }
+
+  const arrow = axis.dir > 0 ? '▲' : axis.dir < 0 ? '▼' : '';
+  const value = axis.live
+    ? el('span', { class: 'gv', text: axis.read.text + (arrow ? ' ' + arrow : '') })
+    : el('span', { class: 'gv off', text: 'OFFLINE' });
+
+  const sub = axis.building
+    ? `baseline ${axis.n}/${axis.needed} days`
+    : axis.live
+    ? `of his last ${axis.n} days`
+    : axis.note || 'no feed';
+
+  const node = el('div', { class: 'g' }, [
+    el('span', { class: 'gn', text: axis.label }),
+    bar,
+    value,
+    el('span', { class: 'gs', text: sub }),
+  ]);
+  if (axis.detail) node.title = axis.detail;
+  else if (!axis.live) node.title = axis.note || '';
+  return node;
+}
+
+function rowList(items, empty = 'nothing to show') {
+  if (!items || !items.length) return el('div', { class: 'empty', text: empty });
+  return el(
+    'div',
+    { class: 'rows' },
+    items.map((it) =>
+      el('div', { class: 'row' }, [
+        el('span', { class: 'd', text: it.left || '' }),
+        el(
+          'span',
+          { class: 't' },
+          [
+            it.href
+              ? el('a', { href: it.href, target: '_blank', rel: 'noopener noreferrer', text: it.title })
+              : document.createTextNode(it.title || ''),
+            it.sub ? el('small', { text: it.sub }) : null,
+          ].filter(Boolean)
+        ),
+        it.tag ? el('span', { class: 'tag ' + (it.tagClass || 't-neu'), text: it.tag }) : el('span'),
+      ])
+    )
+  );
+}
+
+/** A sparkline drawn on canvas, with the endpoint emphasised. */
+function sparkline(values, w = 260, h = 42, color = null) {
+  const c = el('canvas', { width: w * 2, height: h * 2, style: `width:${w}px;height:${h}px;display:block` });
+  const ctx = c.getContext('2d');
+  ctx.scale(2, 2);
+  const xs = values.filter(Number.isFinite);
+  if (xs.length < 2) return c;
+  const min = Math.min(...xs), max = Math.max(...xs);
+  const span = max - min || 1;
+  const px = (i) => (i / (xs.length - 1)) * (w - 2) + 1;
+  const py = (v) => h - 3 - ((v - min) / span) * (h - 8);
+  const stroke = color || getComputedStyle(document.documentElement).getPropertyValue('--amber').trim();
+
+  ctx.beginPath();
+  ctx.moveTo(px(0), py(xs[0]));
+  for (let i = 1; i < xs.length; i++) ctx.lineTo(px(i), py(xs[i]));
+  ctx.lineTo(px(xs.length - 1), h);
+  ctx.lineTo(px(0), h);
+  ctx.closePath();
+  ctx.fillStyle = stroke + '22';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(px(0), py(xs[0]));
+  for (let i = 1; i < xs.length; i++) ctx.lineTo(px(i), py(xs[i]));
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(px(xs.length - 1), py(xs[xs.length - 1]), 2.2, 0, Math.PI * 2);
+  ctx.fillStyle = stroke;
+  ctx.fill();
+  return c;
+}
+
+return { qs, el, mount, loading, failed, nf, compact, ago, isoDay, tminus, tile, gauge, rowList, sparkline };
+})();
+
+/* ---- sources.js ---- */
+const __mod_sources = (function () {
+/* sources.js — one function per data source.
+   Every endpoint here was verified by direct request. See SOURCES.md for the
+   full reference including the ones that are dead and why.
+
+   All of these send usable CORS headers, so they run from the visitor's
+   browser with no backend and no API key. Sources that need a server (stock
+   quotes, his own timeline) are handled by the harvester and read from
+   data/*.json instead. */
+
+const { getJSON, getText } = __mod_net;
+
+const CIK = {
+  musk: '0001494730',
+  tesla: '0001318605',
+  spacex: '0001181412',
+  intel: '0000050863',
+};
+
+/* ---------------- SEC ---------------- */
+
+async function secSubmissions(who) {
+  const cik = CIK[who];
+  return getJSON('sec:' + who, `https://data.sec.gov/submissions/CIK${cik}.json`, {
+    cacheMs: 30 * 60 * 1000,
+  });
+}
+
+/** Musk's own filings, newest first, decoded into readable rows. */
+async function muskFilings(limit = 8) {
+  const r = await secSubmissions('musk');
+  if (!r.ok) return r;
+  const f = r.data?.filings?.recent;
+  if (!f) return { ok: false, error: 'unexpected shape' };
+  const out = [];
+  for (let i = 0; i < f.form.length && out.length < limit; i++) {
+    out.push({
+      form: f.form[i],
+      filed: f.filingDate[i],
+      accession: f.accessionNumber[i],
+      doc: f.primaryDocument[i],
+      url: `https://www.sec.gov/Archives/edgar/data/${Number(CIK.musk)}/${String(
+        f.accessionNumber[i]
+      ).replace(/-/g, '')}/${f.primaryDocument[i]}`,
+    });
+  }
+  return { ...r, data: out };
+}
+
+/** A single XBRL concept as a clean time series. */
+async function xbrlConcept(who, tag, taxonomy = 'us-gaap') {
+  const cik = CIK[who];
+  const r = await getJSON(
+    `xbrl:${who}:${tag}`,
+    `https://data.sec.gov/api/xbrl/companyconcept/CIK${cik}/${taxonomy}/${tag}.json`,
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const units = r.data?.units || {};
+  const key = Object.keys(units)[0];
+  const rows = (units[key] || [])
+    .filter((x) => x.form && x.val != null)
+    .sort((a, b) => String(a.end).localeCompare(String(b.end)));
+  return { ...r, data: rows };
+}
+
+/* ---------------- CourtListener ---------------- */
+
+async function litigation(query, limit = 8) {
+  const url =
+    'https://www.courtlistener.com/api/rest/v4/search/?q=' +
+    encodeURIComponent(query) +
+    '&type=r&order_by=dateFiled%20desc';
+  const r = await getJSON('courtlistener:' + query, url, { cacheMs: 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  const res = (r.data?.results || []).slice(0, limit).map((x) => ({
+    name: x.caseName,
+    court: x.court_id || x.court,
+    docket: x.docketNumber,
+    filed: x.dateFiled,
+    url: x.absolute_url ? 'https://www.courtlistener.com' + x.absolute_url : null,
+  }));
+  return { ...r, data: res, total: r.data?.count };
+}
+
+/* ---------------- NHTSA ---------------- */
+
+async function teslaRecalls(model, year) {
+  const url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=${encodeURIComponent(
+    model
+  )}&modelYear=${year}`;
+  const r = await getJSON(`nhtsa:recalls:${model}:${year}`, url, { cacheMs: 12 * 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  return { ...r, data: r.data?.results || [] };
+}
+
+async function teslaComplaints(model, year) {
+  const url = `https://api.nhtsa.gov/complaints/complaintsByVehicle?make=tesla&model=${encodeURIComponent(
+    model
+  )}&modelYear=${year}`;
+  const r = await getJSON(`nhtsa:cmpl:${model}:${year}`, url, { cacheMs: 6 * 60 * 60 * 1000 });
+  if (!r.ok) return r;
+  return { ...r, data: r.data?.results || [] };
+}
+
+/* ---------------- Texas Comptroller JETI ---------------- */
+
+/** The Terafab incentive filings. Watching for a phase change here is the
+    highest-signal cheap alert on the whole site. */
+async function jetiTerafab() {
+  const r = await getJSON(
+    'jeti',
+    'https://api.comptroller.texas.gov/open-data/v1/tables/jeti',
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const rows = Array.isArray(r.data) ? r.data : r.data?.data || [];
+  const tf = rows.filter((x) => JSON.stringify(x).toLowerCase().includes('terafab'));
+  const phases = new Set();
+  let docs = 0;
+  let newest = null;
+  for (const row of tf) {
+    for (const group of row.files || []) {
+      for (const [phase, list] of Object.entries(group || {})) {
+        phases.add(phase);
+        for (const d of list || []) {
+          docs++;
+          const p = parsePostedDate(d.posted_date);
+          if (p && (!newest || p > newest)) newest = p;
+        }
+      }
+    }
+  }
+  return {
+    ...r,
+    data: {
+      applications: tf.length,
+      ids: tf.map((x) => x.id).sort(),
+      phases: [...phases].sort(),
+      docs,
+      newestDoc: newest,
+      totalRows: rows.length,
+      districts: [...new Set(tf.map((x) => x.school_district))],
+    },
+  };
+}
+
+function parsePostedDate(s) {
+  if (!s) return null;
+  const m = String(s).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? new Date(`${m[3]}-${m[1]}-${m[2]}T00:00:00Z`) : null;
+}
+
+/* ---------------- Greenhouse (hiring as a leading indicator) ---------------- */
+
+async function spacexJobs() {
+  const r = await getJSON('greenhouse:spacex', 'https://api.greenhouse.io/v1/boards/spacex/jobs', {
+    cacheMs: 12 * 60 * 60 * 1000,
+  });
+  if (!r.ok) return r;
+  const jobs = r.data?.jobs || [];
+  const re = /terafab|grimes|navasota|anderson\b|iola/i;
+  const matched = jobs.filter((j) =>
+    re.test((j.title || '') + ' ' + (j.location?.name || ''))
+  );
+  return {
+    ...r,
+    data: {
+      total: jobs.length,
+      terafab: matched.length,
+      matched: matched.slice(0, 6).map((j) => ({
+        title: j.title,
+        loc: j.location?.name,
+        url: j.absolute_url,
+      })),
+    },
+  };
+}
+
+/* ---------------- Promise ledger ---------------- */
+
+/** Hand-built and committed, so this panel has no upstream that can die.
+    Routed through the same snapshot fallback as the harvester output so the
+    ledger still works in the single-file build. */
+async function promises() {
+  const r = await getJSON('promises', 'data/promises.json', { cacheMs: 60 * 60 * 1000 });
+  if (r.ok) return r;
+  const snap = globalThis.__YR_SNAPSHOT?.promises;
+  return snap ? { ok: true, data: snap, stale: true, snapshot: true } : r;
+}
+
+/* ---------------- Launches ---------------- */
+
+/**
+ * Launch schedule, with a fallback ladder.
+ *
+ * Both providers advertise CORS, but rocketlaunch.live's free tier caps at five
+ * results and its throttled responses come back without CORS headers, which
+ * fails in the browser even though curl succeeds. So Launch Library 2 leads and
+ * rocketlaunch.live catches. The tier that answered is reported back so the UI
+ * can show which one is in use.
+ */
+async function nextLaunches() {
+  const ll = await getJSON(
+    'launchlibrary2',
+    'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=10&hide_recent_previous=true',
+    { cacheMs: 30 * 60 * 1000, timeoutMs: 20000 }
+  );
+  if (ll.ok && ll.data?.results?.length) {
+    return {
+      ...ll,
+      tier: 'Launch Library 2',
+      data: ll.data.results.map((l) => ({
+        name: l.name,
+        provider: l.launch_service_provider?.name,
+        vehicle: l.rocket?.configuration?.name,
+        pad: l.pad?.location?.name,
+        t0: l.net ? new Date(l.net) : null,
+        precision: l.net_precision?.name,
+      })),
+    };
+  }
+
+  const rl = await getJSON(
+    'rocketlaunch.live',
+    'https://fdo.rocketlaunch.live/json/launches/next/5',
+    { cacheMs: 30 * 60 * 1000 }
+  );
+  if (!rl.ok) return { ok: false, error: 'both launch sources unreachable' };
+  return {
+    ...rl,
+    tier: 'rocketlaunch.live (fallback)',
+    data: (rl.data?.result || []).map((l) => ({
+      name: l.name,
+      provider: l.provider?.name,
+      vehicle: l.vehicle?.name,
+      pad: l.pad?.location?.name,
+      t0: l.sort_date ? new Date(Number(l.sort_date) * 1000) : null,
+      precision: l.date_str,
+    })),
+  };
+}
+
+/* ---------------- Starlink ---------------- */
+
+/**
+ * Starlink catalogue size.
+ *
+ * CelesTrak sends `Access-Control-Allow-Origin: *` but returns 403 to browser
+ * requests, and the raw element set is 4.6 MB, which is the wrong thing to pull
+ * into a page anyway. So the harvester fetches it server-side and commits a
+ * small derived count. Reading it here is a same-origin request.
+ */
+async function starlinkCount() {
+  const h = await harvested('starlink');
+  if (h.ok && h.data?.objects) {
+    return { ok: true, data: { objects: h.data.objects, at: h.data.at }, stale: h.stale };
+  }
+  return { ok: false, error: 'needs harvester' };
+}
+
+/* ---------------- Weather at the launch sites ---------------- */
+
+async function forecast(id, office, gx, gy) {
+  const r = await getJSON(
+    'nws:' + id,
+    `https://api.weather.gov/gridpoints/${office}/${gx},${gy}/forecast`,
+    { cacheMs: 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const p = r.data?.properties?.periods?.[0];
+  if (!p) return { ok: false, error: 'no periods' };
+  return {
+    ...r,
+    data: {
+      name: p.name,
+      temp: p.temperature,
+      unit: p.temperatureUnit,
+      wind: p.windSpeed,
+      dir: p.windDirection,
+      short: p.shortForecast,
+      pop: p.probabilityOfPrecipitation?.value,
+    },
+  };
+}
+
+/* ---------------- GDELT: news tone and volume ---------------- */
+
+/**
+ * GDELT allows one request every five seconds per IP, so calls are queued.
+ *
+ * Its throttled response is an HTTP 429 carrying a plaintext scolding and, more
+ * awkwardly, no CORS headers at all. The browser therefore reports a rate limit
+ * as a CORS failure, which is a genuinely misleading error to debug. The queue
+ * leaves a 6.5 second gap and retries once, because a reload landing inside the
+ * window is otherwise enough to blank the whole state panel.
+ */
+const GDELT_GAP = 6500;
+let gdeltChain = Promise.resolve();
+
+function gdeltQueue(fn) {
+  const run = gdeltChain.then(async () => {
+    let r = await fn();
+    if (!r.ok) {
+      await new Promise((res) => setTimeout(res, GDELT_GAP));
+      r = await fn();
+    }
+    return r;
+  });
+  gdeltChain = run.then(
+    () => new Promise((r) => setTimeout(r, GDELT_GAP)),
+    () => new Promise((r) => setTimeout(r, GDELT_GAP))
+  );
+  return run;
+}
+
+/**
+ * News tone or volume series.
+ *
+ * Prefers the harvested file, because GDELT throttles per IP and its 429 has no
+ * CORS header, so two open tabs are enough to knock an axis offline. Falls back
+ * to calling GDELT directly so a fresh clone with no harvester still works.
+ */
+async function gdeltSeries(kind) {
+  const h = await harvested('gdelt');
+  if (h.ok && Array.isArray(h.data?.[kind]) && h.data[kind].length) {
+    return {
+      ok: true,
+      via: 'harvester',
+      stale: h.stale,
+      data: h.data[kind].map((p) => ({ date: new Date(p.date), value: p.value })),
+    };
+  }
+  const mode = kind === 'tone' ? 'timelinetone' : 'timelinevol';
+  const r = await gdeltTimeline('musk', '"elon musk"', mode, '12m');
+  return { ...r, via: 'live' };
+}
+
+/** Recent coverage, harvested first for the same reason. */
+async function gdeltRecent() {
+  const h = await harvested('gdelt');
+  if (h.ok && h.data?.articles?.length) {
+    return {
+      ok: true,
+      via: 'harvester',
+      stale: h.stale,
+      data: h.data.articles.map((a) => ({ ...a, seen: new Date(a.seen) })),
+    };
+  }
+  const r = await gdeltArticles('musk', '"elon musk"', 8, '2d');
+  return { ...r, via: 'live' };
+}
+
+function gdeltTimeline(id, query, mode = 'timelinetone', timespan = '6m') {
+  return gdeltQueue(() =>
+    getJSON(
+      'gdelt:' + id + ':' + mode,
+      `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(
+        query
+      )}&mode=${mode}&format=json&timespan=${timespan}`,
+      { cacheMs: 60 * 60 * 1000, timeoutMs: 30000 }
+    ).then((r) => {
+      if (!r.ok) return r;
+      const series = r.data?.timeline?.[0]?.data || [];
+      return {
+        ...r,
+        data: series.map((p) => ({
+          date: gdeltDate(p.date),
+          value: Number(p.value),
+        })),
+      };
+    })
+  );
+}
+
+function gdeltArticles(id, query, max = 10, timespan = '3d') {
+  return gdeltQueue(() =>
+    getJSON(
+      'gdelt:' + id + ':artlist',
+      `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(
+        query
+      )}&mode=artlist&maxrecords=${max}&sort=datedesc&format=json&timespan=${timespan}`,
+      { cacheMs: 30 * 60 * 1000, timeoutMs: 30000 }
+    ).then((r) => {
+      if (!r.ok) return r;
+      const seen = new Set();
+      const arts = [];
+      for (const a of r.data?.articles || []) {
+        const t = (a.title || '').trim();
+        const k = t.toLowerCase().slice(0, 60);
+        if (!t || seen.has(k)) continue;
+        seen.add(k);
+        arts.push({ title: t, url: a.url, domain: a.domain, seen: gdeltDate(a.seendate) });
+      }
+      return { ...r, data: arts };
+    })
+  );
+}
+
+function gdeltDate(s) {
+  const m = String(s || '').match(/^(\d{4})(\d{2})(\d{2})T?(\d{2})?(\d{2})?/);
+  if (!m) return null;
+  return new Date(
+    Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))
+  );
+}
+
+/* ---------------- Wikipedia attention ---------------- */
+
+async function pageviews(article, days = 365) {
+  const end = new Date(Date.now() - 36 * 60 * 60 * 1000);
+  const start = new Date(end.getTime() - days * 864e5);
+  const f = (d) =>
+    d.getUTCFullYear() +
+    String(d.getUTCMonth() + 1).padStart(2, '0') +
+    String(d.getUTCDate()).padStart(2, '0');
+  const r = await getJSON(
+    'wiki:' + article,
+    `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(
+      article
+    )}/daily/${f(start)}/${f(end)}`,
+    { cacheMs: 6 * 60 * 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  const items = (r.data?.items || []).map((x) => ({
+    date: new Date(
+      `${x.timestamp.slice(0, 4)}-${x.timestamp.slice(4, 6)}-${x.timestamp.slice(6, 8)}T00:00:00Z`
+    ),
+    value: x.views,
+  }));
+  return { ...r, data: items };
+}
+
+/* ---------------- Crypto ---------------- */
+
+async function doge() {
+  const r = await getJSON(
+    'coinbase:doge',
+    'https://api.exchange.coinbase.com/products/DOGE-USD/ticker',
+    { cacheMs: 60 * 1000 }
+  );
+  if (!r.ok) return r;
+  return { ...r, data: { price: Number(r.data.price), time: r.data.time } };
+}
+
+/* ---------------- Harvester output (optional) ---------------- */
+
+/**
+ * Written by the GitHub Action.
+ *
+ * Network first, so a real deployment always shows live data. If there is no
+ * data/ directory to fetch, which is the case for the single-file build shared
+ * as a link, fall back to the snapshot baked in at build time. The snapshot is
+ * a floor, never a substitute: it carries its own timestamp so the age shown on
+ * the panel is the age of the data, not the age of the page view.
+ */
+async function harvested(name) {
+  const r = await getJSON('harvest:' + name, `data/${name}.json`, {
+    cacheMs: 60 * 1000,
+    timeoutMs: 8000,
+  });
+  if (r.ok) return r;
+
+  const snap = globalThis.__YR_SNAPSHOT?.[name];
+  if (!snap) return r;
+
+  const at = snap.at || snap.updated || globalThis.__YR_SNAPSHOT_AT;
+  const ageMs = at ? Date.now() - new Date(at).getTime() : null;
+  return {
+    ok: true,
+    data: snap,
+    stale: true,
+    snapshot: true,
+    ageMs: Number.isFinite(ageMs) ? ageMs : null,
+  };
+}
+
+/** True when this build is running without a live harvester behind it. */
+function hasSnapshot() {
+  return !!globalThis.__YR_SNAPSHOT && Object.keys(globalThis.__YR_SNAPSHOT).length > 0;
+}
+
+/** Delayed equity quotes. No keyless equity source sends CORS, so these can
+    only come from the harvester. Always labelled delayed, never "live". */
+async function markets() {
+  const h = await harvested('markets');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Boca Chica beach and road status: the best free Starship launch predictor. */
+async function starbase() {
+  const h = await harvested('starbase');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Active flight restrictions. Starbase ones are typed HAZARDS, not SPACE
+    OPERATIONS, so they are selected by location rather than by type. */
+async function tfr() {
+  const h = await harvested('tfr');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Neuralink's only hard, dated, official record. */
+async function neuralink() {
+  const h = await harvested('neuralink');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** SpaceX federal awards: how much of it is taxpayer money. */
+async function federalAwards() {
+  const h = await harvested('usaspending');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+/** Company account posts, from the syndication widget backend. */
+async function venturePosts() {
+  const h = await harvested('ventures');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}
+
+return { CIK, secSubmissions, muskFilings, xbrlConcept, litigation, teslaRecalls, teslaComplaints, jetiTerafab, spacexJobs, promises, nextLaunches, starlinkCount, forecast, gdeltSeries, gdeltRecent, gdeltTimeline, gdeltArticles, pageviews, doge, harvested, hasSnapshot, markets, starbase, tfr, neuralink, federalAwards, venturePosts };
+})();
+
+/* ---- main.js ---- */
+const __mod_main = (function () {
+/* main.js — orchestration.
+
+   Every panel loads independently. A source going down degrades its own panel
+   and nothing else. Nothing here blocks on anything else. */
+
+const S = __mod_sources;
+const U = __mod_ui;
+const { health } = __mod_net;
+const { axisFromSeries, offlineAxis, regime, silenceWindows, percentile } = __mod_state;
+const { analyse } = __mod_promises;
+
+const el = U.el;
+
+/* ---------------- masthead ---------------- */
+
+function startClock() {
+  const n = U.qs('#clock');
+  const tick = () => {
+    const d = new Date();
+    n.textContent =
+      d.toISOString().slice(0, 10) +
+      ' ' +
+      d.toISOString().slice(11, 19) +
+      'Z';
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function wireHealth() {
+  const dot = U.qs('#healthdot');
+  const wrap = U.qs('#healthwrap');
+  dot.addEventListener('click', () => {
+    wrap.classList.toggle('open');
+    dot.setAttribute('aria-expanded', wrap.classList.contains('open'));
+  });
+
+  window.addEventListener('health', () => {
+    const rows = [...health.values()].sort((a, b) => a.id.localeCompare(b.id));
+    const down = rows.filter((r) => r.status === 'down').length;
+    const stale = rows.filter((r) => r.status === 'stale').length;
+    const pending = rows.filter((r) => r.status === 'pending').length;
+
+    dot.className = 'healthdot ' + (down ? 'bad' : stale || pending ? 'warn' : 'ok');
+    U.qs('#healthlabel').textContent = down
+      ? `${down} source${down > 1 ? 's' : ''} down`
+      : stale
+      ? `${stale} stale`
+      : pending
+      ? `${pending} awaiting harvester`
+      : `${rows.length} sources nominal`;
+
+    U.mount(
+      '#healthbody',
+      rows.map((r) =>
+        el('tr', {}, [
+          el('td', { text: r.id }),
+          el('td', {}, [
+            el('span', {
+              class:
+                'tag ' +
+                (r.status === 'ok'
+                  ? 't-ok'
+                  : r.status === 'stale' || r.status === 'pending'
+                  ? 't-warn'
+                  : 't-drop'),
+              text: r.status,
+            }),
+          ]),
+          el('td', { text: r.detail || '' }),
+          el('td', { text: r.ms != null ? r.ms + ' ms' : '' }),
+          el('td', { text: U.ago(r.at) }),
+        ])
+      )
+    );
+  });
+}
+
+const GDELT_NOTE =
+  'GDELT allows one request every 5 seconds per IP and its throttled reply carries no CORS ' +
+  'header, so the browser reports a rate limit as unreachable. Normally this comes from the ' +
+  'harvested file instead; seeing this means the harvester has not run and another tab beat ' +
+  'this one to the live endpoint.';
+
+/* ---------------- state panel ---------------- */
+
+async function loadState() {
+  U.loading('#gauges', 'ranking against his own history');
+
+  const [tone, vol, views, posts] = await Promise.all([
+    S.gdeltSeries('tone'),
+    S.gdeltSeries('volume'),
+    S.pageviews('Elon_Musk', 365),
+    S.harvested('posts'),
+  ]);
+
+  const axes = [];
+
+  /* Behavioural axes need his post timestamps, which need the harvester. */
+  const stamps =
+    posts.ok && Array.isArray(posts.data?.posts)
+      ? posts.data.posts
+          .filter((p) => p.handle === 'elonmusk' && !p.retweet)
+          .map((p) => new Date(p.t))
+          .filter((d) => Number.isFinite(d.getTime()))
+      : null;
+
+  /* The archive accumulates forward only (xcancel blocks pagination), so on a
+     new deployment these axes are genuinely not rankable yet.
+
+     The gate below is deliberately derived from the SAME window the series is
+     built over. Checking one span here and building the series over a different
+     one is how these gauges ended up showing the generic "Awaiting feed"
+     instead of the specific reason: the gate measured to today while the
+     bucketer stopped at the last post. */
+  const win = stamps && stamps.length ? observedWindow(stamps, posts.data?.at) : null;
+  const MIN_DAYS = 8;
+
+  const staleDays = win?.lastRun
+    ? Math.floor((Date.now() - win.lastRun.getTime()) / 864e5)
+    : null;
+
+  if (win && stamps.length >= MIN_DAYS && win.days >= MIN_DAYS) {
+    const daily = bucketByDay(stamps, win);
+    axes.push(
+      axisFromSeries('velocity', 'VELOCITY', daily, {
+        describe: (c) => `${c.toFixed(1)} posts/day, 7-day average`,
+      })
+    );
+    const night = bucketByDay(
+      stamps.filter((d) => {
+        const h = new Date(d.getTime() - 5 * 3600e3).getUTCHours();
+        return h >= 0 && h < 5;
+      }),
+      win
+    );
+    axes.push(
+      axisFromSeries('nocturnal', 'NOCTURNAL', night, {
+        describe: (c) => `${c.toFixed(1)} posts/night between midnight and 05:00`,
+      })
+    );
+  } else {
+    const short = posts.data?.collectionFailedAt
+      ? 'collection offline'
+      : win
+      ? `archive ${win.days}/${MIN_DAYS} days`
+      : posts.ok
+      ? 'archive empty'
+      : 'needs harvester';
+
+    /* Collection failing and him being quiet produce the same shaped data and
+       must never produce the same message. */
+    const failedAt = posts.data?.collectionFailedAt;
+    const failedDays = failedAt ? Math.floor((Date.now() - new Date(failedAt).getTime()) / 864e5) : null;
+
+    let why;
+    if (failedAt) {
+      why =
+        `Collection is offline. Every timeline mirror failed on the last run` +
+        (failedDays ? `, ${failedDays} day${failedDays === 1 ? '' : 's'} ago` : '') +
+        `: ${posts.data.collectionError || 'no mirror returned a timeline'}. ` +
+        `The archive is intact and the window ends at the last successful collection, so the ` +
+        `days since are not counted as silence. He may well have been posting the whole time; ` +
+        `nothing was watching.`;
+    } else if (!posts.ok) {
+      why =
+        'The post harvester has not run yet. These two axes are the only ones that need it; ' +
+        'everything else on this page is fetched directly by your browser.';
+    } else if (!win) {
+      why = 'The archive loaded but holds no posts of his yet.';
+    } else {
+      why =
+        `The archive covers ${win.days} day${win.days === 1 ? '' : 's'} of collection ` +
+        `(${win.from.toISOString().slice(0, 10)} to ${win.to.toISOString().slice(0, 10)}). ` +
+        `It needs ${MIN_DAYS} to show a value and 30 to rank. No backfill is possible: xcancel ` +
+        `serves the first profile page but blocks cursor pagination with an anti-bot challenge, ` +
+        `so the record can only grow forward.`;
+    }
+    if (staleDays != null && staleDays >= 1) {
+      why +=
+        ` The last successful harvest was ${staleDays} day${staleDays === 1 ? '' : 's'} ago, so ` +
+        `the window stops there. Days since then are not counted as silence, because the ` +
+        `collector was not running to observe them.`;
+    }
+
+    axes.push(offlineAxis('velocity', 'VELOCITY', short, why));
+    axes.push(offlineAxis('nocturnal', 'NOCTURNAL', short, why));
+  }
+
+  axes.push(
+    tone.ok
+      ? axisFromSeries('valence', 'VALENCE', tone.data, {
+          invertLow: true,
+          describe: (c, p) => `Average news tone ${c.toFixed(2)}; higher is more positive coverage`,
+        })
+      : offlineAxis('valence', 'VALENCE', 'GDELT throttled', GDELT_NOTE)
+  );
+
+  axes.push(
+    vol.ok
+      ? axisFromSeries('coverage', 'COVERAGE', vol.data, {
+          describe: (c) => `${c.toFixed(3)}% of all monitored world coverage mentions him`,
+        })
+      : offlineAxis('coverage', 'COVERAGE', 'GDELT throttled', GDELT_NOTE)
+  );
+
+  axes.push(
+    views.ok
+      ? axisFromSeries('attention', 'ATTENTION', views.data, {
+          describe: (c) => `${Math.round(c).toLocaleString()} Wikipedia views/day, 7-day average`,
+        })
+      : offlineAxis('attention', 'ATTENTION', 'Wikimedia unreachable')
+  );
+
+  U.mount('#gauges', axes.map(U.gauge));
+
+  const r = regime(axes);
+  U.mount('#regime', [
+    el('div', {}, [
+      el('div', { class: 'eyebrow', text: 'Current regime' }),
+      el('div', { class: 'rl', text: r.label }),
+    ]),
+    el('div', { class: 'rr', text: r.rationale }),
+    el('div', { class: 'conf' }, [
+      el('span', {
+        class: 'tag ' + (r.confidence === 'high' ? 't-ok' : r.confidence === 'partial' ? 't-warn' : 't-drop'),
+        text: r.confidence + ' confidence',
+      }),
+      el('span', {
+        text: ` ${r.liveCount}/${r.totalCount} axes live`,
+        style: 'margin-left:8px',
+      }),
+    ]),
+  ]);
+
+  if (views.ok && views.data.length > 30) {
+    U.mount('#attention-spark', U.sparkline(views.data.slice(-180).map((p) => p.value), 300, 44));
+  }
+  return { tone, views };
+}
+
+/**
+ * Daily counts over a continuous date range.
+ *
+ * A day he posted nothing is a real observation worth zero, not a missing day.
+ * Counting only the days that happen to contain posts both shortens the series
+ * and biases every average upward, because the quiet days silently vanish.
+ */
+function bucketByDay(dates, { from, to }) {
+  if (!from || !to) return [];
+  const key = (d) => d.toISOString().slice(0, 10);
+  const counts = new Map();
+  for (const d of dates) counts.set(key(d), (counts.get(key(d)) || 0) + 1);
+
+  const out = [];
+  const end = Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate());
+  for (let t = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate());
+       t <= end;
+       t += 864e5) {
+    const d = new Date(t);
+    out.push({ date: d, value: counts.get(key(d)) || 0 });
+  }
+  return out;
+}
+
+/**
+ * The window the archive can actually speak for.
+ *
+ * A day with no posts is a real zero, but only if the harvester was running
+ * that day. The range therefore ends at the last successful harvest, not at the
+ * last post and not at today. Ending it at the last post silently deletes every
+ * quiet day, which biases the averages upward. Running it to today does the
+ * opposite and worse: it reports harvester downtime as him having gone silent,
+ * which is a claim about him that the data does not support.
+ */
+function observedWindow(stamps, harvestedAt) {
+  if (!stamps.length) return null;
+  const from = new Date(Math.min(...stamps.map((d) => d.getTime())));
+  const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
+  const lastRun = harvestedAt ? new Date(harvestedAt) : null;
+  const to = lastRun && Number.isFinite(lastRun.getTime()) && lastRun > newest ? lastRun : newest;
+  return { from, to, days: Math.round((to - from) / 864e5) + 1, lastRun, newest };
+}
+
+/* ---------------- latest transmission ---------------- */
+
+async function loadTransmission() {
+  U.loading('#transmission', 'acquiring');
+
+  const posts = await S.harvested('posts');
+  if (posts.ok && posts.data?.posts?.length) {
+    const p = posts.data.posts[0];
+    return U.mount('#transmission', [
+      el('div', { class: 'tx' }, [
+        el('div', { class: 'txt', text: p.text || '(no text)' }),
+        el('div', { class: 'meta' }, [
+          el('span', { class: 'tag t-ok', text: 'DIRECT' }),
+          el('span', { class: 'stamp', text: U.ago(new Date(p.t)) }),
+          p.url
+            ? el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', class: 'stamp', text: 'source' })
+            : null,
+        ]),
+      ]),
+    ]);
+  }
+
+  /* Tier 4: news-reported. Always available, lower resolution, labelled as such. */
+  const arts = await S.gdeltRecent();
+  if (!arts.ok || !arts.data.length) {
+    return U.failed('#transmission', arts.error || 'no recent coverage', 'GDELT');
+  }
+  const a = arts.data[0];
+  U.mount('#transmission', [
+    el('div', { class: 'tx' }, [
+      el('div', { class: 'txt' }, [
+        el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer', text: a.title }),
+      ]),
+      el('div', { class: 'meta' }, [
+        el('span', { class: 'tag t-warn', text: 'REPORTED' }),
+        el('span', { class: 'stamp', text: a.domain }),
+        el('span', { class: 'stamp', text: U.ago(a.seen) }),
+      ]),
+      el('div', {
+        class: 'stamp',
+        style: 'margin-top:6px;line-height:1.6',
+        text:
+          'His own timeline needs the harvester. Until it runs this panel shows third-party ' +
+          'coverage, which is not his words. Tier ladder is documented on the method page.',
+      }),
+    ]),
+  ]);
+
+  U.mount(
+    '#newsrows',
+    U.rowList(
+      arts.data.slice(1, 7).map((x) => ({
+        left: U.ago(x.seen),
+        title: x.title,
+        href: x.url,
+        sub: x.domain,
+      }))
+    )
+  );
+}
+
+/* ---------------- circadian ---------------- */
+
+async function loadCircadian() {
+  const posts = await S.harvested('posts');
+  const host = U.qs('#circadian-host');
+  if (!posts.ok || !posts.data?.posts?.length) {
+    return U.mount(host, [
+      el('div', { class: 'err' }, [
+        el('div', { text: 'CIRCADIAN CHART OFFLINE' }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:70ch',
+          text:
+            'This chart is built from post timestamps only, never post content. It needs the ' +
+            'harvester to have run at least once. Snowflake IDs encode their own creation time, ' +
+            'so once the archive exists this panel keeps working even if hydration breaks.',
+        }),
+      ]),
+    ]);
+  }
+  const stamps = posts.data.posts
+    .filter((p) => p.handle === 'elonmusk')
+    .map((p) => new Date(p.t));
+  const windows = silenceWindows(stamps);
+  if (windows.length < 3) {
+    return U.mount(host, [
+      el('div', { class: 'err' }, [
+        el('div', { text: `CIRCADIAN CHART BUILDING · ${windows.length} day(s) of history` }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:74ch',
+          text:
+            'Built from post timestamps only, never content. The archive grows forward at every ' +
+            'harvest; no historical backfill is possible because xcancel serves the first profile ' +
+            'page but blocks cursor pagination with an anti-bot challenge.',
+        }),
+      ]),
+    ]);
+  }
+  drawCircadian(windows);
+}
+
+function drawCircadian(windows) {
+  const c = U.qs('#circadian');
+  if (!c || !windows.length) return;
+  const days = windows.slice(-90);
+  const W = 1100, rowH = 6, H = days.length * rowH + 26;
+  c.width = W * 2; c.height = H * 2;
+  c.style.height = H + 'px';
+  const ctx = c.getContext('2d');
+  ctx.scale(2, 2);
+
+  const cs = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const amber = cs('--amber'), hair = cs('--hairline'), dim = cs('--dim'), panel = cs('--panel-2');
+
+  ctx.fillStyle = panel;
+  ctx.fillRect(0, 0, W, H - 20);
+
+  const x = (h) => (h / 24) * W;
+  ctx.strokeStyle = hair; ctx.lineWidth = 1;
+  for (let h = 0; h <= 24; h += 3) {
+    ctx.beginPath(); ctx.moveTo(x(h), 0); ctx.lineTo(x(h), H - 20); ctx.stroke();
+    ctx.fillStyle = dim; ctx.font = '9px ui-monospace,monospace';
+    ctx.fillText(String(h).padStart(2, '0'), x(h) + 3, H - 8);
+  }
+
+  days.forEach((d, i) => {
+    if (d.startHour == null) return;
+    const y = i * rowH;
+    ctx.fillStyle = amber;
+    ctx.globalAlpha = 0.85;
+    if (d.endHour >= d.startHour) {
+      ctx.fillRect(x(d.startHour), y, x(d.endHour) - x(d.startHour), rowH - 1);
+    } else {
+      ctx.fillRect(x(d.startHour), y, W - x(d.startHour), rowH - 1);
+      ctx.fillRect(0, y, x(d.endHour), rowH - 1);
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+
+/* ---------------- personal rail ---------------- */
+
+async function loadPersonal() {
+  U.loading('#personal', 'reading filings');
+
+  const [filings, cases, views] = await Promise.all([
+    S.muskFilings(6),
+    S.litigation('"Elon Musk"', 6),
+    S.pageviews('Elon_Musk', 365),
+  ]);
+
+  const tiles = [];
+
+  if (filings.ok && filings.data.length) {
+    const f4 = filings.data.find((x) => x.form === '4') || filings.data[0];
+    tiles.push(
+      U.tile(
+        'Last SEC filing',
+        f4.form,
+        `${f4.filed} · ${U.ago(new Date(f4.filed + 'T21:00:00Z'))}`,
+        'a'
+      )
+    );
+  } else {
+    tiles.push(U.tile('Last SEC filing', 'OFFLINE', filings.error || 'unreachable'));
+  }
+
+  if (cases.ok) {
+    tiles.push(U.tile('Dockets naming him', U.compact(cases.total), 'CourtListener, all courts'));
+  } else {
+    tiles.push(U.tile('Dockets naming him', 'OFFLINE', cases.error || 'unreachable'));
+  }
+
+  if (views.ok && views.data.length) {
+    const last = views.data[views.data.length - 1];
+    const pct = percentile(views.data.map((v) => v.value), last.value);
+    tiles.push(
+      U.tile(
+        'Wikipedia views',
+        U.compact(last.value),
+        `${U.isoDay(last.date)} · higher than ${pct}% of his year`
+      )
+    );
+  } else {
+    tiles.push(U.tile('Wikipedia views', 'OFFLINE', 'unreachable'));
+  }
+
+  const dg = await S.doge();
+  tiles.push(
+    dg.ok
+      ? U.tile('DOGE', '$' + dg.data.price.toFixed(4), 'Coinbase, live')
+      : U.tile('DOGE', 'OFFLINE', 'unreachable')
+  );
+
+  U.mount('#personal', tiles);
+
+  U.mount(
+    '#filingrows',
+    filings.ok
+      ? U.rowList(
+          filings.data.map((f) => ({
+            left: f.filed,
+            title: describeForm(f.form),
+            href: f.url,
+            sub: 'Form ' + f.form,
+            tag: f.form,
+            tagClass: f.form === '4' ? 't-warn' : 't-neu',
+          }))
+        )
+      : el('div', { class: 'err', text: 'EDGAR OFFLINE' })
+  );
+
+  U.mount(
+    '#caserows',
+    cases.ok
+      ? U.rowList(
+          cases.data.map((c) => ({
+            left: c.filed || '',
+            title: c.name,
+            href: c.url,
+            sub: `${(c.court || '').toUpperCase()} · ${c.docket || ''}`,
+          })),
+          'no dockets returned'
+        )
+      : el('div', { class: 'err', text: 'COURTLISTENER OFFLINE' })
+  );
+}
+
+/** Form 4 transaction codes are routinely misreported as "sales". */
+function describeForm(form) {
+  const map = {
+    '4': 'Statement of changes in beneficial ownership',
+    '3': 'Initial statement of beneficial ownership',
+    '5': 'Annual statement of beneficial ownership',
+    'SCHEDULE 13G': 'Passive ownership stake',
+    'SCHEDULE 13G/A': 'Amended passive ownership stake',
+    'SCHEDULE 13D': 'Activist ownership stake',
+    'SCHEDULE 13D/A': 'Amended activist ownership stake',
+    '144': 'Notice of proposed sale of restricted securities',
+  };
+  return map[form] || 'Filing';
+}
+
+/* ---------------- Terafab program ---------------- */
+
+async function loadTerafab() {
+  U.loading('#terafab', 'reading Texas Comptroller');
+
+  const [jeti, jobs] = await Promise.all([S.jetiTerafab(), S.spacexJobs()]);
+  const tiles = [];
+
+  if (jeti.ok) {
+    const d = jeti.data;
+    const agreement = d.phases.some((p) => /agreement/i.test(p));
+    tiles.push(U.tile('JETI applications', String(d.applications), d.districts.join(' · '), 'a'));
+    tiles.push(
+      U.tile(
+        'Filing phase',
+        agreement ? 'AGREEMENT' : 'APPLICATION',
+        agreement ? 'Agreement documents have appeared' : 'No agreement documents yet',
+        agreement ? 'up' : ''
+      )
+    );
+    tiles.push(U.tile('Documents on file', String(d.docs), 'newest ' + U.isoDay(d.newestDoc)));
+  } else {
+    tiles.push(U.tile('JETI applications', 'OFFLINE', jeti.error || 'unreachable'));
+  }
+
+  if (jobs.ok) {
+    tiles.push(
+      U.tile(
+        'Terafab job posts',
+        String(jobs.data.terafab),
+        `of ${jobs.data.total} open SpaceX roles`,
+        jobs.data.terafab > 0 ? 'up' : ''
+      )
+    );
+  } else {
+    tiles.push(U.tile('Terafab job posts', 'OFFLINE', 'unreachable'));
+  }
+
+  U.mount('#terafab', tiles);
+
+  if (jeti.ok) {
+    const d = jeti.data;
+    U.mount('#terafab-note', [
+      el('p', {
+        style: 'font-size:13.5px;color:var(--pewter);line-height:1.6',
+        text:
+          `${d.applications} applications from TeraFab AI, LLC (${d.ids.join(', ')}) sit in the ` +
+          `Texas Comptroller's incentive table alongside ${d.totalRows - d.applications} others. ` +
+          `They currently carry ${d.phases.length} phase` +
+          `${d.phases.length === 1 ? '' : 's'}: ${d.phases.join(', ')}. ` +
+          `An "Agreement Phase" entry appearing here is a hard, dated milestone, and this page ` +
+          `checks for it on every load.`,
+      }),
+    ]);
+  }
+}
+
+/* ---------------- catalysts ---------------- */
+
+const SYNODIC_DAYS = 779.94;
+const MARS_REF = Date.UTC(2020, 6, 22);
+
+function nextMarsWindow() {
+  let t = MARS_REF;
+  while (t < Date.now()) t += SYNODIC_DAYS * 864e5;
+  return new Date(t);
+}
+
+async function loadCatalysts() {
+  U.loading('#catalysts', 'acquiring');
+
+  const launches = await S.nextLaunches();
+  const cds = [];
+
+  if (launches.ok && launches.data.length) {
+    const musk = launches.data.filter((l) => /spacex/i.test(l.provider || ''));
+    const list = (musk.length ? musk : launches.data).slice(0, 3);
+    for (const l of list) {
+      cds.push(
+        el('div', { class: 'cd' }, [
+          el('span', { class: 'lb', text: l.vehicle || 'Launch' }),
+          el('span', {
+            class: 'tm',
+            text: l.t0 ? U.tminus(l.t0) : 'TBD',
+            'data-t0': l.t0 ? l.t0.toISOString() : '',
+          }),
+          el('span', { class: 'ds', text: (l.name || '') + (l.pad ? ' · ' + l.pad : '') }),
+        ])
+      );
+    }
+    U.qs('#launch-tier').textContent = launches.tier || '';
+  } else {
+    U.qs('#launch-tier').textContent = 'launch sources offline';
+  }
+
+  const mars = nextMarsWindow();
+  cds.push(
+    el('div', { class: 'cd' }, [
+      el('span', { class: 'lb', text: 'Mars transfer window' }),
+      el('span', { class: 'tm', text: U.tminus(mars), 'data-t0': mars.toISOString() }),
+      el('span', { class: 'ds', text: 'Computed, never depends on an API' }),
+    ])
+  );
+
+  U.mount('#catalysts', cds);
+
+  setInterval(() => {
+    document.querySelectorAll('.cd .tm[data-t0]').forEach((n) => {
+      const iso = n.getAttribute('data-t0');
+      if (iso) n.textContent = U.tminus(new Date(iso));
+    });
+  }, 1000);
+}
+
+/* ---------------- empire board ---------------- */
+
+const ENTITIES = [
+  { k: 'tesla', n: 'Tesla', s: 'Public · TSLA' },
+  { k: 'spacex', n: 'SpaceX', s: 'Public · SPCX' },
+  { k: 'starship', n: 'Starship', s: 'Program' },
+  { k: 'starlink', n: 'Starlink', s: 'Program' },
+  { k: 'xai', n: 'xAI · Grok', s: 'Inside SpaceX' },
+  { k: 'x', n: 'X', s: 'Inside SpaceX' },
+  { k: 'terafab', n: 'Terafab', s: 'Tesla + SpaceX + Intel' },
+  { k: 'optimus', n: 'Optimus', s: 'Tesla program' },
+  { k: 'energy', n: 'Tesla Energy', s: 'Tesla segment' },
+  { k: 'neuralink', n: 'Neuralink', s: 'Private' },
+  { k: 'boring', n: 'Boring Company', s: 'Private' },
+  { k: 'musk', n: 'Musk, personally', s: 'CIK 1494730' },
+];
+
+const PLANNED = {
+  starship: 'FAA TFR + Starbase closures',
+  xai: 'EPA ECHO + CourtListener',
+  x: 'CourtListener + news',
+  optimus: 'Greenhouse + earnings calls',
+  energy: 'SEC XBRL',
+  neuralink: 'ClinicalTrials.gov',
+  boring: 'local permits',
+};
+
+async function loadEmpire() {
+  U.mount(
+    '#empire',
+    ENTITIES.map((e) =>
+      el('div', { class: 'ent', id: 'ent-' + e.k }, [
+        el('div', { class: 'top' }, [
+          el('h3', { text: e.n }),
+          el('span', { class: 'tag t-neu', text: 'loading' }),
+        ]),
+        el('div', { class: 'kv' }, [el('span', { text: e.s }), el('span', { text: '' })]),
+      ])
+    )
+  );
+
+  const [starlink, jeti, jobs, recalls, sx, filings, cases, nl, awards, tfrData, sb, xai, ventures] =
+    await Promise.all([
+      S.starlinkCount(),
+      S.jetiTerafab(),
+      S.spacexJobs(),
+      S.teslaRecalls('Model 3', 2025),
+      S.secSubmissions('spacex'),
+      S.muskFilings(1),
+      S.litigation('"Elon Musk"', 1),
+      S.neuralink(),
+      S.federalAwards(),
+      S.tfr(),
+      S.starbase(),
+      S.litigation('"X.AI"', 5),
+      S.venturePosts(),
+    ]);
+
+  setEnt('starlink', starlink.ok ? 'NOMINAL' : 'AWAITING HARVEST', starlink.ok ? 't-ok' : 't-warn', [
+    ['Catalogued objects', starlink.ok ? U.nf(starlink.data.objects) : '—'],
+    ['Source', starlink.ok ? 'CelesTrak via harvester' : 'CelesTrak blocks browsers'],
+  ]);
+
+  setEnt('musk', filings.ok ? 'TRACKED' : 'NO DATA', filings.ok ? 't-ok' : 't-neu', [
+    ['Latest filing', filings.ok && filings.data[0] ? 'Form ' + filings.data[0].form : '—'],
+    ['Filed', filings.ok && filings.data[0] ? filings.data[0].filed : '—'],
+    ['Dockets naming him', cases.ok ? U.compact(cases.total) : '—'],
+  ]);
+
+  setEnt('terafab', jeti.ok ? (jeti.data.phases.some((p) => /agreement/i.test(p)) ? 'ADVANCING' : 'FILED') : 'NO DATA',
+    jeti.ok ? 't-warn' : 't-neu', [
+    ['JETI applications', jeti.ok ? String(jeti.data.applications) : '—'],
+    ['Phase', jeti.ok ? jeti.data.phases.join(', ') : '—'],
+    ['Job posts', jobs.ok ? String(jobs.data.terafab) : '—'],
+  ]);
+
+  setEnt('spacex', sx.ok ? 'FILING' : 'NO DATA', sx.ok ? 't-ok' : 't-neu', [
+    ['Open SpaceX roles', jobs.ok ? U.nf(jobs.data.total) : '—'],
+    ['Latest SEC form', sx.ok ? sx.data?.filings?.recent?.form?.[0] || '—' : '—'],
+    ['Filed', sx.ok ? sx.data?.filings?.recent?.filingDate?.[0] || '—' : '—'],
+  ]);
+
+  setEnt('tesla', recalls.ok ? 'MONITORED' : 'NO DATA', recalls.ok ? 't-ok' : 't-neu', [
+    ['Model 3 2025 recalls', recalls.ok ? String(recalls.data.length) : '—'],
+    [
+      'Fixed over the air',
+      recalls.ok
+        ? String(recalls.data.filter((r) => r.overTheAirUpdate === 'Y' || r.overTheAirUpdate === true).length)
+        : '—',
+    ],
+    ['Source', 'NHTSA, live'],
+  ]);
+
+  /* Starship: an active hazard restriction over Brownsville plus a beach
+     closure is the strongest free signal that a flight is near. */
+  const starbaseTfrs = tfrData.ok ? tfrData.data.starbase.filter((t) => /HAZARD/i.test(t.type || '')) : [];
+  const beachClosed = sb.ok && sb.data.beach === 'closed';
+  const flightSoon = starbaseTfrs.length > 0 && beachClosed;
+  setEnt(
+    'starship',
+    tfrData.ok ? (flightSoon ? 'FLIGHT LIKELY' : starbaseTfrs.length ? 'AIRSPACE ACTIVE' : 'QUIET') : 'NO DATA',
+    flightSoon ? 't-warn' : tfrData.ok ? 't-ok' : 't-neu',
+    [
+      ['Hazard restrictions', tfrData.ok ? String(starbaseTfrs.length) : '—'],
+      ['Boca Chica beach', sb.ok ? sb.data.beach : '—'],
+      ['Latest closure order', sb.ok ? sb.data.latestOrder || '—' : '—'],
+    ]
+  );
+
+  setEnt('neuralink', nl.ok ? 'RECRUITING' : 'NO DATA', nl.ok ? 't-ok' : 't-neu', [
+    ['Registered trials', nl.ok ? String(nl.data.total) : '—'],
+    ['Currently recruiting', nl.ok ? String(nl.data.recruiting) : '—'],
+    ['Enrollment target', nl.ok ? String(nl.data.enrollmentTarget) : '—'],
+  ]);
+
+  setEnt('xai', xai.ok ? 'LITIGATION' : 'NO DATA', xai.ok ? 't-warn' : 't-neu', [
+    ['Dockets naming X.AI', xai.ok ? U.compact(xai.total) : '—'],
+    ['Newest', xai.ok && xai.data[0] ? xai.data[0].filed : '—'],
+    ['Case', xai.ok && xai.data[0] ? String(xai.data[0].name).slice(0, 30) : '—'],
+  ]);
+
+  const vPosts = ventures.ok ? ventures.data.posts || [] : [];
+  setEnt('x', vPosts.length ? 'MIRRORED' : 'AWAITING HARVEST', vPosts.length ? 't-ok' : 't-warn', [
+    ['Company posts archived', vPosts.length ? String(vPosts.length) : '—'],
+    ['Accounts followed', ventures.ok ? String((ventures.data.handles || []).length) : '—'],
+  ]);
+
+  setEnt('optimus', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'no official metric exists'],
+    ['Planned source', PLANNED.optimus],
+  ]);
+
+  setEnt('energy', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'quarterly only'],
+    ['Planned source', PLANNED.energy],
+  ]);
+
+  setEnt('boring', 'NOT INSTRUMENTED', 't-neu', [
+    ['Status', 'no machine-readable source found'],
+    ['Planned source', PLANNED.boring],
+  ]);
+
+  /* Federal awards belong on the SpaceX card. */
+  if (awards.ok) {
+    const node = U.qs('#ent-spacex .kv:last-child');
+    if (node) {
+      node.replaceChildren(
+        el('span', { text: 'Federal awards' }),
+        el('span', { text: '$' + U.compact(awards.data.total) })
+      );
+    }
+  }
+}
+
+function setEnt(k, badge, cls, kvs) {
+  const node = U.qs('#ent-' + k);
+  if (!node) return;
+  const e = ENTITIES.find((x) => x.k === k);
+  U.mount(node, [
+    el('div', { class: 'top' }, [
+      el('h3', { text: e.n }),
+      el('span', { class: 'tag ' + cls, text: badge }),
+    ]),
+    ...kvs.map(([a, b]) => el('div', { class: 'kv' }, [el('span', { text: a }), el('span', { text: b })])),
+  ]);
+}
+
+/* ---------------- markets ---------------- */
+
+const TICKER_NAME = {
+  TSLA: 'Tesla', SPCX: 'SpaceX', INTC: 'Intel', TSM: 'TSMC',
+  NVDA: 'Nvidia', AMAT: 'Applied Materials', ASML: 'ASML',
+  SPY: 'S&P 500', QQQ: 'Nasdaq 100',
+};
+
+async function loadMarkets() {
+  const m = await S.markets();
+  if (!m.ok) {
+    return U.mount('#markets', [
+      el('div', { class: 'err' }, [
+        el('div', { text: 'QUOTES OFFLINE' }),
+        el('div', {
+          style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:74ch',
+          text:
+            'No keyless equity source sends CORS headers, so quotes cannot come from the ' +
+            'browser at all. They require the harvester. This is a structural limit, not a bug.',
+        }),
+      ]),
+    ]);
+  }
+
+  const q = m.data.quotes || {};
+  const cards = Object.entries(q).map(([sym, v]) => {
+    const up = v.changePct > 0, dn = v.changePct < 0;
+    const node = el('div', { class: 'tile' }, [
+      el('span', { class: 'k', text: sym + ' · ' + (TICKER_NAME[sym] || '') }),
+      el('span', {
+        class: 'v ' + (up ? 'up' : dn ? 'dn' : ''),
+        text: v.price != null ? '$' + U.nf(v.price, 2) : '—',
+      }),
+      el('span', {
+        class: 's',
+        text:
+          (v.changePct != null ? (up ? '+' : '') + v.changePct.toFixed(2) + '%' : 'no change data') +
+          ' · delayed',
+      }),
+    ]);
+    if (v.spark?.length > 3) node.appendChild(U.sparkline(v.spark, 150, 30));
+    return node;
+  });
+
+  U.mount('#markets', cards.length ? cards : [el('div', { class: 'empty', text: 'no quotes in feed' })]);
+  U.qs('#markets-stamp').textContent =
+    `delayed · harvested ${U.ago(new Date(m.data.at))}` + (m.stale ? ' · stale' : '');
+}
+
+/* ---------------- Starship launch predictor ---------------- */
+
+async function loadStarbase() {
+  const sb = await S.starbase();
+  if (!sb.ok) {
+    return U.mount('#starbase', [
+      el('div', { class: 'empty', text: 'Beach status needs the harvester.' }),
+    ]);
+  }
+  const closed = sb.data.beach === 'closed';
+  U.mount('#starbase', [
+    U.tile(
+      'Boca Chica beach',
+      closed ? 'CLOSED' : sb.data.beach === 'open' ? 'OPEN' : 'UNKNOWN',
+      closed ? 'Closures precede a flight or static fire' : 'No closure in effect',
+      closed ? 'a' : ''
+    ),
+    U.tile('Latest mayoral order', sb.data.latestOrder || '—', `${sb.data.orderCount} orders seen`),
+    U.tile('Checked', U.ago(new Date(sb.data.at)), 'starbase.texas.gov'),
+  ]);
+}
+
+/* ---------------- weather ---------------- */
+
+async function loadWeather() {
+  const [bro, mlb] = await Promise.all([
+    S.forecast('starbase', 'BRO', 91, 9),
+    S.forecast('cape', 'MLB', 58, 69),
+  ]);
+  const card = (name, r) =>
+    r.ok
+      ? U.tile(name, `${r.data.temp}°${r.data.unit}`, `${r.data.short} · wind ${r.data.wind} ${r.data.dir}`)
+      : U.tile(name, 'OFFLINE', 'NWS unreachable');
+  U.mount('#weather', [card('Starbase', bro), card('Cape Canaveral', mlb)]);
+}
+
+/* ---------------- boot ---------------- */
+
+startClock();
+wireHealth();
+
+/* ---------------- ledger ---------------- */
+
+function fmtDate(d) {
+  if (!d) return null;
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+const fmtX = (r, n = 2) => (r == null ? null : r.toFixed(n) + '×');
+
+async function loadLedger() {
+  const tiles = document.getElementById('ledger-tiles');
+  const r = await S.promises();
+  if (!r.ok) {
+    tiles.innerHTML = '';
+    tiles.appendChild(el('div', { class: 'err' }, 'Ledger unavailable: ' + (r.error || 'unknown')));
+    return;
+  }
+
+  const a = analyse(r.data, new Date());
+  ledgerTiles(tiles, a);
+  drawKM(a);
+  ledgerNote(a);
+  ledgerPending(a);
+  ledgerDone(a);
+}
+
+function ledgerTiles(mount, a) {
+  mount.innerHTML = '';
+  const naiveGap = a.medianR && a.naiveMedian ? a.medianR / a.naiveMedian : null;
+
+  const t = (k, v, sub, cls, title) => {
+    const node = U.tile(k, v, sub, cls || '');
+    if (title) node.title = title;
+    return node;
+  };
+
+  mount.appendChild(
+    t(
+      'Typical slip',
+      fmtX(a.medianR) || '—',
+      a.p25R && a.p75R ? `half land between ${fmtX(a.p25R, 1)} and ${fmtX(a.p75R, 1)}` : '',
+      'a',
+      'Kaplan-Meier median. A commitment typically takes this multiple of the time originally ' +
+        'stated, measured from the day he said it.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Counting only what shipped',
+      fmtX(a.naiveMedian, 2) || '—',
+      naiveGap ? `understates the real slip by ${naiveGap.toFixed(2)}×` : '',
+      '',
+      'The obvious way to compute this, and the wrong one. The commitments that slip worst are ' +
+        'still outstanding, so averaging only delivered items quietly drops them.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Delivered',
+      `${a.counts.delivered}/${a.counts.total}`,
+      `${a.onTime} on time or early · ${a.counts.pending} open · ${a.counts.abandoned} dropped`,
+      '',
+      'Status across the whole dataset.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Slip vs promise length',
+      a.horizonEffect == null ? '—' : a.horizonEffect.toFixed(2),
+      a.horizonEffect != null && Math.abs(a.horizonEffect) < 0.3
+        ? 'no relationship: slip is proportional'
+        : 'rank correlation',
+      '',
+      'Spearman correlation between how long a promise was and how badly it slipped. Near zero ' +
+        'means long and short promises slip by the same multiple, which is what makes a ratio the ' +
+        'right unit.'
+    )
+  );
+}
+
+function ledgerNote(a) {
+  const n = document.getElementById('ledger-note');
+  n.innerHTML = '';
+  n.appendChild(el('h3', { style: 'margin-bottom:10px' }, 'Why not just average'));
+  n.appendChild(
+    el(
+      'p',
+      { style: 'font-size:13.5px;color:var(--pewter);line-height:1.6' },
+      'A promise that has not happened yet is not missing data. It carries real information: ' +
+        'the slip is at least what has already elapsed. Dropping those rows and averaging the ' +
+        'rest is survivorship bias, and it biases in his favour, because the worst offenders are ' +
+        'exactly the ones still open.'
+    )
+  );
+  n.appendChild(
+    el(
+      'p',
+      { style: 'font-size:13.5px;color:var(--pewter);line-height:1.6;margin-top:9px' },
+      'Kaplan-Meier uses the open commitments without inventing completion dates for them. On ' +
+        'this dataset that is the difference between ' +
+        (fmtX(a.naiveMedian) || '—') +
+        ' and ' +
+        (fmtX(a.medianR) || '—') +
+        '.'
+    )
+  );
+
+  if (a.entityStats.length >= 2) {
+    const wrap = el('div', { style: 'margin-top:12px;display:flex;flex-direction:column;gap:6px' });
+    wrap.appendChild(el('div', { class: 'eyebrow' }, 'By operation'));
+    for (const e of a.entityStats) {
+      wrap.appendChild(
+        el('div', { class: 'kvrow' }, [
+          el('span', {}, e.entity),
+          el('span', { class: 'num' }, `${fmtX(e.medianR, 2) || 'n/a'}  ·  n=${e.n}`),
+        ])
+      );
+    }
+    n.appendChild(wrap);
+  }
+
+  n.appendChild(
+    el(
+      'p',
+      { class: 'stamp', style: 'margin-top:12px;line-height:1.6' },
+      `Abandoned commitments (${a.counts.abandoned}) are treated as merely late rather than never. ` +
+        'That is the generous reading; they will not be delivered at all.'
+    )
+  );
+}
+
+function drawKM(a) {
+  const c = document.getElementById('km');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width;
+  const H = c.height;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const amber = css('--amber') || '#FFB114';
+  const hair = css('--hairline') || '#242A31';
+  const dim = css('--dim') || '#5A626B';
+  const bone = css('--bone') || '#E7E9EB';
+  const pewter = css('--pewter') || '#8B939C';
+
+  const L = 52;
+  const R = 18;
+  const T = 16;
+  const B = 44;
+  const maxR = Math.max(5, Math.ceil((a.steps[a.steps.length - 1]?.r || 5) + 0.5));
+  const x = (r) => L + (r / maxR) * (W - L - R);
+  const y = (s) => T + (1 - s) * (H - T - B);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '11px ui-monospace, "SF Mono", Menlo, monospace';
+
+  // grid
+  ctx.strokeStyle = hair;
+  ctx.lineWidth = 1;
+  ctx.fillStyle = dim;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let s = 0; s <= 1.0001; s += 0.25) {
+    const yy = Math.round(y(s)) + 0.5;
+    ctx.beginPath();
+    ctx.moveTo(L, yy);
+    ctx.lineTo(W - R, yy);
+    ctx.stroke();
+    ctx.fillText(Math.round(s * 100) + '%', L - 8, yy);
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (let r = 0; r <= maxR; r++) {
+    const xx = Math.round(x(r)) + 0.5;
+    ctx.strokeStyle = r === 1 ? dim : hair;
+    ctx.beginPath();
+    ctx.moveTo(xx, T);
+    ctx.lineTo(xx, H - B);
+    ctx.stroke();
+    ctx.fillStyle = dim;
+    ctx.fillText(r + '×', xx, H - B + 8);
+  }
+
+  // "on time" marker
+  ctx.fillStyle = pewter;
+  ctx.textAlign = 'left';
+  ctx.fillText('on time', x(1) + 6, T + 4);
+
+  const steps = a.steps;
+  const path = (key) => {
+    ctx.beginPath();
+    let prev = 1;
+    ctx.moveTo(x(0), y(1));
+    for (const st of steps) {
+      ctx.lineTo(x(st.r), y(prev));
+      ctx.lineTo(x(st.r), y(st[key]));
+      prev = st[key];
+    }
+    ctx.lineTo(x(maxR), y(prev));
+  };
+
+  // confidence band
+  ctx.save();
+  ctx.beginPath();
+  let prevHi = 1;
+  ctx.moveTo(x(0), y(1));
+  for (const st of steps) {
+    ctx.lineTo(x(st.r), y(prevHi));
+    ctx.lineTo(x(st.r), y(st.hi));
+    prevHi = st.hi;
+  }
+  ctx.lineTo(x(maxR), y(prevHi));
+  let prevLo = 1;
+  const rev = [...steps].reverse();
+  ctx.lineTo(x(maxR), y(rev[0] ? rev[0].lo : 1));
+  for (const st of rev) {
+    ctx.lineTo(x(st.r), y(st.lo));
+    prevLo = st.lo;
+  }
+  ctx.lineTo(x(0), y(1));
+  ctx.closePath();
+  ctx.fillStyle = amber;
+  ctx.globalAlpha = 0.1;
+  ctx.fill();
+  ctx.restore();
+
+  // survival curve
+  ctx.strokeStyle = amber;
+  ctx.lineWidth = 2;
+  path('s');
+  ctx.stroke();
+
+  // censoring ticks
+  ctx.strokeStyle = pewter;
+  ctx.lineWidth = 1;
+  const sAt = (r) => {
+    let cur = 1;
+    for (const st of steps) {
+      if (st.r > r) break;
+      cur = st.s;
+    }
+    return cur;
+  };
+  for (const o of a.all) {
+    if (!o.censored || o.r > maxR) continue;
+    const xx = x(o.r);
+    const yy = y(sAt(o.r));
+    ctx.beginPath();
+    ctx.moveTo(xx, yy - 5);
+    ctx.lineTo(xx, yy + 5);
+    ctx.stroke();
+  }
+
+  // median crosshair
+  if (a.medianR != null) {
+    ctx.strokeStyle = bone;
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(L, y(0.5));
+    ctx.lineTo(x(a.medianR), y(0.5));
+    ctx.lineTo(x(a.medianR), H - B);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = bone;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('median ' + fmtX(a.medianR), x(a.medianR) + 7, y(0.5) - 5);
+  }
+
+  ctx.fillStyle = dim;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText('slip ratio: elapsed ÷ promised', (L + W - R) / 2, H - 16);
+  ctx.textAlign = 'left';
+  ctx.fillText('| vertical ticks are commitments still open', L, H - 16);
+}
+
+function ledgerPending(a) {
+  const t = document.getElementById('ledger-pending');
+  t.innerHTML = '';
+  t.appendChild(
+    el('thead', {}, [
+      el('tr', {}, [
+        el('th', {}, 'Commitment'),
+        el('th', {}, 'Said'),
+        el('th', {}, 'Promised'),
+        el('th', {}, 'Now at'),
+        el('th', {}, 'Calibrated'),
+        el('th', {}, '50% range'),
+      ]),
+    ])
+  );
+  const body = el('tbody');
+  for (const o of a.forecasts) {
+    const F = o.f;
+    const late = o.r > 1;
+    body.appendChild(
+      el('tr', {}, [
+        el('td', { class: 'key' }, [
+          o.p.source
+            ? el('a', { href: o.p.source, target: '_blank', rel: 'noopener' }, o.p.what)
+            : document.createTextNode(o.p.what),
+          el('small', {}, o.p.entity + (o.p.context ? ' · ' + o.p.context : '')),
+        ]),
+        el('td', { class: 'num' }, o.p.made.slice(0, 7)),
+        el('td', { class: 'num' }, o.p.promised.slice(0, 7)),
+        el('td', { class: 'num', style: late ? 'color:var(--drop)' : '' }, fmtX(o.r, 1)),
+        el(
+          'td',
+          { class: 'num', style: 'color:var(--amber)' },
+          F.medianDate ? fmtDate(F.medianDate) : 'beyond record'
+        ),
+        el(
+          'td',
+          { class: 'num', style: 'color:var(--dim)' },
+          F.p25Date ? `${fmtDate(F.p25Date)} – ${F.p75Date ? fmtDate(F.p75Date) : '?'}` : '—'
+        ),
+      ])
+    );
+  }
+  t.appendChild(body);
+}
+
+function ledgerDone(a) {
+  const t = document.getElementById('ledger-done');
+  t.innerHTML = '';
+  t.appendChild(
+    el('thead', {}, [
+      el('tr', {}, [
+        el('th', {}, 'Commitment'),
+        el('th', {}, 'Said'),
+        el('th', {}, 'Promised'),
+        el('th', {}, 'Happened'),
+        el('th', {}, 'Slip'),
+      ]),
+    ])
+  );
+  const body = el('tbody');
+  const rows = [...a.delivered, ...a.abandoned].sort((x, y2) => y2.r - x.r);
+  for (const o of rows) {
+    const dropped = o.p.status === 'abandoned';
+    const early = !dropped && o.r <= 1;
+    body.appendChild(
+      el('tr', {}, [
+        el('td', { class: 'key' }, [
+          o.p.source
+            ? el('a', { href: o.p.source, target: '_blank', rel: 'noopener' }, o.p.what)
+            : document.createTextNode(o.p.what),
+          el('small', {}, o.p.entity + (o.p.context ? ' · ' + o.p.context : '')),
+        ]),
+        el('td', { class: 'num' }, o.p.made.slice(0, 7)),
+        el('td', { class: 'num' }, o.p.promised.slice(0, 7)),
+        el(
+          'td',
+          { class: 'num' },
+          dropped ? el('span', { class: 'tag t-drop' }, 'dropped') : o.p.delivered.slice(0, 7)
+        ),
+        el(
+          'td',
+          {
+            class: 'num',
+            style: dropped ? 'color:var(--dim)' : early ? 'color:var(--surge)' : 'color:var(--amber)',
+          },
+          dropped ? '—' : fmtX(o.r, 2)
+        ),
+      ])
+    );
+  }
+  t.appendChild(body);
+}
+
+loadState();
+loadTransmission();
+loadCircadian();
+loadPersonal();
+loadMarkets();
+loadTerafab();
+loadCatalysts();
+loadStarbase();
+loadEmpire();
+loadWeather();
+loadLedger();
+
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+if (mq.addEventListener) mq.addEventListener('change', () => { loadCircadian(); loadLedger(); });
+new MutationObserver(() => { loadCircadian(); loadLedger(); }).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme'],
+});
+
+return {  };
+})();
+</script>
+</body>
+</html>

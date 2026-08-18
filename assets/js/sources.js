@@ -178,9 +178,14 @@ export async function spacexJobs() {
 
 /* ---------------- Promise ledger ---------------- */
 
-/** Hand-built and committed, so this panel has no upstream that can die. */
-export function promises() {
-  return getJSON('promises', 'data/promises.json', { cacheMs: 60 * 60 * 1000 });
+/** Hand-built and committed, so this panel has no upstream that can die.
+    Routed through the same snapshot fallback as the harvester output so the
+    ledger still works in the single-file build. */
+export async function promises() {
+  const r = await getJSON('promises', 'data/promises.json', { cacheMs: 60 * 60 * 1000 });
+  if (r.ok) return r;
+  const snap = globalThis.__YR_SNAPSHOT?.promises;
+  return snap ? { ok: true, data: snap, stale: true, snapshot: true } : r;
 }
 
 /* ---------------- Launches ---------------- */
@@ -439,10 +444,39 @@ export async function doge() {
 
 /* ---------------- Harvester output (optional) ---------------- */
 
-/** Written by the GitHub Action. Absent on a fresh clone, which is fine:
-    every panel that depends on it degrades to a visible OFFLINE state. */
+/**
+ * Written by the GitHub Action.
+ *
+ * Network first, so a real deployment always shows live data. If there is no
+ * data/ directory to fetch, which is the case for the single-file build shared
+ * as a link, fall back to the snapshot baked in at build time. The snapshot is
+ * a floor, never a substitute: it carries its own timestamp so the age shown on
+ * the panel is the age of the data, not the age of the page view.
+ */
 export async function harvested(name) {
-  return getJSON('harvest:' + name, `data/${name}.json`, { cacheMs: 60 * 1000, timeoutMs: 8000 });
+  const r = await getJSON('harvest:' + name, `data/${name}.json`, {
+    cacheMs: 60 * 1000,
+    timeoutMs: 8000,
+  });
+  if (r.ok) return r;
+
+  const snap = globalThis.__YR_SNAPSHOT?.[name];
+  if (!snap) return r;
+
+  const at = snap.at || snap.updated || globalThis.__YR_SNAPSHOT_AT;
+  const ageMs = at ? Date.now() - new Date(at).getTime() : null;
+  return {
+    ok: true,
+    data: snap,
+    stale: true,
+    snapshot: true,
+    ageMs: Number.isFinite(ageMs) ? ageMs : null,
+  };
+}
+
+/** True when this build is running without a live harvester behind it. */
+export function hasSnapshot() {
+  return !!globalThis.__YR_SNAPSHOT && Object.keys(globalThis.__YR_SNAPSHOT).length > 0;
 }
 
 /** Delayed equity quotes. No keyless equity source sends CORS, so these can

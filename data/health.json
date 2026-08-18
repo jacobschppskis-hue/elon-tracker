@@ -1,50 +1,50 @@
 {
- "at": "2026-08-12T01:29:12.901Z",
+ "at": "2026-08-18T21:23:23.270Z",
  "tasks": [
   {
    "name": "starlink",
    "ok": false,
-   "ms": 16680
+   "ms": 16598
   },
   {
    "name": "markets",
    "ok": true,
-   "ms": 5291
+   "ms": 5600
   },
   {
    "name": "posts:elonmusk",
-   "ok": true,
-   "ms": 2997
+   "ok": false,
+   "ms": 801
   },
   {
    "name": "posts:ventures",
    "ok": true,
-   "ms": 31264
+   "ms": 187360
   },
   {
    "name": "starbase",
    "ok": true,
-   "ms": 2370
+   "ms": 281
   },
   {
    "name": "gdelt",
    "ok": true,
-   "ms": 410192
+   "ms": 201255
   },
   {
    "name": "neuralink",
    "ok": true,
-   "ms": 174
+   "ms": 195
   },
   {
    "name": "usaspending",
    "ok": true,
-   "ms": 586
+   "ms": 644
   },
   {
    "name": "faa-tfr",
    "ok": true,
-   "ms": 640
+   "ms": 585
   }
  ]
 }
