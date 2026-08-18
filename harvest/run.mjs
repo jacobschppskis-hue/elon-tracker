@@ -179,7 +179,213 @@ function parseTimeline(html, seen) {
   return { posts: out, items: blocks.length - 1 };
 }
 
+/* Elon Musk Archive: the primary source for his own timeline.
+ *
+ * The Nitter network finally closed. All ten instances on the official tracker
+ * are dead or behind an Anubis proof-of-work wall, and xcancel stopped
+ * answering entirely (an external proxy gets a 522 to its origin, so it is down
+ * rather than blocking us).
+ *
+ * This replaced it and is better in every way that matters here: no key, no
+ * rate limit, `Access-Control-Allow-Origin: *`, and 86,000 posts going back to
+ * 2010 instead of one page of recent ones. The entry id IS the Snowflake id, so
+ * exact time-of-day comes free even though the API only exposes a date. That is
+ * what makes NOCTURNAL and the circadian chart possible at all.
+ *
+ * Deep history also removes the "wait 30 days for a baseline" problem: the axes
+ * can rank against a real trailing year from the first run.
+ */
+const ARCHIVE = 'https://elonmuskarchive.org/agents';
+
+/**
+ * Derive everything the state axes and the circadian chart need, so the browser
+ * never downloads the whole archive.
+ *
+ * Local time is fixed to UTC-5. He is not always in that zone, and the honest
+ * alternative would be to infer it, but a fixed offset at least makes
+ * "midnight to 05:00" mean one consistent thing across the whole series rather
+ * than drifting with his travel.
+ */
+const TZ_OFFSET_HOURS = -5;
+
+async function writeSeries(ids) {
+  const mine = ids
+    .map((id) => snowflakeToDate(id))
+    .filter((t) => t && Number.isFinite(t.getTime()))
+    .map((t) => ({ t: t.toISOString() }));
+  if (!mine.length) return;
+
+  const daily = new Map();
+  const nightly = new Map();
+  const hourHist = new Array(24).fill(0);
+
+  for (const p of mine) {
+    const t = new Date(p.t);
+    const local = new Date(t.getTime() + TZ_OFFSET_HOURS * 3600e3);
+    const day = local.toISOString().slice(0, 10);
+    daily.set(day, (daily.get(day) || 0) + 1);
+    const h = local.getUTCHours();
+    hourHist[h]++;
+    if (h < 5) nightly.set(day, (nightly.get(day) || 0) + 1);
+  }
+
+  // Fill every day in range: a day he posted nothing is a real zero.
+  const days = [...daily.keys()].sort();
+  const from = new Date(days[0] + 'T00:00:00Z');
+  const to = new Date(days[days.length - 1] + 'T00:00:00Z');
+  const series = [];
+  for (let t = from.getTime(); t <= to.getTime(); t += 864e5) {
+    const k = new Date(t).toISOString().slice(0, 10);
+    series.push({ d: k, n: daily.get(k) || 0, night: nightly.get(k) || 0 });
+  }
+
+  // Individual stamps for the circadian chart, recent window only.
+  const cutoff = Date.now() - 120 * 864e5;
+  const stamps = mine
+    .filter((p) => +new Date(p.t) >= cutoff)
+    .map((p) => Math.round(+new Date(p.t) / 1000))
+    .sort((a, b) => a - b);
+
+  await writeJSON(`${OUT}/series.json`, {
+    at: nowISO(),
+    tzOffsetHours: TZ_OFFSET_HOURS,
+    note:
+      'Daily post counts derived from the full archive so the browser does not have to download ' +
+      'it. `night` counts posts between midnight and 05:00 local. `stamps` are epoch seconds for ' +
+      'the last 120 days, for the circadian chart.',
+    totalPosts: mine.length,
+    days: series.length,
+    from: series[0]?.d,
+    to: series[series.length - 1]?.d,
+    hourHistogram: hourHist,
+    series,
+    stamps,
+  });
+}
+
+async function archiveMonth(year, month) {
+  const out = [];
+  let url =
+    `${ARCHIVE}/index?type=posts&year=${year}&month=${String(month).padStart(2, '0')}` +
+    `&list=1&fields=id,date,title`;
+  let guard = 0;
+  while (url && guard++ < 12) {
+    const j = await get(url, { ua: UA, tries: 2, timeoutMs: 30000 });
+    if (!j?.entries) break;
+    out.push(...j.entries);
+    url = j.pagination?.hasMore ? j.pagination.nextUrl : null;
+    if (url) await sleep(700);
+  }
+  return out;
+}
+
 await task('posts:elonmusk', async () => {
+  const prev = await readJSON(`${OUT}/posts.json`, { posts: [] });
+  const existing = prev.posts || [];
+  const found = [];
+
+  /* The durable store is a bare list of post ids, and nothing else.
+     posts.json holds only the 400 recent posts the page shows, so it cannot be
+     the memory: rebuilding the daily series from it would collapse a year of
+     history into whatever the display slice happens to hold. A Snowflake id
+     encodes its own creation instant, so ids alone reconstruct every timestamp,
+     and 18,500 of them cost ~370 KB against 5.5 MB for the posts themselves. */
+  const idStore = await readJSON(`${OUT}/post-ids.json`, { ids: [] });
+  const seen = new Set(idStore.ids || []);
+  const before = seen.size;
+
+  /* Only sweep the whole history when the archive is genuinely thin. After that
+     the current and previous month are enough, which is two or three requests
+     per run. The site's robots.txt notes one crawler making 185,000 requests in
+     a day against 80 human visits; do not be that. */
+  /* Measure depth from the derived series, which knows the true span. Reading
+     it from posts.json would measure the 400-post display slice instead, see
+     12 days, and re-run the full 14-month backfill on every single harvest. */
+  const prevSeries = await readJSON(`${OUT}/series.json`, null);
+  const haveDays = prevSeries?.days || 0;
+  const backfill = haveDays < 300;
+
+  const now = new Date();
+  const months = [];
+  const span = backfill ? 14 : 2;
+  for (let i = 0; i < span; i++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    months.push([d.getUTCFullYear(), d.getUTCMonth() + 1]);
+  }
+  if (backfill) console.log(`  archive thin (${haveDays.toFixed(0)}d), backfilling ${span} months`);
+
+  let fetched = 0;
+  for (const [y, m] of months) {
+    const entries = await archiveMonth(y, m);
+    fetched += entries.length;
+    for (const e of entries) {
+      const id = String(e.id || '').replace(/^x-/, '');
+      if (!/^\d{15,}$/.test(id) || seen.has(id)) continue;
+      const t = snowflakeToDate(id);
+      if (!t || !looksFresh(t, 6000)) continue;
+      seen.add(id);
+      found.push({
+        id,
+        handle: 'elonmusk',
+        author: 'elonmusk',
+        t: t.toISOString(),
+        text: (e.title || '').slice(0, 600),
+        url: `https://x.com/elonmusk/status/${id}`,
+        retweet: false,
+        tier: 'ARCHIVE',
+      });
+    }
+    await sleep(500);
+  }
+  console.log(`  archive: ${fetched} entries seen, ${found.length} new`);
+
+  console.log(`  id store: ${before} -> ${seen.size}`);
+  await writeJSON(`${OUT}/post-ids.json`, {
+    at: nowISO(),
+    note:
+      'Durable memory for the timeline. Ids only: a Snowflake id encodes its own creation ' +
+      'instant, so the full daily series is reconstructed from these without storing any text.',
+    count: seen.size,
+    ids: [...seen].sort(),
+  });
+
+  if (found.length || existing.length) {
+    const all = [...existing, ...found]
+      .filter((p) => p.t)
+      .sort((a, b) => new Date(b.t) - new Date(a.t))
+      .slice(0, 40000);
+
+    /* A full year of his posting is 5.5 MB with the text attached, which is far
+       too much to send to every visitor or to bake into the shareable build.
+       The axes only ever need counts, so derive them here and ship a file that
+       is three orders of magnitude smaller. Text is kept only for the handful
+       of recent posts the page actually displays. */
+    await writeSeries([...seen]);
+    const recent = all.slice(0, 400);
+
+    await writeJSON(`${OUT}/posts.json`, {
+      at: nowISO(),
+      collectedVia: 'elonmuskarchive.org',
+      collectionFailedAt: null,
+      note:
+        'Append-only archive of his own posts, primary source elonmuskarchive.org (no key, no ' +
+        'rate limit, open CORS). Exact times are decoded from the Snowflake id, since the API ' +
+        'exposes only a date. Nitter mirrors are kept as a supplementary tier but the whole ' +
+        'network is currently walled.',
+      count: all.length,
+      shown: recent.length,
+      firstSeen: all.length ? all[all.length - 1].t : null,
+      posts: recent,
+    });
+    return true;
+  }
+  return false;
+});
+
+/* Supplementary tier, kept because it can be fresher by minutes than the
+   archive's sync. Every instance is currently walled, which is why it is no
+   longer the primary. */
+await task('posts:mirrors', async () => {
   const existing = (await readJSON(`${OUT}/posts.json`, { posts: [] })).posts || [];
   const seen = new Set(existing.map((p) => p.id));
   const found = [];
@@ -242,17 +448,13 @@ await task('posts:elonmusk', async () => {
   for (const a of attempts) console.log(`  ${a}`);
 
   if (!html) {
-    /* Collection failed. Write nothing to the archive and say so, so the page
-       can report the collector as offline instead of implying he stopped
-       posting. Returning false marks the task degraded in health.json. */
-    console.warn('  every mirror failed; archive left untouched');
+    /* Not a collection failure any more: the archive above is the primary
+       source and has already written. Record that the mirrors are walled and
+       leave posts.json alone. */
+    console.warn('  every mirror walled; archive tier already supplied the data');
     const prev = await readJSON(`${OUT}/posts.json`, null);
     if (prev) {
-      await writeJSON(`${OUT}/posts.json`, {
-        ...prev,
-        collectionFailedAt: nowISO(),
-        collectionError: attempts.join('; '),
-      });
+      await writeJSON(`${OUT}/posts.json`, { ...prev, mirrorsWalledAt: nowISO(), mirrorAttempts: attempts });
     }
     return false;
   }
@@ -261,14 +463,19 @@ await task('posts:elonmusk', async () => {
   found.push(...posts);
   console.log(`  elonmusk: ${found.length} new via ${usedMirror}`);
 
+  /* posts.json holds only the recent slice the page displays; the archive task
+     owns the real totals. Merge into that slice without touching `count`, or
+     the supplementary tier silently reports the whole archive as 400 posts. */
+  const prevFile = await readJSON(`${OUT}/posts.json`, {});
   const all = [...existing, ...found]
     .filter((p) => p.t)
     .sort((a, b) => new Date(b.t) - new Date(a.t))
-    .slice(0, 6000);
+    .slice(0, 400);
 
   await writeJSON(`${OUT}/posts.json`, {
+    ...prevFile,
     at: nowISO(),
-    collectedVia: usedMirror,
+    collectedVia: `${usedMirror} + archive`,
     mirrorAttempts: attempts,
     collectionFailedAt: null,
     note:
@@ -276,8 +483,7 @@ await task('posts:elonmusk', async () => {
       'A page counts only if it contains real timeline markup, so an anti-bot wall is recorded ' +
       'as a collection failure rather than as an absence of posts. Timestamps are validated ' +
       'against wall clock and cross-checked against the Snowflake ID.',
-    count: all.length,
-    firstSeen: all.length ? all[all.length - 1].t : null,
+    shown: all.length,
     posts: all,
   });
   return true;

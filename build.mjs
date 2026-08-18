@@ -68,7 +68,10 @@ for (const m of MODULES) {
    promise ledger would all be dead in the one place the site gets seen most. */
 let snapshot = {};
 try {
-  const files = (await readdir('data')).filter((f) => f.endsWith('.json'));
+  /* post-ids.json is the harvester's own memory, not something the page reads.
+     Baking it in would add ~370 KB to every share for no benefit. */
+  const INTERNAL = new Set(['post-ids.json']);
+  const files = (await readdir('data')).filter((f) => f.endsWith('.json') && !INTERNAL.has(f));
   for (const f of files) {
     snapshot[f.replace(/\.json$/, '')] = JSON.parse(await readFile(`data/${f}`, 'utf8'));
   }

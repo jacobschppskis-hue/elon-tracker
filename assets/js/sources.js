@@ -458,9 +458,19 @@ export async function harvested(name) {
     cacheMs: 60 * 1000,
     timeoutMs: 8000,
   });
-  if (r.ok) return r;
-
   const snap = globalThis.__YR_SNAPSHOT?.[name];
+
+  /* A fresh network read always wins. But a last-known-good from an earlier
+     visit must NOT beat a newer baked-in snapshot: that shadowing is what made
+     the transmission panel show a week-old post while the bundle carried one
+     from two hours earlier. Compare the timestamps and take the newer. */
+  if (r.ok && !r.stale) return r;
+  if (r.ok && r.stale && snap) {
+    const tOf = (o) => +new Date(o?.at || o?.updated || 0) || 0;
+    if (tOf(r.data) >= tOf(snap)) return r;
+  } else if (r.ok) {
+    return r;
+  }
   if (!snap) return r;
 
   const at = snap.at || snap.updated || globalThis.__YR_SNAPSHOT_AT;

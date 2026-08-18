@@ -1,220 +1,4014 @@
 {
- "at": "2026-08-12T01:21:47.673Z",
- "note": "Append-only archive. His own posts come from xcancel, a single volunteer-run mirror. Timestamps are validated against wall clock and cross-checked against the Snowflake ID. The `at` field is the last SUCCESSFUL collection and never advances on a failed run, because the window between collections is unobserved, not quiet.",
- "count": 21,
- "firstSeen": "2026-07-30T11:31:00.000Z",
+ "at": "2026-08-18T23:52:38.714Z",
+ "collectedVia": "https://xcancel.com + archive",
+ "collectionFailedAt": null,
+ "note": "Append-only archive. His own posts come from Nitter-class mirrors, tried in order. A page counts only if it contains real timeline markup, so an anti-bot wall is recorded as a collection failure rather than as an absence of posts. Timestamps are validated against wall clock and cross-checked against the Snowflake ID.",
+ "count": 18948,
+ "shown": 400,
+ "firstSeen": "2025-07-01T05:37:26.231Z",
  "posts": [
+  {
+   "id": "2089824315437089032",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:18:38.515Z",
+   "text": "Congrats Giga Shanghai team!",
+   "url": "https://x.com/elonmusk/status/2089824315437089032",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089824315437089032",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:18:38.515Z",
+   "text": "Congrats Giga Shanghai team!",
+   "url": "https://x.com/elonmusk/status/2089824315437089032",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823777551204515",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:16:30.273Z",
+   "text": "Elon Musk says Starship could deliver nearly 10 million tons to orbit annually - the kind of scale needed to build a civilization beyond Earth.\n https://t.co/HsW69gfyFM",
+   "url": "https://x.com/elonmusk/status/2089823777551204515",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823777551204515",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:16:30.273Z",
+   "text": "Elon Musk says Starship could deliver nearly 10 million tons to orbit annually - the kind of scale needed to build a civilization beyond Earth.\n https://t.co/HsW69gfyFM",
+   "url": "https://x.com/elonmusk/status/2089823777551204515",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823712388452648",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:16:14.737Z",
+   "text": "Grok Bot is unbelievable. Automated 25% of my day to day in less than an hour.",
+   "url": "https://x.com/elonmusk/status/2089823712388452648",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823712388452648",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:16:14.737Z",
+   "text": "Grok Bot is unbelievable. Automated 25% of my day to day in less than an hour.",
+   "url": "https://x.com/elonmusk/status/2089823712388452648",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823197743186009",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:14:12.036Z",
+   "text": "@rustyrockets AI will do it",
+   "url": "https://x.com/elonmusk/status/2089823197743186009",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089823197743186009",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:14:12.036Z",
+   "text": "@rustyrockets AI will do it",
+   "url": "https://x.com/elonmusk/status/2089823197743186009",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089822761938194900",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:12:28.132Z",
+   "text": "There is a potential future that is super amazing is we all fight hard to achieve it",
+   "url": "https://x.com/elonmusk/status/2089822761938194900",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089822761938194900",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:12:28.132Z",
+   "text": "There is a potential future that is super amazing is we all fight hard to achieve it",
+   "url": "https://x.com/elonmusk/status/2089822761938194900",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089822590273757451",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:11:47.204Z",
+   "text": "@fulg0re @PeterDiamandis Yeah",
+   "url": "https://x.com/elonmusk/status/2089822590273757451",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089822590273757451",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:11:47.204Z",
+   "text": "@fulg0re @PeterDiamandis Yeah",
+   "url": "https://x.com/elonmusk/status/2089822590273757451",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089821351091798283",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:06:51.760Z",
+   "text": "Grok @Bot is super fun",
+   "url": "https://x.com/elonmusk/status/2089821351091798283",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089821351091798283",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:06:51.760Z",
+   "text": "Grok @Bot is super fun",
+   "url": "https://x.com/elonmusk/status/2089821351091798283",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820868654538884",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:56.738Z",
+   "text": "WTF, THIS GUY FROM CURSOR GAVE GROK BOT A PILE OF CLOTHES HIS SISTER WAS TOO LAZY TO SELL – AND IT HANDLED THE ENTIRE SALE BY ITSELF\n\nHis sister had tons of clothes she never wore anymore, but selling them meant taking photos, creating listings, adding descriptions, answering buyers and negotiating prices – so she kept putting it off.\n\nHe gave the entire task to Grok Bot.\n\nIt looked at the photos, identified the items, created the listings, pulled in the relevant information and started negotiating with buyers on its own.\n\nNo babysitting. No approving every message. No sitting there telling it",
+   "url": "https://x.com/elonmusk/status/2089820868654538884",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820868654538884",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:56.738Z",
+   "text": "WTF, THIS GUY FROM CURSOR GAVE GROK BOT A PILE OF CLOTHES HIS SISTER WAS TOO LAZY TO SELL – AND IT HANDLED THE ENTIRE SALE BY ITSELF\n\nHis sister had tons of clothes she never wore anymore, but selling them meant taking photos, creating listings, adding descriptions, answering buyers and negotiating prices – so she kept putting it off.\n\nHe gave the entire task to Grok Bot.\n\nIt looked at the photos, identified the items, created the listings, pulled in the relevant information and started negotiating with buyers on its own.\n\nNo babysitting. No approving every message. No sitting there telling it",
+   "url": "https://x.com/elonmusk/status/2089820868654538884",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820740820619673",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:26.260Z",
+   "text": "@a16z Yup 😂",
+   "url": "https://x.com/elonmusk/status/2089820740820619673",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820740820619673",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:26.260Z",
+   "text": "@a16z Yup 😂",
+   "url": "https://x.com/elonmusk/status/2089820740820619673",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820677960564975",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:11.273Z",
+   "text": "❤️",
+   "url": "https://x.com/elonmusk/status/2089820677960564975",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089820677960564975",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T21:04:11.273Z",
+   "text": "❤️",
+   "url": "https://x.com/elonmusk/status/2089820677960564975",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089819400555941904",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:59:06.716Z",
+   "text": "SpaceX will attempt to return Starship to Starbase!\n\nThe SpaceX Recovery team successfully guided Starship near Christmas Island. A team of company engineers is already on their way to conduct additional analyses before attempting to return Starship to Starbase.\n\nThis is a major step toward Starship reusability! Congratulations!\n\n📸: SpaceX",
+   "url": "https://x.com/elonmusk/status/2089819400555941904",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089819400555941904",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:59:06.716Z",
+   "text": "SpaceX will attempt to return Starship to Starbase!\n\nThe SpaceX Recovery team successfully guided Starship near Christmas Island. A team of company engineers is already on their way to conduct additional analyses before attempting to return Starship to Starbase.\n\nThis is a major step toward Starship reusability! Congratulations!\n\n📸: SpaceX",
+   "url": "https://x.com/elonmusk/status/2089819400555941904",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089818449912746244",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:55:20.065Z",
+   "text": "Cool",
+   "url": "https://x.com/elonmusk/status/2089818449912746244",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089818449912746244",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:55:20.065Z",
+   "text": "Cool",
+   "url": "https://x.com/elonmusk/status/2089818449912746244",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089818308854104235",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:54:46.434Z",
+   "text": "@SpaceX Thanks for sharing and bringing us all along for the journey.",
+   "url": "https://x.com/elonmusk/status/2089818308854104235",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089818308854104235",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:54:46.434Z",
+   "text": "@SpaceX Thanks for sharing and bringing us all along for the journey.",
+   "url": "https://x.com/elonmusk/status/2089818308854104235",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089812910243709326",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:33:19.305Z",
+   "text": "Grok Bot is the best AI agent right now\n\nIt gives you an army of agents that can do work for you around the clock 24/7\n\nIf you set it up correctly, you gain super powers\n\nIn this video I cover setting up Grok Bot, use cases, plugins, and what makes Grok Bot so good: https://t.co/tv8Sprdjiv",
+   "url": "https://x.com/elonmusk/status/2089812910243709326",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089812910243709326",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:33:19.305Z",
+   "text": "Grok Bot is the best AI agent right now\n\nIt gives you an army of agents that can do work for you around the clock 24/7\n\nIf you set it up correctly, you gain super powers\n\nIn this video I cover setting up Grok Bot, use cases, plugins, and what makes Grok Bot so good: https://t.co/tv8Sprdjiv",
+   "url": "https://x.com/elonmusk/status/2089812910243709326",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089811289258479951",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:26:52.832Z",
+   "text": "@art_muse ❤️",
+   "url": "https://x.com/elonmusk/status/2089811289258479951",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089811289258479951",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:26:52.832Z",
+   "text": "@art_muse ❤️",
+   "url": "https://x.com/elonmusk/status/2089811289258479951",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089811267028701222",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:26:47.532Z",
+   "text": "Grok Imagine: where magnificent worlds come alive. https://t.co/L99msBT1uz",
+   "url": "https://x.com/elonmusk/status/2089811267028701222",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089811267028701222",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:26:47.532Z",
+   "text": "Grok Imagine: where magnificent worlds come alive. https://t.co/L99msBT1uz",
+   "url": "https://x.com/elonmusk/status/2089811267028701222",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089810719713997147",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:24:37.042Z",
+   "text": "Exactly 😂",
+   "url": "https://x.com/elonmusk/status/2089810719713997147",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089810719713997147",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:24:37.042Z",
+   "text": "Exactly 😂",
+   "url": "https://x.com/elonmusk/status/2089810719713997147",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089809204051616082",
+   "handle": "elonmusk",
+   "author": "art_muse",
+   "t": "2026-08-18T20:18:00.000Z",
+   "text": "Grok Imagine: where magnificent worlds come alive.",
+   "url": "https://x.com/art_muse/status/2089809204051616082",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089808249034035348",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:14:47.986Z",
+   "text": "Starlink and Roam service plans keep you connected on the go 🛰️🛣️",
+   "url": "https://x.com/elonmusk/status/2089808249034035348",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089808249034035348",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:14:47.986Z",
+   "text": "Starlink and Roam service plans keep you connected on the go 🛰️🛣️",
+   "url": "https://x.com/elonmusk/status/2089808249034035348",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089808041801904400",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:13:58.578Z",
+   "text": "@ESA_fr @Soph_astro @Space_Station Cool",
+   "url": "https://x.com/elonmusk/status/2089808041801904400",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089808041801904400",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:13:58.578Z",
+   "text": "@ESA_fr @Soph_astro @Space_Station Cool",
+   "url": "https://x.com/elonmusk/status/2089808041801904400",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089807313955954890",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:11:05.046Z",
+   "text": "@PeterSweden7 Wow",
+   "url": "https://x.com/elonmusk/status/2089807313955954890",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089807313955954890",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:11:05.046Z",
+   "text": "@PeterSweden7 Wow",
+   "url": "https://x.com/elonmusk/status/2089807313955954890",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089805500594696412",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:03:52.707Z",
+   "text": "I'm using Grok in the CLI and I've got to say: I'm delighted at its personality.\n\nThe thinking keeps showing comments like 'Wow, that country-FE result is striking!' and 'The quadratic adjustment left a ~15-25% residual. Guess that's why we use splines!'\n\nGrok is so happy!",
+   "url": "https://x.com/elonmusk/status/2089805500594696412",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089805500594696412",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T20:03:52.707Z",
+   "text": "I'm using Grok in the CLI and I've got to say: I'm delighted at its personality.\n\nThe thinking keeps showing comments like 'Wow, that country-FE result is striking!' and 'The quadratic adjustment left a ~15-25% residual. Guess that's why we use splines!'\n\nGrok is so happy!",
+   "url": "https://x.com/elonmusk/status/2089805500594696412",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804402567905410",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:30.917Z",
+   "text": "🚨 BREAKING: The \"trans\" guy who traveled DC intending to KlLL Scott Bessent has been sentenced to 73 months in prison\n\nTrans vioIence is COMPLETELY out of control\n\nRyan Michael English, who pretends to be a woman, brought MOLOTOV COCKTAILS to the US Capitol, admitting he was going to throw them at Bessent's feet during his Senate confirmation vote\n\nThis guy got off WAY too easy",
+   "url": "https://x.com/elonmusk/status/2089804402567905410",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804402567905410",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:30.917Z",
+   "text": "🚨 BREAKING: The \"trans\" guy who traveled DC intending to KlLL Scott Bessent has been sentenced to 73 months in prison\n\nTrans vioIence is COMPLETELY out of control\n\nRyan Michael English, who pretends to be a woman, brought MOLOTOV COCKTAILS to the US Capitol, admitting he was going to throw them at Bessent's feet during his Senate confirmation vote\n\nThis guy got off WAY too easy",
+   "url": "https://x.com/elonmusk/status/2089804402567905410",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804337480704408",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:15.399Z",
+   "text": "Elon Musk and SpaceX have been true champions for Ukraine since day one of the full-scale invasion. Immediately after the russian attack became known, Elon ordered the dispatch of Starlink terminals. He didn't wait for a request from Ukraine and intervened to help the country before it was sent, something that not many people know. He activated Starlink, which restored vital connectivity when conventional networks were shattered.  \n\nThis resilient satellite internet became the backbone of Ukrainian resilience. Starlinks are powering frontline coordination, drone operations, hospitals, emergenc",
+   "url": "https://x.com/elonmusk/status/2089804337480704408",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804337480704408",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:15.399Z",
+   "text": "Elon Musk and SpaceX have been true champions for Ukraine since day one of the full-scale invasion. Immediately after the russian attack became known, Elon ordered the dispatch of Starlink terminals. He didn't wait for a request from Ukraine and intervened to help the country before it was sent, something that not many people know. He activated Starlink, which restored vital connectivity when conventional networks were shattered.  \n\nThis resilient satellite internet became the backbone of Ukrainian resilience. Starlinks are powering frontline coordination, drone operations, hospitals, emergenc",
+   "url": "https://x.com/elonmusk/status/2089804337480704408",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804300474307014",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:06.576Z",
+   "text": "Reporter: You good with mass migration?\n\nDalai Lama: Nope lol https://t.co/zUPX3HopsB",
+   "url": "https://x.com/elonmusk/status/2089804300474307014",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089804300474307014",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:59:06.576Z",
+   "text": "Reporter: You good with mass migration?\n\nDalai Lama: Nope lol https://t.co/zUPX3HopsB",
+   "url": "https://x.com/elonmusk/status/2089804300474307014",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089803729293996295",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:56:50.396Z",
+   "text": "Improvements to Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089803729293996295",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089803729293996295",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T19:56:50.396Z",
+   "text": "Improvements to Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089803729293996295",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089799256995713424",
+   "handle": "elonmusk",
+   "author": "Starlink",
+   "t": "2026-08-18T19:39:00.000Z",
+   "text": "Starlink and Roam service plans keep you connected on the go 🛰️🛣️",
+   "url": "https://x.com/Starlink/status/2089799256995713424",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089788796489388200",
+   "handle": "elonmusk",
+   "author": "cremieuxrecueil",
+   "t": "2026-08-18T18:57:00.000Z",
+   "text": "I'm using Grok in the CLI and I've got to say: I'm delighted at its personality.\n\nThe thinking keeps showing comments like 'Wow, that country-FE result is striking!' and 'The quadratic adjustment left a ~15-25% residual. Guess that's why we use splines!'\n\nGrok is so happy!",
+   "url": "https://x.com/cremieuxrecueil/status/2089788796489388200",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089781171060179338",
+   "handle": "elonmusk",
+   "author": "NWischoff",
+   "t": "2026-08-18T18:27:00.000Z",
+   "text": "Grok Bot is unbelievable. Automated 25% of my day to day in less than an hour.",
+   "url": "https://x.com/NWischoff/status/2089781171060179338",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089774470890238126",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T18:00:34.649Z",
+   "text": "Wow, this is an all-star lineup!",
+   "url": "https://x.com/elonmusk/status/2089774470890238126",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089774470890238126",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T18:00:34.649Z",
+   "text": "Wow, this is an all-star lineup!",
+   "url": "https://x.com/elonmusk/status/2089774470890238126",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089764492746084585",
+   "handle": "elonmusk",
+   "author": "TheRabbitHole",
+   "t": "2026-08-18T17:20:00.000Z",
+   "text": "Reporter: You good with mass migration?\n\nDalai Lama: Nope lol",
+   "url": "https://x.com/TheRabbitHole/status/2089764492746084585",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089755566256075003",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:45:27.433Z",
+   "text": "🚨Starlink is providing free internet service through Sept. 17 to customers in Hawaii impacted by Hurricane Lala.\n\nSpaceX is also working with local officials to deploy Starlink for emergency crews and residents in the hardest-hit areas.\n\nThank you @elonmusk and @Starlink!\n\n🇺🇸🇺🇸 https://t.co/6fxc18FxuW",
+   "url": "https://x.com/elonmusk/status/2089755566256075003",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089755566256075003",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:45:27.433Z",
+   "text": "🚨Starlink is providing free internet service through Sept. 17 to customers in Hawaii impacted by Hurricane Lala.\n\nSpaceX is also working with local officials to deploy Starlink for emergency crews and residents in the hardest-hit areas.\n\nThank you @elonmusk and @Starlink!\n\n🇺🇸🇺🇸 https://t.co/6fxc18FxuW",
+   "url": "https://x.com/elonmusk/status/2089755566256075003",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089754411249623060",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:40:52.058Z",
+   "text": "🎯",
+   "url": "https://x.com/elonmusk/status/2089754411249623060",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089754411249623060",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:40:52.058Z",
+   "text": "🎯",
+   "url": "https://x.com/elonmusk/status/2089754411249623060",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089754307453141424",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:40:27.311Z",
+   "text": "Try Grok 4.6!\n\nGrok 4.7, which is a major upgrade, is coming soon.",
+   "url": "https://x.com/elonmusk/status/2089754307453141424",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089754307453141424",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:40:27.311Z",
+   "text": "Try Grok 4.6!\n\nGrok 4.7, which is a major upgrade, is coming soon.",
+   "url": "https://x.com/elonmusk/status/2089754307453141424",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089753809933201454",
+   "handle": "elonmusk",
+   "author": "nicksortor",
+   "t": "2026-08-18T16:38:00.000Z",
+   "text": "🚨 BREAKING: The \"trans\" guy who traveled DC intending to KlLL Scott Bessent has been sentenced to 73 months in prison\n\nTrans vioIence is COMPLETELY out of control\n\nRyan Michael English, who pretends to be a woman, brought MOLOTOV COCKTAILS to the US Capitol, admitting he was going to throw them at Bessent's feet during his Senate confirmation vote\n\nThis guy got off WAY too easy",
+   "url": "https://x.com/nicksortor/status/2089753809933201454",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089751058784370985",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:27:32.768Z",
+   "text": "73% of women on the titanic survived. \n\nOnly 19% of men did. \n\n Read that again. \n\nEven the richest men alive, class, power, status, all useless when the ship started sinking. \n\nHierarchy collapsed. \n\nGender didn’t. \n\n“Women and children first” \n\nNot a suggestion. \n\nA rule men didn’t break. \n\nMen stood there. \n\nNo panic\nNo begging. \n\nJust accepted it. \n\nThey didn’t ask:\n“Do I know her?”\n“Is she worth it?”\n“Will she remember me?”\n\nNo one asked if it was fair. \n\nNo camera. \nNo applause.  \nNo second chances. \n\nZero return. \nFull cost. \n\nUnderstand this:\n\nWhen survival gets limited, a man’s life b",
+   "url": "https://x.com/elonmusk/status/2089751058784370985",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089751058784370985",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:27:32.768Z",
+   "text": "73% of women on the titanic survived. \n\nOnly 19% of men did. \n\n Read that again. \n\nEven the richest men alive, class, power, status, all useless when the ship started sinking. \n\nHierarchy collapsed. \n\nGender didn’t. \n\n“Women and children first” \n\nNot a suggestion. \n\nA rule men didn’t break. \n\nMen stood there. \n\nNo panic\nNo begging. \n\nJust accepted it. \n\nThey didn’t ask:\n“Do I know her?”\n“Is she worth it?”\n“Will she remember me?”\n\nNo one asked if it was fair. \n\nNo camera. \nNo applause.  \nNo second chances. \n\nZero return. \nFull cost. \n\nUnderstand this:\n\nWhen survival gets limited, a man’s life b",
+   "url": "https://x.com/elonmusk/status/2089751058784370985",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089749752980165097",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:22:21.440Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2089749752980165097",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089749752980165097",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:22:21.440Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2089749752980165097",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089747957545410816",
+   "handle": "elonmusk",
+   "author": "ScottyBeamIO",
+   "t": "2026-08-18T16:15:00.000Z",
+   "text": "WTF, THIS GUY FROM CURSOR GAVE GROK BOT A PILE OF CLOTHES HIS SISTER WAS TOO LAZY TO SELL – AND IT HANDLED THE ENTIRE SALE BY ITSELF\n\nHis sister had tons of clothes she never wore anymore, but selling them meant taking photos, creating listings, adding descriptions, answering buyers and negotiating prices – so she kept putting it off.\n\nHe gave the entire task to Grok Bot.\n\nIt looked at the photos, identified the items, created the listings, pulled in the relevant information and started negotiating with buyers on its own.\n\nNo babysitting. No approving every message. No sitting there telling it",
+   "url": "https://x.com/ScottyBeamIO/status/2089747957545410816",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089745945030193224",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:07:13.554Z",
+   "text": "It will be much bigger",
+   "url": "https://x.com/elonmusk/status/2089745945030193224",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089745945030193224",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:07:13.554Z",
+   "text": "It will be much bigger",
+   "url": "https://x.com/elonmusk/status/2089745945030193224",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089745385971384637",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:05:00.264Z",
+   "text": "So much has been built since then!",
+   "url": "https://x.com/elonmusk/status/2089745385971384637",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089745385971384637",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T16:05:00.264Z",
+   "text": "So much has been built since then!",
+   "url": "https://x.com/elonmusk/status/2089745385971384637",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089726838666846594",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:51:18.242Z",
+   "text": "BREAKING: Starlink has now partnered with 48 airlines worldwide, covering more than 7,000 aircraft that are already equipped, undergoing installation, or under contract. https://t.co/vYJSxkI2je",
+   "url": "https://x.com/elonmusk/status/2089726838666846594",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089726838666846594",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:51:18.242Z",
+   "text": "BREAKING: Starlink has now partnered with 48 airlines worldwide, covering more than 7,000 aircraft that are already equipped, undergoing installation, or under contract. https://t.co/vYJSxkI2je",
+   "url": "https://x.com/elonmusk/status/2089726838666846594",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089719862880780588",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:23:35.085Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2089719862880780588",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089719862880780588",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:23:35.085Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2089719862880780588",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089717907362316619",
+   "handle": "elonmusk",
+   "author": "NASAAdmin",
+   "t": "2026-08-18T14:15:00.000Z",
+   "text": "Thanks for sharing and bringing us all along for the journey.",
+   "url": "https://x.com/NASAAdmin/status/2089717907362316619",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089717086310318249",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:12:33.099Z",
+   "text": "Starship Flight 13 is being recovered from sea",
+   "url": "https://x.com/elonmusk/status/2089717086310318249",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089717086310318249",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T14:12:33.099Z",
+   "text": "Starship Flight 13 is being recovered from sea",
+   "url": "https://x.com/elonmusk/status/2089717086310318249",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089717025245380793",
+   "handle": "elonmusk",
+   "author": "EvaFox",
+   "t": "2026-08-18T14:12:00.000Z",
+   "text": "Elon Musk and SpaceX have been true champions for Ukraine since day one of the full-scale invasion. Immediately after the russian attack became known, Elon ordered the dispatch of Starlink terminals. He didn't wait for a request from Ukraine and intervened to help the country before it was sent, something that not many people know. He activated Starlink, which restored vital connectivity when conventional networks were shattered.  \n\nThis resilient satellite internet became the backbone of Ukrainian resilience. Starlinks are powering frontline coordination, drone operations, hospitals, emergenc",
+   "url": "https://x.com/EvaFox/status/2089717025245380793",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089686743746216259",
+   "handle": "elonmusk",
+   "author": "EvaFox",
+   "t": "2026-08-18T12:11:00.000Z",
+   "text": "SpaceX will attempt to return Starship to Starbase!\n\nThe SpaceX Recovery team successfully guided Starship near Christmas Island. A team of company engineers is already on their way to conduct additional analyses before attempting to return Starship to Starbase.\n\nThis is a major step toward Starship reusability! Congratulations!\n\n📸: SpaceX",
+   "url": "https://x.com/EvaFox/status/2089686743746216259",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089592732780032132",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:58:24.907Z",
+   "text": "Grok 4.6 takes top spot on this benchmark",
+   "url": "https://x.com/elonmusk/status/2089592732780032132",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089592732780032132",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:58:24.907Z",
+   "text": "Grok 4.6 takes top spot on this benchmark",
+   "url": "https://x.com/elonmusk/status/2089592732780032132",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089578951484023002",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:03:39.190Z",
+   "text": "Grok 4.6 is my daily driver now. This is why:\n\nWhen I’m using interactive agents in a CLI/terminal (or even Slack), what matters most to me is speed & token throughput. Intelligence and differences in performance on benchmarks is negligible to me when speed is sacrificed. \n\nIf I am there to steer & guide the agent, or make some quick fixes, then I don’t want to wait 5+ min per turn.\n\nOpus 5 (fast) is a good solution to this, but it is WAY too expensive. Grok 4.6 is perfect though, incredibly fast, almost as smart as Fable, and relatively much cheaper than anything else right now.\n\nOn the flip ",
+   "url": "https://x.com/elonmusk/status/2089578951484023002",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089578951484023002",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:03:39.190Z",
+   "text": "Grok 4.6 is my daily driver now. This is why:\n\nWhen I’m using interactive agents in a CLI/terminal (or even Slack), what matters most to me is speed & token throughput. Intelligence and differences in performance on benchmarks is negligible to me when speed is sacrificed. \n\nIf I am there to steer & guide the agent, or make some quick fixes, then I don’t want to wait 5+ min per turn.\n\nOpus 5 (fast) is a good solution to this, but it is WAY too expensive. Grok 4.6 is perfect though, incredibly fast, almost as smart as Fable, and relatively much cheaper than anything else right now.\n\nOn the flip ",
+   "url": "https://x.com/elonmusk/status/2089578951484023002",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089578400734167260",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:01:27.881Z",
+   "text": "Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089578400734167260",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089578400734167260",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T05:01:27.881Z",
+   "text": "Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089578400734167260",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089575133442711787",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T04:48:28.898Z",
+   "text": "Sync to Origin",
+   "url": "https://x.com/elonmusk/status/2089575133442711787",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089575133442711787",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T04:48:28.898Z",
+   "text": "Sync to Origin",
+   "url": "https://x.com/elonmusk/status/2089575133442711787",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089541609109028972",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T02:35:16.074Z",
+   "text": "Create a full scene with Grok Imagine for a chance to win 👇",
+   "url": "https://x.com/elonmusk/status/2089541609109028972",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089541609109028972",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-18T02:35:16.074Z",
+   "text": "Create a full scene with Grok Imagine for a chance to win 👇",
+   "url": "https://x.com/elonmusk/status/2089541609109028972",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089505950470459659",
+   "handle": "elonmusk",
+   "author": "AlexFinn",
+   "t": "2026-08-18T00:13:00.000Z",
+   "text": "Grok Bot is the best AI agent right now\n\nIt gives you an army of agents that can do work for you around the clock 24/7\n\nIf you set it up correctly, you gain super powers\n\nIn this video I cover setting up Grok Bot, use cases, plugins, and what makes Grok Bot so good:",
+   "url": "https://x.com/AlexFinn/status/2089505950470459659",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089501147027374185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:54:29.162Z",
+   "text": "1/2 the turns and 25% of the tokens. Task/Token is something to watch. \n\nIs Grok 4.6 inside Grok Bot? Has this been revealed yet? Have I missed it? I’ve been wondering what magic allows grok bot to just work so consistently.",
+   "url": "https://x.com/elonmusk/status/2089501147027374185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089501147027374185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:54:29.162Z",
+   "text": "1/2 the turns and 25% of the tokens. Task/Token is something to watch. \n\nIs Grok 4.6 inside Grok Bot? Has this been revealed yet? Have I missed it? I’ve been wondering what magic allows grok bot to just work so consistently.",
+   "url": "https://x.com/elonmusk/status/2089501147027374185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089501024557912315",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:53:59.963Z",
+   "text": "Grok is very good at agentic tasks!",
+   "url": "https://x.com/elonmusk/status/2089501024557912315",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089501024557912315",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:53:59.963Z",
+   "text": "Grok is very good at agentic tasks!",
+   "url": "https://x.com/elonmusk/status/2089501024557912315",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089500595224777127",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:52:17.602Z",
+   "text": "Create with Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2089500595224777127",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089500595224777127",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:52:17.602Z",
+   "text": "Create with Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2089500595224777127",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089491601181565185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:16:33.255Z",
+   "text": "We’re working with Southaven officials on the development of a new police and fire training facility, investing $40 million to help strengthen the local emergency response systems that are critical for the safety and well-being of the communities we call home.",
+   "url": "https://x.com/elonmusk/status/2089491601181565185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089491601181565185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T23:16:33.255Z",
+   "text": "We’re working with Southaven officials on the development of a new police and fire training facility, investing $40 million to help strengthen the local emergency response systems that are critical for the safety and well-being of the communities we call home.",
+   "url": "https://x.com/elonmusk/status/2089491601181565185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089421375190847662",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:37:30.074Z",
+   "text": "The talent at SpaceXAI is insane 🔥",
+   "url": "https://x.com/elonmusk/status/2089421375190847662",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089421375190847662",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:37:30.074Z",
+   "text": "The talent at SpaceXAI is insane 🔥",
+   "url": "https://x.com/elonmusk/status/2089421375190847662",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089416747720061154",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:19:06.799Z",
+   "text": "Grok 4.6 is smart, super fast & affordable",
+   "url": "https://x.com/elonmusk/status/2089416747720061154",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089416747720061154",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:19:06.799Z",
+   "text": "Grok 4.6 is smart, super fast & affordable",
+   "url": "https://x.com/elonmusk/status/2089416747720061154",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089416526894141748",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:18:14.150Z",
+   "text": "❤️",
+   "url": "https://x.com/elonmusk/status/2089416526894141748",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089416526894141748",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T18:18:14.150Z",
+   "text": "❤️",
+   "url": "https://x.com/elonmusk/status/2089416526894141748",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089388021154283625",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T16:24:57.852Z",
+   "text": "Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089388021154283625",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089388021154283625",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T16:24:57.852Z",
+   "text": "Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2089388021154283625",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089321593768169508",
+   "handle": "elonmusk",
+   "author": "ResisttheMS",
+   "t": "2026-08-17T12:01:00.000Z",
+   "text": "Elon Musk says Starship could deliver nearly 10 million tons to orbit annually - the kind of scale needed to build a civilization beyond Earth.",
+   "url": "https://x.com/ResisttheMS/status/2089321593768169508",
+   "retweet": true,
+   "tier": "SCRAPE"
+  },
+  {
+   "id": "2089226389308498067",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T05:42:41.817Z",
+   "text": "OMG. I asked my Chief Engineer on Grok @bot to bring up the feature and it's done. 😳\n\nI can text my @maticrobots now through my Grok @bot—anywhere and anytime. https://t.co/DEj8zBYAxS",
+   "url": "https://x.com/elonmusk/status/2089226389308498067",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089226389308498067",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T05:42:41.817Z",
+   "text": "OMG. I asked my Chief Engineer on Grok @bot to bring up the feature and it's done. 😳\n\nI can text my @maticrobots now through my Grok @bot—anywhere and anytime. https://t.co/DEj8zBYAxS",
+   "url": "https://x.com/elonmusk/status/2089226389308498067",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089225952517828934",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T05:40:57.678Z",
+   "text": "This is literally my new workflow now:\n\nRealtime Research → Grok Bot\nPlanning & Orchestration→ Grok Bot\nDay-to-day Coding/Debug → Grok Build + Grok 4.6\nWrite & Run Tests → Grok Build + Grok 4.6\nComplex Coding/Debug → GPT-5.6 Sol\nFrontend → Fable 5\n\nBookmark this.",
+   "url": "https://x.com/elonmusk/status/2089225952517828934",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089225952517828934",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T05:40:57.678Z",
+   "text": "This is literally my new workflow now:\n\nRealtime Research → Grok Bot\nPlanning & Orchestration→ Grok Bot\nDay-to-day Coding/Debug → Grok Build + Grok 4.6\nWrite & Run Tests → Grok Build + Grok 4.6\nComplex Coding/Debug → GPT-5.6 Sol\nFrontend → Fable 5\n\nBookmark this.",
+   "url": "https://x.com/elonmusk/status/2089225952517828934",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089176557747413105",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T02:24:41.047Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2089176557747413105",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089176557747413105",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T02:24:41.047Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2089176557747413105",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089168845584117931",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T01:54:02.324Z",
+   "text": "Landing an orbital-class rocket was once considered almost impossible.\n\nSpaceX has now done it 650 times\n\nFirst landing: December 21, 2015\n650th landing: August 15, 2026 https://t.co/hkyhhacRF6",
+   "url": "https://x.com/elonmusk/status/2089168845584117931",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089168845584117931",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T01:54:02.324Z",
+   "text": "Landing an orbital-class rocket was once considered almost impossible.\n\nSpaceX has now done it 650 times\n\nFirst landing: December 21, 2015\n650th landing: August 15, 2026 https://t.co/hkyhhacRF6",
+   "url": "https://x.com/elonmusk/status/2089168845584117931",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089154375738695712",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:56:32.444Z",
+   "text": "For those impacted by Hurricane Lala in Hawaii, Starlink is providing free service through September 17 to new and existing customers. We are coordinating with local emergency officials to set up Starlink for crews on the ground in the worst-hit communities → https://t.co/k69wtD7U89",
+   "url": "https://x.com/elonmusk/status/2089154375738695712",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089154375738695712",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:56:32.444Z",
+   "text": "For those impacted by Hurricane Lala in Hawaii, Starlink is providing free service through September 17 to new and existing customers. We are coordinating with local emergency officials to set up Starlink for crews on the ground in the worst-hit communities → https://t.co/k69wtD7U89",
+   "url": "https://x.com/elonmusk/status/2089154375738695712",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089149323615621401",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:36:27.924Z",
+   "text": "https://t.co/gzSYQMPb5f",
+   "url": "https://x.com/elonmusk/status/2089149323615621401",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089149323615621401",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:36:27.924Z",
+   "text": "https://t.co/gzSYQMPb5f",
+   "url": "https://x.com/elonmusk/status/2089149323615621401",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089149150118232461",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:35:46.559Z",
+   "text": "For those impacted by the earthquake in Indonesia, Starlink is providing free service through September 16 to new and existing customers. We are coordinating with emergency response agencies to provide service and hardware to their teams in the hardest-hit areas, and activating donated Starlinks from previous responses to help restore connectivity → https://t.co/sdPX1maI4c",
+   "url": "https://x.com/elonmusk/status/2089149150118232461",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089149150118232461",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:35:46.559Z",
+   "text": "For those impacted by the earthquake in Indonesia, Starlink is providing free service through September 16 to new and existing customers. We are coordinating with emergency response agencies to provide service and hardware to their teams in the hardest-hit areas, and activating donated Starlinks from previous responses to help restore connectivity → https://t.co/sdPX1maI4c",
+   "url": "https://x.com/elonmusk/status/2089149150118232461",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089148681887031667",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:33:54.924Z",
+   "text": "Two major rocket launches almost simultaneously",
+   "url": "https://x.com/elonmusk/status/2089148681887031667",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089148681887031667",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:33:54.924Z",
+   "text": "Two major rocket launches almost simultaneously",
+   "url": "https://x.com/elonmusk/status/2089148681887031667",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089148540039901185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:33:21.105Z",
+   "text": "Try Grok @Bot!",
+   "url": "https://x.com/elonmusk/status/2089148540039901185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089148540039901185",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:33:21.105Z",
+   "text": "Try Grok @Bot!",
+   "url": "https://x.com/elonmusk/status/2089148540039901185",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089147033081049371",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:27:21.818Z",
+   "text": "Tesla Model Y was China’s #1 best-selling midsize SUV last month. 🇨🇳\n\n• 25,158 retail sales\n• #3 best-selling vehicle overall\n• 197,671 sold from January through July\n\nTesla China also recorded 93,579 wholesale sales, up 37.8% YoY. https://t.co/DTdY8z3MNl",
+   "url": "https://x.com/elonmusk/status/2089147033081049371",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089147033081049371",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-17T00:27:21.818Z",
+   "text": "Tesla Model Y was China’s #1 best-selling midsize SUV last month. 🇨🇳\n\n• 25,158 retail sales\n• #3 best-selling vehicle overall\n• 197,671 sold from January through July\n\nTesla China also recorded 93,579 wholesale sales, up 37.8% YoY. https://t.co/DTdY8z3MNl",
+   "url": "https://x.com/elonmusk/status/2089147033081049371",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089106964307460362",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T21:48:08.678Z",
+   "text": "Intelligence/Joule will keep improving",
+   "url": "https://x.com/elonmusk/status/2089106964307460362",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2089106964307460362",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T21:48:08.678Z",
+   "text": "Intelligence/Joule will keep improving",
+   "url": "https://x.com/elonmusk/status/2089106964307460362",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088876346227494962",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:31:45.043Z",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/XWTfEHhqJp",
+   "url": "https://x.com/elonmusk/status/2088876346227494962",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088876346227494962",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:31:45.043Z",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/XWTfEHhqJp",
+   "url": "https://x.com/elonmusk/status/2088876346227494962",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088876212718539256",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:31:13.212Z",
+   "text": "Elon Musk stood in a Hollywood living room in 2008, 12 days from bankruptcy, and pitched a $109,000 car to people who thought he was joking.\n\nHis own Roadster is parked outside production unit 1 and he mentions it the way other men mention a bicycle.\n\nHe explains the money first.\n\nCongress approved $25 billion to build energy-efficient vehicles, then the Big Three flew to Washington and asked for it to cover payroll on gas guzzlers instead.\n\nCongress said yes.\n\n“That gets them to about February,” he says.\n\nTesla applied to the same fund for the thing the fund was actually written for: a cheape",
+   "url": "https://x.com/elonmusk/status/2088876212718539256",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088876212718539256",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:31:13.212Z",
+   "text": "Elon Musk stood in a Hollywood living room in 2008, 12 days from bankruptcy, and pitched a $109,000 car to people who thought he was joking.\n\nHis own Roadster is parked outside production unit 1 and he mentions it the way other men mention a bicycle.\n\nHe explains the money first.\n\nCongress approved $25 billion to build energy-efficient vehicles, then the Big Three flew to Washington and asked for it to cover payroll on gas guzzlers instead.\n\nCongress said yes.\n\n“That gets them to about February,” he says.\n\nTesla applied to the same fund for the thing the fund was actually written for: a cheape",
+   "url": "https://x.com/elonmusk/status/2088876212718539256",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088874060210139161",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:22:40.014Z",
+   "text": "Ok Grok 4.6 is getting scary good.\n\nGames. 3D worlds. Game trailers. Even real-world 3D prints.\n\n10 wild examples:",
+   "url": "https://x.com/elonmusk/status/2088874060210139161",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088874060210139161",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:22:40.014Z",
+   "text": "Ok Grok 4.6 is getting scary good.\n\nGames. 3D worlds. Game trailers. Even real-world 3D prints.\n\n10 wild examples:",
+   "url": "https://x.com/elonmusk/status/2088874060210139161",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088871802663760154",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:13:41.773Z",
+   "text": "This PERFECTLY explains why ‘The Left’ is obsessed with being morally superior\n\n“Did you ever ask yourself why it's always the weakest, least competent, and average IQ people who base their entire identity on morality and tolerance?”\n\nHere’s the psychology behind it:\n\n“Every human being carries the same deep drive to matter, to be respected, to reach something external, whether that's money, status, an attractive partner, or genuine skill at something. In the real world, all of these get measured through competence, strength, and intelligence, and that's exactly the problem for people who fall",
+   "url": "https://x.com/elonmusk/status/2088871802663760154",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088871802663760154",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T06:13:41.773Z",
+   "text": "This PERFECTLY explains why ‘The Left’ is obsessed with being morally superior\n\n“Did you ever ask yourself why it's always the weakest, least competent, and average IQ people who base their entire identity on morality and tolerance?”\n\nHere’s the psychology behind it:\n\n“Every human being carries the same deep drive to matter, to be respected, to reach something external, whether that's money, status, an attractive partner, or genuine skill at something. In the real world, all of these get measured through competence, strength, and intelligence, and that's exactly the problem for people who fall",
+   "url": "https://x.com/elonmusk/status/2088871802663760154",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088848480207012298",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T04:41:01.266Z",
+   "text": "Deployment of @Globalstar 2-R satellites has started https://t.co/SMx1j1hLjF",
+   "url": "https://x.com/elonmusk/status/2088848480207012298",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088848480207012298",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T04:41:01.266Z",
+   "text": "Deployment of @Globalstar 2-R satellites has started https://t.co/SMx1j1hLjF",
+   "url": "https://x.com/elonmusk/status/2088848480207012298",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088786270424313955",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:33:49.298Z",
+   "text": "Okay I am convinced that I don’t think I need my OpenClaw or Hermes anymore bc of Grok Bot. 😬 It has a “can-do” attitude that other LLMs protect themselves from doing plus a thoughtfully designed hosted desktop and mobile experience that is incredible.",
+   "url": "https://x.com/elonmusk/status/2088786270424313955",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088786270424313955",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:33:49.298Z",
+   "text": "Okay I am convinced that I don’t think I need my OpenClaw or Hermes anymore bc of Grok Bot. 😬 It has a “can-do” attitude that other LLMs protect themselves from doing plus a thoughtfully designed hosted desktop and mobile experience that is incredible.",
+   "url": "https://x.com/elonmusk/status/2088786270424313955",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088786101486182418",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:33:09.020Z",
+   "text": "Grok Bot can be configured to use your CLI's in it's computer. It can connect to your locally hosted memory systems, it can connect to and control your agent-fleet across all computers you own via SSH. Grok Bot as the Orchestrator. \n\nI had Grok Bot make itself a plugin so any bots I create can automatically use my custom memory system (called Hindsightly) to coordinate any agents for me.",
+   "url": "https://x.com/elonmusk/status/2088786101486182418",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088786101486182418",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:33:09.020Z",
+   "text": "Grok Bot can be configured to use your CLI's in it's computer. It can connect to your locally hosted memory systems, it can connect to and control your agent-fleet across all computers you own via SSH. Grok Bot as the Orchestrator. \n\nI had Grok Bot make itself a plugin so any bots I create can automatically use my custom memory system (called Hindsightly) to coordinate any agents for me.",
+   "url": "https://x.com/elonmusk/status/2088786101486182418",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088781747911819519",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:15:51.047Z",
+   "text": "Tesla cars sold in America are the most made in America of any cars",
+   "url": "https://x.com/elonmusk/status/2088781747911819519",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088781747911819519",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:15:51.047Z",
+   "text": "Tesla cars sold in America are the most made in America of any cars",
+   "url": "https://x.com/elonmusk/status/2088781747911819519",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780926033506716",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:12:35.096Z",
+   "text": "Adam Smith understood this in 1776.\n\n250 years later, many people still don’t. https://t.co/qHxJtoAbTS",
+   "url": "https://x.com/elonmusk/status/2088780926033506716",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780926033506716",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:12:35.096Z",
+   "text": "Adam Smith understood this in 1776.\n\n250 years later, many people still don’t. https://t.co/qHxJtoAbTS",
+   "url": "https://x.com/elonmusk/status/2088780926033506716",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780849948832078",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:12:16.956Z",
+   "text": "Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2088780849948832078",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780849948832078",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:12:16.956Z",
+   "text": "Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2088780849948832078",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780082814849389",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:09:14.057Z",
+   "text": "@TheChiefNerd Worth trying Grok 4.6. Fable 5 is smarter overall, but Grok is much faster and lower cost.\n\nGrok 4.7 has a good chance of exceeding all current models in intelligence.",
+   "url": "https://x.com/elonmusk/status/2088780082814849389",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780082814849389",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:09:14.057Z",
+   "text": "@TheChiefNerd Worth trying Grok 4.6. Fable 5 is smarter overall, but Grok is much faster and lower cost.\n\nGrok 4.7 has a good chance of exceeding all current models in intelligence.",
+   "url": "https://x.com/elonmusk/status/2088780082814849389",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780012077928900",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:08:57.192Z",
+   "text": "After @elonmusk bought Twitter, a bunch of advertisers engaged in an illegal group boycott of @X.  The advertisers coordinated to pull billions in ad spend and reveled in the harm they caused.  We sued and this week received a flood of support for our appeal---for which we are incredibly grateful. 1/",
+   "url": "https://x.com/elonmusk/status/2088780012077928900",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088780012077928900",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-16T00:08:57.192Z",
+   "text": "After @elonmusk bought Twitter, a bunch of advertisers engaged in an illegal group boycott of @X.  The advertisers coordinated to pull billions in ad spend and reveled in the harm they caused.  We sued and this week received a flood of support for our appeal---for which we are incredibly grateful. 1/",
+   "url": "https://x.com/elonmusk/status/2088780012077928900",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088775204562739406",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:49:50.991Z",
+   "text": "We're now testing a new waitlist feature at 5 Supercharger sites. Share feedback through the Tesla app to help us make it better. \n\n- Los Gatos, CA - Los Gatos Boulevard\n- Mountain View, CA - El Monte Avenue\n- San Francisco, CA - Lombard Street\n- San Jose, CA - Saratoga Avenue\n- Bronx, NY - East Gun Hill Road",
+   "url": "https://x.com/elonmusk/status/2088775204562739406",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088775204562739406",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:49:50.991Z",
+   "text": "We're now testing a new waitlist feature at 5 Supercharger sites. Share feedback through the Tesla app to help us make it better. \n\n- Los Gatos, CA - Los Gatos Boulevard\n- Mountain View, CA - El Monte Avenue\n- San Francisco, CA - Lombard Street\n- San Jose, CA - Saratoga Avenue\n- Bronx, NY - East Gun Hill Road",
+   "url": "https://x.com/elonmusk/status/2088775204562739406",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774727519412262",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:47:57.255Z",
+   "text": "Grok 4.6 ranks #1 on RuntimeWire’s Newsroom Reliability v0.2 benchmark with a score of 0.79, beating GPT-5.6 Sol, Claude Opus 4.8, Gemini and DeepSeek. https://t.co/iVPXrmXRCh",
+   "url": "https://x.com/elonmusk/status/2088774727519412262",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774727519412262",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:47:57.255Z",
+   "text": "Grok 4.6 ranks #1 on RuntimeWire’s Newsroom Reliability v0.2 benchmark with a score of 0.79, beating GPT-5.6 Sol, Claude Opus 4.8, Gemini and DeepSeek. https://t.co/iVPXrmXRCh",
+   "url": "https://x.com/elonmusk/status/2088774727519412262",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774618559697175",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:47:31.277Z",
+   "text": "I hope AI is nice to us",
+   "url": "https://x.com/elonmusk/status/2088774618559697175",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774618559697175",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:47:31.277Z",
+   "text": "I hope AI is nice to us",
+   "url": "https://x.com/elonmusk/status/2088774618559697175",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774292586844664",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:46:13.559Z",
+   "text": "Interesting exchange",
+   "url": "https://x.com/elonmusk/status/2088774292586844664",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088774292586844664",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T23:46:13.559Z",
+   "text": "Interesting exchange",
+   "url": "https://x.com/elonmusk/status/2088774292586844664",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088747465482912152",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:59:37.479Z",
+   "text": "https://t.co/lYRtCtIkYF",
+   "url": "https://x.com/elonmusk/status/2088747465482912152",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088747465482912152",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:59:37.479Z",
+   "text": "https://t.co/lYRtCtIkYF",
+   "url": "https://x.com/elonmusk/status/2088747465482912152",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088739303501549628",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:27:11.511Z",
+   "text": "@thejefflutz @WSJ True",
+   "url": "https://x.com/elonmusk/status/2088739303501549628",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088739303501549628",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:27:11.511Z",
+   "text": "@thejefflutz @WSJ True",
+   "url": "https://x.com/elonmusk/status/2088739303501549628",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736712789028865",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:16:53.837Z",
+   "text": "A quiet revolution is happening on Bay Area roads as a vast number of privately owned cars are now driving themselves. https://t.co/AqbPwrWDHw",
+   "url": "https://x.com/elonmusk/status/2088736712789028865",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736712789028865",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:16:53.837Z",
+   "text": "A quiet revolution is happening on Bay Area roads as a vast number of privately owned cars are now driving themselves. https://t.co/AqbPwrWDHw",
+   "url": "https://x.com/elonmusk/status/2088736712789028865",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736202786799816",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:14:52.243Z",
+   "text": "Tesla holds the top two spots for America’s most domestically produced vehicles - beating out both Ford and GM 🇺🇸\n\nhttps://t.co/FDEgMgsCWz 2026 American-Made Index:\n\n• Tesla Model 3 — #1\n• Tesla Model Y — #2 \n\nThe two most American-made cars in America are both Teslas https://t.co/yP8pdIOiu6",
+   "url": "https://x.com/elonmusk/status/2088736202786799816",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736202786799816",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:14:52.243Z",
+   "text": "Tesla holds the top two spots for America’s most domestically produced vehicles - beating out both Ford and GM 🇺🇸\n\nhttps://t.co/FDEgMgsCWz 2026 American-Made Index:\n\n• Tesla Model 3 — #1\n• Tesla Model Y — #2 \n\nThe two most American-made cars in America are both Teslas https://t.co/yP8pdIOiu6",
+   "url": "https://x.com/elonmusk/status/2088736202786799816",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736114739917130",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:14:31.251Z",
+   "text": "Grok has improved massively",
+   "url": "https://x.com/elonmusk/status/2088736114739917130",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088736114739917130",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:14:31.251Z",
+   "text": "Grok has improved massively",
+   "url": "https://x.com/elonmusk/status/2088736114739917130",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088735769871724942",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:13:09.028Z",
+   "text": "After using Grok Bot nonstop for the past week I'm going to say it: it's the best AI agent out there right now\n\nDead simple and just works\n\nIt eliminates the 10,000 decisions, configs, and fixes that scare people off\n\nThe integrated cloud computer unlock so many use cases too:\n\n1. Invited the cloud computer to my community. It opened it up and now monitors the community 24/7. Answering questions and DMs\n\n2. Uses the X plugin to monitor all the AI companies X accounts every 15 minutes around the clock. Looking for updates and big news, alerting me the moment it happens\n\n3. Clicks around testing",
+   "url": "https://x.com/elonmusk/status/2088735769871724942",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088735769871724942",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:13:09.028Z",
+   "text": "After using Grok Bot nonstop for the past week I'm going to say it: it's the best AI agent out there right now\n\nDead simple and just works\n\nIt eliminates the 10,000 decisions, configs, and fixes that scare people off\n\nThe integrated cloud computer unlock so many use cases too:\n\n1. Invited the cloud computer to my community. It opened it up and now monitors the community 24/7. Answering questions and DMs\n\n2. Uses the X plugin to monitor all the AI companies X accounts every 15 minutes around the clock. Looking for updates and big news, alerting me the moment it happens\n\n3. Clicks around testing",
+   "url": "https://x.com/elonmusk/status/2088735769871724942",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088735708693602427",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:12:54.442Z",
+   "text": "@TheChiefNerd Worth trying Grok 4.6. Fable 5 is smarter overall, but Grok is much faster and lower cost.\n\nGrok 4.7 has a good chance of exceeding all current models in intelligence.",
+   "url": "https://x.com/elonmusk/status/2088735708693602427",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088735708693602427",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:12:54.442Z",
+   "text": "@TheChiefNerd Worth trying Grok 4.6. Fable 5 is smarter overall, but Grok is much faster and lower cost.\n\nGrok 4.7 has a good chance of exceeding all current models in intelligence.",
+   "url": "https://x.com/elonmusk/status/2088735708693602427",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088733120254369966",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:02:37.310Z",
+   "text": "Grok Build mode is so much fun!\n\nI made a few quick games for my nephew in just minutes using simple one-line prompts, all from the Grok iOS app on my iPhone.\n\nThis is honestly one of the coolest things ever! https://t.co/7jTxBFwftG",
+   "url": "https://x.com/elonmusk/status/2088733120254369966",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088733120254369966",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:02:37.310Z",
+   "text": "Grok Build mode is so much fun!\n\nI made a few quick games for my nephew in just minutes using simple one-line prompts, all from the Grok iOS app on my iPhone.\n\nThis is honestly one of the coolest things ever! https://t.co/7jTxBFwftG",
+   "url": "https://x.com/elonmusk/status/2088733120254369966",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088732952641593806",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:01:57.348Z",
+   "text": "Frontier lab ARR crossed combined Windows + Office revenue in late June of this year (on our estimates).\n\nThey are toppling the Titans. https://t.co/xH3NmcsLOh",
+   "url": "https://x.com/elonmusk/status/2088732952641593806",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088732952641593806",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T21:01:57.348Z",
+   "text": "Frontier lab ARR crossed combined Windows + Office revenue in late June of this year (on our estimates).\n\nThey are toppling the Titans. https://t.co/xH3NmcsLOh",
+   "url": "https://x.com/elonmusk/status/2088732952641593806",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088673111205974429",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T17:04:10.038Z",
+   "text": "You don’t need to waste an hour digging through your Mac’s settings trying to figure out what’s wrong with your laptop\n\nGrok Build is insanely capable....just tell Grok Build what’s broken and let it investigate the machine for you\n\nYou can try things like:\n•  Trackpad suddenly behaving weird\n•  Battery draining ridiculously fast\n•  Microphone isn't working in calls. Diagnose it\n•  Some random website sending Chrome notifications every 10 seconds\n•  External monitor runs at 60Hz but supports 144Hz. Fix it\n•  Mac running hot or slowing down\n•  An app constantly crashing\n•  Something keeping you",
+   "url": "https://x.com/elonmusk/status/2088673111205974429",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088673111205974429",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T17:04:10.038Z",
+   "text": "You don’t need to waste an hour digging through your Mac’s settings trying to figure out what’s wrong with your laptop\n\nGrok Build is insanely capable....just tell Grok Build what’s broken and let it investigate the machine for you\n\nYou can try things like:\n•  Trackpad suddenly behaving weird\n•  Battery draining ridiculously fast\n•  Microphone isn't working in calls. Diagnose it\n•  Some random website sending Chrome notifications every 10 seconds\n•  External monitor runs at 60Hz but supports 144Hz. Fix it\n•  Mac running hot or slowing down\n•  An app constantly crashing\n•  Something keeping you",
+   "url": "https://x.com/elonmusk/status/2088673111205974429",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088633458893471779",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T14:26:36.190Z",
+   "text": "Posting my reply to @_sholtodouglas given that some of my comments about Anthropic on @theallinpod yesterday have been widely discussed here on X and I think the topic is important.",
+   "url": "https://x.com/elonmusk/status/2088633458893471779",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088633458893471779",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T14:26:36.190Z",
+   "text": "Posting my reply to @_sholtodouglas given that some of my comments about Anthropic on @theallinpod yesterday have been widely discussed here on X and I think the topic is important.",
+   "url": "https://x.com/elonmusk/status/2088633458893471779",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088497904600133728",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T05:27:57.528Z",
+   "text": "Government-owned airports cannot favor one religion over all others.\n\nDFW plans to install Islamic wudu washing facilities are illegal. I've directed a review of all state grants to both airports for possible revocation, and referred DFW & IAH to USDOT for investigation.\n\nTexas will not allow illegal religious discrimination at taxpayer-funded facilities.",
+   "url": "https://x.com/elonmusk/status/2088497904600133728",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088497904600133728",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T05:27:57.528Z",
+   "text": "Government-owned airports cannot favor one religion over all others.\n\nDFW plans to install Islamic wudu washing facilities are illegal. I've directed a review of all state grants to both airports for possible revocation, and referred DFW & IAH to USDOT for investigation.\n\nTexas will not allow illegal religious discrimination at taxpayer-funded facilities.",
+   "url": "https://x.com/elonmusk/status/2088497904600133728",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088491123027157065",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T05:01:00.675Z",
+   "text": "If you want to learn how to run one: https://t.co/S5MHKsNzzn\n\nGrok Build harness is likely best but you can also run this in Grok Bot!",
+   "url": "https://x.com/elonmusk/status/2088491123027157065",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088491123027157065",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T05:01:00.675Z",
+   "text": "If you want to learn how to run one: https://t.co/S5MHKsNzzn\n\nGrok Build harness is likely best but you can also run this in Grok Bot!",
+   "url": "https://x.com/elonmusk/status/2088491123027157065",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088484972965298489",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T04:36:34.386Z",
+   "text": "Grok 4.6 runs The Gauntlet",
+   "url": "https://x.com/elonmusk/status/2088484972965298489",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088484972965298489",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T04:36:34.386Z",
+   "text": "Grok 4.6 runs The Gauntlet",
+   "url": "https://x.com/elonmusk/status/2088484972965298489",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088463985938944130",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T03:13:10.689Z",
+   "text": "😂",
+   "url": "https://x.com/elonmusk/status/2088463985938944130",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088463985938944130",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T03:13:10.689Z",
+   "text": "😂",
+   "url": "https://x.com/elonmusk/status/2088463985938944130",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088445767673369044",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T02:00:47.116Z",
+   "text": "Any censorship required by governments is now clearly visible",
+   "url": "https://x.com/elonmusk/status/2088445767673369044",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088445767673369044",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T02:00:47.116Z",
+   "text": "Any censorship required by governments is now clearly visible",
+   "url": "https://x.com/elonmusk/status/2088445767673369044",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443636824301803",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:52:19.082Z",
+   "text": "\"I used to always wonder about my reach and visibility and was convinced something was wrong with my account. But it turns out my assumptions were wrong.\"\n\nNow you can check & verify.",
+   "url": "https://x.com/elonmusk/status/2088443636824301803",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443636824301803",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:52:19.082Z",
+   "text": "\"I used to always wonder about my reach and visibility and was convinced something was wrong with my account. But it turns out my assumptions were wrong.\"\n\nNow you can check & verify.",
+   "url": "https://x.com/elonmusk/status/2088443636824301803",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443593925001529",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:52:08.854Z",
+   "text": "@zarathustra5150 True",
+   "url": "https://x.com/elonmusk/status/2088443593925001529",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443593925001529",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:52:08.854Z",
+   "text": "@zarathustra5150 True",
+   "url": "https://x.com/elonmusk/status/2088443593925001529",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443051890917436",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:49:59.623Z",
+   "text": "Grok 4.6 now in Copilot",
+   "url": "https://x.com/elonmusk/status/2088443051890917436",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088443051890917436",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-15T01:49:59.623Z",
+   "text": "Grok 4.6 now in Copilot",
+   "url": "https://x.com/elonmusk/status/2088443051890917436",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088306926442430578",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T16:49:04.787Z",
+   "text": "Orbital compute will be the only way to scale AI probably sometime in 2029 due to power availability& permitting problems on land",
+   "url": "https://x.com/elonmusk/status/2088306926442430578",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088306926442430578",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T16:49:04.787Z",
+   "text": "Orbital compute will be the only way to scale AI probably sometime in 2029 due to power availability& permitting problems on land",
+   "url": "https://x.com/elonmusk/status/2088306926442430578",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088302714576896342",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T16:32:20.600Z",
+   "text": "\"Cursor and SpaceXAI are a deep cultural fit with one another. They both work with a pace and intensity that borders on the absurd. And they’re both defined by iteration.\"\n\n\"It doesn’t matter if you get it wrong the first time, or the second, or the third—even the tenth or the",
+   "url": "https://x.com/elonmusk/status/2088302714576896342",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088302714576896342",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T16:32:20.600Z",
+   "text": "\"Cursor and SpaceXAI are a deep cultural fit with one another. They both work with a pace and intensity that borders on the absurd. And they’re both defined by iteration.\"\n\n\"It doesn’t matter if you get it wrong the first time, or the second, or the third—even the tenth or the",
+   "url": "https://x.com/elonmusk/status/2088302714576896342",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088286607077990820",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T15:28:20.273Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2088286607077990820",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088286607077990820",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T15:28:20.273Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2088286607077990820",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088284368905134459",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T15:19:26.651Z",
+   "text": "Cursor has officially joined SpaceX. \n\nWe’re grateful to become part of such a special company, and it has been a privilege working with the SpaceXAI team. Lots ahead.",
+   "url": "https://x.com/elonmusk/status/2088284368905134459",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088284368905134459",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T15:19:26.651Z",
+   "text": "Cursor has officially joined SpaceX. \n\nWe’re grateful to become part of such a special company, and it has been a privilege working with the SpaceXAI team. Lots ahead.",
+   "url": "https://x.com/elonmusk/status/2088284368905134459",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088273489820061920",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T14:36:12.875Z",
+   "text": "It is an honor to have such a great team join @SpaceX",
+   "url": "https://x.com/elonmusk/status/2088273489820061920",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088273489820061920",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T14:36:12.875Z",
+   "text": "It is an honor to have such a great team join @SpaceX",
+   "url": "https://x.com/elonmusk/status/2088273489820061920",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088149393731981516",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T06:23:06.062Z",
+   "text": "How to use @bot",
+   "url": "https://x.com/elonmusk/status/2088149393731981516",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088149393731981516",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T06:23:06.062Z",
+   "text": "How to use @bot",
+   "url": "https://x.com/elonmusk/status/2088149393731981516",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088143429968564386",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:59:24.190Z",
+   "text": "Tesla Self-Driving 14.3.7 is quite a beautiful build. Like a world of art really. It cuts through dense LA traffic expertly",
+   "url": "https://x.com/elonmusk/status/2088143429968564386",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088143429968564386",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:59:24.190Z",
+   "text": "Tesla Self-Driving 14.3.7 is quite a beautiful build. Like a world of art really. It cuts through dense LA traffic expertly",
+   "url": "https://x.com/elonmusk/status/2088143429968564386",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088139169667113370",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:42:28.455Z",
+   "text": "Workflows are now in Grok Build.\n\nBuild plans the work, runs up to hundreds of agents in parallel, and comes back with one report.",
+   "url": "https://x.com/elonmusk/status/2088139169667113370",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088139169667113370",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:42:28.455Z",
+   "text": "Workflows are now in Grok Build.\n\nBuild plans the work, runs up to hundreds of agents in parallel, and comes back with one report.",
+   "url": "https://x.com/elonmusk/status/2088139169667113370",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088138867022995697",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:41:16.299Z",
+   "text": "Thrilled to receive this feedback from Tesla — they tackle the world’s most critical multimodal challenges. \n\nExtremely proud that the team’s work is paying off🚀",
+   "url": "https://x.com/elonmusk/status/2088138867022995697",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088138867022995697",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:41:16.299Z",
+   "text": "Thrilled to receive this feedback from Tesla — they tackle the world’s most critical multimodal challenges. \n\nExtremely proud that the team’s work is paying off🚀",
+   "url": "https://x.com/elonmusk/status/2088138867022995697",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088138697002668110",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:40:35.763Z",
+   "text": "Grok 4.6 ranks #1 on CursorBench for real-world coding",
+   "url": "https://x.com/elonmusk/status/2088138697002668110",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088138697002668110",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:40:35.763Z",
+   "text": "Grok 4.6 ranks #1 on CursorBench for real-world coding",
+   "url": "https://x.com/elonmusk/status/2088138697002668110",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088137563362013451",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:36:05.482Z",
+   "text": "Grok 4.6 from @SpaceXAI on ARC-AGI (Verified):\n\n- ARC-AGI-1: 87.5%, $0.30/task\n- ARC-AGI-2: 67.1%, $0.76/task\n- ARC-AGI-3: 2.11%, $5.6K\n\nOn ARC-AGI-3, Grok 4.6 with xhigh reasoning scored comparably to GPT-5.6 Sol with high reasoning, but cost $5.6K versus Sol's $15.2K. https://t.co/HJb3XWPs1K",
+   "url": "https://x.com/elonmusk/status/2088137563362013451",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088137563362013451",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:36:05.482Z",
+   "text": "Grok 4.6 from @SpaceXAI on ARC-AGI (Verified):\n\n- ARC-AGI-1: 87.5%, $0.30/task\n- ARC-AGI-2: 67.1%, $0.76/task\n- ARC-AGI-3: 2.11%, $5.6K\n\nOn ARC-AGI-3, Grok 4.6 with xhigh reasoning scored comparably to GPT-5.6 Sol with high reasoning, but cost $5.6K versus Sol's $15.2K. https://t.co/HJb3XWPs1K",
+   "url": "https://x.com/elonmusk/status/2088137563362013451",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088137315109449870",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:35:06.294Z",
+   "text": "Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2088137315109449870",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088137315109449870",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T05:35:06.294Z",
+   "text": "Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2088137315109449870",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127519740379338",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:56:10.896Z",
+   "text": "Use Grok 4.6 for CAD",
+   "url": "https://x.com/elonmusk/status/2088127519740379338",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127519740379338",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:56:10.896Z",
+   "text": "Use Grok 4.6 for CAD",
+   "url": "https://x.com/elonmusk/status/2088127519740379338",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127459971522726",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:55:56.646Z",
+   "text": "Try Grok 4.6 image & video understanding, it’s a major upgrade!",
+   "url": "https://x.com/elonmusk/status/2088127459971522726",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127459971522726",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:55:56.646Z",
+   "text": "Try Grok 4.6 image & video understanding, it’s a major upgrade!",
+   "url": "https://x.com/elonmusk/status/2088127459971522726",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127053786673609",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:54:19.804Z",
+   "text": "Build a voice agent in under 2 minutes.",
+   "url": "https://x.com/elonmusk/status/2088127053786673609",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088127053786673609",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:54:19.804Z",
+   "text": "Build a voice agent in under 2 minutes.",
+   "url": "https://x.com/elonmusk/status/2088127053786673609",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088125882284073265",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:49:40.496Z",
+   "text": "He built the computer vision system in my oven. (True story). \n\nSo when he praises something I listen a little harder.",
+   "url": "https://x.com/elonmusk/status/2088125882284073265",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088125882284073265",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:49:40.496Z",
+   "text": "He built the computer vision system in my oven. (True story). \n\nSo when he praises something I listen a little harder.",
+   "url": "https://x.com/elonmusk/status/2088125882284073265",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088124576685281766",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:44:29.217Z",
+   "text": "Kekius Maximus https://t.co/OD24y3viQv",
+   "url": "https://x.com/elonmusk/status/2088124576685281766",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088124576685281766",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T04:44:29.217Z",
+   "text": "Kekius Maximus https://t.co/OD24y3viQv",
+   "url": "https://x.com/elonmusk/status/2088124576685281766",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088100521261359218",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T03:08:53.957Z",
+   "text": "Grok 4.6 will work best with the Grok Build harness. The experience will be significantly worse without it, so best to evaluate using Build. \n\nhttps://t.co/RRE8XKbiRI",
+   "url": "https://x.com/elonmusk/status/2088100521261359218",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088100521261359218",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T03:08:53.957Z",
+   "text": "Grok 4.6 will work best with the Grok Build harness. The experience will be significantly worse without it, so best to evaluate using Build. \n\nhttps://t.co/RRE8XKbiRI",
+   "url": "https://x.com/elonmusk/status/2088100521261359218",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088100108403421278",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T03:07:15.524Z",
+   "text": "I’ve had my @Tesla for 9 days—and it’s already saved my life. Full Self-Driving with HW4 is mind-blowing.\n\nMy car drove me ~800 miles from Georgia to Texas without me touching the wheel or pedals, while avoiding multiple collisions.\n\nI’ve never felt safer in a vehicle.\n\nHere’s one example of a collision avoided, automatically captured on camera.\n\nIn this instance (though it doesn’t show my actual POV), sparks covered the windshield, lighting up the road like the Fourth of July and obstructing my view. Since I was in FSD, the car reacted immediately without overcorrecting like I likely would ha",
+   "url": "https://x.com/elonmusk/status/2088100108403421278",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088100108403421278",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-14T03:07:15.524Z",
+   "text": "I’ve had my @Tesla for 9 days—and it’s already saved my life. Full Self-Driving with HW4 is mind-blowing.\n\nMy car drove me ~800 miles from Georgia to Texas without me touching the wheel or pedals, while avoiding multiple collisions.\n\nI’ve never felt safer in a vehicle.\n\nHere’s one example of a collision avoided, automatically captured on camera.\n\nIn this instance (though it doesn’t show my actual POV), sparks covered the windshield, lighting up the road like the Fourth of July and obstructing my view. Since I was in FSD, the car reacted immediately without overcorrecting like I likely would ha",
+   "url": "https://x.com/elonmusk/status/2088100108403421278",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088046368459788402",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T23:33:42.923Z",
+   "text": "Unlike her bro, she doesn't try to hide it https://t.co/y5Py9gHB1C",
+   "url": "https://x.com/elonmusk/status/2088046368459788402",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088046368459788402",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T23:33:42.923Z",
+   "text": "Unlike her bro, she doesn't try to hide it https://t.co/y5Py9gHB1C",
+   "url": "https://x.com/elonmusk/status/2088046368459788402",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088037519312994480",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:58:33.122Z",
+   "text": "Tesla self-driving is amazing https://t.co/Tgc6Q7rABA",
+   "url": "https://x.com/elonmusk/status/2088037519312994480",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088037519312994480",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:58:33.122Z",
+   "text": "Tesla self-driving is amazing https://t.co/Tgc6Q7rABA",
+   "url": "https://x.com/elonmusk/status/2088037519312994480",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034588681531736",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:46:54.405Z",
+   "text": "Just took a Tesla Robotaxi ride in an area of Austin where the normal wait in the past was up to 20 minutes and my wait was only two minutes and this was consistent every time I did this! https://t.co/QlklgJfKZv",
+   "url": "https://x.com/elonmusk/status/2088034588681531736",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034588681531736",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:46:54.405Z",
+   "text": "Just took a Tesla Robotaxi ride in an area of Austin where the normal wait in the past was up to 20 minutes and my wait was only two minutes and this was consistent every time I did this! https://t.co/QlklgJfKZv",
+   "url": "https://x.com/elonmusk/status/2088034588681531736",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034147289764105",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:45:09.169Z",
+   "text": "We don’t just build in Memphis – we live, work, and invest here. We are committed to being good neighbors and responsible partners. \n\nSince joining the community in 2024, SpaceXAI has paid $30 million in taxes, supporting essential local services, public education, infrastructure, and more. We’re proud to call Memphis home – the road to understanding the universe starts here.",
+   "url": "https://x.com/elonmusk/status/2088034147289764105",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034147289764105",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:45:09.169Z",
+   "text": "We don’t just build in Memphis – we live, work, and invest here. We are committed to being good neighbors and responsible partners. \n\nSince joining the community in 2024, SpaceXAI has paid $30 million in taxes, supporting essential local services, public education, infrastructure, and more. We’re proud to call Memphis home – the road to understanding the universe starts here.",
+   "url": "https://x.com/elonmusk/status/2088034147289764105",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034100347027741",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:44:57.977Z",
+   "text": "Grok 4.6 is now available in Warp and the Warp Agent CLI. \n\nRun /connect-grok in Warp to sign in with your X Premium or SuperGrok subscription to get started right away. https://t.co/H64cOAtJ3I",
+   "url": "https://x.com/elonmusk/status/2088034100347027741",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088034100347027741",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:44:57.977Z",
+   "text": "Grok 4.6 is now available in Warp and the Warp Agent CLI. \n\nRun /connect-grok in Warp to sign in with your X Premium or SuperGrok subscription to get started right away. https://t.co/H64cOAtJ3I",
+   "url": "https://x.com/elonmusk/status/2088034100347027741",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088033835522859194",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:43:54.838Z",
+   "text": "grok 4.6 is live! a write up on my learnings, findings and tips to using the model! https://t.co/1D3yeieZDT",
+   "url": "https://x.com/elonmusk/status/2088033835522859194",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088033835522859194",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:43:54.838Z",
+   "text": "grok 4.6 is live! a write up on my learnings, findings and tips to using the model! https://t.co/1D3yeieZDT",
+   "url": "https://x.com/elonmusk/status/2088033835522859194",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088033597999473050",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:42:58.208Z",
+   "text": "Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2088033597999473050",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088033597999473050",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:42:58.208Z",
+   "text": "Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2088033597999473050",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088031576567193882",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:34:56.261Z",
+   "text": "Grok 4.6 built this 🤯\n\nAn exploded jet engine.\nHigh-bypass turbofan, then ignited. Fire, heat, N1/N2 spool, engine roars with sound.\n\nProcedural Three.js. No downloaded models. https://t.co/A409txiqeJ",
+   "url": "https://x.com/elonmusk/status/2088031576567193882",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088031576567193882",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:34:56.261Z",
+   "text": "Grok 4.6 built this 🤯\n\nAn exploded jet engine.\nHigh-bypass turbofan, then ignited. Fire, heat, N1/N2 spool, engine roars with sound.\n\nProcedural Three.js. No downloaded models. https://t.co/A409txiqeJ",
+   "url": "https://x.com/elonmusk/status/2088031576567193882",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088030560027349307",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:30:53.899Z",
+   "text": "1st Place: Nova taught Grok to reverse-engineer binaries into clean C. Started with 262KB GameBoy ROMs, ended up rebuilding a 1995 car’s ECU runtime.\n\n@theoc____ @supratikp07 @henryzhangumich https://t.co/joj3jVnZe9",
+   "url": "https://x.com/elonmusk/status/2088030560027349307",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088030560027349307",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:30:53.899Z",
+   "text": "1st Place: Nova taught Grok to reverse-engineer binaries into clean C. Started with 262KB GameBoy ROMs, ended up rebuilding a 1995 car’s ECU runtime.\n\n@theoc____ @supratikp07 @henryzhangumich https://t.co/joj3jVnZe9",
+   "url": "https://x.com/elonmusk/status/2088030560027349307",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088023268871557481",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:01:55.552Z",
+   "text": "Prosecute/Fauci",
+   "url": "https://x.com/elonmusk/status/2088023268871557481",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088023268871557481",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T22:01:55.552Z",
+   "text": "Prosecute/Fauci",
+   "url": "https://x.com/elonmusk/status/2088023268871557481",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088022659355328974",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:59:30.232Z",
+   "text": "Best demo I’ve seen yet — it’s this easy 👇",
+   "url": "https://x.com/elonmusk/status/2088022659355328974",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088022659355328974",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:59:30.232Z",
+   "text": "Best demo I’ve seen yet — it’s this easy 👇",
+   "url": "https://x.com/elonmusk/status/2088022659355328974",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088019335511965746",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:46:17.766Z",
+   "text": "Everybody knew this was happening but if you said it, you got kicked off social media. https://t.co/IHVdBsTvTx",
+   "url": "https://x.com/elonmusk/status/2088019335511965746",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088019335511965746",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:46:17.766Z",
+   "text": "Everybody knew this was happening but if you said it, you got kicked off social media. https://t.co/IHVdBsTvTx",
+   "url": "https://x.com/elonmusk/status/2088019335511965746",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088019180465303606",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:45:40.800Z",
+   "text": "What features are missing for you from Grok @bot I will compile this and push to the team.",
+   "url": "https://x.com/elonmusk/status/2088019180465303606",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088019180465303606",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:45:40.800Z",
+   "text": "What features are missing for you from Grok @bot I will compile this and push to the team.",
+   "url": "https://x.com/elonmusk/status/2088019180465303606",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088018917801218320",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:44:38.176Z",
+   "text": "He was a wise man",
+   "url": "https://x.com/elonmusk/status/2088018917801218320",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088018917801218320",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:44:38.176Z",
+   "text": "He was a wise man",
+   "url": "https://x.com/elonmusk/status/2088018917801218320",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088010333008838938",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:10:31.402Z",
+   "text": "𝕏 is the most transparent platform on the internet.\n\nI was able to see if my account or posts were being suppressed, understand the exact reason for any visibility limits, and even download the full report.\n\nHere’s how easy and transparent it was 👇 https://t.co/qCkYGp5aa3",
+   "url": "https://x.com/elonmusk/status/2088010333008838938",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088010333008838938",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:10:31.402Z",
+   "text": "𝕏 is the most transparent platform on the internet.\n\nI was able to see if my account or posts were being suppressed, understand the exact reason for any visibility limits, and even download the full report.\n\nHere’s how easy and transparent it was 👇 https://t.co/qCkYGp5aa3",
+   "url": "https://x.com/elonmusk/status/2088010333008838938",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088010025641836876",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:09:18.120Z",
+   "text": "Grok 4.6 just matched Claude Fable 5 on Perplexity’s WANDR benchmark....at more than 60% lower cost\n\nBoth score exactly 0.496\n\nBut the cost per task is ridiculous:\n•  Grok 4.6 → $7.58\n•  Claude Fable 5 → $20.30\n\nSame benchmark performance....for a fraction of the cost and Grok 4.6 also comfortably outperforms GPT-5.6 Sol\n\nGrok 4.6’s efficiency is totally insane",
+   "url": "https://x.com/elonmusk/status/2088010025641836876",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2088010025641836876",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T21:09:18.120Z",
+   "text": "Grok 4.6 just matched Claude Fable 5 on Perplexity’s WANDR benchmark....at more than 60% lower cost\n\nBoth score exactly 0.496\n\nBut the cost per task is ridiculous:\n•  Grok 4.6 → $7.58\n•  Claude Fable 5 → $20.30\n\nSame benchmark performance....for a fraction of the cost and Grok 4.6 also comfortably outperforms GPT-5.6 Sol\n\nGrok 4.6’s efficiency is totally insane",
+   "url": "https://x.com/elonmusk/status/2088010025641836876",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087984574768816159",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:28:10.159Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2087984574768816159",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087984574768816159",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:28:10.159Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2087984574768816159",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087984146454880326",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:26:28.041Z",
+   "text": "Grok 4.6 ranks #1 on the GPQA Diamond leaderboard 🧠\n\nGrok 4.6 (high) scores 95% - the highest score on the chart for graduate-level scientific reasoning\n\nIt outperforms Claude Fable 5, Opus 5, GPT-5.6 Sol and Kimi K3 https://t.co/q0ombjAoEa",
+   "url": "https://x.com/elonmusk/status/2087984146454880326",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087984146454880326",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:26:28.041Z",
+   "text": "Grok 4.6 ranks #1 on the GPQA Diamond leaderboard 🧠\n\nGrok 4.6 (high) scores 95% - the highest score on the chart for graduate-level scientific reasoning\n\nIt outperforms Claude Fable 5, Opus 5, GPT-5.6 Sol and Kimi K3 https://t.co/q0ombjAoEa",
+   "url": "https://x.com/elonmusk/status/2087984146454880326",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087983459088122243",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:23:44.160Z",
+   "text": "Tried Grok 4.6 on my bug bench an hour after release. 105 hidden bugs in two real repos, judged blind.\n\nGrok 4.5: 17 (+10 non-planted)\nGrok 4.6: 27 (+15 non-planted)\nFable 5: 29 (+2 non-planted)\n\nLooks like it may be my new default model. The best combination of time, value, and cost.\n\n4.7 is dropping soon. That may be an even bigger jump.",
+   "url": "https://x.com/elonmusk/status/2087983459088122243",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087983459088122243",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:23:44.160Z",
+   "text": "Tried Grok 4.6 on my bug bench an hour after release. 105 hidden bugs in two real repos, judged blind.\n\nGrok 4.5: 17 (+10 non-planted)\nGrok 4.6: 27 (+15 non-planted)\nFable 5: 29 (+2 non-planted)\n\nLooks like it may be my new default model. The best combination of time, value, and cost.\n\n4.7 is dropping soon. That may be an even bigger jump.",
+   "url": "https://x.com/elonmusk/status/2087983459088122243",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087980323808084194",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:11:16.651Z",
+   "text": "August 13, 1997, is the day it all started. \n\nThe very first episode of #SouthPark premiered 29 years ago today. \n\nCelebrate #SouthParkDay and watch all seasons exclusively on #ParamountPlus! https://t.co/Dq8j0X8vTM",
+   "url": "https://x.com/elonmusk/status/2087980323808084194",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087980323808084194",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:11:16.651Z",
+   "text": "August 13, 1997, is the day it all started. \n\nThe very first episode of #SouthPark premiered 29 years ago today. \n\nCelebrate #SouthParkDay and watch all seasons exclusively on #ParamountPlus! https://t.co/Dq8j0X8vTM",
+   "url": "https://x.com/elonmusk/status/2087980323808084194",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087979619618082898",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:08:28.759Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2087979619618082898",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087979619618082898",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T19:08:28.759Z",
+   "text": "Grok",
+   "url": "https://x.com/elonmusk/status/2087979619618082898",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087975320938840521",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:51:23.874Z",
+   "text": "Less than 48 hours ago, SpaceXAI dropped Grok 4.6.\n\nPeople are already building crazy stuff with it.\n\n10 wild examples:",
+   "url": "https://x.com/elonmusk/status/2087975320938840521",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087975320938840521",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:51:23.874Z",
+   "text": "Less than 48 hours ago, SpaceXAI dropped Grok 4.6.\n\nPeople are already building crazy stuff with it.\n\n10 wild examples:",
+   "url": "https://x.com/elonmusk/status/2087975320938840521",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087974756012159128",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:49:09.185Z",
+   "text": "All other sources of energy combined are utterly insignificant compared to the Sun",
+   "url": "https://x.com/elonmusk/status/2087974756012159128",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087974756012159128",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:49:09.185Z",
+   "text": "All other sources of energy combined are utterly insignificant compared to the Sun",
+   "url": "https://x.com/elonmusk/status/2087974756012159128",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087971949850796219",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:38:00.144Z",
+   "text": "You know how everyone started seeing their friends in the timeline a few weeks ago?\n\nWith our new open-source code base, you'd also have been able to see what changed under the hood -- here's the story: https://t.co/4e4HctA7CI",
+   "url": "https://x.com/elonmusk/status/2087971949850796219",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087971949850796219",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:38:00.144Z",
+   "text": "You know how everyone started seeing their friends in the timeline a few weeks ago?\n\nWith our new open-source code base, you'd also have been able to see what changed under the hood -- here's the story: https://t.co/4e4HctA7CI",
+   "url": "https://x.com/elonmusk/status/2087971949850796219",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087971117298340221",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:34:41.648Z",
+   "text": "It really is. \n\nThe mission is advancement of civilization and propagation of consciousness to the stars.",
+   "url": "https://x.com/elonmusk/status/2087971117298340221",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087971117298340221",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:34:41.648Z",
+   "text": "It really is. \n\nThe mission is advancement of civilization and propagation of consciousness to the stars.",
+   "url": "https://x.com/elonmusk/status/2087971117298340221",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970693065355290",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:33:00.503Z",
+   "text": "A lot of people hit their usage limits fast, so we’re providing more free usage",
+   "url": "https://x.com/elonmusk/status/2087970693065355290",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970693065355290",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:33:00.503Z",
+   "text": "A lot of people hit their usage limits fast, so we’re providing more free usage",
+   "url": "https://x.com/elonmusk/status/2087970693065355290",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970387002855683",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:31:47.532Z",
+   "text": "Try Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2087970387002855683",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970387002855683",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:31:47.532Z",
+   "text": "Try Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2087970387002855683",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970185529487807",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:30:59.497Z",
+   "text": "In making 𝕏 open source, we are actively seeking criticism to improve fairness and quality of algorithmic recommendations",
+   "url": "https://x.com/elonmusk/status/2087970185529487807",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087970185529487807",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:30:59.497Z",
+   "text": "In making 𝕏 open source, we are actively seeking criticism to improve fairness and quality of algorithmic recommendations",
+   "url": "https://x.com/elonmusk/status/2087970185529487807",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087968647553700155",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:24:52.815Z",
+   "text": "Grok 4.6 is pretty pretty good. Spent a few hours with it last night. A few impressions:\n- quite fast for the intelligence \n- prose descriptions of complex code is concise and clear\n- able to tackle hard problems (e.g. successfully built a RAM probe to pull position information from the PRG emulator I'm using)\n- Seems particularly good at longer running tasks\n- May be even more autistic than 5.6? It does exactly what I ask. Not more. And often will take things very (too?) literally \n- Gonna try it as my primary driver and see how it goes, but so far, quite favorable",
+   "url": "https://x.com/elonmusk/status/2087968647553700155",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087968647553700155",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:24:52.815Z",
+   "text": "Grok 4.6 is pretty pretty good. Spent a few hours with it last night. A few impressions:\n- quite fast for the intelligence \n- prose descriptions of complex code is concise and clear\n- able to tackle hard problems (e.g. successfully built a RAM probe to pull position information from the PRG emulator I'm using)\n- Seems particularly good at longer running tasks\n- May be even more autistic than 5.6? It does exactly what I ask. Not more. And often will take things very (too?) literally \n- Gonna try it as my primary driver and see how it goes, but so far, quite favorable",
+   "url": "https://x.com/elonmusk/status/2087968647553700155",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087966834519675053",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:17:40.554Z",
+   "text": "We are making 𝕏 open source. \n\nTransparency build trust.",
+   "url": "https://x.com/elonmusk/status/2087966834519675053",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087966834519675053",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T18:17:40.554Z",
+   "text": "We are making 𝕏 open source. \n\nTransparency build trust.",
+   "url": "https://x.com/elonmusk/status/2087966834519675053",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087912258856788133",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:40:48.702Z",
+   "text": "Grok Bot has taken over the entire internet. And for good reason\n\nIt is an EXCELLENT AI agent\n\nBut you HAVE to set it up the right way\n\nHere are the first 5 steps to make your Grok Bot agent team SUPER powerful:\n\n1. Brain dump everything about yourself, goals, passions, and career into the initial agent. This is going to give it the context it needs to set up your agent team\n\n2. Next, prompt the agent \"Based on what you know about me, what do you think would be the best set up of this Grok Bot app? Which bots should I make and what should their responsibilities be? This should enable the best ",
+   "url": "https://x.com/elonmusk/status/2087912258856788133",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087912258856788133",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:40:48.702Z",
+   "text": "Grok Bot has taken over the entire internet. And for good reason\n\nIt is an EXCELLENT AI agent\n\nBut you HAVE to set it up the right way\n\nHere are the first 5 steps to make your Grok Bot agent team SUPER powerful:\n\n1. Brain dump everything about yourself, goals, passions, and career into the initial agent. This is going to give it the context it needs to set up your agent team\n\n2. Next, prompt the agent \"Based on what you know about me, what do you think would be the best set up of this Grok Bot app? Which bots should I make and what should their responsibilities be? This should enable the best ",
+   "url": "https://x.com/elonmusk/status/2087912258856788133",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087910515246784773",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:33:52.993Z",
+   "text": "Not bad",
+   "url": "https://x.com/elonmusk/status/2087910515246784773",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087910515246784773",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:33:52.993Z",
+   "text": "Not bad",
+   "url": "https://x.com/elonmusk/status/2087910515246784773",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087909414418235548",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:29:30.535Z",
+   "text": "https://t.co/EkmupT8AST",
+   "url": "https://x.com/elonmusk/status/2087909414418235548",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087909414418235548",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:29:30.535Z",
+   "text": "https://t.co/EkmupT8AST",
+   "url": "https://x.com/elonmusk/status/2087909414418235548",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087908435643814016",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:25:37.177Z",
+   "text": "Grok Bot just passed Google’s “I'm not a robot?” test\nI fail this task sometimes tbh 😅 https://t.co/NVI8DVg4US",
+   "url": "https://x.com/elonmusk/status/2087908435643814016",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087908435643814016",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T14:25:37.177Z",
+   "text": "Grok Bot just passed Google’s “I'm not a robot?” test\nI fail this task sometimes tbh 😅 https://t.co/NVI8DVg4US",
+   "url": "https://x.com/elonmusk/status/2087908435643814016",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087822520128823438",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T08:44:13.322Z",
+   "text": "https://t.co/ToZHdbSK3E",
+   "url": "https://x.com/elonmusk/status/2087822520128823438",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087822520128823438",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T08:44:13.322Z",
+   "text": "https://t.co/ToZHdbSK3E",
+   "url": "https://x.com/elonmusk/status/2087822520128823438",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087770286364270882",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:16:39.822Z",
+   "text": "one best thing about Grok 4.6 is that you don't have to set a goal or loop\nIt now works for a long time autonomously as long as it can finish the job and it really really tries to finish the job",
+   "url": "https://x.com/elonmusk/status/2087770286364270882",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087770286364270882",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:16:39.822Z",
+   "text": "one best thing about Grok 4.6 is that you don't have to set a goal or loop\nIt now works for a long time autonomously as long as it can finish the job and it really really tries to finish the job",
+   "url": "https://x.com/elonmusk/status/2087770286364270882",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087768706193789006",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:10:23.080Z",
+   "text": "Maybe it's just because it's new and shiny but I'm obsessed with with Grok Bot.\n\nThe form factor is so fun, especially when combined with text to speech. You can FLY.\n\nAutomations just work, cross-bot messaging works perfectly (I do most everything through my \"chief of staff\"). https://t.co/tEAcRqmfTT",
+   "url": "https://x.com/elonmusk/status/2087768706193789006",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087768706193789006",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:10:23.080Z",
+   "text": "Maybe it's just because it's new and shiny but I'm obsessed with with Grok Bot.\n\nThe form factor is so fun, especially when combined with text to speech. You can FLY.\n\nAutomations just work, cross-bot messaging works perfectly (I do most everything through my \"chief of staff\"). https://t.co/tEAcRqmfTT",
+   "url": "https://x.com/elonmusk/status/2087768706193789006",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087766835609719230",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:02:57.098Z",
+   "text": "I’m not sure who made this.\n\nBut it rocks. https://t.co/MrSeaeqPDv",
+   "url": "https://x.com/elonmusk/status/2087766835609719230",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087766835609719230",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T05:02:57.098Z",
+   "text": "I’m not sure who made this.\n\nBut it rocks. https://t.co/MrSeaeqPDv",
+   "url": "https://x.com/elonmusk/status/2087766835609719230",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087760446212522196",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T04:37:33.747Z",
+   "text": "https://t.co/irXUkk1duy",
+   "url": "https://x.com/elonmusk/status/2087760446212522196",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087760446212522196",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T04:37:33.747Z",
+   "text": "https://t.co/irXUkk1duy",
+   "url": "https://x.com/elonmusk/status/2087760446212522196",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087760069693997530",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T04:36:03.978Z",
+   "text": "Grok 4.6 has a great sense of humor 😂",
+   "url": "https://x.com/elonmusk/status/2087760069693997530",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087760069693997530",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-13T04:36:03.978Z",
+   "text": "Grok 4.6 has a great sense of humor 😂",
+   "url": "https://x.com/elonmusk/status/2087760069693997530",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087668743929487420",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T22:33:10.219Z",
+   "text": "Grok 4.6 reaches #1 on @databricks",
+   "url": "https://x.com/elonmusk/status/2087668743929487420",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087668743929487420",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T22:33:10.219Z",
+   "text": "Grok 4.6 reaches #1 on @databricks",
+   "url": "https://x.com/elonmusk/status/2087668743929487420",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087618366089662466",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T19:12:59.206Z",
+   "text": "one step closer to moon cannon and party. https://t.co/VFG3MNNb3D",
+   "url": "https://x.com/elonmusk/status/2087618366089662466",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087618366089662466",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T19:12:59.206Z",
+   "text": "one step closer to moon cannon and party. https://t.co/VFG3MNNb3D",
+   "url": "https://x.com/elonmusk/status/2087618366089662466",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087618223642640566",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T19:12:25.244Z",
+   "text": "give 4.6 a try and let us know how it goes. your feedback is a big part of why the model gets better with each iteration.",
+   "url": "https://x.com/elonmusk/status/2087618223642640566",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087618223642640566",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T19:12:25.244Z",
+   "text": "give 4.6 a try and let us know how it goes. your feedback is a big part of why the model gets better with each iteration.",
+   "url": "https://x.com/elonmusk/status/2087618223642640566",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602782127915153",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:11:03.700Z",
+   "text": "In case you missed it yesterday, here is the full video of Elon Musk giving a company update on the future of SpaceX: https://t.co/etTOUlUAOO",
+   "url": "https://x.com/elonmusk/status/2087602782127915153",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602782127915153",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:11:03.700Z",
+   "text": "In case you missed it yesterday, here is the full video of Elon Musk giving a company update on the future of SpaceX: https://t.co/etTOUlUAOO",
+   "url": "https://x.com/elonmusk/status/2087602782127915153",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602571687178700",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:10:13.527Z",
+   "text": "SPACEXAI: Grok 4.6 leads on the two strongest knowledge-work / real-world productivity benchmarks (GDPVal-AA and AA-Briefcase) and on the legal benchmark, while remaining highly competitive on coding-agent and general intelligence metrics.",
+   "url": "https://x.com/elonmusk/status/2087602571687178700",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602571687178700",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:10:13.527Z",
+   "text": "SPACEXAI: Grok 4.6 leads on the two strongest knowledge-work / real-world productivity benchmarks (GDPVal-AA and AA-Briefcase) and on the legal benchmark, while remaining highly competitive on coding-agent and general intelligence metrics.",
+   "url": "https://x.com/elonmusk/status/2087602571687178700",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602469778166195",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:09:49.230Z",
+   "text": "Try out Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2087602469778166195",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087602469778166195",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:09:49.230Z",
+   "text": "Try out Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2087602469778166195",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087601785833951705",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:07:06.165Z",
+   "text": "Try out Grok 4.6!\n\nDouble your tokens for next 7 days.",
+   "url": "https://x.com/elonmusk/status/2087601785833951705",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087601785833951705",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T18:07:06.165Z",
+   "text": "Try out Grok 4.6!\n\nDouble your tokens for next 7 days.",
+   "url": "https://x.com/elonmusk/status/2087601785833951705",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087594669459001801",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:38:49.489Z",
+   "text": "Try Grok 4.6 on tough real-world tasks!",
+   "url": "https://x.com/elonmusk/status/2087594669459001801",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087594669459001801",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:38:49.489Z",
+   "text": "Try Grok 4.6 on tough real-world tasks!",
+   "url": "https://x.com/elonmusk/status/2087594669459001801",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590643258597577",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:22:49.568Z",
+   "text": "Excited to release Grok 4.6. With each release, Grok is becoming a more capable digital colleague.\n\n4.6 is significantly better at difficult tasks and knowledge work. It combines Opus-class intelligence and polish with very low cost and high speed.",
+   "url": "https://x.com/elonmusk/status/2087590643258597577",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590643258597577",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:22:49.568Z",
+   "text": "Excited to release Grok 4.6. With each release, Grok is becoming a more capable digital colleague.\n\n4.6 is significantly better at difficult tasks and knowledge work. It combines Opus-class intelligence and polish with very low cost and high speed.",
+   "url": "https://x.com/elonmusk/status/2087590643258597577",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590579903631614",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:22:34.463Z",
+   "text": "Congrats to the @SpaceXAI team on the release of Grok 4.6.\n\nGrok 4.6 brings frontier intelligence, running and trained on NVIDIA GB300 NVL72 with NVLink to deliver exceptional performance, reliability and lowest token cost.",
+   "url": "https://x.com/elonmusk/status/2087590579903631614",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590579903631614",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:22:34.463Z",
+   "text": "Congrats to the @SpaceXAI team on the release of Grok 4.6.\n\nGrok 4.6 brings frontier intelligence, running and trained on NVIDIA GB300 NVL72 with NVLink to deliver exceptional performance, reliability and lowest token cost.",
+   "url": "https://x.com/elonmusk/status/2087590579903631614",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590262294159447",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:21:18.739Z",
+   "text": "Grok 4.6 is a leap in intelligence and persistence. From completing debugging tasks to building apps from scratch, Grok 4.6 is a fast, dependable, and smart companion.\n\nTry it now in Grok Build, Cursor, Grok Bot, and the SpaceXAI API!",
+   "url": "https://x.com/elonmusk/status/2087590262294159447",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590262294159447",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:21:18.739Z",
+   "text": "Grok 4.6 is a leap in intelligence and persistence. From completing debugging tasks to building apps from scratch, Grok 4.6 is a fast, dependable, and smart companion.\n\nTry it now in Grok Build, Cursor, Grok Bot, and the SpaceXAI API!",
+   "url": "https://x.com/elonmusk/status/2087590262294159447",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590130282570184",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:20:47.265Z",
+   "text": "Grok 4.6 is an excellent model.\nI’ve been using it heavily for the past couple of weeks and it handles everything from simple coding & code review all the way to designing and debugging complex systems with ease.\nWhat stands out even more is how strong it is outside of coding - deep research, long-form reasoning, planning, writing, and agentic workflows all feel noticeably sharper.",
+   "url": "https://x.com/elonmusk/status/2087590130282570184",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087590130282570184",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:20:47.265Z",
+   "text": "Grok 4.6 is an excellent model.\nI’ve been using it heavily for the past couple of weeks and it handles everything from simple coding & code review all the way to designing and debugging complex systems with ease.\nWhat stands out even more is how strong it is outside of coding - deep research, long-form reasoning, planning, writing, and agentic workflows all feel noticeably sharper.",
+   "url": "https://x.com/elonmusk/status/2087590130282570184",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087588014767976890",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:12:22.887Z",
+   "text": "Pareto gold for Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2087588014767976890",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087588014767976890",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:12:22.887Z",
+   "text": "Pareto gold for Grok 4.6",
+   "url": "https://x.com/elonmusk/status/2087588014767976890",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087587240277049622",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:09:18.234Z",
+   "text": "Tesla FSD FTW",
+   "url": "https://x.com/elonmusk/status/2087587240277049622",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087587240277049622",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:09:18.234Z",
+   "text": "Tesla FSD FTW",
+   "url": "https://x.com/elonmusk/status/2087587240277049622",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586860868755703",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:07:47.776Z",
+   "text": "Grok is the most efficient high intelligence AI",
+   "url": "https://x.com/elonmusk/status/2087586860868755703",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586860868755703",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:07:47.776Z",
+   "text": "Grok is the most efficient high intelligence AI",
+   "url": "https://x.com/elonmusk/status/2087586860868755703",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586617892770297",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:06:49.846Z",
+   "text": "Announcing Grok Voice Think Fast 2.0, our next-generation voice model with improved intelligence, transcription accuracy, and conversational capabilities.\n\nhttps://t.co/XUiX1CouKz https://t.co/Nel3zwzkwY",
+   "url": "https://x.com/elonmusk/status/2087586617892770297",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586617892770297",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:06:49.846Z",
+   "text": "Announcing Grok Voice Think Fast 2.0, our next-generation voice model with improved intelligence, transcription accuracy, and conversational capabilities.\n\nhttps://t.co/XUiX1CouKz https://t.co/Nel3zwzkwY",
+   "url": "https://x.com/elonmusk/status/2087586617892770297",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586063682596905",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:04:37.712Z",
+   "text": "Grok 4.6 is objectively #1 when considering intelligence, speed & cost https://t.co/1SowBEzlJV",
+   "url": "https://x.com/elonmusk/status/2087586063682596905",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087586063682596905",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:04:37.712Z",
+   "text": "Grok 4.6 is objectively #1 when considering intelligence, speed & cost https://t.co/1SowBEzlJV",
+   "url": "https://x.com/elonmusk/status/2087586063682596905",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087585217842487424",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:01:16.048Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2087585217842487424",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087585217842487424",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T17:01:16.048Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2087585217842487424",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087584127042408907",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T16:56:55.981Z",
+   "text": "Grok 4.6 is now one of the top models in the world for agentic workflows\n\nIt ranks #1 on the Artificial Analysis Agentic Index, tied with Claude Opus 5 Max\n\nAgentic AI is about more than answering questions\n\nIt measures:\n• Tool use\n• Planning\n• Autonomy\n• Complex problem solving\n\nGrok 4.6 tops the chart",
+   "url": "https://x.com/elonmusk/status/2087584127042408907",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087584127042408907",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T16:56:55.981Z",
+   "text": "Grok 4.6 is now one of the top models in the world for agentic workflows\n\nIt ranks #1 on the Artificial Analysis Agentic Index, tied with Claude Opus 5 Max\n\nAgentic AI is about more than answering questions\n\nIt measures:\n• Tool use\n• Planning\n• Autonomy\n• Complex problem solving\n\nGrok 4.6 tops the chart",
+   "url": "https://x.com/elonmusk/status/2087584127042408907",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087566406921617534",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:46:31.175Z",
+   "text": "Grok 4.6 is a banger",
+   "url": "https://x.com/elonmusk/status/2087566406921617534",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087566406921617534",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:46:31.175Z",
+   "text": "Grok 4.6 is a banger",
+   "url": "https://x.com/elonmusk/status/2087566406921617534",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565463467565526",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:42:46.238Z",
+   "text": "As soon as I got the new for the release for Grok Bot i just said Grok build to install it...and it handled the entire process for me\n\ni've been doing a lot of these tasks since the release of Grok Build\nI never actually installed anything myself since than.....searching and downloading and installing myself is a lot of time compared to what Grok build can do it\n\nit’s super easy and it also tells you everything you need to know after it completes the tasks...that's how I got to know that you can power it up with your SuperGrok Heavy subscription\n\ni literally use it so much for daily routines..",
+   "url": "https://x.com/elonmusk/status/2087565463467565526",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565463467565526",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:42:46.238Z",
+   "text": "As soon as I got the new for the release for Grok Bot i just said Grok build to install it...and it handled the entire process for me\n\ni've been doing a lot of these tasks since the release of Grok Build\nI never actually installed anything myself since than.....searching and downloading and installing myself is a lot of time compared to what Grok build can do it\n\nit’s super easy and it also tells you everything you need to know after it completes the tasks...that's how I got to know that you can power it up with your SuperGrok Heavy subscription\n\ni literally use it so much for daily routines..",
+   "url": "https://x.com/elonmusk/status/2087565463467565526",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565375739474306",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:42:25.322Z",
+   "text": "Grok 4.6 reaches 1753 ELO",
+   "url": "https://x.com/elonmusk/status/2087565375739474306",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565375739474306",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:42:25.322Z",
+   "text": "Grok 4.6 reaches 1753 ELO",
+   "url": "https://x.com/elonmusk/status/2087565375739474306",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565020158992709",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:41:00.545Z",
+   "text": "Grok 4.6 is now out 🚀🚀🚀\n\nSmart, fast & amazing bang for buck!",
+   "url": "https://x.com/elonmusk/status/2087565020158992709",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087565020158992709",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T15:41:00.545Z",
+   "text": "Grok 4.6 is now out 🚀🚀🚀\n\nSmart, fast & amazing bang for buck!",
+   "url": "https://x.com/elonmusk/status/2087565020158992709",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087435321072078911",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T07:05:37.873Z",
+   "text": "Everyone else is talking about building ASI to like monopolize b2b saas and Elon is talking about building a kardashev II sentient sun  https://t.co/ZtLAvAGz6y",
+   "url": "https://x.com/elonmusk/status/2087435321072078911",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087435321072078911",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T07:05:37.873Z",
+   "text": "Everyone else is talking about building ASI to like monopolize b2b saas and Elon is talking about building a kardashev II sentient sun  https://t.co/ZtLAvAGz6y",
+   "url": "https://x.com/elonmusk/status/2087435321072078911",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087435149818691835",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T07:04:57.043Z",
+   "text": "meeting more and more people who are daily driving grok",
+   "url": "https://x.com/elonmusk/status/2087435149818691835",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087435149818691835",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T07:04:57.043Z",
+   "text": "meeting more and more people who are daily driving grok",
+   "url": "https://x.com/elonmusk/status/2087435149818691835",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087433701764497852",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T06:59:11.800Z",
+   "text": "Grok Build is extremely powerful",
+   "url": "https://x.com/elonmusk/status/2087433701764497852",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087433701764497852",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T06:59:11.800Z",
+   "text": "Grok Build is extremely powerful",
+   "url": "https://x.com/elonmusk/status/2087433701764497852",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087433011478634944",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T06:56:27.223Z",
+   "text": "How to use Grok Build",
+   "url": "https://x.com/elonmusk/status/2087433011478634944",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087433011478634944",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T06:56:27.223Z",
+   "text": "How to use Grok Build",
+   "url": "https://x.com/elonmusk/status/2087433011478634944",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087410119256764540",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:25:29.292Z",
+   "text": "https://t.co/UnPb7HvXfF",
+   "url": "https://x.com/elonmusk/status/2087410119256764540",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087410119256764540",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:25:29.292Z",
+   "text": "https://t.co/UnPb7HvXfF",
+   "url": "https://x.com/elonmusk/status/2087410119256764540",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409845549068360",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:24:24.035Z",
+   "text": "ELON MUSK ON BUILDING A “STAR MIND” POWERED BY THE SUN\n\n“We’ve already built the most powerful AI training clusters in the world. And then what we expect to do by the end of next year is about 10 times more than what we’ve done thus far. This will be very important practice for space AI.\n\nAnd I do think that AI training will continue to be on the ground, but AI inference, the day-to-day use of AI, will be in space. So we’re aiming to get to 10 gigawatts by the end of next year. This is depending on what the value per watt is.\n\nIf the value per watt is probably going to be $30 to $50, which mea",
+   "url": "https://x.com/elonmusk/status/2087409845549068360",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409845549068360",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:24:24.035Z",
+   "text": "ELON MUSK ON BUILDING A “STAR MIND” POWERED BY THE SUN\n\n“We’ve already built the most powerful AI training clusters in the world. And then what we expect to do by the end of next year is about 10 times more than what we’ve done thus far. This will be very important practice for space AI.\n\nAnd I do think that AI training will continue to be on the ground, but AI inference, the day-to-day use of AI, will be in space. So we’re aiming to get to 10 gigawatts by the end of next year. This is depending on what the value per watt is.\n\nIf the value per watt is probably going to be $30 to $50, which mea",
+   "url": "https://x.com/elonmusk/status/2087409845549068360",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409610022084718",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:23:27.881Z",
+   "text": "Grok Bot is a workhorse \n\nAll the repetitive tasks I found myself wasting my time doing I just have Grok Bot do for me now https://t.co/I49qlfXvPQ",
+   "url": "https://x.com/elonmusk/status/2087409610022084718",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409610022084718",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:23:27.881Z",
+   "text": "Grok Bot is a workhorse \n\nAll the repetitive tasks I found myself wasting my time doing I just have Grok Bot do for me now https://t.co/I49qlfXvPQ",
+   "url": "https://x.com/elonmusk/status/2087409610022084718",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409427888603229",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:22:44.457Z",
+   "text": "Grok Bot",
+   "url": "https://x.com/elonmusk/status/2087409427888603229",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409427888603229",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:22:44.457Z",
+   "text": "Grok Bot",
+   "url": "https://x.com/elonmusk/status/2087409427888603229",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409075009274035",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:21:20.324Z",
+   "text": "SpaceX company update",
+   "url": "https://x.com/elonmusk/status/2087409075009274035",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087409075009274035",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-12T05:21:20.324Z",
+   "text": "SpaceX company update",
+   "url": "https://x.com/elonmusk/status/2087409075009274035",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087261139877126375",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:33:29.840Z",
+   "text": "Around 43% of the German population aged under 5 now has a foreign background.",
+   "url": "https://x.com/elonmusk/status/2087261139877126375",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087261139877126375",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:33:29.840Z",
+   "text": "Around 43% of the German population aged under 5 now has a foreign background.",
+   "url": "https://x.com/elonmusk/status/2087261139877126375",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
   {
    "id": "2087260966660759954",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T19:32:00.000Z",
+   "t": "2026-08-11T19:32:48.542Z",
    "text": "Moonbase Alpha will be so cool. \n\nAnd we want to make it so that anyone can go to the Moon if they want.",
    "url": "https://x.com/elonmusk/status/2087260966660759954",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087260966660759954",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:32:48.542Z",
+   "text": "Moonbase Alpha will be so cool. \n\nAnd we want to make it so that anyone can go to the Moon if they want.",
+   "url": "https://x.com/elonmusk/status/2087260966660759954",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087260449964429796",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:30:45.352Z",
+   "text": "I’m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink — going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention to this matter!",
+   "url": "https://x.com/elonmusk/status/2087260449964429796",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087260449964429796",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T19:30:45.352Z",
+   "text": "I’m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink — going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention to this matter!",
+   "url": "https://x.com/elonmusk/status/2087260449964429796",
+   "retweet": false,
+   "tier": "ARCHIVE"
   },
   {
    "id": "2087260262525223221",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T19:30:00.000Z",
+   "t": "2026-08-11T19:30:00.663Z",
    "text": "You can make your own steampunk movies with Grok Imagine",
    "url": "https://x.com/elonmusk/status/2087260262525223221",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
   },
   {
-   "id": "2087258664428245251",
+   "id": "2087260262525223221",
    "handle": "elonmusk",
-   "author": "Jason",
-   "t": "2026-08-11T19:23:00.000Z",
-   "text": "I\u2019m picking commercial flights based on starlink, not total time, route or price \n\nThis new low cost Japan carrier @ZIPAIRTokyo has 8 of 8 planes with starlink \u2014 going to drive to Houston to take them going forward \n\nGet moving on long haul flights @united!!! Thank you for your attention\u00a0to this matter!",
-   "url": "https://x.com/Jason/status/2087258664428245251",
-   "retweet": true,
-   "tier": "SCRAPE"
+   "author": "elonmusk",
+   "t": "2026-08-11T19:30:00.663Z",
+   "text": "You can make your own steampunk movies with Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2087260262525223221",
+   "retweet": false,
+   "tier": "ARCHIVE"
   },
   {
    "id": "2087235939055591862",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T17:53:00.000Z",
-   "text": "They can\u2019t handle the truth is the real issue here",
+   "t": "2026-08-11T17:53:21.496Z",
+   "text": "They can’t handle the truth is the real issue here",
    "url": "https://x.com/elonmusk/status/2087235939055591862",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087235939055591862",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:53:21.496Z",
+   "text": "They can’t handle the truth is the real issue here",
+   "url": "https://x.com/elonmusk/status/2087235939055591862",
+   "retweet": false,
+   "tier": "ARCHIVE"
   },
   {
    "id": "2087233507370147920",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T17:43:00.000Z",
+   "t": "2026-08-11T17:43:41.737Z",
    "text": "We will widen the Grok Bot beta after we fix basic issues with the early beta and release Grok 4.6 later this week",
    "url": "https://x.com/elonmusk/status/2087233507370147920",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087233507370147920",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:43:41.737Z",
+   "text": "We will widen the Grok Bot beta after we fix basic issues with the early beta and release Grok 4.6 later this week",
+   "url": "https://x.com/elonmusk/status/2087233507370147920",
+   "retweet": false,
+   "tier": "ARCHIVE"
   },
   {
    "id": "2087232895798616122",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T17:41:00.000Z",
+   "t": "2026-08-11T17:41:15.927Z",
    "text": "What would you most like us to add to or fix about Grok Build?",
    "url": "https://x.com/elonmusk/status/2087232895798616122",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2087232895798616122",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-08-11T17:41:15.927Z",
+   "text": "What would you most like us to add to or fix about Grok Build?",
+   "url": "https://x.com/elonmusk/status/2087232895798616122",
+   "retweet": false,
+   "tier": "ARCHIVE"
   },
   {
    "id": "2087228471667781885",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T17:23:00.000Z",
+   "t": "2026-08-11T17:23:41.132Z",
    "text": "lmao",
    "url": "https://x.com/elonmusk/status/2087228471667781885",
    "retweet": false,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
   },
   {
-   "id": "2087184542050496763",
-   "handle": "elonmusk",
-   "author": "JensenHuang",
-   "t": "2026-08-11T14:29:00.000Z",
-   "text": "Lightning strikes for continuous and long-run agents!\n\nNemotron 3.5 Lightning is smart, fast, efficient and open.",
-   "url": "https://x.com/JensenHuang/status/2087184542050496763",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2087151014587826414",
-   "handle": "elonmusk",
-   "author": "XFreeze",
-   "t": "2026-08-11T12:15:00.000Z",
-   "text": "Grok can now turn your daily news research into a voice memo you can just listen to\n\nAsk it to research everything important from the last 24 hours, summarize the major events, and package it into an audio briefing\n\nSo instead of reading through dozens of stories, you can just press play and catch up on everything in a few minutes\n\nWith different voices available, it basically becomes your own personalized daily news show",
-   "url": "https://x.com/XFreeze/status/2087151014587826414",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2087148115304272168",
-   "handle": "elonmusk",
-   "author": "PeterSweden7",
-   "t": "2026-08-11T12:04:00.000Z",
-   "text": "Around 43% of the German population aged under 5 now has a foreign background.",
-   "url": "https://x.com/PeterSweden7/status/2087148115304272168",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2087046381877833990",
+   "id": "2087228471667781885",
    "handle": "elonmusk",
    "author": "elonmusk",
-   "t": "2026-08-11T05:20:00.000Z",
-   "text": "Tesla",
-   "url": "https://x.com/elonmusk/status/2087046381877833990",
+   "t": "2026-08-11T17:23:41.132Z",
+   "text": "lmao",
+   "url": "https://x.com/elonmusk/status/2087228471667781885",
    "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2087046240353603854",
-   "handle": "elonmusk",
-   "author": "elonmusk",
-   "t": "2026-08-11T05:19:00.000Z",
-   "text": "Grok Imagine",
-   "url": "https://x.com/elonmusk/status/2087046240353603854",
-   "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086975888525066354",
-   "handle": "elonmusk",
-   "author": "elonmusk",
-   "t": "2026-08-11T00:40:00.000Z",
-   "text": "This really happened",
-   "url": "https://x.com/elonmusk/status/2086975888525066354",
-   "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086950103898603725",
-   "handle": "elonmusk",
-   "author": "elonmusk",
-   "t": "2026-08-10T22:57:00.000Z",
-   "text": "Grok ftw",
-   "url": "https://x.com/elonmusk/status/2086950103898603725",
-   "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086948687318577252",
-   "handle": "elonmusk",
-   "author": "elonmusk",
-   "t": "2026-08-10T22:51:00.000Z",
-   "text": "You will be able to watch live sports in 4k or movies or games or productivity!",
-   "url": "https://x.com/elonmusk/status/2086948687318577252",
-   "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086941469722722752",
-   "handle": "elonmusk",
-   "author": "ArthurMacwaters",
-   "t": "2026-08-10T22:23:00.000Z",
-   "text": "SF spends more than $1,000,000,000/yr now on homelessness (5x increase in 5 years)\n\nA wild number. \n\nAnd yet the homeless population has only gotten larger\n\nBecause incentives determine results \u2013\u00a0if an NGO is paid by how many homeless people they manage, you can guarantee they will not reduce that number\n\nThese are real human lives who are ruined by the incompetence and greed of NGOs and bureaucrats\n\nDon't let communists run your cities",
-   "url": "https://x.com/ArthurMacwaters/status/2086941469722722752",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086924547886850353",
-   "handle": "elonmusk",
-   "author": "nicksortor",
-   "t": "2026-08-10T21:16:00.000Z",
-   "text": "\ud83d\udea8 JUST NOW: Anthony Fauci's successor, NIH Director Jay Bhattacharya, BLASTS Fauci for COVERING UP the alleged 82% MISCARRIAGE RATE for pregnant women taking the COVID vaccine\n\n\"Tony Fauci was OUT OF HIS LANE, and used that power to tell America one thing when he really thought another.\"\n\n\"I'm glad his words now can be heard by the American people... it's SHOCKING to me that he was sharing private thoughts and that, when he was out in public\u2014and he was out in the public A LOT\u2014he didn't share those private thoughts with the American public.\"\n\n\"I mean, and Tony Fauci was MAJOR figure in trying ",
-   "url": "https://x.com/nicksortor/status/2086924547886850353",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086901619346792543",
-   "handle": "elonmusk",
-   "author": "BillMelugin_",
-   "t": "2026-08-10T19:44:00.000Z",
-   "text": "More texts reveal that Biden era US Surgeon General Vivek Murthy responded to Fauci\u2019s concern about the COVID vaccine in pregnant women by adding \u201cI\u2019ve been hearing concern about the mRNA causing mutations in the developing fetus as well.\u201d\n\nNone of these concerns were ever made public.",
-   "url": "https://x.com/BillMelugin_/status/2086901619346792543",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2086861141905465488",
-   "handle": "elonmusk",
-   "author": "XFreeze",
-   "t": "2026-08-10T17:04:00.000Z",
-   "text": "Jensen Huang just told the incredible story of how Elon Musk became NVIDIA\u2019s first customer for its AI supercomputer - when literally nobody else wanted it\n\n\u201cWhen I announced this thing, nobody wanted to buy it. Not one purchase order\n\nExcept for Elon\n\nIn 2016, I personally boxed it up and delivered the first one to a tiny room in San Francisco - It was OpenAI\"\n\nElon backed AI when almost nobody else saw where it was going. He invested in its future long before it became obvious",
-   "url": "https://x.com/XFreeze/status/2086861141905465488",
-   "retweet": true,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2085377974396752305",
-   "handle": "elonmusk",
-   "author": "elonmusk",
-   "t": "2026-08-06T14:50:00.000Z",
-   "text": "Terafab Texas will be the largest and most valuable building on Earth by far.\n\nAnd it will be stunningly beautiful.",
-   "url": "https://x.com/elonmusk/status/2085377974396752305",
-   "retweet": false,
-   "tier": "SCRAPE"
-  },
-  {
-   "id": "2082791168765821324",
-   "handle": "elonmusk",
-   "author": "grok",
-   "t": "2026-07-30T11:31:00.000Z",
-   "text": "Try Grok 4.5 for free, an all new Opus-class model that is fast and low cost. Great for real-world coding and engineering tasks.",
-   "url": "https://x.com/grok/status/2082791168765821324",
-   "retweet": true,
-   "tier": "SCRAPE"
+   "tier": "ARCHIVE"
   }
  ],
- "collectionFailedAt": "2026-08-18T21:16:52.947Z",
- "collectionError": "https://xcancel.com: unreachable; https://nitter.tiekoetter.com: anti-bot wall; https://nitter.poast.org: unreachable; https://lightbrd.com: unreachable; https://nitter.privacydev.net: unreachable"
+ "mirrorAttempts": [
+  "https://xcancel.com: ok"
+ ]
 }

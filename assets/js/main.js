@@ -87,102 +87,41 @@ const GDELT_NOTE =
 async function loadState() {
   U.loading('#gauges', 'ranking against his own history');
 
-  const [tone, vol, views, posts] = await Promise.all([
+  const [tone, vol, views, posts, series] = await Promise.all([
     S.gdeltSeries('tone'),
     S.gdeltSeries('volume'),
     S.pageviews('Elon_Musk', 365),
     S.harvested('posts'),
+    S.harvested('series'),
   ]);
 
   const axes = [];
 
-  /* Behavioural axes need his post timestamps, which need the harvester. */
-  const stamps =
-    posts.ok && Array.isArray(posts.data?.posts)
-      ? posts.data.posts
-          .filter((p) => p.handle === 'elonmusk' && !p.retweet)
-          .map((p) => new Date(p.t))
-          .filter((d) => Number.isFinite(d.getTime()))
-      : null;
+  /* Behavioural axes read the derived daily series rather than the archive
+     itself. A year of his posting is 5.5 MB with the text attached; the counts
+     are 91 KB. The harvester does the arithmetic once instead of every visitor
+     downloading the raw archive to do it themselves. */
+  const daily = Array.isArray(series.data?.series) ? series.data.series : null;
 
-  /* The archive accumulates forward only (xcancel blocks pagination), so on a
-     new deployment these axes are genuinely not rankable yet.
-
-     The gate below is deliberately derived from the SAME window the series is
-     built over. Checking one span here and building the series over a different
-     one is how these gauges ended up showing the generic "Awaiting feed"
-     instead of the specific reason: the gate measured to today while the
-     bucketer stopped at the last post. */
-  const win = stamps && stamps.length ? observedWindow(stamps, posts.data?.at) : null;
-  const MIN_DAYS = 8;
-
-  const staleDays = win?.lastRun
-    ? Math.floor((Date.now() - win.lastRun.getTime()) / 864e5)
-    : null;
-
-  if (win && stamps.length >= MIN_DAYS && win.days >= MIN_DAYS) {
-    const daily = bucketByDay(stamps, win);
+  if (daily && daily.length >= 8) {
+    const toSeries = (key) => daily.map((d) => ({ date: new Date(d.d + 'T00:00:00Z'), value: d[key] }));
     axes.push(
-      axisFromSeries('velocity', 'VELOCITY', daily, {
+      axisFromSeries('velocity', 'VELOCITY', toSeries('n'), {
         describe: (c) => `${c.toFixed(1)} posts/day, 7-day average`,
       })
     );
-    const night = bucketByDay(
-      stamps.filter((d) => {
-        const h = new Date(d.getTime() - 5 * 3600e3).getUTCHours();
-        return h >= 0 && h < 5;
-      }),
-      win
-    );
     axes.push(
-      axisFromSeries('nocturnal', 'NOCTURNAL', night, {
-        describe: (c) => `${c.toFixed(1)} posts/night between midnight and 05:00`,
+      axisFromSeries('nocturnal', 'NOCTURNAL', toSeries('night'), {
+        describe: (c) => `${c.toFixed(1)} posts/night between midnight and 05:00 local`,
       })
     );
   } else {
-    const short = posts.data?.collectionFailedAt
-      ? 'collection offline'
-      : win
-      ? `archive ${win.days}/${MIN_DAYS} days`
-      : posts.ok
-      ? 'archive empty'
-      : 'needs harvester';
-
-    /* Collection failing and him being quiet produce the same shaped data and
-       must never produce the same message. */
-    const failedAt = posts.data?.collectionFailedAt;
-    const failedDays = failedAt ? Math.floor((Date.now() - new Date(failedAt).getTime()) / 864e5) : null;
-
-    let why;
-    if (failedAt) {
-      why =
-        `Collection is offline. Every timeline mirror failed on the last run` +
-        (failedDays ? `, ${failedDays} day${failedDays === 1 ? '' : 's'} ago` : '') +
-        `: ${posts.data.collectionError || 'no mirror returned a timeline'}. ` +
-        `The archive is intact and the window ends at the last successful collection, so the ` +
-        `days since are not counted as silence. He may well have been posting the whole time; ` +
-        `nothing was watching.`;
-    } else if (!posts.ok) {
-      why =
-        'The post harvester has not run yet. These two axes are the only ones that need it; ' +
-        'everything else on this page is fetched directly by your browser.';
-    } else if (!win) {
-      why = 'The archive loaded but holds no posts of his yet.';
-    } else {
-      why =
-        `The archive covers ${win.days} day${win.days === 1 ? '' : 's'} of collection ` +
-        `(${win.from.toISOString().slice(0, 10)} to ${win.to.toISOString().slice(0, 10)}). ` +
-        `It needs ${MIN_DAYS} to show a value and 30 to rank. No backfill is possible: xcancel ` +
-        `serves the first profile page but blocks cursor pagination with an anti-bot challenge, ` +
-        `so the record can only grow forward.`;
-    }
-    if (staleDays != null && staleDays >= 1) {
-      why +=
-        ` The last successful harvest was ${staleDays} day${staleDays === 1 ? '' : 's'} ago, so ` +
-        `the window stops there. Days since then are not counted as silence, because the ` +
-        `collector was not running to observe them.`;
-    }
-
+    const why = series.ok
+      ? `The derived series holds ${daily ? daily.length : 0} days; 8 are needed. It rebuilds on ` +
+        `the next harvest.`
+      : 'The harvester has not run yet. These two axes are the only ones that need it; everything ' +
+        'else on this page is fetched directly by your browser.';
+    const short = series.ok ? `series ${daily ? daily.length : 0}/8 days` : 'needs harvester';
     axes.push(offlineAxis('velocity', 'VELOCITY', short, why));
     axes.push(offlineAxis('nocturnal', 'NOCTURNAL', short, why));
   }
@@ -239,48 +178,7 @@ async function loadState() {
   return { tone, views };
 }
 
-/**
- * Daily counts over a continuous date range.
- *
- * A day he posted nothing is a real observation worth zero, not a missing day.
- * Counting only the days that happen to contain posts both shortens the series
- * and biases every average upward, because the quiet days silently vanish.
- */
-function bucketByDay(dates, { from, to }) {
-  if (!from || !to) return [];
-  const key = (d) => d.toISOString().slice(0, 10);
-  const counts = new Map();
-  for (const d of dates) counts.set(key(d), (counts.get(key(d)) || 0) + 1);
 
-  const out = [];
-  const end = Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate());
-  for (let t = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate());
-       t <= end;
-       t += 864e5) {
-    const d = new Date(t);
-    out.push({ date: d, value: counts.get(key(d)) || 0 });
-  }
-  return out;
-}
-
-/**
- * The window the archive can actually speak for.
- *
- * A day with no posts is a real zero, but only if the harvester was running
- * that day. The range therefore ends at the last successful harvest, not at the
- * last post and not at today. Ending it at the last post silently deletes every
- * quiet day, which biases the averages upward. Running it to today does the
- * opposite and worse: it reports harvester downtime as him having gone silent,
- * which is a claim about him that the data does not support.
- */
-function observedWindow(stamps, harvestedAt) {
-  if (!stamps.length) return null;
-  const from = new Date(Math.min(...stamps.map((d) => d.getTime())));
-  const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
-  const lastRun = harvestedAt ? new Date(harvestedAt) : null;
-  const to = lastRun && Number.isFinite(lastRun.getTime()) && lastRun > newest ? lastRun : newest;
-  return { from, to, days: Math.round((to - from) / 864e5) + 1, lastRun, newest };
-}
 
 /* ---------------- latest transmission ---------------- */
 
@@ -346,9 +244,9 @@ async function loadTransmission() {
 /* ---------------- circadian ---------------- */
 
 async function loadCircadian() {
-  const posts = await S.harvested('posts');
+  const series = await S.harvested('series');
   const host = U.qs('#circadian-host');
-  if (!posts.ok || !posts.data?.posts?.length) {
+  if (!series.ok || !series.data?.stamps?.length) {
     return U.mount(host, [
       el('div', { class: 'err' }, [
         el('div', { text: 'CIRCADIAN CHART OFFLINE' }),
@@ -356,16 +254,16 @@ async function loadCircadian() {
           style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:70ch',
           text:
             'This chart is built from post timestamps only, never post content. It needs the ' +
-            'harvester to have run at least once. Snowflake IDs encode their own creation time, ' +
-            'so once the archive exists this panel keeps working even if hydration breaks.',
+            'harvester to have run at least once. Times are decoded from Snowflake IDs, which ' +
+            'encode their own creation instant, so this panel survives even when post text does not.',
         }),
       ]),
     ]);
   }
-  const stamps = posts.data.posts
-    .filter((p) => p.handle === 'elonmusk')
-    .map((p) => new Date(p.t));
-  const windows = silenceWindows(stamps);
+  /* Epoch seconds for the last 120 days, derived by the harvester. Sending the
+     whole archive here would be 5.5 MB to draw a 90-day chart. */
+  const stamps = series.data.stamps.map((s2) => new Date(s2 * 1000));
+  const windows = silenceWindows(stamps, series.data.tzOffsetHours ?? -5);
   if (windows.length < 3) {
     return U.mount(host, [
       el('div', { class: 'err' }, [
@@ -373,9 +271,8 @@ async function loadCircadian() {
         el('div', {
           style: 'color:var(--dim);margin-top:6px;line-height:1.7;max-width:74ch',
           text:
-            'Built from post timestamps only, never content. The archive grows forward at every ' +
-            'harvest; no historical backfill is possible because xcancel serves the first profile ' +
-            'page but blocks cursor pagination with an anti-bot challenge.',
+            'Built from post timestamps only, never content. The archive backfills from ' +
+            'elonmuskarchive.org, so this fills in on the next harvest.',
         }),
       ]),
     ]);

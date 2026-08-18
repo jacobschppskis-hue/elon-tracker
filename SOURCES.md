@@ -176,34 +176,58 @@ Findings from the first full run, all of which changed the code:
 | syndication | 429 from this IP, not broken. Back off rather than replace. |
 | ClinicalTrials, USAspending, FAA TFR | All working and key-free. Now instrument Neuralink, taxpayer exposure and Starship airspace. |
 
-## 4b. His personal timeline: the mirror ladder
+## 4b. His personal timeline: solved
 
-Status as of 2026-08-18: **collection offline**. Every Nitter-class mirror failed.
+**Primary: `elonmuskarchive.org/agents`.** Free, no key, no rate limit,
+`Access-Control-Allow-Origin: *`, 86,000+ of his posts back to 2010. It
+publishes an agent manifest at `/agents` and documents itself at `/llms.txt`.
+
+Two properties make it better than everything that came before it:
+
+**The entry id is the Snowflake id.** The API exposes only a date, but a
+Snowflake encodes its own creation instant, so exact time-of-day comes free.
+That is the only reason NOCTURNAL and the circadian chart can exist at all.
+
+**It has history.** Backfilling 14 months gives 18,500 posts across 414 days on
+the first run, so the behavioural axes rank against a real trailing year
+immediately instead of spending a month saying "building baseline".
+
+Be a good guest. Its robots.txt records one crawler making ~185,000 requests in
+a day against ~80 human visits. The harvester sweeps 14 months only when the
+series is thinner than 300 days; after that it fetches the current and previous
+month, which is two or three requests per run.
+
+### What the harvester writes
+
+| File | Size | Role |
+|---|---|---|
+| `post-ids.json` | ~370 KB | **durable memory.** Ids only; timestamps reconstruct from them |
+| `series.json` | ~91 KB | daily and nightly counts, hour histogram, recent stamps |
+| `posts.json` | ~146 KB | the 400 recent posts the page displays, with text |
+
+The id store exists because `posts.json` holds only the display slice. Deriving
+the daily series from that would collapse a year of history into 400 posts on
+the next run. The full archive with text is 5.5 MB, which is too much to send to
+every visitor; ids are 370 KB and lose nothing the axes need.
+
+### Supplementary: the Nitter ladder
+
+Kept because a mirror can be fresher by minutes than the archive's sync, and
+because the archive could go away. As of 2026-08-18 the whole network is walled:
 
 | Mirror | Result |
 |---|---|
-| xcancel.com | connection reset (TCP connects, then RST) |
+| xcancel.com | intermittent; recovered after a multi-day outage |
 | nitter.tiekoetter.com | HTTP 200 serving an **Anubis proof-of-work wall** |
-| nitter.poast.org | HTTP 503 |
-| lightbrd.com | HTTP 403 |
-| nitter.privacydev.net | unreachable |
+| nitter.kareem.one, nitter.space, lightbrd.com, nuku.trabun.org | 403 behind Anubis |
+| nitter.catsarch.com, nitter.us.catsarch.com | 403 |
+| nitter.net | 200, empty body |
+| nitter.poast.org | 503 |
+| nitter.privacyredirect.com, twiiit.com | anti-bot |
 
-The harvester walks this list and takes the first that returns real timeline
-markup. Two rules make the failure safe:
-
-**A 200 is not a success.** Anubis and Cloudflare both answer 200 with a
-challenge page. A parser pointed at one finds zero posts, and zero posts is
-indistinguishable from him having gone quiet. So a page counts only if it
-contains `timeline-item` markup; otherwise the run is recorded as a collection
-failure and the archive is left untouched.
-
-**`at` only advances on success.** It marks the last *successful* collection and
-is the right edge of the observed window. A failed run that advanced it would
-turn collector downtime into days of apparent silence, which is a claim about
-him the data cannot support. This was a real bug: a failed run advanced `at` by
-six days before the guard existed.
-
-Adding a mirror is a one-line change to `MIRRORS` in `harvest/run.mjs`.
+Every instance on the official tracker was probed. A page counts only if it
+contains `timeline-item` markup, because Anubis answers 200 and a parser
+pointed at it finds zero posts, which is indistinguishable from silence.
 
 ## 5. Gotchas that will cost you a day each
 

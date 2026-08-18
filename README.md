@@ -92,6 +92,9 @@ Full list in `SOURCES.md` section 5. The three worst:
 
 - **X's syndication endpoint lies about @elonmusk.** HTTP 200, 100 tweets, most of them years old.
   Fresh for the company accounts. Every entry is validated against wall clock before it is stored.
+- **The Nitter network closed.** All ten instances on the official tracker are dead or behind an
+  Anubis proof-of-work wall. His timeline now comes from elonmuskarchive.org, which is keyless,
+  CORS-open, and carries 86,000 posts back to 2010.
 - **GDELT's rate-limit response carries no CORS headers**, so a 429 surfaces in the browser as a
   CORS error. Calls are queued 6.5 seconds apart with one retry.
 - **CelesTrak sends `Access-Control-Allow-Origin: *` and still 403s browsers.** It has to go through
