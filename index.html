@@ -139,7 +139,48 @@
     </p>
   </section>
 
-  <!-- 7. TERAFAB -->
+  <!-- 7. LEDGER -->
+  <section class="band" id="band-ledger">
+    <div class="band-head">
+      <h2>Ledger</h2>
+      <span class="spacer"></span>
+      <span class="stamp">28 dated commitments · survival analysis</span>
+    </div>
+
+    <div class="grid g4" id="ledger-tiles"><div class="loading">computing</div></div>
+
+    <div class="ledger-main" style="margin-top:12px">
+      <div class="panel">
+        <div class="eyebrow" style="margin-bottom:4px">Slip distribution</div>
+        <p class="stamp" style="line-height:1.6;margin-bottom:10px">
+          Share of commitments still undelivered, against how far past the promised date they are.
+          Reading down to the halfway line gives the typical multiplier.
+        </p>
+        <div class="km-wrap"><canvas id="km" width="1000" height="440" role="img"
+          aria-label="Kaplan-Meier curve of the share of commitments still undelivered against slip ratio."></canvas></div>
+      </div>
+      <div class="panel" id="ledger-note"></div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <div class="eyebrow" style="margin-bottom:9px">Outstanding, with calibrated dates</div>
+      <div class="tbl-wrap"><table class="ledger" id="ledger-pending"></table></div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <div class="eyebrow" style="margin-bottom:9px">The record</div>
+      <div class="tbl-wrap"><table class="ledger" id="ledger-done"></table></div>
+    </div>
+
+    <p class="stamp" style="margin-top:9px;line-height:1.7;max-width:96ch">
+      A calibrated date is not a prediction of what he will do. It is what his own track record
+      implies for a commitment of this age, given it has not landed yet. Every row links to the
+      source for the original statement. Method on the
+      <a href="method.html#ledger">method page</a>.
+    </p>
+  </section>
+
+  <!-- 8. TERAFAB -->
   <section class="band">
     <div class="band-head">
       <h2>Program file · Terafab</h2>

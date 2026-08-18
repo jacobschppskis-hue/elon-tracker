@@ -20,7 +20,9 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 /* Dependency order, since each module is evaluated as it is defined. */
-const MODULES = ['net', 'state', 'ui', 'sources', 'main'];
+/* Dependency order matters: each module is emitted as an IIFE that reads the
+   ones before it, so a module must appear after everything it imports. */
+const MODULES = ['net', 'state', 'promises', 'ui', 'sources', 'main'];
 const VAR = (m) => `__mod_${m}`;
 
 function exportedNames(src) {

@@ -101,6 +101,61 @@
       timeline exists, the transmission panel falls back to third-party coverage and labels it
       <b>REPORTED</b>, which is not the same as his words and is never presented as such.</p>
 
+      <h3 id="ledger">The ledger, and why it uses survival analysis</h3>
+      <p>The ledger asks a narrow question: when he commits to a date, what does his own record say
+      actually happens? Every row is a dated public statement with a source, a target, and either a
+      delivery date or nothing yet.</p>
+
+      <p>Slip is measured as a ratio rather than in months, from the day the statement was made:</p>
+      <p class="mono" style="color:var(--bone);margin:10px 0 14px">
+        slip = (time actually taken) ÷ (time originally promised)</p>
+      <p>So 1.0× is on time and 2.0× means it took twice as long as stated. The ratio matters
+      because it makes a two-year promise and a ten-year promise comparable. The site checks that
+      assumption rather than asserting it: the rank correlation between how long a promise was and
+      how badly it slipped is about −0.16, near enough to zero that long and short commitments slip
+      by roughly the same multiple. That is what justifies a ratio as the unit.</p>
+
+      <p><b>The part that is easy to get wrong.</b> The obvious way to compute a typical slip is to
+      average the ones he has delivered. That is survivorship bias, and it flatters him. The
+      commitments that slip worst are precisely the ones still outstanding, so they are absent from
+      any average over completed items. On this dataset the delivered-only median is 1.73×, while
+      the censoring-aware estimate is 2.50×. The naive method understates the real figure by
+      about 44%.</p>
+
+      <p>A promise that has not happened yet is not missing data. It is
+      <b>right-censored</b>: we know its slip is at least what has already elapsed, we just do not
+      know the final value. That is exactly the structure the Kaplan-Meier estimator was built for,
+      and it stays unbiased under censoring without inventing completion dates. The curve on the
+      front page reads as the share of commitments still undelivered at a given slip ratio; the
+      shaded band is a 95% log-log interval from Greenwood's formula, which is used instead of the
+      plain interval because it cannot stray outside 0 to 100%. The short vertical ticks are open
+      commitments, marked where they currently sit.</p>
+
+      <p><b>Calibrated dates.</b> For an outstanding promise the site does not read the overall
+      median off the curve, because that would ignore what is already known. A commitment that has
+      survived to 2.8× without landing is not a fresh one. The forecast conditions on that:
+      it uses S(r) ÷ S(r₀), the distribution restricted to commitments that also got that far. When
+      a promise has already slipped past everything in the record, the site prints
+      <span class="mono">beyond record</span> rather than extrapolating off the end of the data.</p>
+
+      <p><b>What this is not.</b> A calibrated date is not a prediction about him, and it is not an
+      opinion about whether a thing is achievable. It is a statement about the reference class: this
+      is what a commitment of this age, from this record, has historically gone on to do. Physics,
+      funding and regulators are not in the model.</p>
+
+      <p><b>Known limits, stated plainly.</b> Twenty-eight commitments is a small sample, which is
+      why the interval on the curve is wide and is drawn rather than hidden. Selection is a real
+      concern: memorable promises skew late, because a commitment quietly met is less likely to be
+      written about. Four delivered early — Model Y, Gigafactory Shanghai, Gigafactory Nevada and
+      the Starlink beta — and they are in the dataset for exactly that reason. Two rows required a
+      judgement about what counts as delivered and are flagged <span class="mono">judgement</span>
+      in the data file. Abandoned commitments are treated as merely late rather than never, which is
+      the generous reading, since strictly they are a competing risk that will never resolve.</p>
+
+      <p>The dataset is hand-built and committed to the repository as
+      <span class="mono">data/promises.json</span> rather than fetched, so this panel has no upstream
+      that can break. Corrections are welcome and every row carries its source.</p>
+
       <h3>Corrections</h3>
       <p>Where sources disagree, the site shows the disagreement rather than picking a winner. The
       Terafab capital figure has been reported as $20B, $25B, $55B, $16.8B and $119.4B at different

@@ -216,3 +216,34 @@ footer p{font-family:var(--mono); font-size:11px; color:var(--dim); line-height:
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important; transition:none !important}
 }
+
+/* ---------- ledger ---------- */
+/* Wide content scrolls inside its own container so the page body never does. */
+.tbl-wrap{overflow-x:auto; max-width:100%}
+.ledger-main{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(268px,1fr); gap:12px}
+/* Grid and flex items default to min-width:auto, which refuses to shrink below
+   their content, so the scroll container above would never engage. */
+.ledger-main > .panel{min-width:0}
+@media (max-width:900px){.ledger-main{grid-template-columns:1fr}}
+.km-wrap{overflow-x:auto}
+#km{display:block; width:100%; height:auto; min-width:560px}
+
+.kvrow{display:flex; justify-content:space-between; gap:12px; font-family:var(--mono);
+  font-size:11.5px; border-bottom:1px solid var(--hairline-2); padding-bottom:5px}
+.kvrow:last-child{border-bottom:0}
+.kvrow span:first-child{color:var(--dim)}
+.kvrow span:last-child{color:var(--bone); font-variant-numeric:tabular-nums}
+
+table.ledger{border-collapse:collapse; width:100%; min-width:720px; font-size:13px}
+table.ledger th{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dim); text-align:left; padding:8px 10px;
+  border-bottom:1px solid var(--hairline); font-weight:400; white-space:nowrap}
+table.ledger td{padding:9px 10px; border-bottom:1px solid var(--hairline-2);
+  color:var(--pewter); vertical-align:top}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.key{color:var(--bone); min-width:210px}
+table.ledger td.key small{display:block; color:var(--dim); font-size:11px; margin-top:3px;
+  line-height:1.45; font-family:var(--mono)}
+table.ledger td.num{font-family:var(--mono); font-variant-numeric:tabular-nums;
+  white-space:nowrap; color:var(--bone)}
+table.ledger tbody tr:hover td{background:var(--panel-2)}

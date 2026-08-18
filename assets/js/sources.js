@@ -176,6 +176,13 @@ export async function spacexJobs() {
   };
 }
 
+/* ---------------- Promise ledger ---------------- */
+
+/** Hand-built and committed, so this panel has no upstream that can die. */
+export function promises() {
+  return getJSON('promises', 'data/promises.json', { cacheMs: 60 * 60 * 1000 });
+}
+
 /* ---------------- Launches ---------------- */
 
 /**

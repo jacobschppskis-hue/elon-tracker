@@ -7,6 +7,7 @@ import * as S from './sources.js';
 import * as U from './ui.js';
 import { health } from './net.js';
 import { axisFromSeries, offlineAxis, regime, silenceWindows, percentile } from './state.js';
+import { analyse } from './promises.js';
 
 const el = U.el;
 
@@ -837,6 +838,376 @@ async function loadWeather() {
 startClock();
 wireHealth();
 
+/* ---------------- ledger ---------------- */
+
+function fmtDate(d) {
+  if (!d) return null;
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+const fmtX = (r, n = 2) => (r == null ? null : r.toFixed(n) + '×');
+
+async function loadLedger() {
+  const tiles = document.getElementById('ledger-tiles');
+  const r = await S.promises();
+  if (!r.ok) {
+    tiles.innerHTML = '';
+    tiles.appendChild(el('div', { class: 'err' }, 'Ledger unavailable: ' + (r.error || 'unknown')));
+    return;
+  }
+
+  const a = analyse(r.data, new Date());
+  ledgerTiles(tiles, a);
+  drawKM(a);
+  ledgerNote(a);
+  ledgerPending(a);
+  ledgerDone(a);
+}
+
+function ledgerTiles(mount, a) {
+  mount.innerHTML = '';
+  const naiveGap = a.medianR && a.naiveMedian ? a.medianR / a.naiveMedian : null;
+
+  const t = (k, v, sub, cls, title) => {
+    const node = U.tile(k, v, sub, cls || '');
+    if (title) node.title = title;
+    return node;
+  };
+
+  mount.appendChild(
+    t(
+      'Typical slip',
+      fmtX(a.medianR) || '—',
+      a.p25R && a.p75R ? `half land between ${fmtX(a.p25R, 1)} and ${fmtX(a.p75R, 1)}` : '',
+      'a',
+      'Kaplan-Meier median. A commitment typically takes this multiple of the time originally ' +
+        'stated, measured from the day he said it.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Counting only what shipped',
+      fmtX(a.naiveMedian, 2) || '—',
+      naiveGap ? `understates the real slip by ${naiveGap.toFixed(2)}×` : '',
+      '',
+      'The obvious way to compute this, and the wrong one. The commitments that slip worst are ' +
+        'still outstanding, so averaging only delivered items quietly drops them.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Delivered',
+      `${a.counts.delivered}/${a.counts.total}`,
+      `${a.onTime} on time or early · ${a.counts.pending} open · ${a.counts.abandoned} dropped`,
+      '',
+      'Status across the whole dataset.'
+    )
+  );
+  mount.appendChild(
+    t(
+      'Slip vs promise length',
+      a.horizonEffect == null ? '—' : a.horizonEffect.toFixed(2),
+      a.horizonEffect != null && Math.abs(a.horizonEffect) < 0.3
+        ? 'no relationship: slip is proportional'
+        : 'rank correlation',
+      '',
+      'Spearman correlation between how long a promise was and how badly it slipped. Near zero ' +
+        'means long and short promises slip by the same multiple, which is what makes a ratio the ' +
+        'right unit.'
+    )
+  );
+}
+
+function ledgerNote(a) {
+  const n = document.getElementById('ledger-note');
+  n.innerHTML = '';
+  n.appendChild(el('h3', { style: 'margin-bottom:10px' }, 'Why not just average'));
+  n.appendChild(
+    el(
+      'p',
+      { style: 'font-size:13.5px;color:var(--pewter);line-height:1.6' },
+      'A promise that has not happened yet is not missing data. It carries real information: ' +
+        'the slip is at least what has already elapsed. Dropping those rows and averaging the ' +
+        'rest is survivorship bias, and it biases in his favour, because the worst offenders are ' +
+        'exactly the ones still open.'
+    )
+  );
+  n.appendChild(
+    el(
+      'p',
+      { style: 'font-size:13.5px;color:var(--pewter);line-height:1.6;margin-top:9px' },
+      'Kaplan-Meier uses the open commitments without inventing completion dates for them. On ' +
+        'this dataset that is the difference between ' +
+        (fmtX(a.naiveMedian) || '—') +
+        ' and ' +
+        (fmtX(a.medianR) || '—') +
+        '.'
+    )
+  );
+
+  if (a.entityStats.length >= 2) {
+    const wrap = el('div', { style: 'margin-top:12px;display:flex;flex-direction:column;gap:6px' });
+    wrap.appendChild(el('div', { class: 'eyebrow' }, 'By operation'));
+    for (const e of a.entityStats) {
+      wrap.appendChild(
+        el('div', { class: 'kvrow' }, [
+          el('span', {}, e.entity),
+          el('span', { class: 'num' }, `${fmtX(e.medianR, 2) || 'n/a'}  ·  n=${e.n}`),
+        ])
+      );
+    }
+    n.appendChild(wrap);
+  }
+
+  n.appendChild(
+    el(
+      'p',
+      { class: 'stamp', style: 'margin-top:12px;line-height:1.6' },
+      `Abandoned commitments (${a.counts.abandoned}) are treated as merely late rather than never. ` +
+        'That is the generous reading; they will not be delivered at all.'
+    )
+  );
+}
+
+function drawKM(a) {
+  const c = document.getElementById('km');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width;
+  const H = c.height;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const amber = css('--amber') || '#FFB114';
+  const hair = css('--hairline') || '#242A31';
+  const dim = css('--dim') || '#5A626B';
+  const bone = css('--bone') || '#E7E9EB';
+  const pewter = css('--pewter') || '#8B939C';
+
+  const L = 52;
+  const R = 18;
+  const T = 16;
+  const B = 44;
+  const maxR = Math.max(5, Math.ceil((a.steps[a.steps.length - 1]?.r || 5) + 0.5));
+  const x = (r) => L + (r / maxR) * (W - L - R);
+  const y = (s) => T + (1 - s) * (H - T - B);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '11px ui-monospace, "SF Mono", Menlo, monospace';
+
+  // grid
+  ctx.strokeStyle = hair;
+  ctx.lineWidth = 1;
+  ctx.fillStyle = dim;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let s = 0; s <= 1.0001; s += 0.25) {
+    const yy = Math.round(y(s)) + 0.5;
+    ctx.beginPath();
+    ctx.moveTo(L, yy);
+    ctx.lineTo(W - R, yy);
+    ctx.stroke();
+    ctx.fillText(Math.round(s * 100) + '%', L - 8, yy);
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (let r = 0; r <= maxR; r++) {
+    const xx = Math.round(x(r)) + 0.5;
+    ctx.strokeStyle = r === 1 ? dim : hair;
+    ctx.beginPath();
+    ctx.moveTo(xx, T);
+    ctx.lineTo(xx, H - B);
+    ctx.stroke();
+    ctx.fillStyle = dim;
+    ctx.fillText(r + '×', xx, H - B + 8);
+  }
+
+  // "on time" marker
+  ctx.fillStyle = pewter;
+  ctx.textAlign = 'left';
+  ctx.fillText('on time', x(1) + 6, T + 4);
+
+  const steps = a.steps;
+  const path = (key) => {
+    ctx.beginPath();
+    let prev = 1;
+    ctx.moveTo(x(0), y(1));
+    for (const st of steps) {
+      ctx.lineTo(x(st.r), y(prev));
+      ctx.lineTo(x(st.r), y(st[key]));
+      prev = st[key];
+    }
+    ctx.lineTo(x(maxR), y(prev));
+  };
+
+  // confidence band
+  ctx.save();
+  ctx.beginPath();
+  let prevHi = 1;
+  ctx.moveTo(x(0), y(1));
+  for (const st of steps) {
+    ctx.lineTo(x(st.r), y(prevHi));
+    ctx.lineTo(x(st.r), y(st.hi));
+    prevHi = st.hi;
+  }
+  ctx.lineTo(x(maxR), y(prevHi));
+  let prevLo = 1;
+  const rev = [...steps].reverse();
+  ctx.lineTo(x(maxR), y(rev[0] ? rev[0].lo : 1));
+  for (const st of rev) {
+    ctx.lineTo(x(st.r), y(st.lo));
+    prevLo = st.lo;
+  }
+  ctx.lineTo(x(0), y(1));
+  ctx.closePath();
+  ctx.fillStyle = amber;
+  ctx.globalAlpha = 0.1;
+  ctx.fill();
+  ctx.restore();
+
+  // survival curve
+  ctx.strokeStyle = amber;
+  ctx.lineWidth = 2;
+  path('s');
+  ctx.stroke();
+
+  // censoring ticks
+  ctx.strokeStyle = pewter;
+  ctx.lineWidth = 1;
+  const sAt = (r) => {
+    let cur = 1;
+    for (const st of steps) {
+      if (st.r > r) break;
+      cur = st.s;
+    }
+    return cur;
+  };
+  for (const o of a.all) {
+    if (!o.censored || o.r > maxR) continue;
+    const xx = x(o.r);
+    const yy = y(sAt(o.r));
+    ctx.beginPath();
+    ctx.moveTo(xx, yy - 5);
+    ctx.lineTo(xx, yy + 5);
+    ctx.stroke();
+  }
+
+  // median crosshair
+  if (a.medianR != null) {
+    ctx.strokeStyle = bone;
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(L, y(0.5));
+    ctx.lineTo(x(a.medianR), y(0.5));
+    ctx.lineTo(x(a.medianR), H - B);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = bone;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('median ' + fmtX(a.medianR), x(a.medianR) + 7, y(0.5) - 5);
+  }
+
+  ctx.fillStyle = dim;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText('slip ratio: elapsed ÷ promised', (L + W - R) / 2, H - 16);
+  ctx.textAlign = 'left';
+  ctx.fillText('| vertical ticks are commitments still open', L, H - 16);
+}
+
+function ledgerPending(a) {
+  const t = document.getElementById('ledger-pending');
+  t.innerHTML = '';
+  t.appendChild(
+    el('thead', {}, [
+      el('tr', {}, [
+        el('th', {}, 'Commitment'),
+        el('th', {}, 'Said'),
+        el('th', {}, 'Promised'),
+        el('th', {}, 'Now at'),
+        el('th', {}, 'Calibrated'),
+        el('th', {}, '50% range'),
+      ]),
+    ])
+  );
+  const body = el('tbody');
+  for (const o of a.forecasts) {
+    const F = o.f;
+    const late = o.r > 1;
+    body.appendChild(
+      el('tr', {}, [
+        el('td', { class: 'key' }, [
+          o.p.source
+            ? el('a', { href: o.p.source, target: '_blank', rel: 'noopener' }, o.p.what)
+            : document.createTextNode(o.p.what),
+          el('small', {}, o.p.entity + (o.p.context ? ' · ' + o.p.context : '')),
+        ]),
+        el('td', { class: 'num' }, o.p.made.slice(0, 7)),
+        el('td', { class: 'num' }, o.p.promised.slice(0, 7)),
+        el('td', { class: 'num', style: late ? 'color:var(--drop)' : '' }, fmtX(o.r, 1)),
+        el(
+          'td',
+          { class: 'num', style: 'color:var(--amber)' },
+          F.medianDate ? fmtDate(F.medianDate) : 'beyond record'
+        ),
+        el(
+          'td',
+          { class: 'num', style: 'color:var(--dim)' },
+          F.p25Date ? `${fmtDate(F.p25Date)} – ${F.p75Date ? fmtDate(F.p75Date) : '?'}` : '—'
+        ),
+      ])
+    );
+  }
+  t.appendChild(body);
+}
+
+function ledgerDone(a) {
+  const t = document.getElementById('ledger-done');
+  t.innerHTML = '';
+  t.appendChild(
+    el('thead', {}, [
+      el('tr', {}, [
+        el('th', {}, 'Commitment'),
+        el('th', {}, 'Said'),
+        el('th', {}, 'Promised'),
+        el('th', {}, 'Happened'),
+        el('th', {}, 'Slip'),
+      ]),
+    ])
+  );
+  const body = el('tbody');
+  const rows = [...a.delivered, ...a.abandoned].sort((x, y2) => y2.r - x.r);
+  for (const o of rows) {
+    const dropped = o.p.status === 'abandoned';
+    const early = !dropped && o.r <= 1;
+    body.appendChild(
+      el('tr', {}, [
+        el('td', { class: 'key' }, [
+          o.p.source
+            ? el('a', { href: o.p.source, target: '_blank', rel: 'noopener' }, o.p.what)
+            : document.createTextNode(o.p.what),
+          el('small', {}, o.p.entity + (o.p.context ? ' · ' + o.p.context : '')),
+        ]),
+        el('td', { class: 'num' }, o.p.made.slice(0, 7)),
+        el('td', { class: 'num' }, o.p.promised.slice(0, 7)),
+        el(
+          'td',
+          { class: 'num' },
+          dropped ? el('span', { class: 'tag t-drop' }, 'dropped') : o.p.delivered.slice(0, 7)
+        ),
+        el(
+          'td',
+          {
+            class: 'num',
+            style: dropped ? 'color:var(--dim)' : early ? 'color:var(--surge)' : 'color:var(--amber)',
+          },
+          dropped ? '—' : fmtX(o.r, 2)
+        ),
+      ])
+    );
+  }
+  t.appendChild(body);
+}
+
 loadState();
 loadTransmission();
 loadCircadian();
@@ -847,10 +1218,11 @@ loadCatalysts();
 loadStarbase();
 loadEmpire();
 loadWeather();
+loadLedger();
 
 const mq = window.matchMedia('(prefers-color-scheme: dark)');
-if (mq.addEventListener) mq.addEventListener('change', () => loadCircadian());
-new MutationObserver(() => loadCircadian()).observe(document.documentElement, {
+if (mq.addEventListener) mq.addEventListener('change', () => { loadCircadian(); loadLedger(); });
+new MutationObserver(() => { loadCircadian(); loadLedger(); }).observe(document.documentElement, {
   attributes: true,
   attributeFilter: ['data-theme'],
 });

@@ -21,6 +21,7 @@ The front page answers one question: what is he doing right now.
 | The man: filings, dockets, attention, DOGE | SEC, CourtListener, Wikimedia, Coinbase |
 | Markets: TSLA, SPCX, INTC, TSM | harvester, delayed |
 | Empire, twelve entities | composite |
+| Ledger: 28 dated commitments, calibrated forecasts | committed dataset |
 | Catalysts, counting live | Launch Library 2, computed |
 | Program file: Terafab | Texas Comptroller, Greenhouse |
 | Data health | generated from the page load itself |
@@ -75,6 +76,11 @@ from the requests that actually happened on that page load, so it cannot drift o
 **Measure, do not diagnose.** No clinical vocabulary anywhere in the interface. Axes are ranked
 against his own history, because "a lot" only means something relative to him. See
 [method.html](method.html).
+
+**Handle censored data properly.** The ledger's typical-slip figure uses Kaplan-Meier, not an
+average over delivered promises. The worst slips are still outstanding, so averaging only what
+shipped is survivorship bias: it gives 1.73× where the censoring-aware estimate gives 2.50×.
+Forecasts for open commitments condition on how far they have already slipped.
 
 **Zero spend, structurally.** Every source is key-free. If a keyed source is ever added it must have
 a free tier with no payment method on file, a documented quota, a hard request budget, and a keyless
