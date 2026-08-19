@@ -40,10 +40,13 @@ function wireHealth() {
     const down = rows.filter((r) => r.status === 'down').length;
     const stale = rows.filter((r) => r.status === 'stale').length;
     const pending = rows.filter((r) => r.status === 'pending').length;
+    const snap = rows.filter((r) => r.status === 'snapshot').length;
 
-    dot.className = 'healthdot ' + (down ? 'bad' : stale || pending ? 'warn' : 'ok');
+    dot.className = 'healthdot ' + (down ? 'bad' : stale || pending || snap ? 'warn' : 'ok');
     U.qs('#healthlabel').textContent = down
       ? `${down} source${down > 1 ? 's' : ''} down`
+      : snap
+      ? `${snap} from snapshot`
       : stale
       ? `${stale} stale`
       : pending
@@ -61,7 +64,7 @@ function wireHealth() {
                 'tag ' +
                 (r.status === 'ok'
                   ? 't-ok'
-                  : r.status === 'stale' || r.status === 'pending'
+                  : r.status === 'stale' || r.status === 'pending' || r.status === 'snapshot'
                   ? 't-warn'
                   : 't-drop'),
               text: r.status,

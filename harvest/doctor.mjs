@@ -45,7 +45,9 @@ const SHAPES = [
 const SOURCES = [
   { id: 'starlink', url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=json', want: 'Starlink element set' },
   { id: 'satcat', url: 'https://celestrak.org/pub/satcat.csv', want: 'launch and decay dates' },
-  { id: 'xcancel', url: 'https://xcancel.com/elonmusk', want: 'his personal timeline' },
+  { id: 'archive', url: 'https://elonmuskarchive.org/agents/latest?type=posts&limit=3', want: 'his timeline (PRIMARY)' },
+  { id: 'archive-index', url: 'https://elonmuskarchive.org/agents/index?type=posts&year=2026&month=08&list=1&fields=id,date', want: 'monthly backfill' },
+  { id: 'xcancel', url: 'https://xcancel.com/elonmusk', want: 'timeline mirror 1 (supplementary)' },
   { id: 'nitter-tiekoetter', url: 'https://nitter.tiekoetter.com/elonmusk', want: 'timeline mirror 2' },
   { id: 'nitter-poast', url: 'https://nitter.poast.org/elonmusk', want: 'timeline mirror 3' },
   { id: 'lightbrd', url: 'https://lightbrd.com/elonmusk', want: 'timeline mirror 4' },

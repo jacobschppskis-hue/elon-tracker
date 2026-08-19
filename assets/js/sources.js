@@ -7,7 +7,7 @@
    quotes, his own timeline) are handled by the harvester and read from
    data/*.json instead. */
 
-import { getJSON, getText } from './net.js';
+import { getJSON, getText, recordStatus } from './net.js';
 
 export const CIK = {
   musk: '0001494730',
@@ -185,7 +185,9 @@ export async function promises() {
   const r = await getJSON('promises', 'data/promises.json', { cacheMs: 60 * 60 * 1000 });
   if (r.ok) return r;
   const snap = globalThis.__YR_SNAPSHOT?.promises;
-  return snap ? { ok: true, data: snap, stale: true, snapshot: true } : r;
+  if (!snap) return r;
+  recordStatus('promises', 'snapshot', 'served from the build-time snapshot');
+  return { ok: true, data: snap, stale: true, snapshot: true };
 }
 
 /* ---------------- Launches ---------------- */
@@ -475,6 +477,7 @@ export async function harvested(name) {
 
   const at = snap.at || snap.updated || globalThis.__YR_SNAPSHOT_AT;
   const ageMs = at ? Date.now() - new Date(at).getTime() : null;
+  recordStatus('harvest:' + name, 'snapshot', 'served from the build-time snapshot');
   return {
     ok: true,
     data: snap,

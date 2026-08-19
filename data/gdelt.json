@@ -1,13 +1,9 @@
 {
- "at": "2026-08-18T23:44:08.522Z",
- "toneAt": "2026-08-18T23:44:08.522Z",
- "volumeAt": "2026-08-18T23:44:08.522Z",
- "retained": false,
+ "at": "2026-08-19T00:13:25.329Z",
+ "toneAt": "2026-08-19T00:13:25.329Z",
+ "volumeAt": "2026-08-18T23:59:27.643Z",
+ "retained": true,
  "tone": [
-  {
-   "date": "2025-08-24T00:00:00.000Z",
-   "value": -0.4651
-  },
   {
    "date": "2025-08-25T00:00:00.000Z",
    "value": -1.6235
@@ -1426,7 +1422,7 @@
   },
   {
    "date": "2026-08-18T00:00:00.000Z",
-   "value": -3.3051
+   "value": -3.2817
   }
  ],
  "volume": [
@@ -2852,10 +2848,46 @@
   },
   {
    "date": "2026-08-18T00:00:00.000Z",
-   "value": 0.361
+   "value": 0.3534
   }
  ],
  "articles": [
+  {
+   "title": "Meta faces trial over alleged harms to children on social media",
+   "url": "https://thebusinessjournal.com/meta-child-safety-social-media-trial/",
+   "domain": "thebusinessjournal.com",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
+  {
+   "title": "Memphis council passes temporary data center moratorium on first reading",
+   "url": "https://www.yahoo.com/news/us/articles/memphis-council-passes-temporary-data-224821461.html",
+   "domain": "yahoo.com",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
+  {
+   "title": "ADAPTIVE INDOMITABLE UKRAINE : Khmara Looking More and More Like the New Defense Minister . UPDATE : He been Nominated",
+   "url": "https://www.dailykos.com/stories/2026/8/18/800086241/community/adaptive-indomitable-ukraine-khmara-looking-more-and-more-like-the-new-defense-minister-updated/",
+   "domain": "dailykos.com",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
+  {
+   "title": "My Salute to the Swastikar",
+   "url": "https://www.dailykos.com/stories/2026/8/18/800086204/community/my-salute-to-the-swastikar/",
+   "domain": "dailykos.com",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
+  {
+   "title": "메시지 보내듯 송금 … 틱톡 , 개인간 송금 기능 개발 정황",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02502646645548960&mediaCodeNo=257",
+   "domain": "edaily.co.kr",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
+  {
+   "title": "Trial for Meta begins with states arguing its platforms preyed on vulnerability of young brains",
+   "url": "http://www.postregister.com/businessreport/business/trial-for-meta-begins-with-states-arguing-its-platforms-preyed-on-vulnerability-of-young-brains/article_37a8a915-086c-5416-b291-7d45e4112147.html",
+   "domain": "postregister.com",
+   "seen": "2026-08-18T23:30:00.000Z"
+  },
   {
    "title": "Incumbent , challenger with the same name and ex - congresswoman face off in Alaska US Senate primary - Las Vegas Sun News",
    "url": "https://lasvegassun.com/news/2026/aug/17/incumbent-challenger-with-the-same-name-and-ex-con/",
@@ -2879,30 +2911,6 @@
    "url": "https://www.fool.com/investing/2026/08/18/elon-musk-admits-there-is-likely-to-be-short-term/",
    "domain": "fool.com",
    "seen": "2026-08-18T23:15:00.000Z"
-  },
-  {
-   "title": "Trial for Meta begins with states arguing its platforms preyed on vulnerability of young brains",
-   "url": "http://www.dailyadvance.com/news/national/trial-for-meta-begins-with-states-arguing-its-platforms-preyed-on-vulnerability-of-young-brains/article_7f097e44-845d-520b-b8c6-07a1596309d2.html",
-   "domain": "dailyadvance.com",
-   "seen": "2026-08-18T23:15:00.000Z"
-  },
-  {
-   "title": "Being ambitious and being a dad | Nicholas Charriere",
-   "url": "https://nicholascharriere.com/blog/being-ambitious-and-being-a-dad/",
-   "domain": "nicholascharriere.com",
-   "seen": "2026-08-18T23:15:00.000Z"
-  },
-  {
-   "title": "Woman Claims Stepdad Used AI To Turn Photos Of Her As A Kid Into Child Porn",
-   "url": "https://mix981fm.iheart.com/content/2026-08-18-woman-claims-stepdad-used-ai-to-turn-photos-of-her-as-a-kid-into-child-porn/",
-   "domain": "mix981fm.iheart.com",
-   "seen": "2026-08-18T23:00:00.000Z"
-  },
-  {
-   "title": "X will have to comply with Indian law amid Musk push for takedown transparency : Official",
-   "url": "https://www.newindianexpress.com/india/2026/Aug/18/x-will-have-to-comply-with-indian-law-amid-musks-push-for-takedown-transparency-official",
-   "domain": "newindianexpress.com",
-   "seen": "2026-08-18T23:00:00.000Z"
   }
  ],
  "source": "GDELT DOC 2.0"

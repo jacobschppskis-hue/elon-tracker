@@ -5,6 +5,15 @@
 
 export const health = new Map();
 
+/** Let a caller correct a status after the fact, e.g. when a baked-in snapshot
+    satisfies a request that the network could not. Without this the health
+    table reports a source as DOWN while its panel is visibly rendering. */
+export function recordStatus(id, status, detail) {
+  const prev = health.get(id) || {};
+  health.set(id, { ...prev, id, status, detail, at: Date.now() });
+  window.dispatchEvent(new CustomEvent('health'));
+}
+
 function record(id, status, detail, ms) {
   health.set(id, { id, status, detail, ms, at: Date.now() });
   window.dispatchEvent(new CustomEvent('health'));

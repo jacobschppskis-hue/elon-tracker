@@ -195,6 +195,21 @@ function parseTimeline(html, seen) {
  * Deep history also removes the "wait 30 days for a baseline" problem: the axes
  * can rank against a real trailing year from the first run.
  */
+/** Newest-first, one entry per id. The archive and the mirror tier overlap by
+    design, so merging without this duplicates every post they both saw. */
+function mergePosts(...lists) {
+  const byId = new Map();
+  for (const list of lists) {
+    for (const p of list || []) {
+      if (!p?.id || !p.t) continue;
+      const prev = byId.get(p.id);
+      // Prefer the entry that actually carries text.
+      if (!prev || (!prev.text && p.text)) byId.set(p.id, p);
+    }
+  }
+  return [...byId.values()].sort((a, b) => new Date(b.t) - new Date(a.t));
+}
+
 const ARCHIVE = 'https://elonmuskarchive.org/agents';
 
 /**
@@ -315,16 +330,23 @@ await task('posts:elonmusk', async () => {
   if (backfill) console.log(`  archive thin (${haveDays.toFixed(0)}d), backfilling ${span} months`);
 
   let fetched = 0;
+  /* Rebuilt from the freshest months every run, not appended to. The display
+     slice can only ever grow from newly-discovered ids, so appending leaves it
+     frozen at whatever it happened to hold once the backfill has seen
+     everything. These are the posts the page shows, so they must be re-derived
+     from what the archive currently reports as most recent. */
+  const display = [];
+
   for (const [y, m] of months) {
     const entries = await archiveMonth(y, m);
     fetched += entries.length;
     for (const e of entries) {
       const id = String(e.id || '').replace(/^x-/, '');
-      if (!/^\d{15,}$/.test(id) || seen.has(id)) continue;
+      if (!/^\d{15,}$/.test(id)) continue;
       const t = snowflakeToDate(id);
       if (!t || !looksFresh(t, 6000)) continue;
-      seen.add(id);
-      found.push({
+
+      const post = {
         id,
         handle: 'elonmusk',
         author: 'elonmusk',
@@ -333,7 +355,11 @@ await task('posts:elonmusk', async () => {
         url: `https://x.com/elonmusk/status/${id}`,
         retweet: false,
         tier: 'ARCHIVE',
-      });
+      };
+      display.push(post);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      found.push(post);
     }
     await sleep(500);
   }
@@ -350,10 +376,7 @@ await task('posts:elonmusk', async () => {
   });
 
   if (found.length || existing.length) {
-    const all = [...existing, ...found]
-      .filter((p) => p.t)
-      .sort((a, b) => new Date(b.t) - new Date(a.t))
-      .slice(0, 40000);
+    const all = mergePosts(display, existing, found);
 
     /* A full year of his posting is 5.5 MB with the text attached, which is far
        too much to send to every visitor or to bake into the shareable build.
@@ -372,7 +395,7 @@ await task('posts:elonmusk', async () => {
         'rate limit, open CORS). Exact times are decoded from the Snowflake id, since the API ' +
         'exposes only a date. Nitter mirrors are kept as a supplementary tier but the whole ' +
         'network is currently walled.',
-      count: all.length,
+      count: seen.size,
       shown: recent.length,
       firstSeen: all.length ? all[all.length - 1].t : null,
       posts: recent,
@@ -467,10 +490,7 @@ await task('posts:mirrors', async () => {
      owns the real totals. Merge into that slice without touching `count`, or
      the supplementary tier silently reports the whole archive as 400 posts. */
   const prevFile = await readJSON(`${OUT}/posts.json`, {});
-  const all = [...existing, ...found]
-    .filter((p) => p.t)
-    .sort((a, b) => new Date(b.t) - new Date(a.t))
-    .slice(0, 400);
+  const all = mergePosts(existing, found).slice(0, 400);
 
   await writeJSON(`${OUT}/posts.json`, {
     ...prevFile,

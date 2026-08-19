@@ -208,7 +208,18 @@ month, which is two or three requests per run.
 The id store exists because `posts.json` holds only the display slice. Deriving
 the daily series from that would collapse a year of history into 400 posts on
 the next run. The full archive with text is 5.5 MB, which is too much to send to
-every visitor; ids are 370 KB and lose nothing the axes need.
+every visitor; ids are 450 KB and lose nothing the axes need.
+
+Two merge rules, both learned the hard way:
+
+**Deduplicate by id.** The archive tier and the mirror tier overlap by design.
+Merging without deduping produced a 400-entry display slice holding 142 unique
+posts, so the page repeated itself.
+
+**Rebuild the display slice, do not append to it.** It can only grow from
+newly-discovered ids, so once the backfill has seen everything, appending
+freezes it at whatever it happened to hold. It is re-derived from the freshest
+months on every run.
 
 ### Supplementary: the Nitter ladder
 
