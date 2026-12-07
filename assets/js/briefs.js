@@ -235,3 +235,28 @@ export const LOUISIANA = {
   ],
   sources: [SRC.wikiLa, SRC.spaceLa, SRC.wbrz, SRC.noc],
 };
+
+/* ---------------- plain-language notes on recurring terms ----------------
+   Shown under a post when the term appears in it or in the post it answers.
+   One sentence each, and only for things that need saying. */
+
+export const GLOSSARY = [
+  [/colossus/i, 'Colossus is xAI’s AI supercomputer complex in Memphis, Tennessee. Colossus 2 is its second, larger site.'],
+  [/\bgrok/i, 'Grok is the AI model and chatbot made by xAI.'],
+  [/macrohard/i, 'Macrohard is xAI’s effort to build software with AI agents. The name is a joke on Microsoft.'],
+  [/terafab|tera fab/i, 'Terafab is the chip factory Tesla and SpaceX are building in Grimes County, Texas.'],
+  [/\bAI ?[5678]\b/, 'AI5 and AI6 are Tesla’s own AI chips, designed for its cars and Optimus robots.'],
+  [/super heavy/i, 'Super Heavy is the booster, the lower half of the Starship rocket.'],
+  [/mechazilla|chopsticks/i, 'Mechazilla is the launch tower whose arms catch the rocket as it comes back.'],
+  [/raptor/i, 'Raptor is the methane-burning engine that powers Starship.'],
+  [/starship/i, 'Starship is SpaceX’s fully reusable rocket, the largest ever flown.'],
+  [/starlink/i, 'Starlink is SpaceX’s satellite internet service. V3 and V4 are newer, larger satellite designs.'],
+  [/optimus/i, 'Optimus is Tesla’s humanoid robot.'],
+  [/cybercab|robotaxi/i, 'Cybercab is Tesla’s two-seat driverless taxi. Robotaxi is the ride service it runs on.'],
+  [/\bFSD\b|full self.driving/i, 'FSD is Full Self-Driving, Tesla’s driving software.'],
+  [/neuralink|blindsight/i, 'Neuralink makes brain implants. Blindsight is its implant aimed at restoring sight.'],
+  [/\bx money\b|\u{1D54F} money/iu, 'X Money is the payments service inside the X app.'],
+  [/\bUSAID\b/, 'USAID was the US foreign-aid agency, largely dismantled in 2025 during his time running DOGE.'],
+  [/\bDOGE\b/, 'DOGE is the Department of Government Efficiency, the cost-cutting effort he led in 2025.'],
+  [/orbital (compute|data cent)|space data cent/i, 'Orbital compute means AI data centres in space, powered by constant sunlight. It is the main stated purpose of Terafab.'],
+];

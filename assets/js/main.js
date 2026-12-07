@@ -8,7 +8,7 @@ import * as U from './ui.js';
 import { health } from './net.js';
 import { axisFromSeries, offlineAxis, regime, silenceWindows, percentile } from './state.js';
 import { analyse } from './promises.js';
-import { PROJECTS, COMING_UP, TERAFAB, LOUISIANA, CHECKED } from './briefs.js';
+import { PROJECTS, COMING_UP, TERAFAB, LOUISIANA, CHECKED, GLOSSARY } from './briefs.js';
 
 const el = U.el;
 
@@ -261,12 +261,55 @@ const clip = (t, n) => (t && t.length > n ? t.slice(0, n - 1).trimEnd() + '…' 
 const srcLink = (src, pre = 'source: ') =>
   src ? el('a', { class: 'src', href: src[1], target: '_blank', rel: 'noopener noreferrer', text: pre + src[0] }) : null;
 
+/* ---------------- context for a post ----------------
+   Three kinds, in the order a reader needs them: what he was answering, what
+   the jargon means, and how far the post travelled. */
+
+let CTX = {};
+async function loadCtx() {
+  const r = await S.harvested('context');
+  if (r.ok && r.data?.ctx) CTX = r.data.ctx;
+}
+
+function ctxBlock(p, max = 300) {
+  const c = CTX[p.id];
+  if (!c || !c.to || c.kind === 'own') return null;
+  const who = c.to.name ? `${c.to.name} (@${c.to.handle})` : '@' + c.to.handle;
+  const lead = c.kind === 'reply' ? 'He was replying to ' : 'He was quoting ';
+  return el('div', { class: 'ctx' }, [
+    el('span', { class: 'cl' }, [
+      document.createTextNode(lead + who + (c.to.text ? ', who wrote:' : '')),
+      c.to.url ? el('a', { href: c.to.url, target: '_blank', rel: 'noopener noreferrer', text: 'original' }) : null,
+    ]),
+    c.to.text ? el('span', { class: 'ct', text: clip(c.to.text, max) }) : null,
+  ]);
+}
+
+function glossBlock(p, limit = 2) {
+  const hay = (p.text || '') + ' ' + (CTX[p.id]?.to?.text || '');
+  const notes = GLOSSARY.filter(([re]) => re.test(hay)).slice(0, limit).map(([, note]) => note);
+  if (!notes.length) return null;
+  return el('div', { class: 'gloss' }, [el('b', { text: 'For context: ' }), document.createTextNode(notes.join(' '))]);
+}
+
+function reachText(p) {
+  const c = CTX[p.id];
+  if (!c || c.likes == null) return null;
+  return `${U.compact(c.likes)} likes` + (c.replies != null ? ` · ${U.compact(c.replies)} replies` : '');
+}
+
 function postNode(p, max = 600) {
+  const reach = reachText(p);
+  const c = CTX[p.id];
   return el('div', { class: 'post' }, [
+    ctxBlock(p),
     el('div', { class: 'pt', text: clip(p.text, max) || '(no text, media only)' }),
+    glossBlock(p),
     el('div', { class: 'pm' }, [
       el('span', { 'data-ago': p.t, text: U.ago(new Date(p.t)) }),
       el('span', { text: new Date(p.t).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) }),
+      c && c.kind === 'own' ? el('span', { text: 'his own post, not a reply' }) : null,
+      reach ? el('span', { text: reach }) : null,
       p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', text: 'open on X' }) : null,
     ]),
   ]);
@@ -293,6 +336,7 @@ async function loadNow() {
     S.harvested('series'),
     S.markets(),
     S.harvested('starlink'),
+    loadCtx(),
   ]);
 
   /* hero: the next launch */
@@ -331,8 +375,11 @@ async function loadNow() {
     const typical = daily.length ? daily[Math.floor(daily.length / 2)] : null;
     U.mount('#now-post', [
       el('div', { class: 'eyebrow', text: 'His latest post' }),
+      ctxBlock(withText, 240),
       el('div', { class: 'quote', text: clip(withText.text, 420) }),
+      glossBlock(withText),
       el('div', { class: 'pm' }, [
+        reachText(withText) ? el('span', { text: reachText(withText) }) : null,
         el('span', { 'data-ago': withText.t, text: U.ago(new Date(withText.t)) }),
         el('a', { href: withText.url, target: '_blank', rel: 'noopener noreferrer', text: 'open on X' }),
         el('a', { href: '#band-words', text: 'more of his posts' }),
@@ -468,7 +515,7 @@ let wordTopic = 'all';
 let wordLimit = 8;
 
 async function loadWords() {
-  const [posts, topics] = await Promise.all([S.harvested('posts'), S.topics()]);
+  const [posts, topics] = await Promise.all([S.harvested('posts'), S.topics(), loadCtx()]);
   const all = posts.ok ? (posts.data?.posts || []).filter((p) => p.text && p.text.trim()) : [];
 
   if (!all.length) {
@@ -509,7 +556,7 @@ async function loadWords() {
 /* ---------------- what he is working on ---------------- */
 
 async function loadProjects() {
-  const [topics, board, sl, nl] = await Promise.all([S.topics(), S.launchBoard(), S.harvested('starlink'), S.neuralink()]);
+  const [topics, board, sl, nl] = await Promise.all([S.topics(), S.launchBoard(), S.harvested('starlink'), S.neuralink(), loadCtx()]);
 
   const live = {};
   if (board.ok) {
@@ -535,6 +582,7 @@ async function loadProjects() {
       el('div', { class: 'eyebrow', style: 'margin-top:6px', text: 'Latest on this from his own feed' }),
       said
         ? el('div', { class: 'said' }, [
+            ctxBlock(said, 150),
             el('span', { text: '“' + clip(said.text, 240) + '”' }),
             el('span', { class: 'pm' }, [
               el('span', { 'data-ago': said.t, text: U.ago(new Date(said.t)) }),
@@ -600,7 +648,7 @@ async function loadTerafabExplained() {
     el('div', { class: 'panel', id: 'tfx-posts' }, el('div', { class: 'loading', text: 'reading his timeline' })),
   ]);
 
-  const topics = await S.topics();
+  const [topics] = await Promise.all([S.topics(), loadCtx()]);
   const list = topics.ok ? (topics.data?.topics?.terafab || []).slice(0, 5) : [];
   U.mount('#tfx-posts', list.length ? list.map((p) => postNode(p, 400)) : el('div', { class: 'empty', text: 'Nothing found in his posts since August.' }));
 }

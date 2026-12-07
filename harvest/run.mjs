@@ -496,6 +496,68 @@ await task('posts:elonmusk', async () => {
 /* Supplementary tier, kept because it can be fresher by minutes than the
    archive's sync. Every instance is currently walled, which is why it is no
    longer the primary. */
+/* ---------------- Post context ----------------
+   A post that reads "True" or "double that number" means nothing without the
+   post it answers. X's single-post endpoint is keyless and, unlike the timeline
+   one, accurate: it returns the post he replied to or quoted, with its text.
+   Each id is asked once and remembered, so a run only fetches what is new. */
+
+await task('posts:context', async () => {
+  const posts = (await readJSON(`${OUT}/posts.json`, { posts: [] })).posts || [];
+  const topics = (await readJSON(`${OUT}/topics.json`, { topics: {} })).topics || {};
+  const prev = (await readJSON(`${OUT}/context.json`, { ctx: {} })).ctx || {};
+
+  const wanted = [];
+  const seenIds = new Set();
+  const want = (id) => { if (id && !seenIds.has(id)) { seenIds.add(id); wanted.push(id); } };
+  posts.slice(0, 60).forEach((x) => want(x.id));
+  Object.values(topics).forEach((list) => list.forEach((x) => want(x.id)));
+  posts.slice(60, 400).forEach((x) => want(x.id));
+
+  const token = (id) => ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+  const person = (t) => ({
+    handle: t?.user?.screen_name || null,
+    name: t?.user?.name || null,
+    text: String(t?.text || '').replace(/https:\/\/t\.co\/\w+/g, '').trim().slice(0, 420),
+    url: t?.user?.screen_name && t?.id_str ? `https://x.com/${t.user.screen_name}/status/${t.id_str}` : null,
+  });
+
+  const ctx = {};
+  for (const id of wanted) if (prev[id]) ctx[id] = prev[id];
+
+  const max = Number(process.env.CONTEXT_MAX) || 60;
+  let asked = 0, got = 0, misses = 0;
+  for (const id of wanted) {
+    if (ctx[id]) continue;
+    if (asked >= max || misses >= 8) break;
+    asked++;
+    const j = await get(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&token=${token(id)}&lang=en`, {
+      ua: BROWSER_UA,
+      tries: 1,
+      timeoutMs: 12000,
+    });
+    if (!j || typeof j !== 'object' || !j.id_str) { misses++; await sleep(400); continue; }
+    misses = 0;
+    got++;
+    const to = j.quoted_tweet ? person(j.quoted_tweet) : j.parent ? person(j.parent) : null;
+    ctx[id] = {
+      kind: j.quoted_tweet ? 'quote' : j.in_reply_to_screen_name ? 'reply' : 'own',
+      to: to || (j.in_reply_to_screen_name ? { handle: j.in_reply_to_screen_name, name: null, text: '', url: null } : null),
+      likes: j.favorite_count ?? null,
+      replies: j.conversation_count ?? null,
+      media: (j.mediaDetails || []).length || 0,
+    };
+    await sleep(300);
+  }
+  console.log(`  context: ${got}/${asked} fetched, ${Object.keys(ctx).length} of ${wanted.length} posts covered`);
+  if (!Object.keys(ctx).length) return false;
+  await writeJSON(`${OUT}/context.json`, {
+    at: nowISO(),
+    note: 'What each of his posts was answering or quoting, from X\'s public single-post endpoint. Other people\'s text is clipped.',
+    ctx,
+  });
+});
+
 await task('posts:mirrors', async () => {
   const existing = (await readJSON(`${OUT}/posts.json`, { posts: [] })).posts || [];
   const seen = new Set(existing.map((p) => p.id));
