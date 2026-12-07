@@ -118,20 +118,22 @@ export function gauge(axis) {
 
   const arrow = axis.dir > 0 ? '▲' : axis.dir < 0 ? '▼' : '';
   const value = axis.live
-    ? el('span', { class: 'gv', text: axis.read.text + (arrow ? ' ' + arrow : '') })
-    : el('span', { class: 'gv off', text: 'OFFLINE' });
+    ? el('span', { class: 'gv' + (axis.plain ? ' plain' : ''), text: (axis.plain || axis.read.text) + (arrow ? ' ' + arrow : '') })
+    : el('span', { class: 'gv off', text: 'NO DATA' });
 
   const sub = axis.building
     ? `baseline ${axis.n}/${axis.needed} days`
     : axis.live
-    ? `of his last ${axis.n} days`
+    ? `higher than ${axis.pct}% of his last ${axis.n} days`
     : axis.note || 'no feed';
 
   const node = el('div', { class: 'g' }, [
     el('span', { class: 'gn', text: axis.label }),
+    axis.q ? el('span', { class: 'gq', text: axis.q }) : null,
     bar,
     value,
     el('span', { class: 'gs', text: sub }),
+    axis.live && axis.detail ? el('span', { class: 'gd', text: axis.detail }) : null,
   ]);
   if (axis.detail) node.title = axis.detail;
   else if (!axis.live) node.title = axis.note || '';

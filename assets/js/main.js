@@ -8,6 +8,7 @@ import * as U from './ui.js';
 import { health } from './net.js';
 import { axisFromSeries, offlineAxis, regime, silenceWindows, percentile } from './state.js';
 import { analyse } from './promises.js';
+import { PROJECTS, COMING_UP, TERAFAB, LOUISIANA, CHECKED } from './briefs.js';
 
 const el = U.el;
 
@@ -100,6 +101,17 @@ async function loadState() {
 
   const axes = [];
 
+  /* A press series that stopped months ago must not be ranked as "this week".
+     GDELT throttles hard, so a harvest can fail and leave an old file behind. */
+  const lastOf = (r) => (r.ok && r.data?.length ? new Date(r.data[r.data.length - 1].date).getTime() : 0);
+  for (const r of [tone, vol]) {
+    const last = lastOf(r);
+    if (r.ok && (!last || Date.now() - last > 10 * 864e5)) {
+      r.ok = false;
+      r.staleNote = last ? 'last reading ' + new Date(last).toISOString().slice(0, 10) : 'no readings';
+    }
+  }
+
   /* Behavioural axes read the derived daily series rather than the archive
      itself. A year of his posting is 5.5 MB with the text attached; the counts
      are 91 KB. The harvester does the arithmetic once instead of every visitor
@@ -135,7 +147,7 @@ async function loadState() {
           invertLow: true,
           describe: (c, p) => `Average news tone ${c.toFixed(2)}; higher is more positive coverage`,
         })
-      : offlineAxis('valence', 'VALENCE', 'GDELT throttled', GDELT_NOTE)
+      : offlineAxis('valence', 'VALENCE', tone.staleNote || 'GDELT throttled', tone.staleNote ? 'The news-tone feed has not updated since then, so no current reading is shown.' : GDELT_NOTE)
   );
 
   axes.push(
@@ -143,7 +155,7 @@ async function loadState() {
       ? axisFromSeries('coverage', 'COVERAGE', vol.data, {
           describe: (c) => `${c.toFixed(3)}% of all monitored world coverage mentions him`,
         })
-      : offlineAxis('coverage', 'COVERAGE', 'GDELT throttled', GDELT_NOTE)
+      : offlineAxis('coverage', 'COVERAGE', vol.staleNote || 'GDELT throttled', vol.staleNote ? 'The news-volume feed has not updated since then, so no current reading is shown.' : GDELT_NOTE)
   );
 
   axes.push(
@@ -154,12 +166,34 @@ async function loadState() {
       : offlineAxis('attention', 'ATTENTION', 'Wikimedia unreachable')
   );
 
+  /* Plain names. The old labels (VELOCITY, VALENCE) needed the method page to
+     decode; each gauge now carries the question it answers and a reading in
+     ordinary words, with the raw figure underneath. */
+  const MORE = ['far more than usual', 'more than usual', 'about his normal', 'less than usual', 'far less than usual'];
+  const PLAIN = {
+    velocity: ['Posting', 'How much is he posting?', MORE],
+    nocturnal: ['Late nights', 'Is he posting between midnight and 5am?', MORE],
+    valence: ['Press tone', 'Is the news about him friendly or hostile?',
+      ['far friendlier than usual', 'friendlier than usual', 'about normal', 'more hostile than usual', 'far more hostile than usual']],
+    coverage: ['In the news', 'How much of the world\u2019s news is about him?', MORE],
+    attention: ['Public curiosity', 'How many people are looking him up?', MORE],
+  };
+  for (const a of axes) {
+    const P = PLAIN[a.key];
+    if (!P) continue;
+    a.label = P[0];
+    a.q = P[1];
+    if (a.live && a.pct != null && !a.building) {
+      a.plain = P[2][a.pct >= 85 ? 0 : a.pct >= 60 ? 1 : a.pct > 40 ? 2 : a.pct > 15 ? 3 : 4];
+    }
+  }
+
   U.mount('#gauges', axes.map(U.gauge));
 
   const r = regime(axes);
   U.mount('#regime', [
     el('div', {}, [
-      el('div', { class: 'eyebrow', text: 'Current regime' }),
+      el('div', { class: 'eyebrow', text: 'This week in one word' }),
       el('div', { class: 'rl', text: r.label }),
     ]),
     el('div', { class: 'rr', text: r.rationale }),
@@ -175,73 +209,437 @@ async function loadState() {
     ]),
   ]);
 
-  if (views.ok && views.data.length > 30) {
-    U.mount('#attention-spark', U.sparkline(views.data.slice(-180).map((p) => p.value), 300, 44));
-  }
   return { tone, views };
 }
 
 
 
-/* ---------------- latest transmission ---------------- */
+/* ---------------- shared launch helpers ---------------- */
 
-async function loadTransmission() {
-  U.loading('#transmission', 'acquiring');
+const PRECISE = new Set(['Second', 'Minute', 'Hour']);
 
-  const posts = await S.harvested('posts');
-  if (posts.ok && posts.data?.posts?.length) {
-    const p = posts.data.posts[0];
-    return U.mount('#transmission', [
-      el('div', { class: 'tx' }, [
-        el('div', { class: 'txt', text: p.text || '(no text)' }),
-        el('div', { class: 'meta' }, [
-          el('span', { class: 'tag t-ok', text: 'DIRECT' }),
-          el('span', { class: 'stamp', text: U.ago(new Date(p.t)) }),
-          p.url
-            ? el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', class: 'stamp', text: 'source' })
-            : null,
-        ]),
-      ]),
+function splitName(name) {
+  const [veh, ...rest] = String(name || '').split('|');
+  return [veh.trim().replace(' Block 5', ''), rest.join('|').trim() || veh.trim()];
+}
+
+/** Launches still ahead of us, or lifted off within the last two hours. */
+function upcoming(list) {
+  return (list || []).filter((l) => l.net && new Date(l.net).getTime() > Date.now() - 2 * 3600e3);
+}
+
+/** A clock only when the source gives a real time. "Sometime in December" is
+    shown as a month, because a countdown to the last day of it would be fiction. */
+function whenText(l) {
+  const t = new Date(l.net);
+  const tbd = l.status === 'TBD';
+  if (PRECISE.has(l.precision) && !tbd) {
+    return {
+      clock: true,
+      text: t.toLocaleString('en-US', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }),
+    };
+  }
+  if (l.precision === 'Day' || l.precision === 'Morning' || l.precision === 'Afternoon') {
+    return { clock: false, text: t.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) };
+  }
+  if (/^Quarter/.test(l.precision || '')) {
+    return { clock: false, text: 'Q' + (Math.floor(t.getUTCMonth() / 3) + 1) + ' ' + t.getUTCFullYear() };
+  }
+  return { clock: false, text: t.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) };
+}
+
+function plainStatus(l) {
+  return (
+    { Go: 'confirmed, go for launch', TBC: 'date awaiting confirmation', TBD: 'no firm date yet', Hold: 'on hold', 'In Flight': 'in flight now', Success: 'launched' }[l.status] ||
+    (l.statusName || '').toLowerCase()
+  );
+}
+
+const dayStr = (d) => new Date(d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const daysUntil = (d) => Math.ceil((new Date(d).getTime() - Date.now()) / 864e5);
+const clip = (t, n) => (t && t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t || '');
+const srcLink = (src, pre = 'source: ') =>
+  src ? el('a', { class: 'src', href: src[1], target: '_blank', rel: 'noopener noreferrer', text: pre + src[0] }) : null;
+
+function postNode(p, max = 600) {
+  return el('div', { class: 'post' }, [
+    el('div', { class: 'pt', text: clip(p.text, max) || '(no text, media only)' }),
+    el('div', { class: 'pm' }, [
+      el('span', { 'data-ago': p.t, text: U.ago(new Date(p.t)) }),
+      el('span', { text: new Date(p.t).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) }),
+      p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', text: 'open on X' }) : null,
+    ]),
+  ]);
+}
+
+function stageStrip(stages) {
+  return el('ol', { class: 'stages' }, stages.map((st) =>
+    el('li', { class: st.done ? 'done' : st.now ? 'now' : '' }, [
+      el('span', { class: 'dot' }),
+      el('span', { class: 'st', text: st.t }),
+      el('span', { class: 'sd', text: st.d }),
+    ])
+  ));
+}
+
+/* ---------------- right now ---------------- */
+
+let dataAt = null;
+
+async function loadNow() {
+  const [board, posts, series, mk, sl] = await Promise.all([
+    S.launchBoard(),
+    S.harvested('posts'),
+    S.harvested('series'),
+    S.markets(),
+    S.harvested('starlink'),
+  ]);
+
+  /* hero: the next launch */
+  const next = board.ok ? upcoming(board.data.spacex)[0] : null;
+  if (next) {
+    const w = whenText(next);
+    const [veh, mission] = splitName(next.name);
+    U.mount('#now-launch', [
+      el('div', { class: 'eyebrow', text: 'Next SpaceX launch' }),
+      el('div', { class: 'big' + (w.clock ? ' tick' : ''), 'data-t0': w.clock ? next.net : null, 'data-plain': '1', text: w.clock ? countdownPlain(new Date(next.net)) : w.text }),
+      el('div', { class: 'hl', text: mission + ' on ' + veh }),
+      el('div', { class: 'hs', text: [w.clock ? w.text : null, next.location, plainStatus(next)].filter(Boolean).join(' · ') }),
+      next.mission ? el('p', { class: 'hd', text: clip(next.mission, 230) }) : null,
+      el('div', { class: 'stamp', text: board.tier + (board.stale ? ' · schedule may have moved' : '') }),
+    ]);
+  } else {
+    U.mount('#now-launch', [
+      el('div', { class: 'eyebrow', text: 'Next SpaceX launch' }),
+      el('div', { class: 'hl', text: 'Launch schedule unreachable' }),
+      el('div', { class: 'hs', text: 'Launch Library 2 did not answer and there is no saved copy yet.' }),
     ]);
   }
 
-  /* Tier 4: news-reported. Always available, lower resolution, labelled as such. */
-  const arts = await S.gdeltRecent();
-  if (!arts.ok || !arts.data.length) {
-    return U.failed('#transmission', arts.error || 'no recent coverage', 'GDELT');
+  /* hero: his latest post */
+  const list = posts.ok ? posts.data?.posts || [] : [];
+  /* A one-word reply to someone else says nothing on its own, so the hero
+     shows his latest standalone post and counts the replies sent since. */
+  const isReply = (p) => /^\s*@\w/.test(p.text || '');
+  const withText = list.find((p) => p.text && p.text.trim().length > 12 && !isReply(p)) || list.find((p) => p.text && p.text.trim());
+  const since = withText ? list.filter((p) => new Date(p.t) > new Date(withText.t)).length : 0;
+  if (withText) {
+    const stamps = series.ok ? series.data?.stamps || [] : [];
+    const cut = Date.now() / 1000 - 86400;
+    const last24 = stamps.filter((t) => t >= cut).length;
+    const daily = (series.data?.series || []).slice(-365).map((d) => d.n).sort((a, b) => a - b);
+    const typical = daily.length ? daily[Math.floor(daily.length / 2)] : null;
+    U.mount('#now-post', [
+      el('div', { class: 'eyebrow', text: 'His latest post' }),
+      el('div', { class: 'quote', text: clip(withText.text, 420) }),
+      el('div', { class: 'pm' }, [
+        el('span', { 'data-ago': withText.t, text: U.ago(new Date(withText.t)) }),
+        el('a', { href: withText.url, target: '_blank', rel: 'noopener noreferrer', text: 'open on X' }),
+        el('a', { href: '#band-words', text: 'more of his posts' }),
+      ]),
+      typical != null
+        ? el('div', { class: 'hs', style: 'margin-top:auto', text:
+            (since ? `He has replied to other people ${since} time${since === 1 ? '' : 's'} since, most recently ${U.ago(new Date(list[0].t))}. ` : '') +
+            `${last24} posts and replies in the last 24 hours. A normal day for him is about ${typical}.` })
+        : null,
+    ]);
+  } else {
+    U.mount('#now-post', [
+      el('div', { class: 'eyebrow', text: 'The last thing he posted' }),
+      el('div', { class: 'hs', text: 'His timeline needs the harvester, which has not run yet.' }),
+    ]);
   }
-  const a = arts.data[0];
-  U.mount('#transmission', [
-    el('div', { class: 'tx' }, [
-      el('div', { class: 'txt' }, [
-        el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer', text: a.title }),
+
+  /* tiles */
+  const tiles = [];
+  if (board.ok) {
+    const sn = upcoming(board.data.starshipNext)[0];
+    const sp = (board.data.starshipPrev || [])[0];
+    if (sn) {
+      const w = whenText(sn);
+      const flight = (sn.name.match(/Flight \d+/) || [splitName(sn.name)[1]])[0];
+      const rep = COMING_UP.find((c) => /Flight/.test(c.what) && new Date(c.when).getTime() > Date.now() - 864e5);
+      tiles.push(U.tile('Next Starship flight', flight, w.clock ? w.text : `${w.text}, ${plainStatus(sn)}` + (rep ? `. Notices point to ${dayStr(rep.when).replace(/,? \d{4}$/, '')} at the earliest` : ''), 'a'));
+    }
+    if (sp) {
+      const flight = (sp.name.match(/Flight \d+/) || ['Starship'])[0];
+      const d = Math.floor((Date.now() - new Date(sp.net).getTime()) / 864e5);
+      tiles.push(U.tile('Last Starship flight', `${d} days ago`, `${flight} · ${dayStr(sp.net)} · ${(sp.statusName || sp.status || '').replace('Launch ', '').toLowerCase()}`));
+    }
+    if (board.data.spacexLaunchesThisYear) {
+      const doy = Math.max(1, Math.floor((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 1)) / 864e5));
+      tiles.push(U.tile(`SpaceX launches in ${new Date().getUTCFullYear()}`, String(board.data.spacexLaunchesThisYear), `one every ${(doy / board.data.spacexLaunchesThisYear).toFixed(1)} days on average`));
+    }
+  }
+  if (sl.ok && sl.data?.objects) {
+    tiles.push(U.tile('Starlink satellites in orbit', U.nf(sl.data.objects), 'tracked objects, counted ' + U.ago(new Date(sl.data.at))));
+  }
+  if (mk.ok) {
+    for (const sym of ['TSLA', 'SPCX']) {
+      const v = mk.data.quotes?.[sym];
+      if (!v?.price) continue;
+      const up = v.changePct > 0, dn = v.changePct < 0;
+      tiles.push(U.tile(`${TICKER_NAME[sym]} share price`, '$' + U.nf(v.price, 2), (v.changePct != null ? `${up ? 'up' : dn ? 'down' : 'flat'} ${Math.abs(v.changePct).toFixed(1)}% on the day` : '') + ' · delayed', up ? 'up' : dn ? 'dn' : ''));
+    }
+  }
+  U.mount('#now-tiles', tiles);
+
+  /* coming up: the schedule plus the dated events no API carries */
+  const ev = [];
+  if (board.ok) {
+    for (const l of upcoming(board.data.spacex).slice(1, 4)) {
+      const w = whenText(l);
+      if (!w.clock) continue;
+      const [veh, mission] = splitName(l.name);
+      ev.push({ t: new Date(l.net), what: `${mission} launches on ${veh}`, why: [l.location, plainStatus(l)].filter(Boolean).join(' · '), tier: l.status === 'Go' ? 'confirmed' : 'scheduled' });
+    }
+  }
+  for (const c of COMING_UP) {
+    const t = new Date(c.when + 'T23:59:00Z');
+    if (t.getTime() > Date.now()) ev.push({ t, what: c.what, why: c.why, tier: c.tier, src: c.src });
+  }
+  ev.sort((a, b) => a.t - b.t);
+  U.mount('#now-upnext', ev.length ? [
+    el('div', { class: 'eyebrow', style: 'margin:16px 0 4px', text: 'Coming up' }),
+    el('div', { class: 'rows' }, ev.slice(0, 6).map((e) =>
+      el('div', { class: 'row' }, [
+        el('span', { class: 'd', text: e.t.toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' }) + (daysUntil(e.t) <= 1 ? ' · soon' : ` · ${daysUntil(e.t)}d`) }),
+        el('span', { class: 't' }, [document.createTextNode(e.what), el('small', {}, [document.createTextNode(e.why + ' '), srcLink(e.src, '')].filter(Boolean))]),
+        el('span', { class: 'tag ' + (e.tier === 'confirmed' ? 't-ok' : e.tier === 'reported' ? 't-warn' : 't-neu'), text: e.tier }),
+      ])
+    )),
+  ] : []);
+
+  const ats = [posts.data?.at, board.data?.at, mk.data?.at].filter(Boolean).map((x) => +new Date(x));
+  dataAt = ats.length ? Math.max(...ats) : null;
+  tickLive();
+}
+
+function countdownPlain(t) {
+  const ms = t.getTime() - Date.now();
+  if (ms <= 0) return 'Lifted off ' + U.ago(t);
+  let s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  const p = (n) => String(n).padStart(2, '0');
+  return d > 0 ? `${d}d ${p(h)}h ${p(m)}m ${p(s)}s` : `${p(h)}h ${p(m)}m ${p(s)}s`;
+}
+
+function tickLive() {
+  const n = U.qs('#live-stamp');
+  if (!n) return;
+  const old = dataAt == null || Date.now() - dataAt > 90 * 60 * 1000;
+  n.classList.toggle('old', old);
+  n.lastChild.textContent = dataAt == null
+    ? 'waiting for data'
+    : old
+    ? `data last refreshed ${U.ago(new Date(dataAt))}; the harvester is not running`
+    : `live · data refreshed ${U.ago(new Date(dataAt))} · this page re-checks every minute`;
+}
+
+/* One clock for every countdown and every "x minutes ago" on the page. */
+setInterval(() => {
+  document.querySelectorAll('.tick[data-t0]').forEach((n) => {
+    const t = new Date(n.getAttribute('data-t0'));
+    n.textContent = n.hasAttribute('data-plain') ? countdownPlain(t) : U.tminus(t);
+  });
+  document.querySelectorAll('[data-ago]').forEach((n) => {
+    n.textContent = U.ago(new Date(n.getAttribute('data-ago')));
+  });
+  tickLive();
+}, 1000);
+
+/* ---------------- in his own words ---------------- */
+
+const WORD_TOPICS = [
+  ['all', 'His posts'],
+  ['replies', 'Replies and one-liners'],
+  ['starship', 'Starship'],
+  ['terafab', 'Chips and Terafab'],
+  ['tesla', 'Tesla'],
+  ['optimus', 'Optimus'],
+  ['xai', 'xAI and Grok'],
+  ['starlink', 'Starlink'],
+  ['neuralink', 'Neuralink'],
+  ['louisiana', 'Louisiana'],
+];
+let wordTopic = 'all';
+let wordLimit = 8;
+
+async function loadWords() {
+  const [posts, topics] = await Promise.all([S.harvested('posts'), S.topics()]);
+  const all = posts.ok ? (posts.data?.posts || []).filter((p) => p.text && p.text.trim()) : [];
+
+  if (!all.length) {
+    /* Fallback tier: third-party coverage, labelled as not his words. */
+    U.mount('#words', el('div', { class: 'empty', text: 'His timeline needs the harvester. Showing press coverage below instead, which is not his words.' }));
+    const arts = await S.gdeltRecent();
+    if (arts.ok) U.mount('#newsrows', U.rowList(arts.data.slice(0, 7).map((x) => ({ left: U.ago(x.seen), title: x.title, href: x.url, sub: x.domain }))));
+    return;
+  }
+
+  /* Most of what he sends is a reply or a one-word reaction to someone else.
+     Those are kept, on their own tab, so the first tab reads as statements. */
+  const minor = (p) => /^\s*@\w/.test(p.text || '') || p.text.trim().length < 25;
+  const byTopic = (k) =>
+    k === 'all' ? all.filter((p) => !minor(p)) : k === 'replies' ? all.filter(minor) : topics.ok ? topics.data?.topics?.[k] || [] : [];
+  U.mount('#words-chips', WORD_TOPICS.map(([k, label]) => {
+    const n = k === 'all' || k === 'replies' ? null : byTopic(k).length;
+    return el('button', {
+      class: 'chip' + (k === wordTopic ? ' on' : ''),
+      'aria-pressed': k === wordTopic ? 'true' : 'false',
+      onclick: () => { wordTopic = k; wordLimit = 8; loadWords(); },
+      text: label + (n ? ` ${n}` : ''),
+    });
+  }));
+
+  const list = byTopic(wordTopic);
+  const shown = list.slice(0, wordLimit);
+  U.mount('#words', shown.length ? [
+    ...shown.map((p) => postNode(p)),
+    list.length > wordLimit
+      ? el('button', { class: 'chip more', onclick: () => { wordLimit += 12; loadWords(); }, text: `show more (${list.length - wordLimit} left)` })
+      : null,
+  ] : el('div', { class: 'empty', text: 'Nothing from him on this subject in the archive since August.' }));
+
+  U.qs('#words-stamp').textContent = `archive checked ${U.ago(new Date(posts.data.at))} · ${U.nf(posts.data.count || 0)} posts on record`;
+}
+
+/* ---------------- what he is working on ---------------- */
+
+async function loadProjects() {
+  const [topics, board, sl, nl] = await Promise.all([S.topics(), S.launchBoard(), S.harvested('starlink'), S.neuralink()]);
+
+  const live = {};
+  if (board.ok) {
+    const sn = upcoming(board.data.starshipNext)[0];
+    if (sn) {
+      const flight = (sn.name.match(/Flight \d+/) || ['The next flight'])[0];
+      live.starship = `${flight} is listed for ${whenText(sn).text} (${plainStatus(sn)}).`;
+    }
+  }
+  if (sl.ok && sl.data?.objects) live.starlink = `${U.nf(sl.data.objects)} Starlink objects are being tracked in orbit, counted ${U.ago(new Date(sl.data.at))}.`;
+  if (nl.ok) live.neuralink = `${nl.data.total} registered clinical studies, ${nl.data.recruiting} of them recruiting, aiming for ${nl.data.enrollmentTarget} participants in all.`;
+
+  U.mount('#projects', PROJECTS.map((pr) => {
+    const hits = topics.ok ? topics.data?.topics?.[pr.topic] || [] : [];
+    const said = hits.find((p) => p.text.trim().length > 40) || hits[0] || null;
+    const status = [pr.status, live[pr.key]].filter(Boolean).join(' ');
+    return el('div', { class: 'proj' }, [
+      el('h3', { text: pr.name }),
+      el('p', { class: 'what', text: pr.what }),
+      el('div', { class: 'eyebrow', text: 'Where it stands' }),
+      el('p', { class: 'stat', text: status || 'No live reading available.' }),
+      srcLink(pr.src),
+      el('div', { class: 'eyebrow', style: 'margin-top:6px', text: 'Latest on this from his own feed' }),
+      said
+        ? el('div', { class: 'said' }, [
+            el('span', { text: '“' + clip(said.text, 240) + '”' }),
+            el('span', { class: 'pm' }, [
+              el('span', { 'data-ago': said.t, text: U.ago(new Date(said.t)) }),
+              el('a', { href: said.url, target: '_blank', rel: 'noopener noreferrer', text: 'open on X' }),
+            ]),
+          ])
+        : el('p', { class: 'stat dim', text: 'Nothing found in his posts since August.' }),
+    ]);
+  }));
+}
+
+/* ---------------- Terafab, explained ---------------- */
+
+async function loadTerafabExplained() {
+  const T = TERAFAB;
+  const card = (c) => el('div', { class: 'panel xp' }, [
+    el('h3', { text: c.h }),
+    c.who ? el('div', { class: 'eyebrow', text: 'For: ' + c.who }) : null,
+    el('p', { text: c.p }),
+    srcLink(c.src),
+  ]);
+  const head = (t) => el('h3', { class: 'sub', text: t });
+
+  U.qs('#tfx-stamp').textContent = `written explanation · facts checked ${CHECKED} · every claim linked`;
+  U.mount('#tfx', [
+    el('div', { class: 'panel lead' }, [
+      el('p', { class: 'one', text: T.oneLine }),
+      el('blockquote', {}, [
+        el('span', { text: '“' + T.quote.text + '”' }),
+        el('cite', {}, [document.createTextNode(T.quote.who + ' · '), srcLink(T.quote.src, '')]),
       ]),
-      el('div', { class: 'meta' }, [
-        el('span', { class: 'tag t-warn', text: 'REPORTED' }),
-        el('span', { class: 'stamp', text: a.domain }),
-        el('span', { class: 'stamp', text: U.ago(a.seen) }),
-      ]),
-      el('div', {
-        class: 'stamp',
-        style: 'margin-top:6px;line-height:1.6',
-        text:
-          'His own timeline needs the harvester. Until it runs this panel shows third-party ' +
-          'coverage, which is not his words. Tier ladder is documented on the method page.',
-      }),
+      stageStrip(T.stages),
     ]),
+
+    head('Why he is doing it'),
+    el('div', { class: 'grid g3' }, T.why.map(card)),
+
+    head('What he hopes it becomes'),
+    el('div', { class: 'grid g3' }, T.goal.map(([n, t, src]) => el('div', { class: 'panel xp' }, [
+      el('div', { class: 'bignum', text: n }),
+      el('p', { text: t }),
+      srcLink(src),
+    ]))),
+
+    head('The chips it is meant to make'),
+    el('div', { class: 'grid g3' }, T.chips.map(card)),
+    el('p', { class: 'explain' }, [document.createTextNode(T.process + ' '), srcLink(T.processSrc)]),
+
+    head('How it competes with NVIDIA'),
+    el('div', { class: 'panel xp' }, [
+      el('p', { class: 'one', text: T.nvidia.lead }),
+      el('ul', {}, T.nvidia.points.map((x) => el('li', { text: x }))),
+      el('div', { class: 'srcs' }, [srcLink(T.nvidia.src), srcLink(T.nvidia.src2)]),
+    ]),
+
+    head('Where it stands today'),
+    el('div', { class: 'panel xp' }, [
+      el('ul', {}, T.status.map((x) => el('li', { text: x }))),
+      el('div', { class: 'srcs' }, [srcLink(T.statusSrc), srcLink(T.statusSrc2)]),
+    ]),
+
+    head('What he has posted about chips lately'),
+    el('div', { class: 'panel', id: 'tfx-posts' }, el('div', { class: 'loading', text: 'reading his timeline' })),
   ]);
 
-  U.mount(
-    '#newsrows',
-    U.rowList(
-      arts.data.slice(1, 7).map((x) => ({
-        left: U.ago(x.seen),
-        title: x.title,
-        href: x.url,
-        sub: x.domain,
-      }))
-    )
-  );
+  const topics = await S.topics();
+  const list = topics.ok ? (topics.data?.topics?.terafab || []).slice(0, 5) : [];
+  U.mount('#tfx-posts', list.length ? list.map((p) => postNode(p, 400)) : el('div', { class: 'empty', text: 'Nothing found in his posts since August.' }));
+}
+
+/* ---------------- the two launch sites ---------------- */
+
+async function loadSites() {
+  const L = LOUISIANA;
+  U.mount('#site-louisiana', [
+    el('h3', { text: 'Starbase, Louisiana' }),
+    el('p', { class: 'what', text: L.oneLine }),
+    stageStrip(L.stages),
+    el('div', { class: 'facts' }, L.facts.map(([k, v, sub]) => el('div', {}, [
+      el('span', { class: 'k', text: k }), el('span', { class: 'v', text: v }), el('span', { class: 's', text: sub }),
+    ]))),
+    el('ul', {}, L.status.map((x) => el('li', { text: x }))),
+    el('div', { class: 'srcs' }, [el('span', { class: 'stamp', text: `checked ${CHECKED}` }), ...L.sources.map((x) => srcLink(x, ''))]),
+  ]);
+
+  const [board, sb, tfr] = await Promise.all([S.launchBoard(), S.starbase(), S.tfr()]);
+  const kv = [];
+  if (board.ok) {
+    const sp = (board.data.starshipPrev || [])[0];
+    const sn = upcoming(board.data.starshipNext)[0];
+    const done = (board.data.starshipPrev || []).length;
+    if (sp) kv.push(['Last flight', `${(sp.name.match(/Flight \d+/) || [''])[0]} on ${dayStr(sp.net)}`]);
+    if (sn) kv.push(['Next flight', `${(sn.name.match(/Flight \d+/) || [''])[0]}, ${whenText(sn).text}`]);
+    if (done > 1) {
+      const a = new Date(board.data.starshipPrev[0].net), b = new Date(board.data.starshipPrev[done - 1].net);
+      kv.push(['Pace lately', `one flight every ${Math.round((a - b) / 864e5 / (done - 1))} days`]);
+    }
+  }
+  if (sb.ok) kv.push(['Beach road today', sb.data.beach === 'closed' ? 'closed, which usually means a test or flight is near' : sb.data.beach === 'open' ? 'open, so nothing is imminent' : 'unknown']);
+  if (tfr.ok) kv.push(['Airspace closures nearby', String((tfr.data.starbase || []).length)]);
+  U.mount('#site-texas', [
+    el('h3', { text: 'Starbase, Texas' }),
+    el('p', { class: 'what', text: 'The working Starship site at Boca Chica, on the Gulf coast by the Mexican border. Every Starship flight so far has left from here.' }),
+    el('div', { class: 'ent', style: 'border:0;padding:0;background:none' }, kv.map(([k, v]) => el('div', { class: 'kv' }, [el('span', { text: k }), el('span', { text: v })]))),
+  ]);
 }
 
 /* ---------------- circadian ---------------- */
@@ -494,28 +892,23 @@ function nextMarsWindow() {
 }
 
 async function loadCatalysts() {
-  U.loading('#catalysts', 'acquiring');
-
-  const launches = await S.nextLaunches();
+  const board = await S.launchBoard();
   const cds = [];
 
-  if (launches.ok && launches.data.length) {
-    const musk = launches.data.filter((l) => /spacex/i.test(l.provider || ''));
-    const list = (musk.length ? musk : launches.data).slice(0, 3);
-    for (const l of list) {
+  if (board.ok) {
+    for (const l of upcoming(board.data.spacex).slice(0, 4)) {
+      const w = whenText(l);
+      const [veh, mission] = splitName(l.name);
       cds.push(
         el('div', { class: 'cd' }, [
-          el('span', { class: 'lb', text: l.vehicle || 'Launch' }),
-          el('span', {
-            class: 'tm',
-            text: l.t0 ? U.tminus(l.t0) : 'TBD',
-            'data-t0': l.t0 ? l.t0.toISOString() : '',
-          }),
-          el('span', { class: 'ds', text: (l.name || '') + (l.pad ? ' · ' + l.pad : '') }),
+          el('span', { class: 'lb', text: veh }),
+          el('span', { class: 'tm' + (w.clock ? ' tick' : ''), text: w.clock ? U.tminus(new Date(l.net)) : w.text, 'data-t0': w.clock ? l.net : null }),
+          el('span', { class: 'ds', text: mission + (l.location ? ' \u00b7 ' + l.location : '') }),
+          el('span', { class: 'ds', text: w.clock ? w.text + ' \u00b7 ' + plainStatus(l) : plainStatus(l) }),
         ])
       );
     }
-    U.qs('#launch-tier').textContent = launches.tier || '';
+    U.qs('#launch-tier').textContent = board.tier || '';
   } else {
     U.qs('#launch-tier').textContent = 'launch sources offline';
   }
@@ -523,20 +916,13 @@ async function loadCatalysts() {
   const mars = nextMarsWindow();
   cds.push(
     el('div', { class: 'cd' }, [
-      el('span', { class: 'lb', text: 'Mars transfer window' }),
-      el('span', { class: 'tm', text: U.tminus(mars), 'data-t0': mars.toISOString() }),
-      el('span', { class: 'ds', text: 'Computed, never depends on an API' }),
+      el('span', { class: 'lb', text: 'Next Mars launch window' }),
+      el('span', { class: 'tm tick', text: U.tminus(mars), 'data-t0': mars.toISOString() }),
+      el('span', { class: 'ds', text: 'Earth and Mars line up for a cheap trip about every 26 months. Computed from orbits.' }),
     ])
   );
 
   U.mount('#catalysts', cds);
-
-  setInterval(() => {
-    document.querySelectorAll('.cd .tm[data-t0]').forEach((n) => {
-      const iso = n.getAttribute('data-t0');
-      if (iso) n.textContent = U.tminus(new Date(iso));
-    });
-  }, 1000);
 }
 
 /* ---------------- empire board ---------------- */
@@ -714,6 +1100,14 @@ const TICKER_NAME = {
   SPY: 'S&P 500', QQQ: 'Nasdaq 100',
 };
 
+const TICKER_WHY = {
+  TSLA: 'His car, battery and robot company',
+  SPCX: 'Rockets, Starlink and xAI',
+  INTC: 'Terafab\u2019s manufacturing partner',
+  TSM: 'Makes most of the world\u2019s advanced chips',
+  NVDA: 'Sells the AI chips his companies buy',
+};
+
 async function loadMarkets() {
   const m = await S.markets();
   if (!m.ok) {
@@ -746,7 +1140,21 @@ async function loadMarkets() {
           ' · delayed',
       }),
     ]);
-    if (v.spark?.length > 3) node.appendChild(U.sparkline(v.spark, 150, 30));
+    const hist = (v.history || []).map((h) => h.c);
+    if (hist.length > 20) {
+      node.appendChild(U.sparkline(hist, 150, 34));
+      const first = v.history[0];
+      const chg = ((v.price - first.c) / first.c) * 100;
+      node.appendChild(
+        el('span', {
+          class: 's',
+          text:
+            `${chg >= 0 ? 'up' : 'down'} ${Math.abs(chg).toFixed(0)}% since ` +
+            new Date(first.d + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' }),
+        })
+      );
+    } else if (v.spark?.length > 3) node.appendChild(U.sparkline(v.spark, 150, 30));
+    if (TICKER_WHY[sym]) node.appendChild(el('span', { class: 's why', text: TICKER_WHY[sym] }));
     return node;
   });
 
@@ -1166,8 +1574,12 @@ function ledgerDone(a) {
   t.appendChild(body);
 }
 
+loadNow();
+loadWords();
+loadProjects();
+loadTerafabExplained();
+loadSites();
 loadState();
-loadTransmission();
 loadCircadian();
 loadPersonal();
 loadMarkets();
@@ -1184,3 +1596,15 @@ new MutationObserver(() => { loadCircadian(); loadLedger(); }).observe(document.
   attributes: true,
   attributeFilter: ['data-theme'],
 });
+
+/* Live refresh. The harvested files are small and same-origin, so re-reading
+   them every minute costs nothing; the launch API is cached separately and is
+   not asked again inside its own window. Paused while the tab is hidden. */
+setInterval(() => {
+  if (document.hidden) return;
+  loadNow();
+  loadWords();
+  loadProjects();
+  loadMarkets();
+  loadStarbase();
+}, 60 * 1000);

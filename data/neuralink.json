@@ -1,36 +1,15 @@
 {
- "at": "2026-08-19T00:13:25.534Z",
- "total": 7,
- "recruiting": 6,
- "enrollmentTarget": 107,
+ "at": "2026-12-07T01:09:57.217Z",
+ "total": 8,
+ "recruiting": 7,
+ "enrollmentTarget": 117,
  "studies": [
-  {
-   "id": "NCT07407725",
-   "title": "Clinical Outcome Assessment for AT & BCI",
-   "status": "RECRUITING",
-   "start": "2026-01-08",
-   "enrollment": 60
-  },
-  {
-   "id": "NCT06992596",
-   "title": "UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
-   "status": "RECRUITING",
-   "start": "2025-05-09",
-   "enrollment": 10
-  },
   {
    "id": "NCT06710626",
    "title": "Control of Assistive Devices Via Brain-Computer Interface Technology",
    "status": "ENROLLING_BY_INVITATION",
    "start": "2024-11-25",
    "enrollment": 3
-  },
-  {
-   "id": "NCT06429735",
-   "title": "Precise Robotically IMplanted Brain-Computer InterfacE",
-   "status": "RECRUITING",
-   "start": "2024-01-09",
-   "enrollment": 15
   },
   {
    "id": "NCT06700304",
@@ -45,6 +24,34 @@
    "status": "RECRUITING",
    "start": "2025-07-31",
    "enrollment": 7
+  },
+  {
+   "id": "NCT06992596",
+   "title": "UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+   "status": "RECRUITING",
+   "start": "2025-05-09",
+   "enrollment": 10
+  },
+  {
+   "id": "NCT06429735",
+   "title": "Precise Robotically IMplanted Brain-Computer InterfacE",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "start": "2024-01-09",
+   "enrollment": 15
+  },
+  {
+   "id": "NCT07407725",
+   "title": "Clinical Outcome Assessment for AT & BCI",
+   "status": "RECRUITING",
+   "start": "2026-01-08",
+   "enrollment": 60
+  },
+  {
+   "id": "NCT07929792",
+   "title": "An Early Feasibility Study of a Robotically Implanted Brain-Computer Interface for Neural Control of External Devices in Spinal Cord Injury, Amyotrophic Lateral Sclerosis, and Chronic Ischemic Stroke",
+   "status": "RECRUITING",
+   "start": "2026-11",
+   "enrollment": 10
   },
   {
    "id": "NCT07224256",

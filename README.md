@@ -15,16 +15,28 @@ The front page answers one question: what is he doing right now.
 
 | Band | Source |
 |---|---|
-| State, five axes ranked against his own trailing year | GDELT, Wikimedia, harvester |
-| Latest transmission, with provenance tier stamped | harvester, GDELT fallback |
-| Circadian, 90 days of his longest daily silence | harvester |
-| The man: filings, dockets, attention, DOGE | SEC, CourtListener, Wikimedia, Coinbase |
-| Markets: TSLA, SPCX, INTC, TSM | harvester, delayed |
-| Empire, twelve entities | composite |
-| Ledger: 28 dated commitments, calibrated forecasts | committed dataset |
-| Catalysts, counting live | Launch Library 2, computed |
-| Program file: Terafab | Texas Comptroller, Greenhouse |
+| Right now: next launch, his latest post, Starship, prices, what is coming up | Launch Library 2, harvester |
+| What he is working on: eight projects, each with the latest from his own feed | `assets/js/briefs.js`, harvester topic index |
+| In his own words: his posts by subject | harvester |
+| Terafab, explained: why, the chips, NVIDIA, where it stands | `assets/js/briefs.js`, sourced and dated |
+| Terafab paper trail | Texas Comptroller, Greenhouse |
+| Launch schedule, Starbase Texas and Starbase Louisiana | Launch Library 2, harvester, briefs |
+| His week against his own normal, five gauges | GDELT, Wikimedia, harvester |
+| When he goes quiet, 90 days | harvester |
+| What the market thinks, with six months of closes | harvester, delayed |
+| Every company, one card each | composite |
+| Promises against delivery: 28 dated commitments | committed dataset |
+| Money, filings and lawsuits | SEC, CourtListener, Wikimedia, Coinbase |
 | Data health | generated from the page load itself |
+
+Written explanations live in `assets/js/briefs.js`, each with a source link and the date it was
+checked. Numbers are fetched; that file is the only place prose facts are kept, so it is the one
+file to edit when a project's status changes.
+
+```bash
+ONLY=posts:elonmusk node harvest/run.mjs    # refresh one task
+SWEEP_MONTHS=5 node harvest/run.mjs         # force a deeper post sweep
+```
 
 ## How it runs for nothing
 

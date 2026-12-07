@@ -14,7 +14,11 @@ import { get, writeJSON, readJSON, snowflakeToDate, looksFresh, sleep, UA, BROWS
 const OUT = 'data';
 const results = [];
 
+/* ONLY=posts:elonmusk,markets runs just those tasks, for a quick refresh. */
+const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
+
 async function task(name, fn) {
+  if (ONLY.length && !ONLY.includes(name)) return;
   process.stdout.write(`\n[${name}]\n`);
   const t0 = Date.now();
   try {
@@ -87,7 +91,7 @@ await task('markets', async () => {
   if (!quotes) {
     console.warn('  Yahoo unavailable, falling back to Nasdaq per-symbol');
     quotes = {};
-    for (const t of TICKERS.slice(0, 4)) {
+    for (const t of TICKERS.slice(0, 5)) {
       const j = await get(`https://api.nasdaq.com/api/quote/${t}/info?assetclass=stocks`, {
         ua: BROWSER_UA,
       });
@@ -105,6 +109,45 @@ await task('markets', async () => {
   }
 
   if (!Object.keys(quotes).length) return false;
+
+  /* Six months of daily closes, so each quote can be read as a line and as
+     "up or down since June" rather than as one bare number. Nasdaq's history
+     endpoint is keyless. Fetched at most once a day per ticker; the previous
+     run's history is carried forward otherwise. */
+  const prevM = await readJSON(`${OUT}/markets.json`, {});
+  const today = nowISO().slice(0, 10);
+  const from = new Date(Date.now() - 190 * 864e5).toISOString().slice(0, 10);
+  for (const t of Object.keys(quotes)) {
+    const old = prevM.quotes?.[t];
+    if (old?.history?.length > 20 && old.historyAt === today) {
+      quotes[t].history = old.history;
+      quotes[t].historyAt = old.historyAt;
+      continue;
+    }
+    const cls = t === 'SPY' || t === 'QQQ' ? 'etf' : 'stocks';
+    const h = await get(
+      `https://api.nasdaq.com/api/quote/${t}/historical?assetclass=${cls}&fromdate=${from}&todate=${today}&limit=200`,
+      { ua: BROWSER_UA, tries: 2 }
+    );
+    const rows = h?.data?.tradesTable?.rows || [];
+    const hist = rows
+      .map((r) => {
+        const [mm, dd, yy] = String(r.date).split('/');
+        return { d: `${yy}-${mm}-${dd}`, c: Number(String(r.close).replace(/[$,]/g, '')) };
+      })
+      .filter((r) => r.c > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.d))
+      .sort((a, b) => a.d.localeCompare(b.d));
+    if (hist.length > 20) {
+      quotes[t].history = hist;
+      quotes[t].historyAt = today;
+      console.log(`  ${t}: ${hist.length} daily closes from ${hist[0].d}`);
+    } else if (old?.history) {
+      quotes[t].history = old.history;
+      quotes[t].historyAt = old.historyAt;
+    }
+    await sleep(900);
+  }
+
   await writeJSON(`${OUT}/markets.json`, {
     at: nowISO(),
     delayed: true,
@@ -320,14 +363,32 @@ await task('posts:elonmusk', async () => {
   const haveDays = prevSeries?.days || 0;
   const backfill = haveDays < 300;
 
+  /* A long outage leaves a hole that the two-month sweep never reaches: the
+     harvester stopped in August, restarted in December, and would have recorded
+     September and October as silence. So any of the last 14 months holding
+     almost no ids is swept again, however deep the archive looks overall. */
+  const perMonth = new Map();
+  for (const id of seen) {
+    const t = snowflakeToDate(id);
+    if (!t) continue;
+    const k = t.toISOString().slice(0, 7);
+    perMonth.set(k, (perMonth.get(k) || 0) + 1);
+  }
+
   const now = new Date();
   const months = [];
-  const span = backfill ? 14 : 2;
-  for (let i = 0; i < span; i++) {
+  const holes = [];
+  for (let i = 0; i < 14; i++) {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
-    months.push([d.getUTCFullYear(), d.getUTCMonth() + 1]);
+    const k = d.toISOString().slice(0, 7);
+    const thin = (perMonth.get(k) || 0) < 30;
+    if (i < Math.max(2, Number(process.env.SWEEP_MONTHS) || 0) || backfill || thin) {
+      months.push([d.getUTCFullYear(), d.getUTCMonth() + 1]);
+      if (i >= 2 && thin) holes.push(k);
+    }
   }
-  if (backfill) console.log(`  archive thin (${haveDays.toFixed(0)}d), backfilling ${span} months`);
+  if (backfill) console.log(`  archive thin (${haveDays.toFixed(0)}d), backfilling 14 months`);
+  if (holes.length) console.log(`  holes in the archive, refilling: ${holes.join(', ')}`);
 
   let fetched = 0;
   /* Rebuilt from the freshest months every run, not appended to. The display
@@ -364,6 +425,33 @@ await task('posts:elonmusk', async () => {
     await sleep(500);
   }
   console.log(`  archive: ${fetched} entries seen, ${found.length} new`);
+
+  /* Topic index: the last few things he posted about each project. The display
+     slice holds about nine days, so a subject he raises once a month would
+     otherwise never show. Merged with the previous index, so it only deepens. */
+  const TOPICS = {
+    starship: /starship|super heavy|starbase|raptor|mechazilla|booster catch/i,
+    louisiana: /louisiana|pecan island|vermilion/i,
+    terafab: /terafab|tera fab|\bfabs?\b|\bchips?\b|\bAI[5678]\b|semiconductor|wafer|lithograph/i,
+    tesla: /\btesla\b|cybercab|robotaxi|\bFSD\b|cybertruck|model [3ysx]\b|giga ?(texas|shanghai|berlin|nevada)/i,
+    optimus: /optimus/i,
+    xai: /\bgrok|\bxai\b|colossus|macrohard/i,
+    starlink: /starlink/i,
+    neuralink: /neuralink|blindsight|telepathy/i,
+  };
+  const prevTopics = (await readJSON(`${OUT}/topics.json`, {})).topics || {};
+  const topics = {};
+  for (const [k, re] of Object.entries(TOPICS)) {
+    const hits = display.filter((p) => p.text && re.test(p.text));
+    const byId = new Map();
+    for (const p of [...(prevTopics[k] || []), ...hits]) byId.set(p.id, { id: p.id, t: p.t, text: p.text, url: p.url });
+    topics[k] = [...byId.values()].sort((a, b) => new Date(b.t) - new Date(a.t)).slice(0, 12);
+  }
+  await writeJSON(`${OUT}/topics.json`, {
+    at: nowISO(),
+    note: 'Latest posts per project, matched by keyword on the post text. A match is a mention, not an endorsement.',
+    topics,
+  });
 
   console.log(`  id store: ${before} -> ${seen.size}`);
   await writeJSON(`${OUT}/post-ids.json`, {
@@ -806,9 +894,50 @@ await task('faa-tfr', async () => {
   });
 });
 
+/* ---------------- Launches ----------------
+   Launch Library 2 is CORS-open, so the browser asks it directly, but the free
+   tier allows 15 requests an hour per address. A room full of people opening
+   the page at once would exhaust that. This copy is the floor underneath. */
+
+await task('launches', async () => {
+  const LL = 'https://ll.thespacedevs.com/2.3.0/launches';
+  const slim = (l) => ({
+    name: l.name,
+    net: l.net,
+    precision: l.net_precision?.name || null,
+    status: l.status?.abbrev || null,
+    statusName: l.status?.name || null,
+    vehicle: l.rocket?.configuration?.name || (l.name || '').split('|')[0].trim(),
+    pad: l.pad?.name || null,
+    location: l.pad?.location?.name || l.location?.name || null,
+    mission: l.mission?.description || null,
+    image: l.image?.thumbnail_url || null,
+  });
+  const next = await get(`${LL}/upcoming/?limit=8&lsp__name=SpaceX&hide_recent_previous=true`, { ua: UA });
+  await sleep(1500);
+  const shipNext = await get(`${LL}/upcoming/?limit=3&search=Starship`, { ua: UA });
+  await sleep(1500);
+  const shipPrev = await get(`${LL}/previous/?limit=6&search=Starship`, { ua: UA });
+  await sleep(1500);
+  const year = new Date().getUTCFullYear();
+  const ytd = await get(
+    `${LL}/previous/?limit=1&lsp__name=SpaceX&net__gte=${year}-01-01T00:00:00Z&mode=list`,
+    { ua: UA }
+  );
+  if (!next?.results && !shipNext?.results) return false;
+  await writeJSON(`${OUT}/launches.json`, {
+    at: nowISO(),
+    spacex: (next?.results || []).map(slim),
+    starshipNext: (shipNext?.results || []).map(slim),
+    starshipPrev: (shipPrev?.results || []).map(slim),
+    spacexLaunchesThisYear: ytd?.count ?? null,
+    source: 'Launch Library 2, thespacedevs.com',
+  });
+});
+
 /* ---------------- run report ---------------- */
 
-await writeJSON(`${OUT}/health.json`, { at: nowISO(), tasks: results });
+if (!ONLY.length) await writeJSON(`${OUT}/health.json`, { at: nowISO(), tasks: results });
 
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} tasks produced data`);

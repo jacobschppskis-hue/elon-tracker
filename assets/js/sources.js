@@ -535,3 +535,61 @@ export async function venturePosts() {
   if (!h.ok) return { ok: false, error: 'needs harvester' };
   return { ok: true, data: h.data, stale: h.stale };
 }
+
+/* ---------------- launch board ---------------- */
+
+/**
+ * SpaceX's next launches plus Starship's next and previous flights.
+ *
+ * Launch Library 2 allows 15 requests an hour per address on its free tier, and
+ * this needs three. So a harvester copy under 45 minutes old is used as is, and
+ * the live API is only asked when that copy is missing or old.
+ */
+export async function launchBoard() {
+  const h = await harvested('launches');
+  const age = h.ok && h.data?.at ? Date.now() - new Date(h.data.at).getTime() : Infinity;
+  if (h.ok && age < 45 * 60 * 1000) {
+    return { ok: true, data: h.data, tier: 'Launch Library 2 via harvester' };
+  }
+
+  const LL = 'https://ll.thespacedevs.com/2.3.0/launches';
+  const slim = (l) => ({
+    name: l.name,
+    net: l.net,
+    precision: l.net_precision?.name || null,
+    status: l.status?.abbrev || null,
+    statusName: l.status?.name || null,
+    vehicle: l.rocket?.configuration?.name || (l.name || '').split('|')[0].trim(),
+    pad: l.pad?.name || null,
+    location: l.pad?.location?.name || null,
+    mission: l.mission?.description || null,
+  });
+  const opt = { cacheMs: 20 * 60 * 1000, timeoutMs: 20000 };
+  const [next, sn, sp] = await Promise.all([
+    getJSON('ll2:spacex', `${LL}/upcoming/?limit=8&lsp__name=SpaceX&hide_recent_previous=true`, opt),
+    getJSON('ll2:starship-next', `${LL}/upcoming/?limit=3&search=Starship`, opt),
+    getJSON('ll2:starship-prev', `${LL}/previous/?limit=6&search=Starship`, opt),
+  ]);
+  if (next.ok && next.data?.results) {
+    return {
+      ok: true,
+      tier: 'Launch Library 2, live',
+      data: {
+        at: new Date().toISOString(),
+        spacex: next.data.results.map(slim),
+        starshipNext: sn.ok ? (sn.data?.results || []).map(slim) : h.data?.starshipNext || [],
+        starshipPrev: sp.ok ? (sp.data?.results || []).map(slim) : h.data?.starshipPrev || [],
+        spacexLaunchesThisYear: h.data?.spacexLaunchesThisYear ?? null,
+      },
+    };
+  }
+  if (h.ok) return { ok: true, data: h.data, stale: true, tier: 'Launch Library 2 via harvester, stale' };
+  return { ok: false, error: 'launch sources unreachable' };
+}
+
+/** Latest posts per project, built by the harvester from the post archive. */
+export async function topics() {
+  const h = await harvested('topics');
+  if (!h.ok) return { ok: false, error: 'needs harvester' };
+  return { ok: true, data: h.data, stale: h.stale };
+}

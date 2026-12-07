@@ -29,7 +29,7 @@ concurrency:
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -54,7 +54,12 @@ jobs:
           fi
           ls -la data || true
 
+      # GDELT throttles shared runner addresses and its backoff can run long.
+      # A slow or failed harvest must never block the deploy: whatever was
+      # written before the cut-off is published, and every panel shows its age.
       - name: Harvest
+        timeout-minutes: 14
+        continue-on-error: true
         env:
           HARVEST_CONTACT: ${{ vars.HARVEST_CONTACT || 'elon-tracker maintainer' }}
         run: node harvest/run.mjs
