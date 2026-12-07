@@ -80,7 +80,10 @@ jobs:
             git commit -q -m "data $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push -f origin data-tmp:data
           fi
-          git checkout -f "$GITHUB_SHA" -- . 2>/dev/null || true
+          # Put the index back on the commit, but leave data/ alone. Restoring
+          # everything here used to overwrite the files just harvested with the
+          # copies committed on main, so the site deployed stale data every run.
+          git checkout -f "$GITHUB_SHA" -- . ':(exclude)data' 2>/dev/null || true
 
       # Serving is the part that is easy to get wrong. The site reads
       # data/*.json relative to the page, so if Pages were deployed from `main`
