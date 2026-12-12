@@ -1,0 +1,210 @@
+{
+ "at": "2026-12-12T09:06:42.306Z",
+ "activeTotal": 68,
+ "starbase": [
+  {
+   "id": "6/1207",
+   "type": "SECURITY",
+   "desc": "U.S MEXICO BORDER, TX, Friday, December 4, 2026 through Saturday, November 13, 2027 UTC",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/04/2026"
+  },
+  {
+   "id": "6/1206",
+   "type": "SECURITY",
+   "desc": "06 ZAB AZ, TX, Friday, December 4, 2026 through Saturday, November 13, 2027 UTC",
+   "facility": "ZAB",
+   "state": "TX",
+   "created": "12/04/2026"
+  },
+  {
+   "id": "6/1123",
+   "type": "HAZARDS",
+   "desc": "BROWNSVILLE, TX, Friday, December 4, 2026 through Friday, January 1, 2027 UTC",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/04/2026"
+  },
+  {
+   "id": "6/9797",
+   "type": "HAZARDS",
+   "desc": "NEW ORLEANS, LA, Wednesday, November 25, 2026 through Monday, January 18, 2027 UTC",
+   "facility": "ZHU",
+   "state": "LA",
+   "created": "11/25/2026"
+  },
+  {
+   "id": "6/2478",
+   "type": "SECURITY",
+   "desc": "SAN ANGELO, TX, Sunday, November 1, 2026 through Sunday, March 14, 2027 Local",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "10/26/2026"
+  },
+  {
+   "id": "6/0543",
+   "type": "SECURITY",
+   "desc": "MCGREGOR, TX",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "01/05/2026"
+  },
+  {
+   "id": "5/3679",
+   "type": "SECURITY",
+   "desc": "Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/30/2025"
+  },
+  {
+   "id": "5/3678",
+   "type": "SECURITY",
+   "desc": "Brownsville, TX, Thursday, January 1, 2026 through Friday, January 1, 2027 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "12/30/2025"
+  },
+  {
+   "id": "5/6914",
+   "type": "SECURITY",
+   "desc": "South Padre Island, TX, Tuesday, May 6, 2025 Local",
+   "facility": "ZHU",
+   "state": "TX",
+   "created": "05/06/2025"
+  },
+  {
+   "id": "9/2934",
+   "type": "VIP",
+   "desc": "DALLAS, TX",
+   "facility": "ZFW",
+   "state": "TX",
+   "created": "10/08/2015"
+  }
+ ],
+ "cape": [
+  {
+   "id": "6/2809",
+   "type": "VIP",
+   "desc": "Doral, FL, Monday, December 14, 2026 through Tuesday, December 15, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/12/2026"
+  },
+  {
+   "id": "6/2803",
+   "type": "VIP",
+   "desc": "Doral, FL, Sunday, December 13, 2026 through Monday, December 14, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/11/2026"
+  },
+  {
+   "id": "6/2800",
+   "type": "VIP",
+   "desc": "West Palm Beach, FL, Saturday, December 12, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/11/2026"
+  },
+  {
+   "id": "6/2793",
+   "type": "VIP",
+   "desc": "West Palm Beach, FL, Tuesday, December 15, 2026 through Wednesday, December 16, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/11/2026"
+  },
+  {
+   "id": "6/2761",
+   "type": "SECURITY",
+   "desc": "SANTA ROSA ISLAND, FL, Monday, December 14, 2026 through Friday, December 18, 2026 Local",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "12/11/2026"
+  },
+  {
+   "id": "6/2592",
+   "type": "VIP",
+   "desc": "Doral, FL, Saturday, December 12, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/11/2026"
+  },
+  {
+   "id": "6/2225",
+   "type": "SECURITY",
+   "desc": "Palm Beach, FL, Saturday, December 12, 2026 through Sunday, December 13, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/09/2026"
+  },
+  {
+   "id": "6/2194",
+   "type": "VIP",
+   "desc": "West Palm Beach, FL, Monday, December 14, 2026 through Monday, December 14, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/09/2026"
+  },
+  {
+   "id": "6/1671",
+   "type": "SECURITY",
+   "desc": "MIAMI, FL, Saturday, December 12, 2026 through Wednesday, December 16, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/07/2026"
+  },
+  {
+   "id": "6/1430",
+   "type": "UAS PUBLIC GATHERING",
+   "desc": "Tampa, FL, Friday, December 11, 2026 through Sunday, December 13, 2026 UTC",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/07/2026"
+  },
+  {
+   "id": "6/1302",
+   "type": "SECURITY",
+   "desc": "MIAMI, FL, Saturday, December 12, 2026 through Tuesday, December 15, 2026 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "12/05/2026"
+  },
+  {
+   "id": "6/9873",
+   "type": "SECURITY",
+   "desc": "Brunswick, GA, Monday, November 30, 2026 through Friday, December 18, 2026 Local",
+   "facility": "ZJX",
+   "state": "GA",
+   "created": "11/27/2026"
+  },
+  {
+   "id": "6/6924",
+   "type": "SECURITY",
+   "desc": "DISNEY WORLD THEME PARK, ORLANDO, FL",
+   "facility": "ZJX",
+   "state": "FL",
+   "created": "11/10/2026"
+  },
+  {
+   "id": "6/0100",
+   "type": "SECURITY",
+   "desc": "Palm Beach, FL, Tuesday, October 20, 2026 through Wednesday, October 20, 2027 Local",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "10/18/2026"
+  },
+  {
+   "id": "6/5945",
+   "type": "SECURITY",
+   "desc": "Key West, FL",
+   "facility": "ZMA",
+   "state": "FL",
+   "created": "09/28/2026"
+  }
+ ],
+ "note": "Starbase restrictions are typed HAZARDS, not SPACE OPERATIONS.",
+ "source": "tfr.faa.gov"
+}

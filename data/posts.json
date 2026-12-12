@@ -1,0 +1,4019 @@
+{
+ "at": "2026-12-12T08:58:31.064Z",
+ "collectedVia": "elonmuskarchive.org",
+ "collectionFailedAt": null,
+ "note": "Append-only archive of his own posts, primary source elonmuskarchive.org (no key, no rate limit, open CORS). Exact times are decoded from the Snowflake id, since the API exposes only a date. Nitter mirrors are kept as a supplementary tier but the whole network is currently walled.",
+ "count": 25055,
+ "shown": 400,
+ "firstSeen": "2026-11-01T02:52:16.059Z",
+ "posts": [
+  {
+   "id": "2131660127442989559",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:59:13.369Z",
+   "text": "@JohnCleese Yes",
+   "url": "https://x.com/elonmusk/status/2131660127442989559",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131660054185103361",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:58:55.903Z",
+   "text": "Kiko is great",
+   "url": "https://x.com/elonmusk/status/2131660054185103361",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131659581764063556",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:57:03.269Z",
+   "text": "@midjourney Beautiful",
+   "url": "https://x.com/elonmusk/status/2131659581764063556",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131659360837529719",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:56:10.596Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2131659360837529719",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131659239881850988",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:55:41.758Z",
+   "text": "@yishan There are some great Chinese movies!",
+   "url": "https://x.com/elonmusk/status/2131659239881850988",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131656444990640444",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T07:44:35.404Z",
+   "text": "Tesla Reality View is so beautiful",
+   "url": "https://x.com/elonmusk/status/2131656444990640444",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131617700577448443",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T05:10:38.016Z",
+   "text": "@_vltn Bravo!",
+   "url": "https://x.com/elonmusk/status/2131617700577448443",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131617206693777835",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T05:08:40.265Z",
+   "text": "@elonmusk",
+   "url": "https://x.com/elonmusk/status/2131617206693777835",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131616103574966279",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T05:04:17.261Z",
+   "text": "@JimCameron How are you feeling about AI/SI these days?",
+   "url": "https://x.com/elonmusk/status/2131616103574966279",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131600744344404187",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T04:03:15.335Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2131600744344404187",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131600455297892381",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T04:02:06.421Z",
+   "text": "How to find out which airlines have Starlink",
+   "url": "https://x.com/elonmusk/status/2131600455297892381",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131587883739861226",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T03:12:09.128Z",
+   "text": "Starlink is awesome",
+   "url": "https://x.com/elonmusk/status/2131587883739861226",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131587714382434728",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T03:11:28.750Z",
+   "text": "@willchamberlain 💯",
+   "url": "https://x.com/elonmusk/status/2131587714382434728",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131584203816919455",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T02:57:31.766Z",
+   "text": "@StephenFleming ❤️",
+   "url": "https://x.com/elonmusk/status/2131584203816919455",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131583150673322473",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T02:53:20.677Z",
+   "text": "Boring Company adds two more stations in Vegas!",
+   "url": "https://x.com/elonmusk/status/2131583150673322473",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131572402014331382",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T02:10:37.997Z",
+   "text": "@EvaLovesDesign ❤️🇺🇸",
+   "url": "https://x.com/elonmusk/status/2131572402014331382",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131571267430240451",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T02:06:07.491Z",
+   "text": "@EvaLovesDesign ❤️",
+   "url": "https://x.com/elonmusk/status/2131571267430240451",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131564920412266606",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T01:40:54.244Z",
+   "text": "@xdNiBoR Extremely lucky scenario would be an incremental 20GW at the power generation level, but that allows high probability of at least 10GW",
+   "url": "https://x.com/elonmusk/status/2131564920412266606",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131564147037114842",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-12T01:37:49.857Z",
+   "text": "Starlink Mini 2 gives you incredible Internet anywhere, powered by its built-in battery!",
+   "url": "https://x.com/elonmusk/status/2131564147037114842",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131517061411356812",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T22:30:43.769Z",
+   "text": "@tedcruz True",
+   "url": "https://x.com/elonmusk/status/2131517061411356812",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131515120668803421",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T22:23:01.060Z",
+   "text": "@christopherrufo Grim",
+   "url": "https://x.com/elonmusk/status/2131515120668803421",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131497072415199668",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T21:11:18.021Z",
+   "text": "@totristaokkj If SpaceX only achieved 80% growth, that would be a disappointment",
+   "url": "https://x.com/elonmusk/status/2131497072415199668",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131496296737329535",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T21:08:13.085Z",
+   "text": "@ray4tesla 🎯",
+   "url": "https://x.com/elonmusk/status/2131496296737329535",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131494613324120068",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T21:01:31.728Z",
+   "text": "Gates pays them off for positive press",
+   "url": "https://x.com/elonmusk/status/2131494613324120068",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131491934745264224",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T20:50:53.105Z",
+   "text": "@scaling01 The probability is ~100%",
+   "url": "https://x.com/elonmusk/status/2131491934745264224",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131490194809598030",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T20:43:58.272Z",
+   "text": "@wintonARK True",
+   "url": "https://x.com/elonmusk/status/2131490194809598030",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131482624455745896",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T20:13:53.359Z",
+   "text": "Agents will use 1000X more tokens than humans within 2 to 3 years",
+   "url": "https://x.com/elonmusk/status/2131482624455745896",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131482420138410005",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T20:13:04.646Z",
+   "text": "@TheCaptainEli ❤️",
+   "url": "https://x.com/elonmusk/status/2131482420138410005",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131474779664486502",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T19:42:43.015Z",
+   "text": "Yeah",
+   "url": "https://x.com/elonmusk/status/2131474779664486502",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131467023230353736",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T19:11:53.737Z",
+   "text": "@cb_doge 😂",
+   "url": "https://x.com/elonmusk/status/2131467023230353736",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131450825201356907",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T18:07:31.826Z",
+   "text": "@lordlamba1 Only gets better from here",
+   "url": "https://x.com/elonmusk/status/2131450825201356907",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131450210367017159",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T18:05:05.238Z",
+   "text": "@ryanwang Fake news",
+   "url": "https://x.com/elonmusk/status/2131450210367017159",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131439521854005452",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T17:22:36.898Z",
+   "text": "@willdepue Yeah",
+   "url": "https://x.com/elonmusk/status/2131439521854005452",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131438777344163925",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T17:19:39.393Z",
+   "text": "@pmddomingos Still some value to it, but much less",
+   "url": "https://x.com/elonmusk/status/2131438777344163925",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131437252454588587",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T17:13:35.831Z",
+   "text": "Payola",
+   "url": "https://x.com/elonmusk/status/2131437252454588587",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131420499502592452",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T16:07:01.616Z",
+   "text": "One of the best games ever",
+   "url": "https://x.com/elonmusk/status/2131420499502592452",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131419293325865078",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T16:02:14.041Z",
+   "text": "@cb_doge Gates is such an evil liar. \n\nHis “foundation” has offices throughout Africa and he has enough money to fund the alleged “USAID donations” to Africa for 20+ years!",
+   "url": "https://x.com/elonmusk/status/2131419293325865078",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131416110457389448",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T15:49:35.186Z",
+   "text": "Grok Build",
+   "url": "https://x.com/elonmusk/status/2131416110457389448",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131413681627881975",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T15:39:56.108Z",
+   "text": "@NotTomBrown Bravo!",
+   "url": "https://x.com/elonmusk/status/2131413681627881975",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131411459523662042",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T15:31:06.317Z",
+   "text": "@AtelierMissor_ Cool",
+   "url": "https://x.com/elonmusk/status/2131411459523662042",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131307735820222764",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T08:38:56.659Z",
+   "text": "@jack True",
+   "url": "https://x.com/elonmusk/status/2131307735820222764",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131301200020848782",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T08:12:58.403Z",
+   "text": "Tesla has superhuman vision",
+   "url": "https://x.com/elonmusk/status/2131301200020848782",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131300479955272044",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T08:10:06.726Z",
+   "text": "@robsmithonline 🔥😂",
+   "url": "https://x.com/elonmusk/status/2131300479955272044",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131299846900568449",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T08:07:35.794Z",
+   "text": "@xenocosmography Worked so well for centuries!",
+   "url": "https://x.com/elonmusk/status/2131299846900568449",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131299666113528020",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T08:06:52.691Z",
+   "text": "Don’t OD on rejuvenation serum or you’ll turn into a baby!",
+   "url": "https://x.com/elonmusk/status/2131299666113528020",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131296551805104353",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T07:54:30.182Z",
+   "text": "DoomerBench 11/10",
+   "url": "https://x.com/elonmusk/status/2131296551805104353",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131294170761638020",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T07:45:02.497Z",
+   "text": "@AISafetyMemes We are still in the year 2026 btw",
+   "url": "https://x.com/elonmusk/status/2131294170761638020",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131292739568627783",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T07:39:21.274Z",
+   "text": "I’m still not entirely sure what most people in Miami do",
+   "url": "https://x.com/elonmusk/status/2131292739568627783",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131292396705157273",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T07:37:59.529Z",
+   "text": "@IfindRetards Wow",
+   "url": "https://x.com/elonmusk/status/2131292396705157273",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131292150340149439",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T07:37:00.791Z",
+   "text": "@DavidSacks Seriously",
+   "url": "https://x.com/elonmusk/status/2131292150340149439",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131276493699657847",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T06:34:47.957Z",
+   "text": "It’s awesome",
+   "url": "https://x.com/elonmusk/status/2131276493699657847",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131276135011176479",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T06:33:22.439Z",
+   "text": "@p_ferragu 🎯",
+   "url": "https://x.com/elonmusk/status/2131276135011176479",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131275565588152509",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T06:31:06.678Z",
+   "text": "@__alpoge__ What’s the list of stuff it *hasn’t* solved? Might be shorter 😂",
+   "url": "https://x.com/elonmusk/status/2131275565588152509",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131275334591131697",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T06:30:11.604Z",
+   "text": "@AISafetyMemes How’s the temperature feeling in the Singularity?",
+   "url": "https://x.com/elonmusk/status/2131275334591131697",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131239693664858341",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T04:08:34.145Z",
+   "text": "@AutismCapital He looks unhinged",
+   "url": "https://x.com/elonmusk/status/2131239693664858341",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131239442853892562",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T04:07:34.347Z",
+   "text": "Bravo, Gwynne!",
+   "url": "https://x.com/elonmusk/status/2131239442853892562",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131239112355299658",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-11T04:06:15.550Z",
+   "text": "@__0HOUR_ Troubling https://x.com/i/grok/share/bGVnYWN5_95273b0b-a6f5-4d97-b071-2a020a6d4774",
+   "url": "https://x.com/elonmusk/status/2131239112355299658",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131166591031378226",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T23:18:05.119Z",
+   "text": "@scottmelker 😂",
+   "url": "https://x.com/elonmusk/status/2131166591031378226",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131164095231750439",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T23:08:10.074Z",
+   "text": "@JimCameron Cool",
+   "url": "https://x.com/elonmusk/status/2131164095231750439",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131162014852821127",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T22:59:54.073Z",
+   "text": "@Jason Yeah",
+   "url": "https://x.com/elonmusk/status/2131162014852821127",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131160852862800211",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T22:55:17.033Z",
+   "text": "@loreofexile 😂",
+   "url": "https://x.com/elonmusk/status/2131160852862800211",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131103859611468073",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T19:08:48.783Z",
+   "text": "@NaomiSeibt Great",
+   "url": "https://x.com/elonmusk/status/2131103859611468073",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131102984927141904",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T19:05:20.242Z",
+   "text": "@aviancapital Wow",
+   "url": "https://x.com/elonmusk/status/2131102984927141904",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131097027958481193",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T18:41:39.990Z",
+   "text": "@AdamLowisz The PE ratios of memory makers suggest that will happen, but the market is often wrong",
+   "url": "https://x.com/elonmusk/status/2131097027958481193",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131088587718525389",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T18:08:07.680Z",
+   "text": "$5",
+   "url": "https://x.com/elonmusk/status/2131088587718525389",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2131088514662240600",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T18:07:50.262Z",
+   "text": "Wow",
+   "url": "https://x.com/elonmusk/status/2131088514662240600",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130960295254450378",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:38:20.373Z",
+   "text": "We put a lot of effort into ensuring Robotaxi does not run over your pets",
+   "url": "https://x.com/elonmusk/status/2130960295254450378",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130959696656031982",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:35:57.656Z",
+   "text": "Tesla FSD allows you to arrive at your destination with no driver fatigue. It’s a big deal.",
+   "url": "https://x.com/elonmusk/status/2130959696656031982",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130959325086785944",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:34:29.067Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2130959325086785944",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130958776899698881",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:32:18.369Z",
+   "text": "🤔",
+   "url": "https://x.com/elonmusk/status/2130958776899698881",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130957753304961484",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:28:14.325Z",
+   "text": "@muskonomy Alex works at Quinn, he is not my lawyer",
+   "url": "https://x.com/elonmusk/status/2130957753304961484",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130956191945965614",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:22:02.068Z",
+   "text": "@robkhenderson Not many men made it to the next generation",
+   "url": "https://x.com/elonmusk/status/2130956191945965614",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130953572233920992",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T09:11:37.480Z",
+   "text": "@SawyerMerritt Much appreciated",
+   "url": "https://x.com/elonmusk/status/2130953572233920992",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130943787233108383",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T08:32:44.554Z",
+   "text": "@MemesOfMars Already here",
+   "url": "https://x.com/elonmusk/status/2130943787233108383",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130942529243926816",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T08:27:44.626Z",
+   "text": "@SmokeAwayyy If even Meta, who has Niagara Falls levels of free cash flow from advertising, has trouble raising debt, there is little hope for those companies who are neither investment grade nor have other major sources of income",
+   "url": "https://x.com/elonmusk/status/2130942529243926816",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130936776105828399",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-10T08:04:52.971Z",
+   "text": "Compliment sandwich 😂",
+   "url": "https://x.com/elonmusk/status/2130936776105828399",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130787489019502841",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T22:11:40.156Z",
+   "text": "@christopherrufo !",
+   "url": "https://x.com/elonmusk/status/2130787489019502841",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130787388985393286",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T22:11:16.306Z",
+   "text": "@rob2628 Fair assessment by Rob",
+   "url": "https://x.com/elonmusk/status/2130787388985393286",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130741417173721393",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T19:08:35.772Z",
+   "text": "Well said",
+   "url": "https://x.com/elonmusk/status/2130741417173721393",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130705554733682972",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T16:46:05.500Z",
+   "text": "Neuralink documentary by Ashlee Vance",
+   "url": "https://x.com/elonmusk/status/2130705554733682972",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130589922134544720",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T09:06:36.540Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2130589922134544720",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130589617208574300",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T09:05:23.840Z",
+   "text": "Yeah",
+   "url": "https://x.com/elonmusk/status/2130589617208574300",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130584889607254046",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T08:46:36.692Z",
+   "text": "@Not_the_Bee !!",
+   "url": "https://x.com/elonmusk/status/2130584889607254046",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130581588736147734",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T08:33:29.703Z",
+   "text": "@RichardGrenell It is 💯",
+   "url": "https://x.com/elonmusk/status/2130581588736147734",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130580357288497195",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T08:28:36.103Z",
+   "text": "@TheRabbitHole By far",
+   "url": "https://x.com/elonmusk/status/2130580357288497195",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130574289573445748",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T08:04:29.447Z",
+   "text": "@Asmongold Hmm",
+   "url": "https://x.com/elonmusk/status/2130574289573445748",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130517494641360924",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T04:18:48.480Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2130517494641360924",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130516082637299916",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T04:13:11.832Z",
+   "text": "Beautiful",
+   "url": "https://x.com/elonmusk/status/2130516082637299916",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130470744878719300",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T01:13:02.468Z",
+   "text": "@kimbal Cool",
+   "url": "https://x.com/elonmusk/status/2130470744878719300",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130459419851059582",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-09T00:28:02.371Z",
+   "text": "@ScreamheartTV It’s such a great game",
+   "url": "https://x.com/elonmusk/status/2130459419851059582",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130450595979080047",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T23:52:58.596Z",
+   "text": "Neuralink",
+   "url": "https://x.com/elonmusk/status/2130450595979080047",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130392156548604152",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T20:00:45.550Z",
+   "text": "@Alice_Weidel Congratulations!",
+   "url": "https://x.com/elonmusk/status/2130392156548604152",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130391638438736246",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T19:58:42.023Z",
+   "text": "@wholemars That’s why I recommend most people wait for a major new FSD software release to get to its third significant point release. \n\nThat’s when it truly shines.",
+   "url": "https://x.com/elonmusk/status/2130391638438736246",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130391088187982112",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T19:56:30.833Z",
+   "text": "What I mean by super intelligence and robotics enabling universal epic income is that everyone can live a better life than any billionaire can today!\n\nThat’s our goal with Grok and Optimus: making a future that you love.",
+   "url": "https://x.com/elonmusk/status/2130391088187982112",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130387112579182788",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T19:40:42.974Z",
+   "text": "China really is incredible!\n\nWe need to step up our game in America in many areas, solar being particularly critical. \n\nTesla and SpaceX are building towards 100GW/year production capacity each. Still far below China, which has a~1500GW/year capacity, but a major step in the",
+   "url": "https://x.com/elonmusk/status/2130387112579182788",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130386278852198891",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T19:37:24.198Z",
+   "text": "Register your child to be able to receive SpaceX shares and many other benefits from people like Michael Dell’s generous gift!\n\nOur goal is to give kids a stake in the future.",
+   "url": "https://x.com/elonmusk/status/2130386278852198891",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130357912383959339",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T17:44:41.105Z",
+   "text": "@elonmusk But congrats on above. \n\nI just think hardcore is much more of a challenge and death actually means something.",
+   "url": "https://x.com/elonmusk/status/2130357912383959339",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130357636436746426",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T17:43:35.314Z",
+   "text": "@Mekuna Now do hardcore",
+   "url": "https://x.com/elonmusk/status/2130357636436746426",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130355053286371340",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T17:33:19.443Z",
+   "text": "@thatsKAIZEN 💯",
+   "url": "https://x.com/elonmusk/status/2130355053286371340",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130353864545051050",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T17:28:36.025Z",
+   "text": "@0xgaut Exactly. \n\nWe are paranoid about safety, but FSD V15 will be able to do this with superhuman safety.",
+   "url": "https://x.com/elonmusk/status/2130353864545051050",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130353526320877857",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T17:27:15.386Z",
+   "text": "@0xgaut It will",
+   "url": "https://x.com/elonmusk/status/2130353526320877857",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130335523961233497",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T16:15:43.289Z",
+   "text": "Grok Imagine gains traction",
+   "url": "https://x.com/elonmusk/status/2130335523961233497",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130333190682227171",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T16:06:26.992Z",
+   "text": "The Tesla Christmas Special software release is a lot of fun",
+   "url": "https://x.com/elonmusk/status/2130333190682227171",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130332001689292905",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T16:01:43.514Z",
+   "text": "I met with Obama in 2015 to request that there be a safety regulatory agency for AI, just like there is for all matters that affect public safety",
+   "url": "https://x.com/elonmusk/status/2130332001689292905",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130324288817275120",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T15:31:04.622Z",
+   "text": "@yunta_tsai Exactly \n\nNames and especially acronyms that don’t describe what’s actually happening are dumb",
+   "url": "https://x.com/elonmusk/status/2130324288817275120",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130199950285828488",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T07:17:00.006Z",
+   "text": "@ormanjanowski Great music",
+   "url": "https://x.com/elonmusk/status/2130199950285828488",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130185696350761430",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:20:21.603Z",
+   "text": "The future will have universal epic income",
+   "url": "https://x.com/elonmusk/status/2130185696350761430",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130185444016914867",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:19:21.442Z",
+   "text": "@SmokeAwayyy 🎯",
+   "url": "https://x.com/elonmusk/status/2130185444016914867",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130184194936480134",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:14:23.638Z",
+   "text": "@KatieMiller What could possibly go wrong?",
+   "url": "https://x.com/elonmusk/status/2130184194936480134",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130184082508386714",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:13:56.833Z",
+   "text": "@KenjiCapital Cool",
+   "url": "https://x.com/elonmusk/status/2130184082508386714",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130183698889019690",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:12:25.371Z",
+   "text": "@grok Paul, if Grok was actually able to go through your entire history of repost/retweets, rather than just recents, there would be a list of bullshit you’ve reposted a mile long",
+   "url": "https://x.com/elonmusk/status/2130183698889019690",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130180854974730433",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T06:01:07.329Z",
+   "text": "They are hiding a crime scene",
+   "url": "https://x.com/elonmusk/status/2130180854974730433",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130179283268300962",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:54:52.605Z",
+   "text": "@Aura_Explora Cybercab/Robotaxi already does this",
+   "url": "https://x.com/elonmusk/status/2130179283268300962",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130178708506132830",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:52:35.571Z",
+   "text": "@cz_binance I will too",
+   "url": "https://x.com/elonmusk/status/2130178708506132830",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130178425235116345",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:51:28.034Z",
+   "text": "Exactly",
+   "url": "https://x.com/elonmusk/status/2130178425235116345",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130176999595315283",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:45:48.135Z",
+   "text": "@FischerKing64 It’s a crime scene",
+   "url": "https://x.com/elonmusk/status/2130176999595315283",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130169150211269028",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:14:36.696Z",
+   "text": "@wholemars Best thing of course would be for your car to drop you off at the entrance and then come back to the entrance to pick you up",
+   "url": "https://x.com/elonmusk/status/2130169150211269028",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130168905188376904",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:13:38.278Z",
+   "text": "People don’t understand just how sentient Teslas are becoming",
+   "url": "https://x.com/elonmusk/status/2130168905188376904",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130166539710050525",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T05:04:14.304Z",
+   "text": "@SmokeAwayyy The slope of these curves will be much steeper",
+   "url": "https://x.com/elonmusk/status/2130166539710050525",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130164689174983033",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T04:56:53.102Z",
+   "text": "Interesting",
+   "url": "https://x.com/elonmusk/status/2130164689174983033",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130159566256300303",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T04:36:31.703Z",
+   "text": "@libsoftiktok Wow",
+   "url": "https://x.com/elonmusk/status/2130159566256300303",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130159486367314252",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T04:36:12.656Z",
+   "text": "@MrAndyNgo !!",
+   "url": "https://x.com/elonmusk/status/2130159486367314252",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130159198042481128",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T04:35:03.914Z",
+   "text": "Humanity is disappearing",
+   "url": "https://x.com/elonmusk/status/2130159198042481128",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130122440768733588",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T02:09:00.297Z",
+   "text": "@growing_daniel That Elon guy is really difficult to deal with 😂",
+   "url": "https://x.com/elonmusk/status/2130122440768733588",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130110790514749931",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T01:22:42.660Z",
+   "text": "Controlling a robot arm just by thinking",
+   "url": "https://x.com/elonmusk/status/2130110790514749931",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130110655068066289",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T01:22:10.367Z",
+   "text": "@ABC I agree",
+   "url": "https://x.com/elonmusk/status/2130110655068066289",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130110501992734882",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T01:21:33.871Z",
+   "text": "Correct",
+   "url": "https://x.com/elonmusk/status/2130110501992734882",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130100945577230821",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T00:43:35.444Z",
+   "text": "Exactly",
+   "url": "https://x.com/elonmusk/status/2130100945577230821",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130100895849574465",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T00:43:23.588Z",
+   "text": "They’re hiding shady activities",
+   "url": "https://x.com/elonmusk/status/2130100895849574465",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130100684318290370",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-08T00:42:33.155Z",
+   "text": "Starship launches from Cape Canaveral for the first time next month",
+   "url": "https://x.com/elonmusk/status/2130100684318290370",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130036478432395762",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T20:27:25.279Z",
+   "text": "@Asmongold Yes",
+   "url": "https://x.com/elonmusk/status/2130036478432395762",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130025618704421222",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:44:16.118Z",
+   "text": "The ECHR system has been abused to a catastrophic level. All countries should leave it.",
+   "url": "https://x.com/elonmusk/status/2130025618704421222",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130025175446159395",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:42:30.437Z",
+   "text": "We’re so BACK!! 🤣🤣",
+   "url": "https://x.com/elonmusk/status/2130025175446159395",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130018906727419936",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:17:35.858Z",
+   "text": "@BLKMDL3 Starlink will give Cybercab riders super high bandwidth WiFi for their devices everywhere",
+   "url": "https://x.com/elonmusk/status/2130018906727419936",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130018257704739131",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:15:01.119Z",
+   "text": "@paulg Take this lesson yourself, buddy",
+   "url": "https://x.com/elonmusk/status/2130018257704739131",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130017394873840005",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:11:35.404Z",
+   "text": "Robotaxi Miami",
+   "url": "https://x.com/elonmusk/status/2130017394873840005",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130016746073706898",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:09:00.718Z",
+   "text": "@micsolana Yeah",
+   "url": "https://x.com/elonmusk/status/2130016746073706898",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130015964477448388",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:05:54.371Z",
+   "text": "@EndWokeness Wow",
+   "url": "https://x.com/elonmusk/status/2130015964477448388",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130015240884793718",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T19:03:01.853Z",
+   "text": "@dhh True",
+   "url": "https://x.com/elonmusk/status/2130015240884793718",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130002646883049713",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T18:12:59.209Z",
+   "text": "Yes",
+   "url": "https://x.com/elonmusk/status/2130002646883049713",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130002262634434794",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T18:11:27.597Z",
+   "text": "Interesting",
+   "url": "https://x.com/elonmusk/status/2130002262634434794",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130002163388862507",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T18:11:03.935Z",
+   "text": "@NBCLA",
+   "url": "https://x.com/elonmusk/status/2130002163388862507",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2130000533075402867",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T18:04:35.238Z",
+   "text": "@TRobinsonNewEra !!",
+   "url": "https://x.com/elonmusk/status/2130000533075402867",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129999258031948117",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T17:59:31.244Z",
+   "text": "@scottmcnealy I wish it were an oligarchy. That would be an improvement over rule of bureaucracy.",
+   "url": "https://x.com/elonmusk/status/2129999258031948117",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129992819083448719",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T17:33:56.079Z",
+   "text": "Lazy fraudsters!",
+   "url": "https://x.com/elonmusk/status/2129992819083448719",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129992529244205269",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T17:32:46.976Z",
+   "text": "@Mekuna Yeah",
+   "url": "https://x.com/elonmusk/status/2129992529244205269",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129992308913225769",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T17:31:54.445Z",
+   "text": "𝕏",
+   "url": "https://x.com/elonmusk/status/2129992308913225769",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129840845641932826",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:30:02.787Z",
+   "text": "I hope so",
+   "url": "https://x.com/elonmusk/status/2129840845641932826",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129840474223776224",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:28:34.234Z",
+   "text": "@wholemars Wow",
+   "url": "https://x.com/elonmusk/status/2129840474223776224",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129838938730996098",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:22:28.144Z",
+   "text": "@cb_doge Yah",
+   "url": "https://x.com/elonmusk/status/2129838938730996098",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129838721851679071",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:21:36.436Z",
+   "text": "𝕏 is the only platform that matters for serious issues",
+   "url": "https://x.com/elonmusk/status/2129838721851679071",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129837368693698896",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:16:13.818Z",
+   "text": "Ron Perlman is a mensch. Bravo!",
+   "url": "https://x.com/elonmusk/status/2129837368693698896",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129836102353662381",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:11:11.899Z",
+   "text": "Communism was not just breadlines, it was also ugly shoes that didn’t fit you 😩",
+   "url": "https://x.com/elonmusk/status/2129836102353662381",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129834316062715935",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T07:04:06.014Z",
+   "text": "@OwenSparks 😂",
+   "url": "https://x.com/elonmusk/status/2129834316062715935",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129826412575990047",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T06:32:41.676Z",
+   "text": "Well done!",
+   "url": "https://x.com/elonmusk/status/2129826412575990047",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129803072167924199",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T04:59:56.889Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2129803072167924199",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129796984580309461",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T04:35:45.495Z",
+   "text": "@BamaExpat Wild",
+   "url": "https://x.com/elonmusk/status/2129796984580309461",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129778726313271540",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T03:23:12.385Z",
+   "text": "Yeah",
+   "url": "https://x.com/elonmusk/status/2129778726313271540",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129759847541293482",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T02:08:11.335Z",
+   "text": "@stevenmarkryan I’m not sure anything could have stopped it",
+   "url": "https://x.com/elonmusk/status/2129759847541293482",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129759271063789624",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T02:05:53.892Z",
+   "text": "Small, but important",
+   "url": "https://x.com/elonmusk/status/2129759271063789624",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129758091801460980",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T02:01:12.734Z",
+   "text": "Conversation with Tim Pool",
+   "url": "https://x.com/elonmusk/status/2129758091801460980",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129756004309200926",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T01:52:55.037Z",
+   "text": "The curious question is why does Gates, who is extremely wealthy and has a massive foundation, need all this taxpayer money? Something fishy about this.",
+   "url": "https://x.com/elonmusk/status/2129756004309200926",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129750307793949058",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T01:30:16.882Z",
+   "text": "The circle of graft",
+   "url": "https://x.com/elonmusk/status/2129750307793949058",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129747607430009111",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T01:19:33.065Z",
+   "text": "PoE2 is one of the best games ever made",
+   "url": "https://x.com/elonmusk/status/2129747607430009111",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129746808381530596",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T01:16:22.557Z",
+   "text": "@SmokeAwayyy 😂",
+   "url": "https://x.com/elonmusk/status/2129746808381530596",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129740159759659301",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T00:49:57.402Z",
+   "text": "@haider1 Wow",
+   "url": "https://x.com/elonmusk/status/2129740159759659301",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129738603026620554",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T00:43:46.248Z",
+   "text": "Yup",
+   "url": "https://x.com/elonmusk/status/2129738603026620554",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129732693239984165",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T00:20:17.245Z",
+   "text": "Gates talks nonsense",
+   "url": "https://x.com/elonmusk/status/2129732693239984165",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129732366205583711",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-07T00:18:59.274Z",
+   "text": "@GavinSBaker 🇺🇸",
+   "url": "https://x.com/elonmusk/status/2129732366205583711",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129719087127466121",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T23:26:13.295Z",
+   "text": "@monitoringmeme I’m told there are Tesla ones too 😂",
+   "url": "https://x.com/elonmusk/status/2129719087127466121",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129718744012218491",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T23:24:51.490Z",
+   "text": "This is why rental prices for large, coherent GPU clusters with excellent networking are so valuable!\n\nThe prices we are being offered are eye-wateringly high. Feels almost wrong.",
+   "url": "https://x.com/elonmusk/status/2129718744012218491",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129706654359036267",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T22:36:49.092Z",
+   "text": "Be sure to claim your child’s account!\n\nHoping to be able to distribute the first SpaceX shares within a week or so. \n\nThen another SpaceX share from me personally as soon as my lockup expires in June next year.",
+   "url": "https://x.com/elonmusk/status/2129706654359036267",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129705208448012686",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T22:31:04.360Z",
+   "text": "@chamath Yeah",
+   "url": "https://x.com/elonmusk/status/2129705208448012686",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129705065392832542",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T22:30:30.253Z",
+   "text": "Vindication",
+   "url": "https://x.com/elonmusk/status/2129705065392832542",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129704773683388520",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T22:29:20.704Z",
+   "text": "275X is a big number",
+   "url": "https://x.com/elonmusk/status/2129704773683388520",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129691375545303187",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T21:36:06.339Z",
+   "text": "Grok Bot can preheat your oven for you while you’re on your way home",
+   "url": "https://x.com/elonmusk/status/2129691375545303187",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129657498298675302",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T19:21:29.374Z",
+   "text": "💯",
+   "url": "https://x.com/elonmusk/status/2129657498298675302",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129656245493592539",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T19:16:30.682Z",
+   "text": "💯",
+   "url": "https://x.com/elonmusk/status/2129656245493592539",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129655971689472192",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T19:15:25.402Z",
+   "text": "Really? Wow",
+   "url": "https://x.com/elonmusk/status/2129655971689472192",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129639789695791521",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T18:11:07.314Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2129639789695791521",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129619553705480507",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T16:50:42.678Z",
+   "text": "Hypocrite Hamilton",
+   "url": "https://x.com/elonmusk/status/2129619553705480507",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129619436193685625",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T16:50:14.661Z",
+   "text": "Yeah, that’s real",
+   "url": "https://x.com/elonmusk/status/2129619436193685625",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129617910088044580",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T16:44:10.809Z",
+   "text": "@Teslaconomics They will do far better financially by farming a fleet of cars",
+   "url": "https://x.com/elonmusk/status/2129617910088044580",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129616860215676983",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T16:40:00.500Z",
+   "text": "Was surprising to learn that Gates does not understand technology and he doesn’t even try",
+   "url": "https://x.com/elonmusk/status/2129616860215676983",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129616421529477139",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T16:38:15.909Z",
+   "text": "USAID was a slush fund for Bill Gates",
+   "url": "https://x.com/elonmusk/status/2129616421529477139",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129598794602025036",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T15:28:13.322Z",
+   "text": "@TimSweeneyEpic 😂",
+   "url": "https://x.com/elonmusk/status/2129598794602025036",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129509012643238270",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T09:31:27.635Z",
+   "text": "@tetsuoai 💯",
+   "url": "https://x.com/elonmusk/status/2129509012643238270",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129507934644396418",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T09:27:10.620Z",
+   "text": "Colossus 2 will be ~double that number within ~30 days",
+   "url": "https://x.com/elonmusk/status/2129507934644396418",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129507401728671874",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T09:25:03.563Z",
+   "text": "@EmanuelTaropa Nice work",
+   "url": "https://x.com/elonmusk/status/2129507401728671874",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129481901467488282",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:43:43.827Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2129481901467488282",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129478288037089565",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:29:22.318Z",
+   "text": "Checkmate 🤣🤣",
+   "url": "https://x.com/elonmusk/status/2129478288037089565",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129476414072402287",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:21:55.530Z",
+   "text": "Payola",
+   "url": "https://x.com/elonmusk/status/2129476414072402287",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129476167308849571",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:20:56.697Z",
+   "text": "@XFreeze Yeah",
+   "url": "https://x.com/elonmusk/status/2129476167308849571",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129475674222317961",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:18:59.136Z",
+   "text": "Yeah",
+   "url": "https://x.com/elonmusk/status/2129475674222317961",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129475616454094883",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:18:45.363Z",
+   "text": "@AdamLowisz 💯",
+   "url": "https://x.com/elonmusk/status/2129475616454094883",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129475483335115040",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:18:13.625Z",
+   "text": "Try 𝕏 Money",
+   "url": "https://x.com/elonmusk/status/2129475483335115040",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129475318440464467",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:17:34.311Z",
+   "text": "@firesidealpha Starlink V4 (not V3) should be able to beat undersea cable",
+   "url": "https://x.com/elonmusk/status/2129475318440464467",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129474143771140558",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:12:54.248Z",
+   "text": "@GadSaad Wow",
+   "url": "https://x.com/elonmusk/status/2129474143771140558",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129474006092832830",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:12:21.423Z",
+   "text": "USAID was a Bill Gates slush fund",
+   "url": "https://x.com/elonmusk/status/2129474006092832830",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129473889491169357",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:11:53.623Z",
+   "text": "Exactly",
+   "url": "https://x.com/elonmusk/status/2129473889491169357",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129473747027693683",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:11:19.657Z",
+   "text": "@robbystarbuck Hypocrite Hamilton",
+   "url": "https://x.com/elonmusk/status/2129473747027693683",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129472287548010885",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:05:31.690Z",
+   "text": "@TheCaptainEli Bill Gates is a scumbag",
+   "url": "https://x.com/elonmusk/status/2129472287548010885",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129472018609484125",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:04:27.570Z",
+   "text": "@visegrad24 Good",
+   "url": "https://x.com/elonmusk/status/2129472018609484125",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129471943632175239",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:04:09.694Z",
+   "text": "@cb_doge V4, to be precise",
+   "url": "https://x.com/elonmusk/status/2129471943632175239",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129471831119630414",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:03:42.869Z",
+   "text": "@herandrews You’re right",
+   "url": "https://x.com/elonmusk/status/2129471831119630414",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129471125730050267",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T07:00:54.691Z",
+   "text": "@MrAndyNgo Good question",
+   "url": "https://x.com/elonmusk/status/2129471125730050267",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129470673395523653",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T06:59:06.846Z",
+   "text": "Bullseye 🎯",
+   "url": "https://x.com/elonmusk/status/2129470673395523653",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129469545266155878",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T06:54:37.879Z",
+   "text": "@WallStreetApes 🤨",
+   "url": "https://x.com/elonmusk/status/2129469545266155878",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129469330492727695",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-06T06:53:46.673Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2129469330492727695",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129290161989042477",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T19:01:49.573Z",
+   "text": "Super Heavy",
+   "url": "https://x.com/elonmusk/status/2129290161989042477",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129282899773960357",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T18:32:58.126Z",
+   "text": "Try 𝕏 Money. It is secure and awesome.",
+   "url": "https://x.com/elonmusk/status/2129282899773960357",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129282755578020014",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T18:32:23.747Z",
+   "text": "@elonmusk To be clear, it only matters if you have GB300s that are actually online right now, not at some point in the future, and you have good software and physical security",
+   "url": "https://x.com/elonmusk/status/2129282755578020014",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129282099828138072",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T18:29:47.404Z",
+   "text": "@WR4NYGov 😂",
+   "url": "https://x.com/elonmusk/status/2129282099828138072",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129280423226380508",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T18:23:07.671Z",
+   "text": "Did a walkthrough of SpaceX Colossus 1 & 2 last night and then our Duke powerplant & Colossus 2 again this morning. They look amazing!\n \nMassive thank you to the SpaceX team and contractors who are doing amazing work setting world speed records bringing an incredible amount of",
+   "url": "https://x.com/elonmusk/status/2129280423226380508",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129272563310239873",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T17:51:53.721Z",
+   "text": "Next year will be even bigger",
+   "url": "https://x.com/elonmusk/status/2129272563310239873",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129248977014988852",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T16:18:10.310Z",
+   "text": "Great interview",
+   "url": "https://x.com/elonmusk/status/2129248977014988852",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129238004443009475",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T15:34:34.245Z",
+   "text": "@SemiAnalysis_ SpaceX is seeing GPU rental prices increase significantly for large blocks of GPUs with high-quality networking.\n\nPrices are decreasing for small blocks of GPUs below ~5000 and where network speed is not very important.\n\nWe ourselves desperately want to rent AI/SI compute for",
+   "url": "https://x.com/elonmusk/status/2129238004443009475",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129236091895165171",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T15:26:58.258Z",
+   "text": "@EndWokeness Wow",
+   "url": "https://x.com/elonmusk/status/2129236091895165171",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129235770393108972",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T15:25:41.606Z",
+   "text": "@christopherrufo Wow",
+   "url": "https://x.com/elonmusk/status/2129235770393108972",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129235237691412976",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T15:23:34.600Z",
+   "text": "Correct, Bill Gates wants the USAID for himself",
+   "url": "https://x.com/elonmusk/status/2129235237691412976",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129233080691147082",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T15:15:00.331Z",
+   "text": "@BillAckman Good question",
+   "url": "https://x.com/elonmusk/status/2129233080691147082",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129225157944238260",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T14:43:31.401Z",
+   "text": "@GraduatedBen Yes",
+   "url": "https://x.com/elonmusk/status/2129225157944238260",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129223135677591556",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T14:35:29.255Z",
+   "text": "@RebornFatboy Good",
+   "url": "https://x.com/elonmusk/status/2129223135677591556",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129133414452216240",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T08:38:58.048Z",
+   "text": "𝕏",
+   "url": "https://x.com/elonmusk/status/2129133414452216240",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129113688900587662",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T07:20:35.110Z",
+   "text": "@shrmodelx Cool",
+   "url": "https://x.com/elonmusk/status/2129113688900587662",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129110149763633330",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T07:06:31.314Z",
+   "text": "@dogeofficialceo D33P",
+   "url": "https://x.com/elonmusk/status/2129110149763633330",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129109851917648135",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T07:05:20.302Z",
+   "text": "fyi",
+   "url": "https://x.com/elonmusk/status/2129109851917648135",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129106064746356990",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T06:50:17.370Z",
+   "text": "Good critique https://m.youtube.com/watch?v=N5FYfFk5KtM&ra=m",
+   "url": "https://x.com/elonmusk/status/2129106064746356990",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129098381884817572",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T06:19:45.633Z",
+   "text": "@saranormous Yes",
+   "url": "https://x.com/elonmusk/status/2129098381884817572",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129072740615266595",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T04:37:52.278Z",
+   "text": "@OfficialLoganK Improving the Neon cache hit rate is the biggest obstacle to higher usage for us",
+   "url": "https://x.com/elonmusk/status/2129072740615266595",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129071694442528869",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T04:33:42.851Z",
+   "text": "@jukan05 True",
+   "url": "https://x.com/elonmusk/status/2129071694442528869",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129054886444621999",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T03:26:55.512Z",
+   "text": "Testing Starship deorbit burn",
+   "url": "https://x.com/elonmusk/status/2129054886444621999",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129050388452249760",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T03:09:03.107Z",
+   "text": "@Bubblebathgirl Hamilton, the Hypocrite",
+   "url": "https://x.com/elonmusk/status/2129050388452249760",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129049940332552233",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T03:07:16.267Z",
+   "text": "@MrAndyNgo !!",
+   "url": "https://x.com/elonmusk/status/2129049940332552233",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129049758509519259",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T03:06:32.917Z",
+   "text": "@cameron Yup",
+   "url": "https://x.com/elonmusk/status/2129049758509519259",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129035369157210433",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T02:09:22.228Z",
+   "text": "@tyler 💯",
+   "url": "https://x.com/elonmusk/status/2129035369157210433",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129034874950693114",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T02:07:24.400Z",
+   "text": "@HeidiBriones Yes",
+   "url": "https://x.com/elonmusk/status/2129034874950693114",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129034399329263662",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T02:05:31.003Z",
+   "text": "@nicksortor !!",
+   "url": "https://x.com/elonmusk/status/2129034399329263662",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2129028018085810201",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-05T01:40:09.596Z",
+   "text": "Grok Build can help assess and improve your security and it costs peanuts",
+   "url": "https://x.com/elonmusk/status/2129028018085810201",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128958339111641387",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T21:03:16.834Z",
+   "text": "Good assessment",
+   "url": "https://x.com/elonmusk/status/2128958339111641387",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128957196318753191",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T20:58:44.371Z",
+   "text": "If you want to reach the smartest and most important decision-makers on Earth, advertise or promote your post on 𝕏!",
+   "url": "https://x.com/elonmusk/status/2128957196318753191",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128947003908382800",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T20:18:14.311Z",
+   "text": "Cool",
+   "url": "https://x.com/elonmusk/status/2128947003908382800",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128946825306730596",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T20:17:31.729Z",
+   "text": "@joroulette Interesting",
+   "url": "https://x.com/elonmusk/status/2128946825306730596",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128930081397510319",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T19:10:59.670Z",
+   "text": "𝕏 keeps reaching new all-time highs of usage!",
+   "url": "https://x.com/elonmusk/status/2128930081397510319",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128924861137658213",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T18:50:15.063Z",
+   "text": "@XFreeze Groan",
+   "url": "https://x.com/elonmusk/status/2128924861137658213",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128922502881509634",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T18:40:52.811Z",
+   "text": "@XFreeze Much appreciated",
+   "url": "https://x.com/elonmusk/status/2128922502881509634",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128922449806831673",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T18:40:40.157Z",
+   "text": "@wholemars One day, there will be Cybertruck V2 made using SI and Optimus that can be highly customized per owner. \n\nDoesn’t get cooler than that.",
+   "url": "https://x.com/elonmusk/status/2128922449806831673",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128910549874589937",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T17:53:22.992Z",
+   "text": "@Jason I’m happy to join if he does 😜",
+   "url": "https://x.com/elonmusk/status/2128910549874589937",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128798065846817220",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T10:26:24.710Z",
+   "text": "Just ask Grok",
+   "url": "https://x.com/elonmusk/status/2128798065846817220",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128796949528838610",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T10:21:58.559Z",
+   "text": "@eastdakota 🎯",
+   "url": "https://x.com/elonmusk/status/2128796949528838610",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128796425622552680",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T10:19:53.650Z",
+   "text": "Regarding the increased cryptography security vulnerability due to AI/SI, there is no immediate risk to your bank account or cryptocurrency",
+   "url": "https://x.com/elonmusk/status/2128796425622552680",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128761109532287270",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T07:59:33.638Z",
+   "text": "@beffjezos If we’re in a simulation, quantum computing won’t be better than conventional computing. That is arguably one of the best tests.",
+   "url": "https://x.com/elonmusk/status/2128761109532287270",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128758069765325167",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T07:47:28.901Z",
+   "text": "@as400495 ❤️",
+   "url": "https://x.com/elonmusk/status/2128758069765325167",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128749101663854695",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T07:11:50.739Z",
+   "text": "Banger 😂",
+   "url": "https://x.com/elonmusk/status/2128749101663854695",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128746614563258680",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T07:01:57.768Z",
+   "text": "Remind me in 10 years",
+   "url": "https://x.com/elonmusk/status/2128746614563258680",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128709129623814643",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T04:33:00.662Z",
+   "text": "@nicksortor 🔥",
+   "url": "https://x.com/elonmusk/status/2128709129623814643",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128708954322801111",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T04:32:18.867Z",
+   "text": "@as400495 It’s here",
+   "url": "https://x.com/elonmusk/status/2128708954322801111",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128704400285671667",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T04:14:13.100Z",
+   "text": "Cyberdiner",
+   "url": "https://x.com/elonmusk/status/2128704400285671667",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128704315070009449",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T04:13:52.783Z",
+   "text": "@brivael 💯",
+   "url": "https://x.com/elonmusk/status/2128704315070009449",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128700101208293507",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T03:57:08.120Z",
+   "text": "Starlink helps schools",
+   "url": "https://x.com/elonmusk/status/2128700101208293507",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128699528920371393",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T03:54:51.676Z",
+   "text": "@benjitaylor Yeah, they’re fake “hearings”. Just politicians looking for soundbites. \n\nWhen they do this to me, I will make it highly entertaining 😂",
+   "url": "https://x.com/elonmusk/status/2128699528920371393",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128692595752665252",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T03:27:18.680Z",
+   "text": "FSD 🪄 🐈",
+   "url": "https://x.com/elonmusk/status/2128692595752665252",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128692370447458604",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T03:26:24.963Z",
+   "text": "@roydendsouza It was a good question",
+   "url": "https://x.com/elonmusk/status/2128692370447458604",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128654246161879123",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-04T00:54:55.425Z",
+   "text": "@BillAckman 💯",
+   "url": "https://x.com/elonmusk/status/2128654246161879123",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128638151044530206",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T23:50:58.050Z",
+   "text": "❤️",
+   "url": "https://x.com/elonmusk/status/2128638151044530206",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128622506563055705",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T22:48:48.115Z",
+   "text": "Welcome to the Singularity",
+   "url": "https://x.com/elonmusk/status/2128622506563055705",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128597722643251458",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T21:10:19.168Z",
+   "text": "@HKFinalThird Michael Dell is awesome. Still working super hard and cares about customers.",
+   "url": "https://x.com/elonmusk/status/2128597722643251458",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128597342056014012",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T21:08:48.429Z",
+   "text": "Tesla shareholder meeting underway!",
+   "url": "https://x.com/elonmusk/status/2128597342056014012",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128547579759591611",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T17:51:04.173Z",
+   "text": "The biggest lie the legacy media tells is choosing what to talk about in the first place!\n\nChoosing the narrative is the primary tool of propaganda. It is not technically a falsehood, which is what makes it so effective.",
+   "url": "https://x.com/elonmusk/status/2128547579759591611",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128390246526259502",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T07:25:53.007Z",
+   "text": "Welcome to the singularity",
+   "url": "https://x.com/elonmusk/status/2128390246526259502",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128383114523123984",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:57:32.605Z",
+   "text": "Starlink helps rescue people in Kazakhstan",
+   "url": "https://x.com/elonmusk/status/2128383114523123984",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128381821033279951",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:52:24.213Z",
+   "text": "Neuralink story",
+   "url": "https://x.com/elonmusk/status/2128381821033279951",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128377390011191429",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:34:47.775Z",
+   "text": "First Neuralink Blindsight implant coming soon",
+   "url": "https://x.com/elonmusk/status/2128377390011191429",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128376918789566559",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:32:55.427Z",
+   "text": "@VitalikButerin 💯🤣",
+   "url": "https://x.com/elonmusk/status/2128376918789566559",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128375500145926209",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:27:17.196Z",
+   "text": "@minchoi The inevitable",
+   "url": "https://x.com/elonmusk/status/2128375500145926209",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128373091260633307",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:17:42.873Z",
+   "text": "Ur btc is safe (for now) 😂",
+   "url": "https://x.com/elonmusk/status/2128373091260633307",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128372269663519108",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:14:26.989Z",
+   "text": "Cool",
+   "url": "https://x.com/elonmusk/status/2128372269663519108",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128369136443236620",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T06:01:59.971Z",
+   "text": "Cool",
+   "url": "https://x.com/elonmusk/status/2128369136443236620",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128366864401326190",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T05:52:58.274Z",
+   "text": "Made with Grok Imagine",
+   "url": "https://x.com/elonmusk/status/2128366864401326190",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128358917470318873",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T05:21:23.578Z",
+   "text": "Highway operations coming soon",
+   "url": "https://x.com/elonmusk/status/2128358917470318873",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128358421061890203",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T05:19:25.225Z",
+   "text": "Starlink saves lives",
+   "url": "https://x.com/elonmusk/status/2128358421061890203",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128358091607642482",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-03T05:18:06.677Z",
+   "text": "Very important to upgrade your cryptography. Older protocols are no longer secure.\nhttps://t.co/diITyjXDnF",
+   "url": "https://x.com/elonmusk/status/2128358091607642482",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128227700875972892",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T20:39:59.104Z",
+   "text": "@gailalfaratx @Doge4Faithful As South Park put it, Bono is the world’s biggest turd",
+   "url": "https://x.com/elonmusk/status/2128227700875972892",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128221428369723712",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T20:15:03.622Z",
+   "text": "What blew me away about conversation between @elonmusk & @liel was seamless way they moved  between German philosophy, SciFi, movies, Engineering, Science, Math, Hitchhiker's Guide to the Galaxy, Animal Farm, Judaism, Christianity and God. \n\nEpisode should be called Polymaths in",
+   "url": "https://x.com/elonmusk/status/2128221428369723712",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128174056138809423",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:06:49.202Z",
+   "text": "Tesla took the top TWO spots in Italy’s fully electric car market in November 🇮🇹\n\nModel 3 and Model Y registrations grew 44% combined, even as Italy’s overall BEV market fell 36% year over year\n\nNovember rankings:\n\n• #1 Model 3 — 1,004 registrations, UP 4.5%\n• #2 Model Y — 828 https://t.co/kIdOMpNLdi",
+   "url": "https://x.com/elonmusk/status/2128174056138809423",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128173903612928478",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:06:12.837Z",
+   "text": "Grateful for all Warren taught us! Keep learning, think for the long term, and use what you have to make a difference for others.\n\nMy thoughts are with his family and friends, and the entire community. https://t.co/iPfYNYm9KP",
+   "url": "https://x.com/elonmusk/status/2128173903612928478",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128173807655649746",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:05:49.959Z",
+   "text": "@yunta_tsai My memory is good for a human",
+   "url": "https://x.com/elonmusk/status/2128173807655649746",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128173593163182205",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:04:58.820Z",
+   "text": "BREAKING: Jensen Huang gets a close look at NVIDIA and SpaceX's supercomputer for data centers in space.\n\nAt GTC, NVIDIA VP Ian Buck explains to Jensen how Kyber Galaxy was redesigned to be just one-third the size of its Earth-based counterpart. https://t.co/JaNemRQCBq",
+   "url": "https://x.com/elonmusk/status/2128173593163182205",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128173581372916065",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:04:56.009Z",
+   "text": "@cb_doge Dense and intense!\n\nFuture mass optimization will cut weight considerably.",
+   "url": "https://x.com/elonmusk/status/2128173581372916065",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128173265210483114",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T17:03:40.630Z",
+   "text": "Maximize the light cone of consciousness",
+   "url": "https://x.com/elonmusk/status/2128173265210483114",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128160661654090087",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T16:13:35.708Z",
+   "text": "@XFreeze Yeah",
+   "url": "https://x.com/elonmusk/status/2128160661654090087",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128160641538220279",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T16:13:30.912Z",
+   "text": "Elon Musk predicts SpaceX will be deploying more SI compute in space each year than the entire cumulative total operating on Earth within five years\n\n“Five years from now, my prediction is we will launch and be operating every year more AI in space than the cumulative total on",
+   "url": "https://x.com/elonmusk/status/2128160641538220279",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128151829041340540",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:38:29.849Z",
+   "text": "Remember, no man who says he's trans could be the slightest danger to vulnerable women. There are no examples of trans-identified men harming females. It simply never happens.",
+   "url": "https://x.com/elonmusk/status/2128151829041340540",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128151292757627293",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:36:21.989Z",
+   "text": "@JohnCleese We still have you",
+   "url": "https://x.com/elonmusk/status/2128151292757627293",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128150786840633460",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:34:21.369Z",
+   "text": "@WesternLensman The biggest lie is choice of narrative",
+   "url": "https://x.com/elonmusk/status/2128150786840633460",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128150649443606972",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:33:48.611Z",
+   "text": "Warren Buffett was the second most important man in my life. And coming in second here is not the consolation prize, as man number one was responsible for my very existence.\n\nOn September 21st, last year, I sent Warren a thank you note, which can be found below. Very often, we",
+   "url": "https://x.com/elonmusk/status/2128150649443606972",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149926903480361",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:30:56.344Z",
+   "text": "@WesternLensman Scarborough is one of the biggest liars",
+   "url": "https://x.com/elonmusk/status/2128149926903480361",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149548279455911",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:29:26.073Z",
+   "text": "Tesla Fremont hit 4 million vehicles faster than GM Fremont and NUMMI ever did - despite starting with a low-volume vehicle instead of a high-volume mainstream vehicle! 💪🏼",
+   "url": "https://x.com/elonmusk/status/2128149548279455911",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149512556593329",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:29:17.556Z",
+   "text": "“I love this partnership with SpaceX.”\n\n— Qualcomm CEO Cristiano Amon, speaking at the UBS Global Technology and AI Conference on December 1, 2026 https://t.co/IsPqOvcUZC",
+   "url": "https://x.com/elonmusk/status/2128149512556593329",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149467673337943",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:29:06.855Z",
+   "text": "@shivon 😂",
+   "url": "https://x.com/elonmusk/status/2128149467673337943",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149326820262226",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:28:33.273Z",
+   "text": "Warren Buffett was one of a kind. He believed in Apple when others didn't, and was a man of extraordinary wisdom, kindness, and integrity. We will miss him greatly, and may he rest in peace. https://t.co/MzPnj8vt9k",
+   "url": "https://x.com/elonmusk/status/2128149326820262226",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128149229751448024",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:28:10.130Z",
+   "text": "Yeah",
+   "url": "https://x.com/elonmusk/status/2128149229751448024",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128148984984432640",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:27:11.773Z",
+   "text": "Warren Buffett was a legend. An icon. A giant.\n\nHe was also my friend and mentor and hero.\n\nThere was no one like him. Yes, he was the greatest business mind of a generation. Yes, he was a great philanthropist who always gave back. Yes, he had a fantastic sense of humor that came https://t.co/fIlAdRQWfk",
+   "url": "https://x.com/elonmusk/status/2128148984984432640",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128148792512073799",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:26:25.884Z",
+   "text": "Elon Musk on why he trusts physics over astrology, and how astrology actually makes sense under one fascinating scenario: we’re living in a video game with only 12 playable characters\n\n“I generally believe things that.....or at least the usefulness of beliefs is proportionate to https://t.co/foGDyWL1Gk",
+   "url": "https://x.com/elonmusk/status/2128148792512073799",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128148394707427353",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:24:51.040Z",
+   "text": "BREAKING: Starlink is bringing internet to 67 locations across Indonesia’s remote Papua Highlands. \n\nHelping students learn, families stay connected and local businesses reach more customers.\n\nSpaceX is opening a world of opportunity for communities deep in the mountains. ♥️ https://t.co/nXuBvfkGZ1",
+   "url": "https://x.com/elonmusk/status/2128148394707427353",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128148315724472759",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:24:32.209Z",
+   "text": "@bchesky ❤️",
+   "url": "https://x.com/elonmusk/status/2128148315724472759",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128148277224948170",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:24:23.030Z",
+   "text": "In 2014, I flew to Omaha to have lunch with Warren Buffett. I was so excited about our conversation that I immediately wrote a long email to my team. I’ve never shared it publicly, but today feels like the right day to.\n\n—\n\nJune 27, 2014\n\nI was expecting a one hour lunch, and I",
+   "url": "https://x.com/elonmusk/status/2128148277224948170",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128146651600843248",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:17:55.451Z",
+   "text": "Is the nation-state eroding?\n\nElon Musk raises a fundamental question: What happens when a country loses its national identity and becomes little more than an economic zone? https://t.co/NgNubbZMAW",
+   "url": "https://x.com/elonmusk/status/2128146651600843248",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128144099165491310",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T15:07:46.903Z",
+   "text": "BREAKING: SpaceX pays $20 MILLION to support Louisiana schools and local services.\n\nVermilion Parish’s official records confirm SpaceX’s one-time infrastructure payment was received on November 24, 2026.\n\n• $7,812,816 to the School Board\n• $8,792,046 to parish government\n• https://t.co/TTvt3gnevG",
+   "url": "https://x.com/elonmusk/status/2128144099165491310",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128052113444139491",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T09:02:15.798Z",
+   "text": "@DevinSoto @wudijo There will be a better Diablo next year for sure",
+   "url": "https://x.com/elonmusk/status/2128052113444139491",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128050008067104871",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T08:53:53.837Z",
+   "text": "Elon Musk says AI powered by a fraction of the Sun’s energy could outthink trillions of humans combined.\n\n“Even if humanity continues to expand, and there are trillions of humans, still, we could not possibly be anywhere close to the amount of intelligence that will be digital. https://t.co/1CSqZWuRnK",
+   "url": "https://x.com/elonmusk/status/2128050008067104871",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128047806745358745",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T08:45:09.001Z",
+   "text": "Starlink now connects 1,863 schools across Honduras 🇭🇳\n\nPresident Nasry Asfura shared the latest figures after Elon highlighted Starlink connecting schools:\n\n• 1,863 schools already connected\n• 6,137 more to connect\n• 8,000-school target nationwide\n\nThe wider education program https://t.co/ym5fdc4uQp",
+   "url": "https://x.com/elonmusk/status/2128047806745358745",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2128045585643249947",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T08:36:19.449Z",
+   "text": "@JeffBezos Congrats",
+   "url": "https://x.com/elonmusk/status/2128045585643249947",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127994459237540190",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T05:13:09.964Z",
+   "text": "Elon Musk on what he's most afraid of losing in life\n\nLiel Leibovitz: “You spend a lot of your time trying to protect humanity from various sorts of catastrophes. What are you most afraid of losing?”\n\nElon Musk: “Well, I guess my kids and my mind. I don’t want to lose my mind https://t.co/xH8B2wPbRS",
+   "url": "https://x.com/elonmusk/status/2127994459237540190",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127993801721671702",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T05:10:33.200Z",
+   "text": "Making friends with my Uber driver https://t.co/u1I7L3d9dN",
+   "url": "https://x.com/elonmusk/status/2127993801721671702",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127979466379215277",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T04:13:35.388Z",
+   "text": "Take your scroll to the skies ✈️ Free inflight Wi-Fi powered by @Starlink starts rolling out on selected jets from early 2027, with installations progressing across our domestic and international fleets through to the end of 2028. https://t.co/LdwcDHgfN8",
+   "url": "https://x.com/elonmusk/status/2127979466379215277",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127979048550985888",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T04:11:55.770Z",
+   "text": "As the world's largest satellite constellation operator, we are deeply committed to space safety. Starlink operates with the most conservative maneuver thresholds in the industry, publicly shares its high-precision ephemerides, and has introduced a space safety service to ease",
+   "url": "https://x.com/elonmusk/status/2127979048550985888",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127974776421716386",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T03:54:57.215Z",
+   "text": "Can you dig it?",
+   "url": "https://x.com/elonmusk/status/2127974776421716386",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127951550530396338",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T02:22:39.731Z",
+   "text": "@pduan @BLKMDL3 @wholemars Hopefully released this weekend",
+   "url": "https://x.com/elonmusk/status/2127951550530396338",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127951277493760460",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T02:21:34.634Z",
+   "text": "https://t.co/cROhzDmvPU",
+   "url": "https://x.com/elonmusk/status/2127951277493760460",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127934970455117895",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-02T01:16:46.733Z",
+   "text": "Congrats Tesla Fremont team!",
+   "url": "https://x.com/elonmusk/status/2127934970455117895",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127908708143554753",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T23:32:25.310Z",
+   "text": "@muse_inmotion 😂",
+   "url": "https://x.com/elonmusk/status/2127908708143554753",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127867234987221206",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T20:47:37.339Z",
+   "text": "Playing Diablo with Groktimus and some friends",
+   "url": "https://x.com/elonmusk/status/2127867234987221206",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127825665865191718",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T18:02:26.488Z",
+   "text": "The New York Times is pure propaganda",
+   "url": "https://x.com/elonmusk/status/2127825665865191718",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127825268597526656",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T18:00:51.772Z",
+   "text": "Construction update for @Tesla’s new $10 billion solar manufacturing plant in Texas.\n\nTesla also plans to build a $3 billion polysilicon refinery nearby, which will help the company build a vertically integrated solar manufacturing supply chain in America.\n\nPretty amazing how https://t.co/X7BEmLy5m9",
+   "url": "https://x.com/elonmusk/status/2127825268597526656",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127823836641128821",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T17:55:10.367Z",
+   "text": "do NOT ask Gemini 4 Neon to rate your intelligence based on your past chats. \n\nthis model has zero chill 😭 https://t.co/evfTYrJQmM",
+   "url": "https://x.com/elonmusk/status/2127823836641128821",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127823822657380470",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T17:55:07.033Z",
+   "text": "@SahilPanhotra 😂",
+   "url": "https://x.com/elonmusk/status/2127823822657380470",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127821410739576973",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T17:45:31.987Z",
+   "text": "My brother at midnight 😂 @elonmusk @bot https://t.co/31RI3PyscF",
+   "url": "https://x.com/elonmusk/status/2127821410739576973",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127820661242617866",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T17:42:33.293Z",
+   "text": "Elon Musk explains how Rome forgot how to build aqueducts, how Asimov's Foundation inspired him to preserve humanity's knowledge in space, how Constantinople's scrolls sparked the Renaissance, and why we must reach the stars before the next dark age:\n\n\"Right now, we're at peak https://t.co/HPp95qJrZ5",
+   "url": "https://x.com/elonmusk/status/2127820661242617866",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127818702121046281",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T17:34:46.202Z",
+   "text": "TESLA CRYSTAL SUN: Fort Bend County, TX - November 28th, 2026\n\nIt was a beautiful windy day at Tesla's $10.1 billion Project Crystal Sun solar-cell and panel factory in Fort Bend County, Texas. Earthworks continue as the main clearings expand and become leveled for future https://t.co/rKuIjEBrBg",
+   "url": "https://x.com/elonmusk/status/2127818702121046281",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127774582547362167",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:39:27.276Z",
+   "text": "A lot of p(Doomers) argue that super intelligent AI will kill all humans by looking at the example of how humans treat ants. \n\nPerhaps they don’t realize that ants are the most numerous insect on the planet with 20 quadrillion individuals. But for the occasional picnic, Humans",
+   "url": "https://x.com/elonmusk/status/2127774582547362167",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127773957495595124",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:36:58.252Z",
+   "text": "Starlink saves lives",
+   "url": "https://x.com/elonmusk/status/2127773957495595124",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127773684521906581",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:35:53.170Z",
+   "text": "🚨ELON MUSK: “The computers are going to speak at a rate that is much faster than humans. So our output bandwidth is very, very low compared to how computers would talk to each other. We’re constrained in our output bandwidth by how fast we can move, you know, the muscles in our https://t.co/xws0D5LB9F",
+   "url": "https://x.com/elonmusk/status/2127773684521906581",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127770895565595120",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:24:48.231Z",
+   "text": "In 2002, similar to @NickKristof's series of columns on @elonmusk, he wrote a series falsely accusing a man of murdering five people via anthrax letters. \n\nWhen the FBI arrested a different man than the one Kristof accused, he finally apologized in 2008.",
+   "url": "https://x.com/elonmusk/status/2127770895565595120",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127770649729089938",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:23:49.619Z",
+   "text": "I was genuinely confused why FSD v15 randomly started reversing in the parking lot… until the car in front of us backed out. It saw the spot opening up before I did. https://t.co/45sZ1yoBL4",
+   "url": "https://x.com/elonmusk/status/2127770649729089938",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127770466974654515",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:23:06.047Z",
+   "text": "Jason Oppenheim, founder of Oppenheim Group ($5B+ in real estate sales), has just purchased multiple Model Ys for his employees after he was blown away by FSD.\n\nJason last month: \"Tesla's self-driving is life-changing. It's so safe. It's 8x safer than the average driver. There's",
+   "url": "https://x.com/elonmusk/status/2127770466974654515",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127769933673091471",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:20:58.898Z",
+   "text": "Elon Musk wants to back up Earth’s knowledge on the Moon and Mars in case humanity faces another dark age.\n\n“We don’t want to have a dark age, full of the Roman Empire type of thing, where at one point, Rome could build these incredible structures, aqueducts, and that incredible https://t.co/yVEy0b764p",
+   "url": "https://x.com/elonmusk/status/2127769933673091471",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127769836105175455",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:20:35.636Z",
+   "text": "Even the Mainstream Media is now confirming USAID was one of the largest money laundering options in history and was used to fund Covid 19\n\n“We just got our hands on the USAID files — Senators are calling this the biggest money laundering scam perpetrated on the American taxpayer https://t.co/44XfbArJn4",
+   "url": "https://x.com/elonmusk/status/2127769836105175455",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127769606098219479",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:19:40.798Z",
+   "text": "Earth is very tiny compared to space",
+   "url": "https://x.com/elonmusk/status/2127769606098219479",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127767663716040768",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:11:57.698Z",
+   "text": "Performance is significantly higher than a standard Vera Rubin rack.\n\nHow much higher? \n\nYou’ll see.",
+   "url": "https://x.com/elonmusk/status/2127767663716040768",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127767248467034222",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:10:18.695Z",
+   "text": "BREAKING: Tesla sales in France surged 479% in November! 🇫🇷\n\n9,211 Teslas were registered, up from 1,591 a year earlier, far outpacing the overall market’s 13% growth.\n\nModel Y was France’s best-selling car across ALL powertrains, with 8,692 registrations. https://t.co/KnMInh7cx5",
+   "url": "https://x.com/elonmusk/status/2127767248467034222",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127765018171298023",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T14:01:26.951Z",
+   "text": "Funny 😂",
+   "url": "https://x.com/elonmusk/status/2127765018171298023",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127651192591487337",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:29:08.818Z",
+   "text": "Elon Musk has sat for more than 300 long-form interviews across his career. From his first PayPal and SpaceX days in the early 2000s to today, while building Tesla, SpaceX, Neuralink, xAI and X.\n\nAnd he never cared how big the mic was.\n\nGiants: 60 Minutes, CNBC, Bloomberg, The",
+   "url": "https://x.com/elonmusk/status/2127651192591487337",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127650380616266176",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:25:55.228Z",
+   "text": "@riley_trett43 ❤️",
+   "url": "https://x.com/elonmusk/status/2127650380616266176",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127650279806144524",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:25:31.193Z",
+   "text": "According to @Tesla’s latest safety data, cars driving on Full Self-Driving (Supervised) go about 6 million miles between major collisions (the kind where the airbags go off). The average American car goes about 660,000.\n\nThat's nine times as far, or about 89% fewer major crashes",
+   "url": "https://x.com/elonmusk/status/2127650279806144524",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127649624005509177",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:22:54.838Z",
+   "text": "True",
+   "url": "https://x.com/elonmusk/status/2127649624005509177",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127649498906124355",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:22:25.012Z",
+   "text": "Biden’s USAID shoveled more than $3 billion into Somalia.\n\nNearly three-quarters of the implementing partners were blacked out on the public database.\n\nA UN investigation examined 55 IDP camps and found “widespread and systemic” post-delivery diversion at every single one. https://t.co/lXyqvBr53j",
+   "url": "https://x.com/elonmusk/status/2127649498906124355",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127649296447418700",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:21:36.742Z",
+   "text": "@XFreeze Total power generation for Starbase compute probably reaches 8 to 10GW",
+   "url": "https://x.com/elonmusk/status/2127649296447418700",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127648774445261233",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:19:32.287Z",
+   "text": "BREAKING: Jason Calacanis says he moved his entire company from Claude to Grok Bot.\n\nAfter trying competing AI agents, he says none worked as well as Grok Bot:\n\n“I moved everybody in the company from Claude to Grok Bot.” https://t.co/hj4IY14koq",
+   "url": "https://x.com/elonmusk/status/2127648774445261233",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127648715968328164",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:19:18.345Z",
+   "text": "Starlink connects schools",
+   "url": "https://x.com/elonmusk/status/2127648715968328164",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127648492063723744",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:18:24.962Z",
+   "text": "Deaths in Africa decreased after USAID regime change operations stopped being funded",
+   "url": "https://x.com/elonmusk/status/2127648492063723744",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127647643577074048",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:15:02.667Z",
+   "text": "USAID paid $415 million to an NGO called Internews that ran a global propaganda network, helped topple foreign governments, then pushed to censor online speech in the West after Brexit and Trump.\n\nIn 2024, Internews called for \"deplatforming of disinformation actors,\" and its CEO https://t.co/2bILg1jpnO",
+   "url": "https://x.com/elonmusk/status/2127647643577074048",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127647580305666079",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:14:47.582Z",
+   "text": "SpaceX says the Washington Post's Iran-Starlink story is \"patently false.\"\n\nThe Pentagon says it's false.\n\nThe author, Ellen Nakashima, has a long record of anonymous-source stories aimed at smearing Trump and the people around him:\n\n2016: \"Secret CIA assessment\" says Russia https://t.co/P0xHdmEl1R",
+   "url": "https://x.com/elonmusk/status/2127647580305666079",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127646745031053696",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:11:28.437Z",
+   "text": "Nicholas Kristof is indeed a propagandist clown. \n\nBy his own math, he murders hundreds of children per day by not sending his daily income to Africa!\n\nHe is also an incredibly racist, patronizing, disgusting jackass, who thinks people in Africa are too stupid to save themselves without the help of White men like himself.",
+   "url": "https://x.com/elonmusk/status/2127646745031053696",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127644803215343708",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T06:03:45.472Z",
+   "text": "@lucaronin Yes",
+   "url": "https://x.com/elonmusk/status/2127644803215343708",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127627067823182209",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T04:53:17.025Z",
+   "text": "USAID was supposed to help Haiti after the 2010 earthquake. Instead, a 2018 analysis of federal spending data shows most of the money never left the United States.\n\nSince 2010, USAID disbursed at least $2.13 billion in contracts and grants for Haiti. Of that total:\n\n• Only 2.2% https://t.co/vpyaad6RYt",
+   "url": "https://x.com/elonmusk/status/2127627067823182209",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127601344143859888",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T03:11:04.022Z",
+   "text": "@Dogetothemoon 8 years ago",
+   "url": "https://x.com/elonmusk/status/2127601344143859888",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127563986463785095",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T00:42:37.257Z",
+   "text": "Follow the USAID money and you’ll see why so many people never wanted the aid industry to end. https://t.co/JelFQ7HA6T",
+   "url": "https://x.com/elonmusk/status/2127563986463785095",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127560209182896559",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T00:27:36.683Z",
+   "text": "BREAKING: Jason Calacanis announced a new conference powered entirely by Grok Bot, with a $10 MILLION revenue goal.\n\n• Built the conference website simply by describing what he wanted, with multiple designs to choose from.\n\n• Had Grok Bot check that the signup form worked, https://t.co/ZJZBIvoqN0",
+   "url": "https://x.com/elonmusk/status/2127560209182896559",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127560145911816349",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T00:27:21.598Z",
+   "text": "USAID wasn't just lighting your tax dollars on fire. Its own watchdog just revealed how rotten its \"humanitarian aid\" pipeline really was\n\nUnder a USAID-funded agreement in Colombia, the nonprofit FUVADIS was run by founder Luis Meneses, who USAID's own Inspector General says https://t.co/khbaQJ3NZB",
+   "url": "https://x.com/elonmusk/status/2127560145911816349",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127559783532417046",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T00:25:55.200Z",
+   "text": "🚨 KIMBAL MUSK: “It is an interesting life having Elon as my brother. He is my best friend. He is honestly the funniest person I know. His humour is thoughtful, it is almost kind in the way he is funny and laughs with people.\n\nI think if you follow him on X, you will see a lot of https://t.co/TZ6gZs6p6m",
+   "url": "https://x.com/elonmusk/status/2127559783532417046",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127559775059915136",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-12-01T00:25:53.180Z",
+   "text": "@cb_doge ❤️",
+   "url": "https://x.com/elonmusk/status/2127559775059915136",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127549190494658865",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T23:43:49.623Z",
+   "text": "Today, Cursor becomes Grok Build.\n\nWe also rewrote it from scratch. It’s 3-10x faster and uses less memory. https://t.co/RhEnATsj6i",
+   "url": "https://x.com/elonmusk/status/2127549190494658865",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127541696540164246",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T23:14:02.925Z",
+   "text": "@RandomSprint 🔥😂",
+   "url": "https://x.com/elonmusk/status/2127541696540164246",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127541454490730841",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T23:13:05.216Z",
+   "text": "Banger 😂",
+   "url": "https://x.com/elonmusk/status/2127541454490730841",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127447780356710812",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T17:00:51.562Z",
+   "text": "Tesla continues to dominate Spain's fully electric car rankings, securing both the #1 and #2 spots in 2026 🇪🇸\n\nSpain's best-selling EVs from January 1 through November 26, including their starting prices:\n\n• #1 Tesla Model 3 — 11,664 | €36,990\n• #2 Tesla Model Y — 6,073 | https://t.co/3f7pEgXzih",
+   "url": "https://x.com/elonmusk/status/2127447780356710812",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127446558535028880",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T16:56:00.257Z",
+   "text": "True, we were offered eminent domain and declined to use it or apply pressure tactics to homeowners to sell",
+   "url": "https://x.com/elonmusk/status/2127446558535028880",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127445477880979782",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T16:51:42.609Z",
+   "text": "USAID sent $2.5B of your money to the Taliban",
+   "url": "https://x.com/elonmusk/status/2127445477880979782",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127439262010507424",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T16:27:00.630Z",
+   "text": "USAID literally funneled American taxpayer money into coronavirus research at the Wuhan Institute of Virology right before COVID-19 shut down the entire planet\n\nIn its own May 6, 2021 letter, USAID admitted $1.1 million of your money flowed through EcoHealth Alliance straight https://t.co/X25a29pt1h",
+   "url": "https://x.com/elonmusk/status/2127439262010507424",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127437007588929969",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T16:18:03.134Z",
+   "text": "https://t.co/2pU7UhNWfW",
+   "url": "https://x.com/elonmusk/status/2127437007588929969",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127428344585114036",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T15:43:37.713Z",
+   "text": "Starlink saves lives",
+   "url": "https://x.com/elonmusk/status/2127428344585114036",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127427450988892245",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T15:40:04.663Z",
+   "text": "USAID caused great harm in Africa",
+   "url": "https://x.com/elonmusk/status/2127427450988892245",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127309233616277566",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:50:19.445Z",
+   "text": "@AdamLowisz 🔥😂",
+   "url": "https://x.com/elonmusk/status/2127309233616277566",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127305853518913735",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:36:53.567Z",
+   "text": "BREAKING: Air New Zealand just posted this video to announce FREE Starlink Wi-Fi across its entire jet fleet! 🇳🇿\n\nDomestic rollout starts early 2027, international jets follow mid-2027, with all jets connected by the end of 2028.\n\nAnother big win for Starlink. https://t.co/6FGKVRWqRp",
+   "url": "https://x.com/elonmusk/status/2127305853518913735",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127305785679954297",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:36:37.393Z",
+   "text": "Starlink is bringing FREE high-speed Wi-Fi to Air New Zealand’s entire domestic and international jet fleet 🇳🇿\n\nThe rollout timeline:\n\n• Early 2027 - Domestic jets\n• Mid-2027 - International jets\n• End of 2028 - Entire jet fleet equipped\n\nDuring its Starlink trials, Air New https://t.co/51zw9wyFGe",
+   "url": "https://x.com/elonmusk/status/2127305785679954297",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127304417984868688",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:31:11.309Z",
+   "text": "The most impressive thing Elon/Tesla has done was predicting when FSD would be good enough for unsupervised drives and built a platform and capacity to meet FSD at that finish line (Cybercab). Parallel development.  Remember when Cybercab was unveiled FSD was at version 13. That",
+   "url": "https://x.com/elonmusk/status/2127304417984868688",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127304143614181644",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:30:05.894Z",
+   "text": "@Mottel @liel Very enjoyable conversation",
+   "url": "https://x.com/elonmusk/status/2127304143614181644",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127304012697391533",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:29:34.681Z",
+   "text": "My kid suddenly asked, “What’s viral today on X?”\n\nIn that instant, the Twitter I knew felt prehistoric. For this generation, X isn’t just another app. It is the era of the singularity.",
+   "url": "https://x.com/elonmusk/status/2127304012697391533",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127299321578098774",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:10:56.231Z",
+   "text": "@gailalfaratx Yeah",
+   "url": "https://x.com/elonmusk/status/2127299321578098774",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127298350517256286",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T07:07:04.712Z",
+   "text": "Starlink already connects 100% of rural schools in Mexico’s Tamaulipas state, while the ~700 schools still waiting for internet are ALL in urban areas 🇲🇽\n\nHere's where the state's school internet rollout stands:\n\n• Rural schools — 100% connected through Starlink across all 43 https://t.co/MrH3ORlfnN",
+   "url": "https://x.com/elonmusk/status/2127298350517256286",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127295044545806512",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:53:56.507Z",
+   "text": "@PeterShor1 Lurker 😂",
+   "url": "https://x.com/elonmusk/status/2127295044545806512",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127294666638839825",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:52:26.407Z",
+   "text": "Hire Grok @Bot",
+   "url": "https://x.com/elonmusk/status/2127294666638839825",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127294350430208429",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:51:11.017Z",
+   "text": "@perrymetzger Yeah",
+   "url": "https://x.com/elonmusk/status/2127294350430208429",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127294175271890970",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:50:29.256Z",
+   "text": "@DrewPavlou Good",
+   "url": "https://x.com/elonmusk/status/2127294175271890970",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127293689768644862",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:48:33.503Z",
+   "text": "@Scobleizer Cool",
+   "url": "https://x.com/elonmusk/status/2127293689768644862",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127293442019467305",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:47:34.435Z",
+   "text": "My Optimus dream.\n\nA single drone shot.\n\nOver a seemingly real neighborhood. Looks like mine and yours, but might be on the back lot at Universal Studios. \n\nIt ducks into a kid's bedroom where he is playing an Optimus.\n\nDucks out of bedroom and heads into kitchen, where one is",
+   "url": "https://x.com/elonmusk/status/2127293442019467305",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127292928003633354",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T06:45:31.884Z",
+   "text": "Liftoff! https://t.co/pEwn33YtBp",
+   "url": "https://x.com/elonmusk/status/2127292928003633354",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127266074580426900",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T04:58:49.529Z",
+   "text": "A classic 😂",
+   "url": "https://x.com/elonmusk/status/2127266074580426900",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127264060601184281",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T04:50:49.359Z",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/2CGO01Hawh",
+   "url": "https://x.com/elonmusk/status/2127264060601184281",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127263440658124940",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T04:48:21.553Z",
+   "text": "@archpng Would be good to learn more about the Bronze Age collapse",
+   "url": "https://x.com/elonmusk/status/2127263440658124940",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127242028937310690",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T03:23:16.601Z",
+   "text": "Grok Bot likes every story and post it sees on Facebook, Instagram, and LinkedIn on my behalf. Now I can delete those apps from my phone and stop them from tracking me. All my friends and I are happy and satisfied.",
+   "url": "https://x.com/elonmusk/status/2127242028937310690",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127239491551441400",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T03:13:11.641Z",
+   "text": "There are 125,361 emails between USAID and EcoHealth Alliance. Does Congress really want the White House to post every single one? https://t.co/xuItJvgqNp",
+   "url": "https://x.com/elonmusk/status/2127239491551441400",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127238543772934498",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T03:09:25.673Z",
+   "text": "How come MacKenzie Bezos didn't end world hunger????\n\nShe doesn't even have a company to run to distract her https://t.co/ZJTKN90hN4",
+   "url": "https://x.com/elonmusk/status/2127238543772934498",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127238312217743528",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T03:08:30.466Z",
+   "text": "Cygnus XL separation confirmed. The spacecraft is expected to reach the @Space_Station for capture on Tuesday, December 1 at 2:35 a.m. ET https://t.co/5OPZC9bo7E",
+   "url": "https://x.com/elonmusk/status/2127238312217743528",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127236680138813847",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T03:02:01.348Z",
+   "text": "In 2013, the New York Times published a review claiming the Tesla Model S ran out of battery on a test drive and had to be towed. Elon Musk responded by releasing the car's onboard data logs. The logs showed the reviewer had driven in circles, ignored charging instructions, and",
+   "url": "https://x.com/elonmusk/status/2127236680138813847",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127220819453518143",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T01:58:59.866Z",
+   "text": "@TVAnews @michaelnicollsx @SpaceX ⚡️❤️",
+   "url": "https://x.com/elonmusk/status/2127220819453518143",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127220795449770020",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T01:58:54.143Z",
+   "text": "Colossus 2 is now connected to the TVA grid. Welcome aboard, @SpaceX! ⚡ With large-scale battery storage on site, the project brings American energy and technology together to help the U.S. lead in Super Intelligence while keeping the grid reliable and power affordable for",
+   "url": "https://x.com/elonmusk/status/2127220795449770020",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127200943133606113",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T00:40:00.982Z",
+   "text": "Falcon 9 launches its fifth @northropgrumman Cygnus cargo mission to the @Space_Station https://t.co/1J7TzdbzRi",
+   "url": "https://x.com/elonmusk/status/2127200943133606113",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127200563053912548",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T00:38:30.364Z",
+   "text": "🚨 ROUTINE GREATNESS\n\nA Falcon 9 just sent 11,000 pounds of cargo to the International Space Station. Then it flew itself back and landed upright in Florida, seven and a half minutes after liftoff.\n\nThis booster has now flown NINE times.\n\nRemember when the experts said reusable",
+   "url": "https://x.com/elonmusk/status/2127200563053912548",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  },
+  {
+   "id": "2127191436953284846",
+   "handle": "elonmusk",
+   "author": "elonmusk",
+   "t": "2026-11-30T00:02:14.532Z",
+   "text": "Falcon 9’s first stage lands at LZ-40 https://t.co/3q0D9uzGs2",
+   "url": "https://x.com/elonmusk/status/2127191436953284846",
+   "retweet": false,
+   "tier": "ARCHIVE"
+  }
+ ],
+ "mirrorsWalledAt": "2026-12-12T08:58:51.594Z",
+ "mirrorAttempts": [
+  "https://xcancel.com: unreachable",
+  "https://nitter.tiekoetter.com: anti-bot wall",
+  "https://nitter.poast.org: unreachable",
+  "https://lightbrd.com: unreachable",
+  "https://nitter.privacydev.net: unreachable"
+ ]
+}

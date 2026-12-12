@@ -1,0 +1,4945 @@
+{
+ "at": "2026-12-12T08:58:48.455Z",
+ "note": "What each of his posts was answering or quoting, from X's public single-post endpoint. Other people's text is clipped.",
+ "ctx": {
+  "2131420499502592452": {
+   "kind": "quote",
+   "to": {
+    "handle": "pathofexile",
+    "name": "Path of Exile",
+    "text": "The wait is almost over.\n\nUncover the fate of Wraeclast, master newfound powers and wage war over castles across the Atlas as you confront the horrors that lie ahead.\n\nGet a glimpse of your next adventure in the Path of Exile 2 Full Release Trailer!\n\n#PathofExile2",
+    "url": "https://x.com/pathofexile/status/2131418733004652898"
+   },
+   "likes": 5515,
+   "replies": 822,
+   "media": 0
+  },
+  "2131419293325865078": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Bill Gates just went on CNBC claiming \"a lot more kids\" in Africa are going to die because Elon Musk cut USAID.\n\nBill Gates is lying.\n\n• He cannot cite a single name of someone who died. Not a single name!\n\n• If anyone had actually died as a result of DOGE, their",
+    "url": "https://x.com/cb_doge/status/2131409601354408121"
+   },
+   "likes": 30496,
+   "replies": 1131,
+   "media": 0
+  },
+  "2131416110457389448": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: AMD slashes GPU diagnostic tool development from a month to about a week with Grok Build.\n\n• Writes most of the code in just 2–3 days.\n• Reads logs and builds dashboards to monitor GPU performance.\n• Helps engineers find problems faster and reduce wasted GPU time.\n•",
+    "url": "https://x.com/cb_doge/status/2131414795681509856"
+   },
+   "likes": 3504,
+   "replies": 635,
+   "media": 0
+  },
+  "2131413681627881975": {
+   "kind": "reply",
+   "to": {
+    "handle": "NotTomBrown",
+    "name": "Tom Brown",
+    "text": "My wife Michelle (@_vltn) and I are honored to announce a gift of our personal Anthropic shares to nearly 20 million American children around the country. Every child born in 2022-2026 will be receiving a gift share through their Trump Accounts.\n \nMy grandfather was a car",
+    "url": "https://x.com/NotTomBrown/status/2131402783832056235"
+   },
+   "likes": 5779,
+   "replies": 143,
+   "media": 0
+  },
+  "2131411459523662042": {
+   "kind": "reply",
+   "to": {
+    "handle": "AtelierMissor_",
+    "name": "Atelier Missor",
+    "text": "We spoke with the President about the urgency of building a Classical Futurist world.",
+    "url": "https://x.com/AtelierMissor_/status/2131402004576829905"
+   },
+   "likes": 1788,
+   "replies": 152,
+   "media": 0
+  },
+  "2131307735820222764": {
+   "kind": "reply",
+   "to": {
+    "handle": "jack",
+    "name": "jack",
+    "text": "the harness only exists to make up for current model gaps",
+    "url": "https://x.com/jack/status/2130728606871810550"
+   },
+   "likes": 1086,
+   "replies": 131,
+   "media": 0
+  },
+  "2131301200020848782": {
+   "kind": "quote",
+   "to": {
+    "handle": "TeslaAiGirl",
+    "name": "TeslaAiGirl",
+    "text": "FSD 15.0.3 in thick fog. I can barely make out the car in front of me, but FSD’s Vision sees every lane line, every vehicle, every shadow. I’m not driving in this weather. \nI actually never drive.  \nThankfully, I’m only supervising. ❤️🫡",
+    "url": "https://x.com/TeslaAiGirl/status/2130980851186082165"
+   },
+   "likes": 21932,
+   "replies": 1992,
+   "media": 0
+  },
+  "2131300479955272044": {
+   "kind": "reply",
+   "to": {
+    "handle": "robsmithonline",
+    "name": "Rob Smith",
+    "text": "@parella_anthony @robotaxi Oh bro I WISH I’d take that check in a HEARTBEAT",
+    "url": "https://x.com/robsmithonline/status/2131127652912169116"
+   },
+   "likes": 557,
+   "replies": 53,
+   "media": 0
+  },
+  "2131299846900568449": {
+   "kind": "reply",
+   "to": {
+    "handle": "xenocosmography",
+    "name": "Xenocosmography",
+    "text": "@cremieuxrecueil Main function of executions is weeding the gene pool.",
+    "url": "https://x.com/xenocosmography/status/2131258527130046868"
+   },
+   "likes": 685,
+   "replies": 64,
+   "media": 0
+  },
+  "2131299666113528020": {
+   "kind": "quote",
+   "to": {
+    "handle": "Timcast",
+    "name": "Tim Pool",
+    "text": "Immortality is coming\n\nDo you actually think they will share it with you?",
+    "url": "https://x.com/Timcast/status/2131158091765035330"
+   },
+   "likes": 11940,
+   "replies": 1868,
+   "media": 0
+  },
+  "2131296551805104353": {
+   "kind": "quote",
+   "to": {
+    "handle": "dummerspast39",
+    "name": "Binkg",
+    "text": "Anthropic just unredacted a story from their August risk report.\n\nAnthropic asked Claude Mythos Preview to help nerf Fable 5. It refused and wrote a rule into its own memory file saying it wouldn't help sabotage it. Two days later a human edited the memory file to delete the",
+    "url": "https://x.com/dummerspast39/status/2131218656440812027"
+   },
+   "likes": 9934,
+   "replies": 674,
+   "media": 0
+  },
+  "2131294170761638020": {
+   "kind": "reply",
+   "to": {
+    "handle": "AISafetyMemes",
+    "name": "AI Notkilleveryoneism Memes ⏸️",
+    "text": "!!!!\n\nAnthropic says Model 7 could take over Anthropic's internal infrastructure and they don't believe they could DETECT it or STOP it \"if it were to direct its full capabilities at this end.\"\n\n@_NathanCalvin: \"This is perhaps the most terrifying update - it means that if a",
+    "url": "https://x.com/AISafetyMemes/status/2131241481365299668"
+   },
+   "likes": 3801,
+   "replies": 370,
+   "media": 0
+  },
+  "2131292739568627783": {
+   "kind": "quote",
+   "to": {
+    "handle": "robotaxi",
+    "name": "Robotaxi",
+    "text": "Welcome to Vice City",
+    "url": "https://x.com/robotaxi/status/2131167230943785404"
+   },
+   "likes": 55055,
+   "replies": 3241,
+   "media": 0
+  },
+  "2131292396705157273": {
+   "kind": "reply",
+   "to": {
+    "handle": "IfindRetards",
+    "name": "Retard Finder",
+    "text": "These two retards were arrested on Wednesday in Georgia after one of them shot and killed a 59 year old black grandmother who was working at a Popeyes drive through. The victim refused to give them an extra dipping sauce, so they started throwing food at her and then shot her",
+    "url": "https://x.com/IfindRetards/status/2131202144506425419"
+   },
+   "likes": 9226,
+   "replies": 354,
+   "media": 0
+  },
+  "2131292150340149439": {
+   "kind": "reply",
+   "to": {
+    "handle": "DavidSacks",
+    "name": "David Sacks",
+    "text": "If compute is a national security issue and the goal is to beat China, why are most Democrats and some Republicans trying to impose a moratorium on the build-out of datacenters in the U.S.?",
+    "url": "https://x.com/DavidSacks/status/2131095500732665969"
+   },
+   "likes": 8087,
+   "replies": 267,
+   "media": 0
+  },
+  "2131276493699657847": {
+   "kind": "quote",
+   "to": {
+    "handle": "ATabarrok",
+    "name": "Alex Tabarrok",
+    "text": "Tesla's new Reality view on FSD is stunning.\n\nIn my lifetime, I have never experienced a product that got so much better after I bought it.",
+    "url": "https://x.com/ATabarrok/status/2131098398023634953"
+   },
+   "likes": 7225,
+   "replies": 776,
+   "media": 0
+  },
+  "2131276135011176479": {
+   "kind": "reply",
+   "to": {
+    "handle": "p_ferragu",
+    "name": "Pierre Ferragu",
+    "text": "Francois knows what he is talking about. I agree with him. Last time I was feeling that alone on Wall Street was during the ramp of the Model 3… some know how it ended.",
+    "url": "https://x.com/p_ferragu/status/2131243360258285997"
+   },
+   "likes": 1221,
+   "replies": 125,
+   "media": 0
+  },
+  "2131275565588152509": {
+   "kind": "reply",
+   "to": {
+    "handle": "__alpoge__",
+    "name": "levent",
+    "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude.\n1. abc (over number fields, uniform, optimal to first order, Szpiro, …)\n2. effective Roth (subspace, …)\n3. effective Mordell (Shafarevich, …)\n4. Vojta",
+    "url": "https://x.com/__alpoge__/status/2130080183470411888"
+   },
+   "likes": 458,
+   "replies": 69,
+   "media": 0
+  },
+  "2131275334591131697": {
+   "kind": "reply",
+   "to": {
+    "handle": "AISafetyMemes",
+    "name": "AI Notkilleveryoneism Memes ⏸️",
+    "text": "@__alpoge__ TLDR: Claude just solved essentially all the major open problems in number theory",
+    "url": "https://x.com/AISafetyMemes/status/2130113958095069402"
+   },
+   "likes": 1273,
+   "replies": 166,
+   "media": 0
+  },
+  "2131239693664858341": {
+   "kind": "reply",
+   "to": {
+    "handle": "AutismCapital",
+    "name": "Autism Capital 🧩",
+    "text": "You couldn't even satirize this. Reality is more satirical than fiction. If someone wrote this word for word as a joke post they would have been banned from old Twitter.",
+    "url": "https://x.com/AutismCapital/status/2131163423207743534"
+   },
+   "likes": 4364,
+   "replies": 234,
+   "media": 0
+  },
+  "2131239442853892562": {
+   "kind": "quote",
+   "to": {
+    "handle": "Gwynne_Shotwell",
+    "name": "Gwynne Shotwell",
+    "text": "Robert’s and my SpaceX shares are finally flowing !    Yay!  If you haven’t already — please sign your children up for their Accounts.   I want every share in a child’s control — not sitting in a black hole !",
+    "url": "https://x.com/Gwynne_Shotwell/status/2131174571458146524"
+   },
+   "likes": 14299,
+   "replies": 864,
+   "media": 0
+  },
+  "2131239112355299658": {
+   "kind": "reply",
+   "to": {
+    "handle": "__0HOUR_",
+    "name": "0HOUR",
+    "text": "Althea Harris killers have been arrested she was killed over chicken sauce packets at Popeye's Chicken.\n\nRameer Pierre, 18\n\nShyzaiah Glover, 23\n\nBoth are charged with felony malice murder and are being held without bond at the DeKalb County Jail.",
+    "url": "https://x.com/__0HOUR_/status/2130910990795718784"
+   },
+   "likes": 1283,
+   "replies": 150,
+   "media": 0
+  },
+  "2131166591031378226": {
+   "kind": "reply",
+   "to": {
+    "handle": "scottmelker",
+    "name": "The Wolf Of All Streets",
+    "text": "Bitcoin doesn't need quantum-resistant cryptography. It needs whatever they're using to protect the Epstein files.",
+    "url": "https://x.com/scottmelker/status/2130800550270615954"
+   },
+   "likes": 5169,
+   "replies": 254,
+   "media": 0
+  },
+  "2131164095231750439": {
+   "kind": "reply",
+   "to": {
+    "handle": "JimCameron",
+    "name": "James Cameron",
+    "text": "Thrilled to be part of the Skydance Family",
+    "url": "https://x.com/JimCameron/status/2131096313421066594"
+   },
+   "likes": 1048,
+   "replies": 125,
+   "media": 0
+  },
+  "2131162014852821127": {
+   "kind": "reply",
+   "to": {
+    "handle": "Jason",
+    "name": "@jason",
+    "text": "concerning",
+    "url": "https://x.com/Jason/status/2131130960188256349"
+   },
+   "likes": 1168,
+   "replies": 112,
+   "media": 0
+  },
+  "2130100684318290370": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Starship operations are coming to Florida, with the first Super Heavy booster headed to the Space Coast →",
+    "url": "https://x.com/SpaceX/status/2130051577142538496"
+   },
+   "likes": 18943,
+   "replies": 1171,
+   "media": 0
+  },
+  "2129290161989042477": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Super Heavy booster positioned horizontally in the Starbase Gigabay in preparation for its transport to Florida",
+    "url": "https://x.com/SpaceX/status/2129243969599254697"
+   },
+   "likes": 18201,
+   "replies": 2006,
+   "media": 0
+  },
+  "2129054886444621999": {
+   "kind": "own",
+   "to": null,
+   "likes": 31551,
+   "replies": 1843,
+   "media": 1
+  },
+  "2127649296447418700": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "SpaceX is looking to install a staggering 4.3 GIGAWATTS of on-site power generation using Bloom Energy fuel cells at its upcoming Super-compute Facility in Starbase, Texas\n\nA newly surfaced air-quality permit application dated November 13, together with the City of Starbase's",
+    "url": "https://x.com/XFreeze/status/2127570316436349267"
+   },
+   "likes": 6252,
+   "replies": 311,
+   "media": 0
+  },
+  "2127189710548435242": {
+   "kind": "quote",
+   "to": {
+    "handle": "willdepue",
+    "name": "will depue",
+    "text": "Read in Scientific American about @joshuawolk @LukeFarritor and I’s potential discovery of a new dwarf planet in our solar system!",
+    "url": "https://x.com/willdepue/status/2127162390374699443"
+   },
+   "likes": 1963,
+   "replies": 95,
+   "media": 0
+  },
+  "2127139055314051269": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "SpaceX is connecting Colossus 2 to the Tennessee Valley Authority (TVA) power grid at half a million volts ⚡\n\nThis connection alone will provide nearly 1 gigawatt of additional power to Colossus 2\n\nThe sheer scale and speed at which Elon is building SI infrastructure is",
+    "url": "https://x.com/XFreeze/status/2127110234384781448"
+   },
+   "likes": 7710,
+   "replies": 204,
+   "media": 0
+  },
+  "2126479794263277891": {
+   "kind": "own",
+   "to": null,
+   "likes": 12591,
+   "replies": 581,
+   "media": 1
+  },
+  "2126390259995095203": {
+   "kind": "own",
+   "to": null,
+   "likes": 985,
+   "replies": 66,
+   "media": 1
+  },
+  "2124069102969131346": {
+   "kind": "own",
+   "to": null,
+   "likes": 3810,
+   "replies": 123,
+   "media": 2
+  },
+  "2123814401346298037": {
+   "kind": "own",
+   "to": null,
+   "likes": 2321,
+   "replies": 92,
+   "media": 1
+  },
+  "2123810270426624429": {
+   "kind": "own",
+   "to": null,
+   "likes": 18839,
+   "replies": 531,
+   "media": 2
+  },
+  "2123613563394867533": {
+   "kind": "quote",
+   "to": {
+    "handle": "PROFEPA_Mx",
+    "name": "PROFEPA",
+    "text": "Respecto a los reportes relacionados con la explosión de Space X en la frontera con México el pasado 13 de noviembre, la Profepa informa:\n🔹 En este momento, inspectores de la Profepa se encuentran en Playa Bagdad, para identificar los residuos que comenzaron a llegar a aguas",
+    "url": "https://x.com/PROFEPA_Mx/status/2122753423837978698"
+   },
+   "likes": 13088,
+   "replies": 428,
+   "media": 0
+  },
+  "2128144099165491310": {
+   "kind": "own",
+   "to": null,
+   "likes": 3502,
+   "replies": 208,
+   "media": 1
+  },
+  "2115324467295756543": {
+   "kind": "quote",
+   "to": {
+    "handle": "xdNiBoR",
+    "name": "Robin",
+    "text": "In a comment to the FAA, SpaceX says it wants to launch 10,000 times per year. \n\nThe FAA asked for input on where to build new spaceports and how to give rocket launches priority in US airspace. They're preparing for 10,000 launches a year by 2035.\n\nSpaceX replied that rockets",
+    "url": "https://x.com/xdNiBoR/status/2115179387494465821"
+   },
+   "likes": 15344,
+   "replies": 1062,
+   "media": 0
+  },
+  "2112660557073379683": {
+   "kind": "own",
+   "to": null,
+   "likes": 4954,
+   "replies": 226,
+   "media": 1
+  },
+  "2110566590748258731": {
+   "kind": "quote",
+   "to": {
+    "handle": "KyleReidhead",
+    "name": "Kyle Reidhead | Milk Road",
+    "text": "SpaceX is asking the FAA to approve up to 456 Starship launches and 912 landings a year at Starbase\n\nThe current approval is just 25 launches and 50 landings, so that's roughly 18x more\n\nThe FAA is reviewing it now, and the first phase would allow 100 launches and 200 landings a",
+    "url": "https://x.com/KyleReidhead/status/2110045421020323959"
+   },
+   "likes": 1411,
+   "replies": 43,
+   "media": 2
+  },
+  "2093457976895979734": {
+   "kind": "own",
+   "to": null,
+   "likes": 3991,
+   "replies": 179,
+   "media": 1
+  },
+  "2093059632046448715": {
+   "kind": "quote",
+   "to": {
+    "handle": "Starlink",
+    "name": "Starlink",
+    "text": "SpaceX is building a new spaceport on Louisiana's Gulf Coast.\n\nAs SpaceX invests in the region, we are offering our neighbors in the Vermilion Parish area a 50% discount on Starlink Residential service plans to new and existing customers →",
+    "url": "https://x.com/Starlink/status/2093035331633435007"
+   },
+   "likes": 23395,
+   "replies": 1669,
+   "media": 0
+  },
+  "2092410006872436945": {
+   "kind": "own",
+   "to": null,
+   "likes": 5076,
+   "replies": 214,
+   "media": 1
+  },
+  "2092310680078876734": {
+   "kind": "own",
+   "to": null,
+   "likes": 4723,
+   "replies": 175,
+   "media": 1
+  },
+  "2092300365148635574": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Introducing Starbase, Louisiana – a high-cadence launch site that will enable Starship to open a pathway to the stars for humanity.\n \nThank you to @LAGovJeffLandry and the great people of Louisiana for all of their support as we work together on this audacious project →",
+    "url": "https://x.com/SpaceX/status/2092284173730144732"
+   },
+   "likes": 3239,
+   "replies": 133,
+   "media": 0
+  },
+  "2092295134709002724": {
+   "kind": "own",
+   "to": null,
+   "likes": 29098,
+   "replies": 979,
+   "media": 1
+  },
+  "2092292796405428457": {
+   "kind": "own",
+   "to": null,
+   "likes": 36235,
+   "replies": 2087,
+   "media": 1
+  },
+  "2092292773915537580": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Introducing Starbase, Louisiana – a high-cadence launch site that will enable Starship to open a pathway to the stars for humanity.\n \nThank you to @LAGovJeffLandry and the great people of Louisiana for all of their support as we work together on this audacious project →",
+    "url": "https://x.com/SpaceX/status/2092284173730144732"
+   },
+   "likes": 80940,
+   "replies": 7300,
+   "media": 0
+  },
+  "2125482697611169837": {
+   "kind": "own",
+   "to": null,
+   "likes": 1302,
+   "replies": 70,
+   "media": 1
+  },
+  "2124924349710741798": {
+   "kind": "reply",
+   "to": {
+    "handle": "StockSavvyShay",
+    "name": "Shay Boloor",
+    "text": "Say what you want about Elon Musk but the way he stood by Jensen these past few weeks genuinely made me respect him a lot more.\n\nHe didn't need a board vote to tell him what to think.",
+    "url": "https://x.com/StockSavvyShay/status/2124902947335406012"
+   },
+   "likes": 140412,
+   "replies": 5089,
+   "media": 0
+  },
+  "2124606900553863466": {
+   "kind": "quote",
+   "to": {
+    "handle": "julianibarz",
+    "name": "Julian Ibarz",
+    "text": "When we say we do end-to-end embodied AI architectures, it's in prod, shipped to millions of cars. \n\nThe much larger world model is shared between Autopilot and Optimus and is very important for 3D labeling for Optimus. The effort is shared across my team, @lawsonfulton and",
+    "url": "https://x.com/julianibarz/status/2124559848444694824"
+   },
+   "likes": 13278,
+   "replies": 945,
+   "media": 0
+  },
+  "2124468732894347363": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124468665223438425": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124459444620628193": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@BLKMDL3 @wholemars In case anyone is curious:\n\nWe’ve had a ~pixel-perfect world model since last year, which is critical for synthetic data generation. \n\nThe (much) smaller version of that in the car is a conditional mean-flow model, based on the recent sequence of Tesla Universal Vision Encoder",
+    "url": "https://x.com/elonmusk/status/2124458557525397780"
+   },
+   "likes": 8711,
+   "replies": 239,
+   "media": 0
+  },
+  "2123229344936173890": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk just shared an ambitious timeline for Terafab, which is being designed to become the largest building on Earth at 100 million square feet\n\nAnd the first test chip is targeted for June 2027\n\n\"Terafab is still in its infancy, obviously. We only announced it earlier this",
+    "url": "https://x.com/XFreeze/status/2123218308027863259"
+   },
+   "likes": 29041,
+   "replies": 2333,
+   "media": 0
+  },
+  "2122676485651599457": {
+   "kind": "own",
+   "to": null,
+   "likes": 2901,
+   "replies": 157,
+   "media": 1
+  },
+  "2122127355502071854": {
+   "kind": "own",
+   "to": null,
+   "likes": 5158,
+   "replies": 187,
+   "media": 1
+  },
+  "2122068253564350768": {
+   "kind": "own",
+   "to": null,
+   "likes": 5512,
+   "replies": 220,
+   "media": 1
+  },
+  "2121614151768248683": {
+   "kind": "quote",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "Dylan Patel says Nvidia’s next CEO has to hold off OpenAI, Broadcom, Google, Anthropic, Meta, Amazon, and AMD chip teams, who are all 'fucking good'\n\n“It’s not like you’re fighting, no knocks against Palo Alto Networks, but their competitors are not that amazing, versus Nvidia’s",
+    "url": "https://x.com/firesidealpha/status/2120979261851124172"
+   },
+   "likes": 1899,
+   "replies": 78,
+   "media": 1
+  },
+  "2121610300981981497": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@yunta_tsai A petition is underway to reinstate Jensen and I’m signing it too",
+    "url": "https://x.com/elonmusk/status/2121345211959804234"
+   },
+   "likes": 3877,
+   "replies": 185,
+   "media": 1
+  },
+  "2130960295254450378": {
+   "kind": "quote",
+   "to": {
+    "handle": "robotaxi",
+    "name": "Robotaxi",
+    "text": "Saving black cats at night",
+    "url": "https://x.com/robotaxi/status/2130723223956558073"
+   },
+   "likes": 21375,
+   "replies": 2122,
+   "media": 0
+  },
+  "2130959696656031982": {
+   "kind": "quote",
+   "to": {
+    "handle": "jess_X",
+    "name": "Jess X",
+    "text": "The physical tension in my body while “driving” has drastically reduced since getting a Tesla with FSD. Damn, I was wound tight 😂",
+    "url": "https://x.com/jess_X/status/2130712493488218377"
+   },
+   "likes": 24608,
+   "replies": 2026,
+   "media": 0
+  },
+  "2130391638438736246": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "If you’re feeling FSD 15 envy, don’t feel too bad. It’s definitely still jerky at times compared to FSD 14.",
+    "url": "https://x.com/wholemars/status/2130095046297059433"
+   },
+   "likes": 8135,
+   "replies": 426,
+   "media": 0
+  },
+  "2130387112579182788": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "China added nearly 5 TIMES as much solar power capacity as the United States in the first nine months of 2026, despite a massive slowdown in China's solar installations this year\n\nHere’s how the two countries compare from January to September 2026:\n\nTotal electricity generated:",
+    "url": "https://x.com/XFreeze/status/2130335111786930595"
+   },
+   "likes": 33913,
+   "replies": 3893,
+   "media": 0
+  },
+  "2130353864545051050": {
+   "kind": "reply",
+   "to": {
+    "handle": "0xgaut",
+    "name": "gaut",
+    "text": "the best part is FSD can already do this, they just haven’t turned it on",
+    "url": "https://x.com/0xgaut/status/2130335806267273318"
+   },
+   "likes": 5987,
+   "replies": 327,
+   "media": 0
+  },
+  "2130333190682227171": {
+   "kind": "own",
+   "to": null,
+   "likes": 38064,
+   "replies": 3160,
+   "media": 0
+  },
+  "2130179283268300962": {
+   "kind": "reply",
+   "to": {
+    "handle": "Aura_Explora",
+    "name": "Aura",
+    "text": "Elon Musk says Teslas are becoming sentient in response to this Tesla waiting for a customer to leave the store to get their parking space\n\nHe also said \"Best thing of course would be for your car to drop you off at the entrance and then come back to the entrance to pick you up.\"",
+    "url": "https://x.com/Aura_Explora/status/2130171151565426766"
+   },
+   "likes": 1274,
+   "replies": 120,
+   "media": 0
+  },
+  "2130018906727419936": {
+   "kind": "reply",
+   "to": {
+    "handle": "BLKMDL3",
+    "name": "Zack",
+    "text": "I spent 3 days in Austin using Tesla Robotaxi exclusively to get around. Here are my thoughts and review on using Robotaxi now 18 months post launch (it’s great.)\n\nSince launch, Robotaxi keeps getting better and better, especially with the addition of Cybercab. Cybercab is",
+    "url": "https://x.com/BLKMDL3/status/2129800254744850473"
+   },
+   "likes": 5305,
+   "replies": 294,
+   "media": 0
+  },
+  "2130017394873840005": {
+   "kind": "quote",
+   "to": {
+    "handle": "robotaxi",
+    "name": "Robotaxi",
+    "text": "Serving more of Miami 🌴",
+    "url": "https://x.com/robotaxi/status/2130010287076180298"
+   },
+   "likes": 15946,
+   "replies": 1211,
+   "media": 0
+  },
+  "2129719087127466121": {
+   "kind": "reply",
+   "to": {
+    "handle": "monitoringmeme",
+    "name": "Monitoring the Situation",
+    "text": "New Peter Thiel Ecstasy pill found at Berghain in Berlin, Germany. The pill contained 25mg of tadalafil, and 163mg of MDMA.",
+    "url": "https://x.com/monitoringmeme/status/2129690519555182867"
+   },
+   "likes": 6167,
+   "replies": 635,
+   "media": 0
+  },
+  "2130391088187982112": {
+   "kind": "own",
+   "to": null,
+   "likes": 108930,
+   "replies": 15740,
+   "media": 0
+  },
+  "2128922449806831673": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "You can tell Elon feels bad about having to disappoint customers by cancelling the Cybertruck but doesn't want to cave either",
+    "url": "https://x.com/wholemars/status/2128602307164332196"
+   },
+   "likes": 22654,
+   "replies": 1909,
+   "media": 0
+  },
+  "2127293442019467305": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@rob2628 It’s probably not the overall meta, but I will try Trample. \n\nWill play with an early beta version of Groktimus and livestream (this could be embarrassing btw). \n\nGroktimus uses only video inputs and keyboard/mouse outputs. Next year, Optimus will be able to play video games in",
+    "url": "https://x.com/elonmusk/status/2127098052616016315"
+   },
+   "likes": 1223,
+   "replies": 111,
+   "media": 0
+  },
+  "2127102152858562669": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2127098052616016315": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2124475458150334900": {
+   "kind": "reply",
+   "to": {
+    "handle": "JBrunner8484",
+    "name": "Joey B ⚔️",
+    "text": "@elonmusk @BLKMDL3 @wholemars When will AI5 be in new cars? I feel like I should wait to upgrade from my AI3",
+    "url": "https://x.com/JBrunner8484/status/2124473735629472134"
+   },
+   "likes": 10402,
+   "replies": 550,
+   "media": 0
+  },
+  "2124466805263470612": {
+   "kind": "reply",
+   "to": {
+    "handle": "Indian_Bronson",
+    "name": "ib",
+    "text": "“vision encoder shared between FSD, Robotaxi, and Optimus…trained on millions of internet videos”\n\nThere are going to be humanoid robots EVERYWHERE in big cities the next five years and it is going to be completely insane and world changing.",
+    "url": "https://x.com/Indian_Bronson/status/2124368447362449828"
+   },
+   "likes": 13765,
+   "replies": 434,
+   "media": 0
+  },
+  "2123815027790708972": {
+   "kind": "reply",
+   "to": {
+    "handle": "stuffyokodraws",
+    "name": "Yoko @ NeurIPS",
+    "text": "I use @bot very extensively, but the most mind blowing thing just happened 🤯\n\nOur roof had a small leak because of the rain. @bot called an emergency roof repair business for me, talked to their AI agent on the phone, and a guy showed up and fixed our roof in an hour for $300",
+    "url": "https://x.com/stuffyokodraws/status/2123507070297420193"
+   },
+   "likes": 10613,
+   "replies": 661,
+   "media": 0
+  },
+  "2123462926375821793": {
+   "kind": "own",
+   "to": null,
+   "likes": 21076,
+   "replies": 704,
+   "media": 1
+  },
+  "2122759967413567648": {
+   "kind": "own",
+   "to": null,
+   "likes": 6547,
+   "replies": 445,
+   "media": 1
+  },
+  "2120761716632129873": {
+   "kind": "reply",
+   "to": {
+    "handle": "farzyness",
+    "name": "Farzad 🇺🇸 🇮🇷",
+    "text": "Why Tesla Is Building A School For Robots",
+    "url": "https://x.com/farzyness/status/2120609554777944196"
+   },
+   "likes": 7880,
+   "replies": 506,
+   "media": 0
+  },
+  "2116551446862901623": {
+   "kind": "own",
+   "to": null,
+   "likes": 1558,
+   "replies": 138,
+   "media": 1
+  },
+  "2130335523961233497": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Grok Imagine now ranks #1 in BOTH videos generated and requests on Vercel’s AI Gateway leaderboard.\n\nAhead of Seedance 2.5, Google’s Veo 3.1, Wan v3.0 Video and Kling across both video usage rankings.",
+    "url": "https://x.com/cb_doge/status/2130296549888729148"
+   },
+   "likes": 5451,
+   "replies": 1101,
+   "media": 0
+  },
+  "2130183698889019690": {
+   "kind": "reply",
+   "to": {
+    "handle": "grok",
+    "name": "Grok",
+    "text": "@paulg @elonmusk I reviewed your recent retweets (startups, AI, science, crypto). They check out as accurate. No clear false ones turned up. You have corrected your own past errors, like an inflated school-shootings graph based on a broad definition. The Oslo claims you queried recycle outdated",
+    "url": "https://x.com/grok/status/2130019146456850816"
+   },
+   "likes": 1262,
+   "replies": 91,
+   "media": 1
+  },
+  "2129691375545303187": {
+   "kind": "quote",
+   "to": {
+    "handle": "KatieMiller",
+    "name": "Katie Miller",
+    "text": "I can now control my kitchen appliances from Grok @Bot. \n\nWith one text, I can turn the oven on and it alerts me when it’s preheated. \n\nIn the mornings, I text the bot so the oven is ready when I come downstairs. \n\nI set a nightly routine so it preheats at the same time every",
+    "url": "https://x.com/KatieMiller/status/2129670058100265382"
+   },
+   "likes": 6588,
+   "replies": 1835,
+   "media": 0
+  },
+  "2129507934644396418": {
+   "kind": "quote",
+   "to": {
+    "handle": "teslaownersSV",
+    "name": "Tesla Owners Silicon Valley",
+    "text": "Colossus 2 is the largest AI data center in the world.\n\n1,246 MW of IT power, ahead of Amazon's New Carlisle campus at 1,037 MW and OpenAI's Stargate Abilene at 824 MW.\n\nSource: Epoch AI",
+    "url": "https://x.com/teslaownersSV/status/2129482666055434367"
+   },
+   "likes": 12257,
+   "replies": 1337,
+   "media": 0
+  },
+  "2129280423226380508": {
+   "kind": "own",
+   "to": null,
+   "likes": 52645,
+   "replies": 1829,
+   "media": 0
+  },
+  "2129028018085810201": {
+   "kind": "quote",
+   "to": {
+    "handle": "build",
+    "name": "Grok Build",
+    "text": "The NSA told organizations to migrate to post-quantum cryptography immediately.\n\nWe built a custom Project to help you migrate. It orchestrates agents to rapidly audit your codebase against NSA's six actions and opens PRs for the fixes. \n\nWe're providing $1,000 in credits for",
+    "url": "https://x.com/build/status/2129007832523792545"
+   },
+   "likes": 14014,
+   "replies": 1407,
+   "media": 0
+  },
+  "2128798065846817220": {
+   "kind": "quote",
+   "to": {
+    "handle": "grok",
+    "name": "Grok",
+    "text": "@NirHirshman @yuvadm P-256 (NIST secp256r1) is a common elliptic curve for TLS, ECDH, and ECDSA. Schneier reported a reliable source saying it is \"broken\"—crypto jargon for weaker than its expected ~128-bit security, not necessarily practically crackable today. No public attack details exist. The NSA",
+    "url": "https://x.com/grok/status/2128794139806327109"
+   },
+   "likes": 7838,
+   "replies": 1408,
+   "media": 0
+  },
+  "2128366864401326190": {
+   "kind": "quote",
+   "to": {
+    "handle": "NURM_Dima",
+    "name": "Dima Nurm",
+    "text": "Made with Grok Imagine too 🎬\n\n🎵 I wrote the song\n🎨 Every scene without lip-sync singing was made with Grok Imagine\n🎤 Lip-sync singing made with MiniMax H3 via GMI Cloud\n👁 35,000 people watched, few noticed what she really is\n🤖 Claudia by @anabology\n\nThank you @elonmusk for",
+    "url": "https://x.com/NURM_Dima/status/2127146292338188439"
+   },
+   "likes": 5704,
+   "replies": 825,
+   "media": 0
+  },
+  "2127867234987221206": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceXSI",
+    "name": "SpaceX Super Intelligence",
+    "text": "Groktimus Diablo IV Livestream",
+    "url": "https://x.com/SpaceXSI/status/2127833017532010541"
+   },
+   "likes": 12299,
+   "replies": 1674,
+   "media": 0
+  },
+  "2129475318440464467": {
+   "kind": "reply",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "JUST IN: Jamie Dimon reveals Elon Musk told him Starlink V3 can handle the same amount of traffic as a fiber cable, and that he wants to test it once it's available\n\nDIMON: \"If you cut those fiber cables that the Russians cut in the Baltic Sea, you can eliminate commerce between",
+    "url": "https://x.com/firesidealpha/status/2129426194890449150"
+   },
+   "likes": 16760,
+   "replies": 415,
+   "media": 0
+  },
+  "2128700101208293507": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Bolivian government announces @Starlink rollout for 393 schools, set to benefit nearly 100,000 students.\n\nBolivia’s Ministry of Education has signed agreements with 35 municipalities in Oruro to implement the Aula Conectada program.\n\n• Starlink antennas will be",
+    "url": "https://x.com/cb_doge/status/2128512018890309786"
+   },
+   "likes": 8647,
+   "replies": 846,
+   "media": 0
+  },
+  "2128383114523123984": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Starlink helped rescue two men trapped in snow with no mobile signal.\n\nKazakhstan’s emergency ministry reported on December 1 that their car became stuck in a snowdrift at night, about 15 km from Bozaygyr village.\n\nWith no mobile coverage, the search was difficult.",
+    "url": "https://x.com/cb_doge/status/2128222476132134982"
+   },
+   "likes": 12454,
+   "replies": 1087,
+   "media": 0
+  },
+  "2128358421061890203": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Papua New Guinea’s government announced Starlink now connects 71 rural health facilities.\n\nThis connectivity enables remote health workers to:\n\n• Contact medical specialists\n• Arrange emergency transfers\n• Request essential medical supplies\n• Seek urgent advice",
+    "url": "https://x.com/cb_doge/status/2128185226878923122"
+   },
+   "likes": 8323,
+   "replies": 774,
+   "media": 0
+  },
+  "2128148394707427353": {
+   "kind": "own",
+   "to": null,
+   "likes": 1531,
+   "replies": 120,
+   "media": 1
+  },
+  "2128047806745358745": {
+   "kind": "own",
+   "to": null,
+   "likes": 1675,
+   "replies": 96,
+   "media": 1
+  },
+  "2127979466379215277": {
+   "kind": "own",
+   "to": null,
+   "likes": 1511,
+   "replies": 69,
+   "media": 1
+  },
+  "2127979048550985888": {
+   "kind": "quote",
+   "to": {
+    "handle": "ApoStructura",
+    "name": "ApoStructura",
+    "text": "Fun fact, since SpaceX started launching Starlink the number of orbital debris has *decreased*.\n\nSpaceX launched 2/3rd of all satellites in orbit and managed to create virtually no debris.",
+    "url": "https://x.com/ApoStructura/status/2124630191775363362"
+   },
+   "likes": 6776,
+   "replies": 260,
+   "media": 0
+  },
+  "2130705554733682972": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "We've spent two years filming with @neuralink and its patients like @ModdedQuad. Today we release the first of two documentary films capturing this journey. \n\nThis is episode one of The Merge directed by, well, me. \n\nThe films were made by @corememory in partnership with @LIFE",
+    "url": "https://x.com/ashleevance/status/2130694791298257261"
+   },
+   "likes": 13350,
+   "replies": 1188,
+   "media": 0
+  },
+  "2130450595979080047": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "Billy, a Neuralink participant, shared how controlling a robotic arm with his mind made his Thanksgiving.\n\n“This was the first Thanksgiving in nine years that I was able to feed myself, and my mom was able to sit down next to me and eat her own meal as opposed to feeding me… I",
+    "url": "https://x.com/neuralink/status/2130438418547068966"
+   },
+   "likes": 30185,
+   "replies": 1870,
+   "media": 0
+  },
+  "2128381821033279951": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "Well, have been waiting to reveal this for quite some time. We've made two films on @neuralink in conjunction with @LIFE, and they're coming to you all, starting next week. \n\nThx to @zoink and @figma for supporting the project.",
+    "url": "https://x.com/ashleevance/status/2128174420233728080"
+   },
+   "likes": 3207,
+   "replies": 361,
+   "media": 0
+  },
+  "2128377390011191429": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "This is Neuralink 2026",
+    "url": "https://x.com/neuralink/status/2128202254297497908"
+   },
+   "likes": 56539,
+   "replies": 2622,
+   "media": 0
+  },
+  "2127651192591487337": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@Mottel @liel Very enjoyable conversation",
+    "url": "https://x.com/elonmusk/status/2127304143614181644"
+   },
+   "likes": 4107,
+   "replies": 140,
+   "media": 0
+  },
+  "2126182572753572130": {
+   "kind": "own",
+   "to": null,
+   "likes": 6274,
+   "replies": 225,
+   "media": 1
+  },
+  "2126106970684018734": {
+   "kind": "reply",
+   "to": {
+    "handle": "ALScyborg",
+    "name": "Bradford G Smith (Brad)",
+    "text": "Happy Thanksgiving!\n\nToday @YouTube suspended my channel from the YouTube Partner Program for “unsatisfying or off-putting content.”\n\nI have ALS, I’m a full quadriplegic, and I’m nonverbal (@neuralink Patient 3). I use an AI-recreated version of my own pre-ALS voice with",
+    "url": "https://x.com/ALScyborg/status/2126040444983443595"
+   },
+   "likes": 7325,
+   "replies": 293,
+   "media": 0
+  },
+  "2125796602199900258": {
+   "kind": "own",
+   "to": null,
+   "likes": 13276,
+   "replies": 565,
+   "media": 1
+  },
+  "2125670205456257409": {
+   "kind": "quote",
+   "to": {
+    "handle": "RonBaronAnalyst",
+    "name": "Ron Baron",
+    "text": "“Watching Elon engineer is like watching Michael Jordan play basketball…”  - SpaceX Director. October 2026\n\nThat was a response to my question \"Is Elon really an incredible engineer?\"  from a SpaceX Director in a recent conversation with me.  So not only is @elonmusk a super",
+    "url": "https://x.com/RonBaronAnalyst/status/2125667871665606738"
+   },
+   "likes": 64256,
+   "replies": 2032,
+   "media": 0
+  },
+  "2125181473045053773": {
+   "kind": "reply",
+   "to": {
+    "handle": "NeuraPod",
+    "name": "Neura Pod – Neuralink",
+    "text": "Elon Musk will have Neuralink work on an implant that can eliminate back and neck pain.\n\nHe once threw a world champion sumo wrestler and smashed a disc in his neck.",
+    "url": "https://x.com/NeuraPod/status/2125127623529353259"
+   },
+   "likes": 11593,
+   "replies": 1387,
+   "media": 0
+  },
+  "2124071537930039551": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "Playing GTA VI with a Neuralink",
+    "url": "https://x.com/neuralink/status/2123890949029818800"
+   },
+   "likes": 2977,
+   "replies": 165,
+   "media": 0
+  },
+  "2124028719190749681": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "Playing GTA VI with a Neuralink",
+    "url": "https://x.com/neuralink/status/2123890949029818800"
+   },
+   "likes": 59822,
+   "replies": 2155,
+   "media": 0
+  },
+  "2131160852862800211": {
+   "kind": "reply",
+   "to": {
+    "handle": "loreofexile",
+    "name": "Lore Of Exile",
+    "text": "Me trying to act normal in social situations knowing PoE2 is only hours away",
+    "url": "https://x.com/loreofexile/status/2131067669172392222"
+   },
+   "likes": 965,
+   "replies": 183,
+   "media": 0
+  },
+  "2131103859611468073": {
+   "kind": "reply",
+   "to": {
+    "handle": "NaomiSeibt",
+    "name": "Naomi Seibt",
+    "text": "🚨🇩🇪 This is HUGE!!! The new AfD government in Saxony-Anhalt just initiated the cancelation of all STATE MEDIA CONTRACTS!\n\nNo more taxes for propaganda!\n\nEarlier this year, @elonmusk sued the @ZDF after they falsely accused him of calling for a “hunt for migrants”.\n\nSweet KARMA",
+    "url": "https://x.com/NaomiSeibt/status/2131042614388334842"
+   },
+   "likes": 6893,
+   "replies": 221,
+   "media": 0
+  },
+  "2131102984927141904": {
+   "kind": "reply",
+   "to": {
+    "handle": "aviancapital",
+    "name": "Avian Capital",
+    "text": "Softbank CDS going parabolic",
+    "url": "https://x.com/aviancapital/status/2130830513170481317"
+   },
+   "likes": 1548,
+   "replies": 167,
+   "media": 0
+  },
+  "2131097027958481193": {
+   "kind": "reply",
+   "to": {
+    "handle": "AdamLowisz",
+    "name": "Adam Lowisz X Meetup 🇺🇸🇵🇱🇪🇺🇬🇧🇺🇦",
+    "text": "Elon, does this mean that RAM prices will finally come down and I can buy myself a new laptop? 😅",
+    "url": "https://x.com/AdamLowisz/status/2130944466034790756"
+   },
+   "likes": 4154,
+   "replies": 249,
+   "media": 0
+  },
+  "2131088587718525389": {
+   "kind": "quote",
+   "to": {
+    "handle": "robotaxi",
+    "name": "Robotaxi",
+    "text": "All Cybercab rides in Miami are currently $5",
+    "url": "https://x.com/robotaxi/status/2131063801030336881"
+   },
+   "likes": 37469,
+   "replies": 3033,
+   "media": 0
+  },
+  "2131088514662240600": {
+   "kind": "quote",
+   "to": {
+    "handle": "grok",
+    "name": "Grok",
+    "text": "@elonmusk @christopherrufo Yes, the core claims check out. \n\nJody Armour (USC law professor, author of *N*gga Theory*) is listed on incoming LA City Attorney Marissa Roy’s official public safety transition committee. His work explicitly calls for political solidarity with violent Black criminals, and he",
+    "url": "https://x.com/grok/status/2131087640606711947"
+   },
+   "likes": 10000,
+   "replies": 600,
+   "media": 0
+  },
+  "2130959325086785944": {
+   "kind": "quote",
+   "to": {
+    "handle": "JohnStossel",
+    "name": "John Stossel",
+    "text": "Class action lawsuits have become FUNDRAISERS for the left.\n \nDon’t believe me? Just look at the recent $62M Google settlement.  Not a single penny of that went to the victims.\n \nMillions, however, went to lefty groups like:",
+    "url": "https://x.com/JohnStossel/status/2130706790816055320"
+   },
+   "likes": 17361,
+   "replies": 612,
+   "media": 0
+  },
+  "2130958776899698881": {
+   "kind": "quote",
+   "to": {
+    "handle": "MikeBenzCyber",
+    "name": "Mike Benz",
+    "text": "There are only 11 FISA court judges in the US, who can authorize the CIA to spy. One of them is the judge who just ordered the block on the USAID Files.",
+    "url": "https://x.com/MikeBenzCyber/status/2130456935526957083"
+   },
+   "likes": 41014,
+   "replies": 1238,
+   "media": 0
+  },
+  "2130957753304961484": {
+   "kind": "reply",
+   "to": {
+    "handle": "muskonomy",
+    "name": "Muskonomy",
+    "text": "NEWS: Elon Musk's lawyer Alex Spiro says people like Elon can see 10 years into the future",
+    "url": "https://x.com/muskonomy/status/2130734444457972046"
+   },
+   "likes": 5804,
+   "replies": 290,
+   "media": 0
+  },
+  "2130956191945965614": {
+   "kind": "reply",
+   "to": {
+    "handle": "robkhenderson",
+    "name": "Rob Henderson",
+    "text": "\"Between 5,000 and 7,000 years ago, there was an extreme contraction of men’s genetic variability from Africa to Europe to East Asia, with little change in women’s. Genetically, the population size of women was up to 17 times larger than that of men\"",
+    "url": "https://x.com/robkhenderson/status/2130866650522238991"
+   },
+   "likes": 5458,
+   "replies": 505,
+   "media": 0
+  },
+  "2130953572233920992": {
+   "kind": "reply",
+   "to": {
+    "handle": "SawyerMerritt",
+    "name": "Sawyer Merritt",
+    "text": "German Transport Minister said today that he thinks there is a good chance that Europe will approve @Tesla's FSD in the coming days.\n\n\"Based on everything I've heard so far, there's a ⁠good chance that we'll actually be able to achieve European consensus within the framework",
+    "url": "https://x.com/SawyerMerritt/status/2130685762324550130"
+   },
+   "likes": 3017,
+   "replies": 155,
+   "media": 0
+  },
+  "2130943787233108383": {
+   "kind": "reply",
+   "to": {
+    "handle": "MemesOfMars",
+    "name": "Dreams of Mars 🕊❤️🚀🌕",
+    "text": "@elonmusk @SmokeAwayyy Debt Crisis incoming?",
+    "url": "https://x.com/MemesOfMars/status/2130942712912437411"
+   },
+   "likes": 1352,
+   "replies": 132,
+   "media": 0
+  },
+  "2130942529243926816": {
+   "kind": "reply",
+   "to": {
+    "handle": "SmokeAwayyy",
+    "name": "Smoke-away",
+    "text": "Cool cool cool cool cool.\n\nDatacenter financing is gone.\n\nBuild 'em while ya got it.",
+    "url": "https://x.com/SmokeAwayyy/status/2130912963251069105"
+   },
+   "likes": 22212,
+   "replies": 892,
+   "media": 0
+  },
+  "2130936776105828399": {
+   "kind": "quote",
+   "to": {
+    "handle": "BlakeSNeff",
+    "name": "Blake Neff",
+    "text": "More of today’s interview with @herandrews, where she lays out some of the advantages of “feminized” behaviors, and why she thinks institutional feminization can in fact be undone if we only stop forcing it to happen.",
+    "url": "https://x.com/BlakeSNeff/status/2130889246718480509"
+   },
+   "likes": 10741,
+   "replies": 1008,
+   "media": 0
+  },
+  "2130787489019502841": {
+   "kind": "reply",
+   "to": {
+    "handle": "christopherrufo",
+    "name": "Christopher Rufo",
+    "text": "EXCLUSIVE: A woman in California billed Medicaid $12 million for autism services. She bought four houses, ten jet skis, a Rolls-Royce Ghost, and a yacht.\n\nBut when we investigated, we found no office. No medical credentials. And experts told us it had all the red flags for fraud.",
+    "url": "https://x.com/christopherrufo/status/2130703200043028549"
+   },
+   "likes": 7312,
+   "replies": 372,
+   "media": 0
+  },
+  "2130787388985393286": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "@wudijo @Mekuna While I obviously didn't write this post most top builds in Diablo 4 are based on double dipping mechanics, snapshots &amp; often bugs in their damage calculation. Especially when a new class releases, looking back at Spiritborn for example. \n\nThis is no secret &amp; builds are being",
+    "url": "https://x.com/rob2628/status/2130769390991757786"
+   },
+   "likes": 394,
+   "replies": 65,
+   "media": 0
+  },
+  "2130741417173721393": {
+   "kind": "quote",
+   "to": {
+    "handle": "overton_news",
+    "name": "Overton",
+    "text": "The Democrats on the CNN panel didn’t like hearing it but it needed to be said.\n\nThey were attempting to turn the brutal murder of NYC chef Jacky Liang into a story about just adding a few more cops on subways...\n\nBut Scott Jennings cut through it all with a line that sums up",
+    "url": "https://x.com/overton_news/status/2130525628579418393"
+   },
+   "likes": 48033,
+   "replies": 1891,
+   "media": 0
+  },
+  "2130589922134544720": {
+   "kind": "quote",
+   "to": {
+    "handle": "NarutoNolimits",
+    "name": "Naruto",
+    "text": "Elon Musk says AI and robots will let everyone live better than any billionaire today\n\nsounds crazy\n\nit's already happened once..\n\n100 years ago John D. Rockefeller was the richest man alive\n\nhe couldn't\n→ take antibiotics\n→ fly across the world in a day\n→ video call his",
+    "url": "https://x.com/NarutoNolimits/status/2130402030355448072"
+   },
+   "likes": 20877,
+   "replies": 4269,
+   "media": 0
+  },
+  "2130589617208574300": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Back in 2017, Elon Musk laid out two possible paths for the future of civilization: the emergence of superintelligence or an event that brings civilization to a halt\n\n“We’re headed towards either superintelligence or civilization ending\n\nThose are the two things that will happen",
+    "url": "https://x.com/XFreeze/status/2130335888886595647"
+   },
+   "likes": 7149,
+   "replies": 868,
+   "media": 0
+  },
+  "2130584889607254046": {
+   "kind": "reply",
+   "to": {
+    "handle": "Not_the_Bee",
+    "name": "Not the Bee",
+    "text": "98% of identified NYC shooters were black or Hispanic in 2025",
+    "url": "https://x.com/Not_the_Bee/status/2130332745373036696"
+   },
+   "likes": 11282,
+   "replies": 455,
+   "media": 0
+  },
+  "2130581588736147734": {
+   "kind": "reply",
+   "to": {
+    "handle": "RichardGrenell",
+    "name": "Richard Grenell",
+    "text": "If you insist on calling them far right then you should label your media outlet far left.",
+    "url": "https://x.com/RichardGrenell/status/2130306940568035682"
+   },
+   "likes": 15849,
+   "replies": 240,
+   "media": 0
+  },
+  "2130580357288497195": {
+   "kind": "reply",
+   "to": {
+    "handle": "TheRabbitHole",
+    "name": "The Rabbit Hole",
+    "text": "Stomping someone’s head is worse then being racist",
+    "url": "https://x.com/TheRabbitHole/status/2130495149738463592"
+   },
+   "likes": 14827,
+   "replies": 256,
+   "media": 0
+  },
+  "2130574289573445748": {
+   "kind": "reply",
+   "to": {
+    "handle": "Asmongold",
+    "name": "Zack",
+    "text": "@WesternLensman Once you realize that when they say rich, they mean White, everything else makes sense\n\nTheir goal is to redistribute income from White families to non-White families in order to subsidize low skill ethnic replacement\n\nThis will allow them to turn elections into an ethnic census",
+    "url": "https://x.com/Asmongold/status/2130532839770759257"
+   },
+   "likes": 10559,
+   "replies": 164,
+   "media": 0
+  },
+  "2130517494641360924": {
+   "kind": "quote",
+   "to": {
+    "handle": "brivael",
+    "name": "Brivael Le Pogam",
+    "text": "The BBC today: \"Germany facing watershed as far-right AfD nears real power for first time.\"\n\nYesterday, someone told me the AfD is the devil incarnate.\n\nSo I spent an hour with Grok reading what they actually stand for: the 2016 Grundsatzprogramm and the 2025 manifesto, \"Zeit für",
+    "url": "https://x.com/brivael/status/2130379093392720293"
+   },
+   "likes": 22520,
+   "replies": 903,
+   "media": 0
+  },
+  "2130516082637299916": {
+   "kind": "quote",
+   "to": {
+    "handle": "NASA",
+    "name": "NASA",
+    "text": "Seven images. Hundreds of thousands of light-years in view. Take it all in.\n\nThis is our first look at @NASARoman's view of the cosmos. Dive in further:",
+    "url": "https://x.com/NASA/status/2130037478379663637"
+   },
+   "likes": 34672,
+   "replies": 2030,
+   "media": 0
+  },
+  "2130470744878719300": {
+   "kind": "reply",
+   "to": {
+    "handle": "kimbal",
+    "name": "𝙺𝚒𝚖𝚋𝚊𝚕 𝙼𝚞𝚜𝚔 🤠",
+    "text": "Congratulations @guggenheim Abu Dhabi. It was an honor to fly a Nova Sky Story for your opening.",
+    "url": "https://x.com/kimbal/status/2130464631638393002"
+   },
+   "likes": 2033,
+   "replies": 238,
+   "media": 0
+  },
+  "2130459419851059582": {
+   "kind": "reply",
+   "to": {
+    "handle": "ScreamheartTV",
+    "name": "Screamheart",
+    "text": "Use this video to convince your friends to play #PoE2. I took the time to make a clean video that gets the gist of #PathOfExile2 across easily! 👀",
+    "url": "https://x.com/ScreamheartTV/status/2130104871517065418"
+   },
+   "likes": 3150,
+   "replies": 312,
+   "media": 0
+  },
+  "2130392156548604152": {
+   "kind": "reply",
+   "to": {
+    "handle": "Alice_Weidel",
+    "name": "Alice Weidel",
+    "text": "Das fühlt sich großartig an: Heute ist ein historischer Tag für Deutschland!",
+    "url": "https://x.com/Alice_Weidel/status/2130288187377352720"
+   },
+   "likes": 22821,
+   "replies": 498,
+   "media": 0
+  },
+  "2130386278852198891": {
+   "kind": "quote",
+   "to": {
+    "handle": "MichaelDell",
+    "name": "Michael Dell 🇺🇸",
+    "text": "In case you haven’t been paying attention, let me translate what @elonmusk is saying. 🚀\n\nEvery eligible child in America who is 17 years old or younger can become a shareholder in @SpaceX. For free.\n\nOne share from SpaceX, expected very soon. Another share from Elon personally,",
+    "url": "https://x.com/MichaelDell/status/2130355739101180104"
+   },
+   "likes": 55549,
+   "replies": 3119,
+   "media": 0
+  },
+  "2130357912383959339": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@Mekuna @rob2628 Now do hardcore",
+    "url": "https://x.com/elonmusk/status/2130357636436746426"
+   },
+   "likes": 1624,
+   "replies": 160,
+   "media": 0
+  },
+  "2130357636436746426": {
+   "kind": "reply",
+   "to": {
+    "handle": "Mekuna",
+    "name": "Mekuna",
+    "text": "Receipts speak louder than words\n\n@rob2628 Officially one of us soon? 😆",
+    "url": "https://x.com/Mekuna/status/2130301615462563848"
+   },
+   "likes": 1867,
+   "replies": 168,
+   "media": 0
+  },
+  "2130355053286371340": {
+   "kind": "reply",
+   "to": {
+    "handle": "thatsKAIZEN",
+    "name": "Kaizen D. Asiedu",
+    "text": "A few days in Tokyo or Dubai will convince you that the crime, dirtiness, and dysfunction seen in American cities is not inevitable - it is a choice.",
+    "url": "https://x.com/thatsKAIZEN/status/2130217195422785841"
+   },
+   "likes": 12237,
+   "replies": 239,
+   "media": 0
+  },
+  "2130353526320877857": {
+   "kind": "reply",
+   "to": {
+    "handle": "0xgaut",
+    "name": "gaut",
+    "text": "I would like my model y to drop me off at the airport, go back home, and park itself in the garage",
+    "url": "https://x.com/0xgaut/status/2130176391832605008"
+   },
+   "likes": 15217,
+   "replies": 631,
+   "media": 0
+  },
+  "2130332001689292905": {
+   "kind": "quote",
+   "to": {
+    "handle": "ezraklein",
+    "name": "Ezra Klein",
+    "text": "Obama recalls his 2015 meeting with Elon Musk on A.I. \n\nFull episode out tomorrow wherever you get your podcasts...",
+    "url": "https://x.com/ezraklein/status/2130317957096149020"
+   },
+   "likes": 32472,
+   "replies": 1960,
+   "media": 0
+  },
+  "2130324288817275120": {
+   "kind": "reply",
+   "to": {
+    "handle": "yunta_tsai",
+    "name": "Yun-Ta Tsai",
+    "text": "A lot of ML jargon should be renamed to describe what it actually does, or deleted entirely. I don’t use any of it when teaching my kid. There’s no pre-training, supplemental training, or mid-training. It’s just training with different data mixes and formats.\n\nOften the splits",
+    "url": "https://x.com/yunta_tsai/status/2130323473889194384"
+   },
+   "likes": 2791,
+   "replies": 246,
+   "media": 0
+  },
+  "2130199950285828488": {
+   "kind": "reply",
+   "to": {
+    "handle": "ormanjanowski",
+    "name": "Kamil Orman-Janowski",
+    "text": "Almost there! I’ve been working on Path of Exile 2 since the very beginning, and I can’t stress how incredibly excited I am for this full release!",
+    "url": "https://x.com/ormanjanowski/status/2129876762612129839"
+   },
+   "likes": 413,
+   "replies": 115,
+   "media": 0
+  },
+  "2130185696350761430": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk on what would actually happen if he tried to liquidate his shares, and why robots and superintelligence will make the wealth tax debate irrelevant within 5 to 10 years:\n\n\"In theory, I could do that, yeah. But people would probably be a little puzzled as to why I'm doing",
+    "url": "https://x.com/XFreeze/status/2129893407434940736"
+   },
+   "likes": 23431,
+   "replies": 5621,
+   "media": 0
+  },
+  "2130185444016914867": {
+   "kind": "reply",
+   "to": {
+    "handle": "SmokeAwayyy",
+    "name": "Smoke-away",
+    "text": "@__alpoge__ Everything is computer.",
+    "url": "https://x.com/SmokeAwayyy/status/2130088243488260169"
+   },
+   "likes": 264,
+   "replies": 52,
+   "media": 0
+  },
+  "2130184194936480134": {
+   "kind": "reply",
+   "to": {
+    "handle": "KatieMiller",
+    "name": "Katie Miller",
+    "text": "Reid Hoffman is excited about Pete Buttigieg. \n\nAs Transportation Secretary, he implemented an FAA policy that focused on hiring people with ‘severe intellectual’ and ‘psychiatric’ disabilities.",
+    "url": "https://x.com/KatieMiller/status/2130146772211384467"
+   },
+   "likes": 1203,
+   "replies": 160,
+   "media": 0
+  },
+  "2130184082508386714": {
+   "kind": "reply",
+   "to": {
+    "handle": "KenjiCapital",
+    "name": "Tyler | Kenji Capital",
+    "text": "A San Francisco billionaire is giving $100 to 60,000 children across the city.\n\nNeil Mehta, founder of Greenoaks Capital, and his wife Jash have committed ~$6 million to fund investment accounts for SF kids.\n\nHere's how it works:\n\n• Every SF child born between 2016 and 2024 is",
+    "url": "https://x.com/KenjiCapital/status/2123143736997597553"
+   },
+   "likes": 182,
+   "replies": 28,
+   "media": 0
+  },
+  "2130180854974730433": {
+   "kind": "quote",
+   "to": {
+    "handle": "kylenabecker",
+    "name": "Kyle Becker",
+    "text": "USAID: \"We're just an aid organization, like an international meals on wheels\"\n\nAlso USAID: \"We require a level of secrecy like that given to CIA agents who carry out secret missions abroad\"",
+    "url": "https://x.com/kylenabecker/status/2130157823787168186"
+   },
+   "likes": 84246,
+   "replies": 1779,
+   "media": 0
+  },
+  "2130178708506132830": {
+   "kind": "reply",
+   "to": {
+    "handle": "cz_binance",
+    "name": "CZ 🔶 BNB",
+    "text": "Liang Jie Cai should have made it home safely; I’m donating in his memory to support his wife, 11-year-old son and 75-year-old mother, who depended on him, and I hope those responsible for his death are held fully accountable.",
+    "url": "https://x.com/cz_binance/status/2130168915754156081"
+   },
+   "likes": 17757,
+   "replies": 296,
+   "media": 0
+  },
+  "2130178425235116345": {
+   "kind": "quote",
+   "to": {
+    "handle": "kylenabecker",
+    "name": "Kyle Becker",
+    "text": "THIS IS A BRAZEN LIE.\n\nHere are the mortality rates for African children under 5 going back to the 1950s.\n\nThe rate was essentially unchanged since the 2010s: Roughly 70–100 deaths per 1,000 children.\n\nThese rates have CONTINUED TO DECLINE in 2026: Estimated to be 64 per 1,000",
+    "url": "https://x.com/kylenabecker/status/2130085381093687534"
+   },
+   "likes": 9916,
+   "replies": 444,
+   "media": 0
+  },
+  "2130176999595315283": {
+   "kind": "reply",
+   "to": {
+    "handle": "FischerKing64",
+    "name": "FischerKing",
+    "text": "It’s just weird to want to hide the files of an entirely benevolent organization that existed merely to provide HIV medication and food and medical care for children. I mean that’s what I keep reading.",
+    "url": "https://x.com/FischerKing64/status/2130090527110672418"
+   },
+   "likes": 3260,
+   "replies": 156,
+   "media": 0
+  },
+  "2130169150211269028": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation.",
+    "url": "https://x.com/wholemars/status/2130067518987612212"
+   },
+   "likes": 4189,
+   "replies": 368,
+   "media": 0
+  },
+  "2130168905188376904": {
+   "kind": "quote",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation.",
+    "url": "https://x.com/wholemars/status/2130067518987612212"
+   },
+   "likes": 61002,
+   "replies": 3324,
+   "media": 0
+  },
+  "2130166539710050525": {
+   "kind": "reply",
+   "to": {
+    "handle": "SmokeAwayyy",
+    "name": "Smoke-away",
+    "text": "SpaceX 2029\n\nThe Starmind Awakens",
+    "url": "https://x.com/SmokeAwayyy/status/2130140200408129768"
+   },
+   "likes": 2589,
+   "replies": 193,
+   "media": 0
+  },
+  "2130164689174983033": {
+   "kind": "quote",
+   "to": {
+    "handle": "JeffEvely",
+    "name": "Jeff Evely - the Magnanimous GenX'er Male",
+    "text": "Women in the military.\n\n\"It is genuinely disturbing that in the service of bringing more women into combat positions people in the military were willing to go with a story that was basically a lie.\"\n\n~ Helen Andrews\n\nThe most impressive women I have had the pleasure of knowing",
+    "url": "https://x.com/JeffEvely/status/2129343132823367858"
+   },
+   "likes": 19742,
+   "replies": 764,
+   "media": 0
+  },
+  "2130159566256300303": {
+   "kind": "reply",
+   "to": {
+    "handle": "libsoftiktok",
+    "name": "Libs of TikTok",
+    "text": "Percentages of recorded shooting suspects in NYC based on race:\n\nWhite: 1.8%\nAsian: 1.1%\nBlack/Hispanic: 81%\nOther: 16.1%\n\nThe media doesn’t want you to see this",
+    "url": "https://x.com/libsoftiktok/status/2130038960894419249"
+   },
+   "likes": 2857,
+   "replies": 133,
+   "media": 0
+  },
+  "2130159486367314252": {
+   "kind": "reply",
+   "to": {
+    "handle": "MrAndyNgo",
+    "name": "Andy Ngo",
+    "text": "New York City (Dec. 7) — A black man named Mickernst Louissaint has been arrested over the punching attack on a one-year-old Asian toddler over the weekend in Brooklyn. He has another separate recent arrest for assault.\n\nThe baby victim is reportedly of Korean heritage.",
+    "url": "https://x.com/MrAndyNgo/status/2130074609798058263"
+   },
+   "likes": 1851,
+   "replies": 104,
+   "media": 0
+  },
+  "2130159198042481128": {
+   "kind": "quote",
+   "to": {
+    "handle": "MoreBirths",
+    "name": "More Births",
+    "text": "The birthrate decline truly accelerated worldwide starting in 2015.\n\nEvery region has seen big declines over the last 10 years, with fertility falling more than 40% in China, Mexico, Chile, Argentina and Thailand.",
+    "url": "https://x.com/MoreBirths/status/2130142102004576625"
+   },
+   "likes": 31421,
+   "replies": 8877,
+   "media": 0
+  },
+  "2130122440768733588": {
+   "kind": "reply",
+   "to": {
+    "handle": "growing_daniel",
+    "name": "Daniel",
+    "text": "They should get the CEOs of both companies in the same room to hash this out",
+    "url": "https://x.com/growing_daniel/status/2130027197897556144"
+   },
+   "likes": 47888,
+   "replies": 1960,
+   "media": 0
+  },
+  "2130110790514749931": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "What telepathic robot arm control feels like",
+    "url": "https://x.com/neuralink/status/2130056273714696468"
+   },
+   "likes": 26116,
+   "replies": 1854,
+   "media": 0
+  },
+  "2130110655068066289": {
+   "kind": "reply",
+   "to": {
+    "handle": "ABC",
+    "name": "ABC News",
+    "text": "China’s government demanded Monday that U.S. authorities “severely” punish the attackers of a Chinese chef who died after being beaten on a New York subway train, a case that has also drawn widespread condemnation in the city.",
+    "url": "https://x.com/ABC/status/2129954109348585755"
+   },
+   "likes": 13090,
+   "replies": 351,
+   "media": 0
+  },
+  "2130110501992734882": {
+   "kind": "quote",
+   "to": {
+    "handle": "WesternLensman",
+    "name": "Western Lensman",
+    "text": "They keep telling you that all they wanted to do was help poor people around the world.\n\nIf that was true, they wouldn't care if you saw the USAID files.\n\nBut since it's not remotely true, they are on a mission to hide the truth from the people that footed the bill.\n\nYou.",
+    "url": "https://x.com/WesternLensman/status/2130042996959969540"
+   },
+   "likes": 11656,
+   "replies": 557,
+   "media": 0
+  },
+  "2130100945577230821": {
+   "kind": "quote",
+   "to": {
+    "handle": "MikeBenzCyber",
+    "name": "Mike Benz",
+    "text": "The court blocked all new USAID Files, even docs with no names in them. So this has nothing to do with \"PII.\" It's nakedly about imposing total censorship on your right to see what USAID did in the dark with your hundreds of billions of tax dollars over the years.",
+    "url": "https://x.com/MikeBenzCyber/status/2130098574218137923"
+   },
+   "likes": 35191,
+   "replies": 890,
+   "media": 0
+  },
+  "2130100895849574465": {
+   "kind": "quote",
+   "to": {
+    "handle": "WesternLensman",
+    "name": "Western Lensman",
+    "text": "\"We did so much good around the world with your money that we need to keep it hidden from you and punish anyone that tries to show you what we did\"\n\nIs actually what Samantha's going with here",
+    "url": "https://x.com/WesternLensman/status/2130066394620592143"
+   },
+   "likes": 23633,
+   "replies": 836,
+   "media": 0
+  },
+  "2130036478432395762": {
+   "kind": "reply",
+   "to": {
+    "handle": "Asmongold",
+    "name": "Zack",
+    "text": "Hey guys I'm not sure does this still work?\n\nI'm considering posting here more often especially with how much crazy stuff thats been going on\n\nThe community has nearly 50k members but I'm not sure how many of you all are active",
+    "url": "https://x.com/Asmongold/status/2130028661549957121"
+   },
+   "likes": 27799,
+   "replies": 618,
+   "media": 0
+  },
+  "2130025618704421222": {
+   "kind": "quote",
+   "to": {
+    "handle": "visegrad24",
+    "name": "Visegrád 24",
+    "text": "BREAKING:\n\nThe Denmark Democrats becomes the first established Danish party to call for the withdrawal from the European Convention on Human Rights (ECHR)\n\nThe party leader Inger Støjberg and the party's Member of the European Parliament @KristofferStorm are both of the opinion",
+    "url": "https://x.com/visegrad24/status/2130001098194727267"
+   },
+   "likes": 13547,
+   "replies": 816,
+   "media": 0
+  },
+  "2130025175446159395": {
+   "kind": "quote",
+   "to": {
+    "handle": "ybhrdwj",
+    "name": "Yash Bhardwaj",
+    "text": "hey babe wake up, vagueposting anthem of the year just dropped. elon, sama, dario, zuck, jensen ft theo",
+    "url": "https://x.com/ybhrdwj/status/2128579157798117832"
+   },
+   "likes": 49829,
+   "replies": 3000,
+   "media": 0
+  },
+  "2130018257704739131": {
+   "kind": "reply",
+   "to": {
+    "handle": "paulg",
+    "name": "Paul Graham",
+    "text": "You have to give Elon credit for running an AI that often contradicts the stuff he retweets. On the other hand, it would even better if he used the AI to check the stuff before retweeting it.",
+    "url": "https://x.com/paulg/status/2130007762125869349"
+   },
+   "likes": 36588,
+   "replies": 719,
+   "media": 0
+  },
+  "2130016746073706898": {
+   "kind": "reply",
+   "to": {
+    "handle": "micsolana",
+    "name": "Mike Solana",
+    "text": "never been curb stomped to death on my way home from work by a billionaire, personally",
+    "url": "https://x.com/micsolana/status/2129957524409623014"
+   },
+   "likes": 16141,
+   "replies": 195,
+   "media": 0
+  },
+  "2130015964477448388": {
+   "kind": "reply",
+   "to": {
+    "handle": "EndWokeness",
+    "name": "End Wokeness",
+    "text": "Nick Monroe was curb stomped to death in Baltimore 7 weeks ago\n\nNot a single national story on this",
+    "url": "https://x.com/EndWokeness/status/2129628799197192519"
+   },
+   "likes": 6072,
+   "replies": 166,
+   "media": 0
+  },
+  "2130015240884793718": {
+   "kind": "reply",
+   "to": {
+    "handle": "dhh",
+    "name": "DHH",
+    "text": "Even the most advanced civilization can fall apart in thirty years once the people who built it are gone.",
+    "url": "https://x.com/dhh/status/2130008488759964016"
+   },
+   "likes": 3269,
+   "replies": 153,
+   "media": 0
+  },
+  "2130002646883049713": {
+   "kind": "quote",
+   "to": {
+    "handle": "TheRabbitHole",
+    "name": "The Rabbit Hole",
+    "text": "“Mercy to the guilty is cruelty to the innocent.”\n\n— Adam Smith",
+    "url": "https://x.com/TheRabbitHole/status/2129819630101569606"
+   },
+   "likes": 37541,
+   "replies": 877,
+   "media": 0
+  },
+  "2130002262634434794": {
+   "kind": "quote",
+   "to": {
+    "handle": "Big_Picture_89",
+    "name": "The Big Picture",
+    "text": "This might be a shocking fact to many, but Lewis Hamilton owns more wealth than the entire bottom 28% of American households combined.\n\n1 race car driver &gt; 38 million households COMBINED.\n\nBut this is more a reflection of the insanely misleading nature of how the left has",
+    "url": "https://x.com/Big_Picture_89/status/2129911023004012600"
+   },
+   "likes": 14222,
+   "replies": 664,
+   "media": 0
+  },
+  "2130002163388862507": {
+   "kind": "reply",
+   "to": {
+    "handle": "NBCLA",
+    "name": "NBC Los Angeles",
+    "text": "A man who was checking for unlocked vehicles was shot Saturday night by a person in their car after he tried to get inside their vehicle.",
+    "url": "https://x.com/NBCLA/status/2129667472072536182"
+   },
+   "likes": 5231,
+   "replies": 132,
+   "media": 1
+  },
+  "2130000533075402867": {
+   "kind": "reply",
+   "to": {
+    "handle": "TRobinsonNewEra",
+    "name": "Tommy Robinson 🇬🇧",
+    "text": "One in five Norwegian women have been raped.\n\nEvery single day, a Norwegian woman is raped in Oslo. \n\nThe police in Oslo have now confirmed every single woman raped in the city over the last three years was raped by an invader.",
+    "url": "https://x.com/TRobinsonNewEra/status/2129982373152407662"
+   },
+   "likes": 3949,
+   "replies": 197,
+   "media": 0
+  },
+  "2129999258031948117": {
+   "kind": "reply",
+   "to": {
+    "handle": "scottmcnealy",
+    "name": "Scott McNealy",
+    "text": "So @elonmusk, you are usually way ahead of the game in so many ways.  But here you are way behind.  It is not a democracy or a bureaucracy, this is flat out a hijacked kingdom, ruled by oligarchs and kleptos.  They own the money printing presses, they own the narrative, they own",
+    "url": "https://x.com/scottmcnealy/status/2129998130594922915"
+   },
+   "likes": 7211,
+   "replies": 670,
+   "media": 0
+  },
+  "2129992819083448719": {
+   "kind": "quote",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "Elon Musk reveals DOGE's bar for releasing aid money was so low that a photo of \"some skinny kid\" would have cleared it\n\n\"I just want to be clear, the standard for sending money out was not a high standard. It was literally, please give us the contact information of the end",
+    "url": "https://x.com/firesidealpha/status/2129979168125546963"
+   },
+   "likes": 12432,
+   "replies": 885,
+   "media": 0
+  },
+  "2129992529244205269": {
+   "kind": "reply",
+   "to": {
+    "handle": "Mekuna",
+    "name": "Mekuna",
+    "text": "You can really feel the team’s passion and how much they care about their game. They listen to the community, communicate openly, and are transparent. I’ll give it another go with 1.0, probably as a Shadow or Sorcerer.",
+    "url": "https://x.com/Mekuna/status/2129855282486370378"
+   },
+   "likes": 857,
+   "replies": 115,
+   "media": 0
+  },
+  "2129992308913225769": {
+   "kind": "quote",
+   "to": {
+    "handle": "teslaownersSV",
+    "name": "Tesla Owners Silicon Valley",
+    "text": "X was the only website among the global top 10 to record traffic growth in November 2026, according to Similarweb data.\n\nX traffic increased 1.53% to 4.446 billion visits, placing it sixth among the world's most-visited websites.\n\nOther top platforms, including Google, YouTube,",
+    "url": "https://x.com/teslaownersSV/status/2129971453269569540"
+   },
+   "likes": 3770,
+   "replies": 527,
+   "media": 0
+  },
+  "2129840845641932826": {
+   "kind": "quote",
+   "to": {
+    "handle": "AndrewCurran_",
+    "name": "Andrew Curran",
+    "text": "Dario Amodei agrees with Elon. In his essay The Adolescence of Technology, he wrote that the creation of powerful AI 'was probably inevitable the instant humanity invented the transistor, or arguably even earlier when we first learned to control fire.'",
+    "url": "https://x.com/AndrewCurran_/status/2129771992970936713"
+   },
+   "likes": 5491,
+   "replies": 1074,
+   "media": 0
+  },
+  "2129840474223776224": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "Chinese users, as usual, are giving us the most insane Tesla Self-Driving videos",
+    "url": "https://x.com/wholemars/status/2129783049953186098"
+   },
+   "likes": 4716,
+   "replies": 318,
+   "media": 0
+  },
+  "2129838938730996098": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "ELON MUSK: Tesla’s market cap is now about 1,000 times higher than when it went public.\n\n“If you put money in SpaceX and Tesla, I think the probability of it being worth a lot in the future is very high. It certainly has been true thus far. … When I took Tesla public, market cap",
+    "url": "https://x.com/cb_doge/status/2129837229103358225"
+   },
+   "likes": 1709,
+   "replies": 157,
+   "media": 0
+  },
+  "2129838721851679071": {
+   "kind": "quote",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "Elon Musk says X is setting engagement records almost every week and remains the platform for influence: “World leaders are not really making their statements on TikTok. That’d be cheesy.”\n\nMUSK: “We are seeing all-time highs. I’d say almost every week or every other week, we see",
+    "url": "https://x.com/firesidealpha/status/2129831167759184309"
+   },
+   "likes": 27965,
+   "replies": 2499,
+   "media": 0
+  },
+  "2129837368693698896": {
+   "kind": "quote",
+   "to": {
+    "handle": "PiersUncensored",
+    "name": "Piers Morgan Uncensored",
+    "text": "\"I have a list of things that completely f***ing p*** me off... please, come for me!\"\n\nRon Perlman gives his uncensored view on the John Wayne airport name change: \"Grow a f***ing pair!\"\n\nWatch more 👇\n\n📺 \n\n@piersmorgan | @perlmutations",
+    "url": "https://x.com/PiersUncensored/status/2128604347898396718"
+   },
+   "likes": 21796,
+   "replies": 1056,
+   "media": 0
+  },
+  "2129836102353662381": {
+   "kind": "quote",
+   "to": {
+    "handle": "BehizyTweets",
+    "name": "George",
+    "text": "Folks, I’m afraid Elon just gave us another banger against socialists/commies.\n\n“By degrees, the closer you get to communism, the shittier things get.\"\n\n\"It's not just that communism had bread lines. They also had bad shoes.\" 😂😂😂",
+    "url": "https://x.com/BehizyTweets/status/2129797765178003644"
+   },
+   "likes": 37807,
+   "replies": 2094,
+   "media": 0
+  },
+  "2129834316062715935": {
+   "kind": "reply",
+   "to": {
+    "handle": "OwenSparks",
+    "name": "Owen Sparks",
+    "text": "\"ELON IS STEALING YOUR SOCIAL SECURITY NUMBER TO ENRICH HIMSELF\"\n\nElon: Guys, let's get McDonald's for dinner!",
+    "url": "https://x.com/OwenSparks/status/2129775450188816770"
+   },
+   "likes": 5063,
+   "replies": 281,
+   "media": 0
+  },
+  "2129826412575990047": {
+   "kind": "quote",
+   "to": {
+    "handle": "Tesla_Asia",
+    "name": "Tesla Asia",
+    "text": "Giga Shanghai has produced its 5 millionth vehicle 🎉\nThank you to all our owners and supporters for every journey that started here ❤️",
+    "url": "https://x.com/Tesla_Asia/status/2129811150879719713"
+   },
+   "likes": 28819,
+   "replies": 1387,
+   "media": 0
+  },
+  "2129803072167924199": {
+   "kind": "quote",
+   "to": {
+    "handle": "dnapway",
+    "name": "dnap",
+    "text": "Elon Musk calls out Lewis Hamilton for saying Americans are starving\n\n\"A lot of people are under the clearly false idea that people are starving in America. There really are no starving deaths in America.\"\n\n\"Even throughout the world, the only place where there's starvation is",
+    "url": "https://x.com/dnapway/status/2129781514154262746"
+   },
+   "likes": 8511,
+   "replies": 725,
+   "media": 0
+  },
+  "2129796984580309461": {
+   "kind": "reply",
+   "to": {
+    "handle": "BamaExpat",
+    "name": "Hereward the Woke",
+    "text": "A few timely observations on Hanukah and penises:\n\nMy favorite part of Maccabees is that one of the Jewish grievances against the Seleucids was the introduction of gymnasia in Israel.\n\nThe problem wasn’t just that the Greeks exercised naked and the Jews thought that was indecent,",
+    "url": "https://x.com/BamaExpat/status/2129681186683281507"
+   },
+   "likes": 1508,
+   "replies": 263,
+   "media": 0
+  },
+  "2129778726313271540": {
+   "kind": "quote",
+   "to": {
+    "handle": "KanekoaTheGreat",
+    "name": "KanekoaTheGreat",
+    "text": "Elon Musk says his net worth is shares in the companies he built, not cash:\n\n\"My so-called wealth is simply shares in the companies that I've built. Really, almost entirely just Tesla and SpaceX. Neuralink and Boring Company too. But it's not like I've got some vast amount of",
+    "url": "https://x.com/KanekoaTheGreat/status/2129772380080017782"
+   },
+   "likes": 18224,
+   "replies": 1410,
+   "media": 0
+  },
+  "2129759847541293482": {
+   "kind": "reply",
+   "to": {
+    "handle": "stevenmarkryan",
+    "name": "stevenmarkryan",
+    "text": "Supersonic Super Intelligence Tsunami cannot be stopped.",
+    "url": "https://x.com/stevenmarkryan/status/2129423129995010524"
+   },
+   "likes": 6139,
+   "replies": 630,
+   "media": 0
+  },
+  "2129759271063789624": {
+   "kind": "quote",
+   "to": {
+    "handle": "KanekoaTheGreat",
+    "name": "KanekoaTheGreat",
+    "text": "Elon Musk explains how DOGE closed a loophole that let hundreds of billions in federal payments go out with no congressional code and no explanation:\n\n\"There are like, last we counted, 14 or 15 what I call magic money computers. They just issue money, kind of open loop. And the",
+    "url": "https://x.com/KanekoaTheGreat/status/2129758634855092569"
+   },
+   "likes": 18947,
+   "replies": 923,
+   "media": 0
+  },
+  "2129758091801460980": {
+   "kind": "quote",
+   "to": {
+    "handle": "Timcast",
+    "name": "Tim Pool",
+    "text": "Elon Musk: \"We're In The Singularity\" — Billions Of Robots Are Coming\n\nI sat down with Elon Musk to discuss the AI singularity and how the world as we know it is about to change dramatically.\n\nBillions of robots are coming, human labor may become obsolete, and Elon predicts an",
+    "url": "https://x.com/Timcast/status/2129742690116149433"
+   },
+   "likes": 18727,
+   "replies": 1152,
+   "media": 0
+  },
+  "2129756004309200926": {
+   "kind": "quote",
+   "to": {
+    "handle": "FischerKing64",
+    "name": "FischerKing",
+    "text": "Most people have the impression that the Gates Foundation leverages the enormous wealth of Gates himself to make the world a \"better place.\" But when you're getting billions from the taxpayer, it starts to look like another jobs program for sociology majors.",
+    "url": "https://x.com/FischerKing64/status/2129622713736306752"
+   },
+   "likes": 127038,
+   "replies": 5669,
+   "media": 0
+  },
+  "2129750307793949058": {
+   "kind": "quote",
+   "to": {
+    "handle": "gailalfaratx",
+    "name": "Gail Alfar",
+    "text": "Gates Foundation —&gt; Rajiv Shah\n\nRajiv Shah —&gt; head of USAID\n\nUSAID —&gt; $4 billion to Gavi\n\nGavi —&gt; Gates sits on the board\n\nTaxpayer money —&gt; USAID —&gt; Gates projects\n\nElon “cut” USAID —&gt; Gates called him a liar",
+    "url": "https://x.com/gailalfaratx/status/2129741502658355279"
+   },
+   "likes": 38823,
+   "replies": 1136,
+   "media": 0
+  },
+  "2129747607430009111": {
+   "kind": "quote",
+   "to": {
+    "handle": "pathofexile",
+    "name": "Path of Exile",
+    "text": "With Path of Exile 2 fully releasing in just a few days, there are still some questions you might have about the launch. \n\nIn this news post, we’ve gathered some information that might be useful to both new and existing players.",
+    "url": "https://x.com/pathofexile/status/2129737830654152896"
+   },
+   "likes": 18093,
+   "replies": 1526,
+   "media": 0
+  },
+  "2129746808381530596": {
+   "kind": "reply",
+   "to": {
+    "handle": "SmokeAwayyy",
+    "name": "Smoke-away",
+    "text": "No axis labels",
+    "url": "https://x.com/SmokeAwayyy/status/2129621902452736178"
+   },
+   "likes": 1461,
+   "replies": 164,
+   "media": 0
+  },
+  "2129740159759659301": {
+   "kind": "reply",
+   "to": {
+    "handle": "haider1",
+    "name": "Haider.",
+    "text": "antigravity's growth is really starting to accelerate\n\nwe all know google had a relatively quiet few months from gemini 3.5 flash through 3.7 flash but things really started picking up after 3.8 flash -- then came gemini 4 Neon, with daily active users jumping over 60% in roughly",
+    "url": "https://x.com/haider1/status/2129477188743545219"
+   },
+   "likes": 1195,
+   "replies": 130,
+   "media": 0
+  },
+  "2129738603026620554": {
+   "kind": "own",
+   "to": null,
+   "likes": 7866,
+   "replies": 675,
+   "media": 1
+  },
+  "2129732693239984165": {
+   "kind": "quote",
+   "to": {
+    "handle": "DataRepublican",
+    "name": "DataRepublican (small r)",
+    "text": "🚨🚨PROJECTION: Bill Gates says DOGE didn’t read the grants. Turns out, he didn’t.🚨\n\nImagine my surprise when I started researching the Gates Foundation and found out that Bill Gates’s go-to example of DOGE incompetence was condoms in Mozambique. \n\nGuess what? I am the source of",
+    "url": "https://x.com/DataRepublican/status/2129641047630508397"
+   },
+   "likes": 39165,
+   "replies": 1465,
+   "media": 0
+  },
+  "2129732366205583711": {
+   "kind": "reply",
+   "to": {
+    "handle": "GavinSBaker",
+    "name": "Gavin Baker",
+    "text": "“Nvidia has been a good corporate citizen.”\n\nTodd Blanche, Attorney General",
+    "url": "https://x.com/GavinSBaker/status/2129726677806899244"
+   },
+   "likes": 4803,
+   "replies": 160,
+   "media": 0
+  },
+  "2129718744012218491": {
+   "kind": "quote",
+   "to": {
+    "handle": "GavinSBaker",
+    "name": "Gavin Baker",
+    "text": "Training spend is going to accelerate given these loss curves even if the cost of the final pretraining run asymptotes to zero.\n\nThe expense is not in the final run, it’s in all of the experimentation and ablation to get there. Experiments drive AI progress and experiments are",
+    "url": "https://x.com/GavinSBaker/status/2129710296076026308"
+   },
+   "likes": 10957,
+   "replies": 928,
+   "media": 0
+  },
+  "2129706654359036267": {
+   "kind": "quote",
+   "to": {
+    "handle": "altcap",
+    "name": "Brad Gerstner",
+    "text": "Update: 3 MILLION kids 530A | Trump Accts claimed in last 7 days.  Huge bi-partisan momentum.  Every parent wants their kid’s shares of @SpaceX for Christmas. Download app or claim at . Every child a shareholder in America!  🇺🇸🤍🚀",
+    "url": "https://x.com/altcap/status/2129705566436204876"
+   },
+   "likes": 70051,
+   "replies": 4395,
+   "media": 0
+  },
+  "2129705208448012686": {
+   "kind": "reply",
+   "to": {
+    "handle": "chamath",
+    "name": "Chamath Palihapitiya",
+    "text": "This is really fucked up and wrong.",
+    "url": "https://x.com/chamath/status/2129656456303784393"
+   },
+   "likes": 6628,
+   "replies": 231,
+   "media": 0
+  },
+  "2129705065392832542": {
+   "kind": "quote",
+   "to": {
+    "handle": "ZhouTalks",
+    "name": "周周聊搞钱",
+    "text": "🚨突发！大反转！老黄危机解除！\n\n3天前，国会山还在喊着要把老黄送进监狱； 今天，美国司法部长直接在全美王牌节目里给英伟达发了“良民证”！",
+    "url": "https://x.com/ZhouTalks/status/2129611976880148682"
+   },
+   "likes": 26749,
+   "replies": 1218,
+   "media": 0
+  },
+  "2129704773683388520": {
+   "kind": "quote",
+   "to": {
+    "handle": "kane",
+    "name": "Kane 謝凱堯",
+    "text": "\"we're not going to pit racial groups against each other\"\n\nGreat! That would be awesome. Which group is the one not getting with the program?",
+    "url": "https://x.com/kane/status/2129479438396178765"
+   },
+   "likes": 13254,
+   "replies": 556,
+   "media": 0
+  },
+  "2129657498298675302": {
+   "kind": "quote",
+   "to": {
+    "handle": "brivael",
+    "name": "Brivael Le Pogam",
+    "text": "Bill Gates is the greatest con man in human history, and his downfall will spark a renaissance across the entire West.",
+    "url": "https://x.com/brivael/status/2129591422101909966"
+   },
+   "likes": 57453,
+   "replies": 1582,
+   "media": 0
+  },
+  "2129656245493592539": {
+   "kind": "quote",
+   "to": {
+    "handle": "WallStreetMav",
+    "name": "Wall Street Mav",
+    "text": "Bill Gates is clearly using his foundation to buy protection and favorable soft ball news media interviews.\n\nThey avoid asking him any uncomfortable questions because they want the donations to continue to fund their money losing “news” media business.\n\nThey should be required to",
+    "url": "https://x.com/WallStreetMav/status/2129639747748266255"
+   },
+   "likes": 23525,
+   "replies": 1105,
+   "media": 0
+  },
+  "2129655971689472192": {
+   "kind": "quote",
+   "to": {
+    "handle": "Big_Picture_89",
+    "name": "The Big Picture",
+    "text": "In ~30 days one single SpaceX data center will have more AI compute than the entire European Union COMBINED.\n\nThis is how far behind the EU is. A single SpaceX building has more compute than the entire continent.\n\nThey know this, and now Macron is calling for Europe to break up",
+    "url": "https://x.com/Big_Picture_89/status/2129574797591867442"
+   },
+   "likes": 24457,
+   "replies": 1607,
+   "media": 0
+  },
+  "2129639789695791521": {
+   "kind": "quote",
+   "to": {
+    "handle": "kevinnbass",
+    "name": "Kevin Bass",
+    "text": "From 1994 to 2024 -- over a full generation -- Bill Gates has spent half a billion dollars buying off Western journalism.\n\nThat is why Elon Musk is demonized and Bill Gates is treated as untouchable and above the law in the press.\n\nBill Gates purchased the journalists.",
+    "url": "https://x.com/kevinnbass/status/2129620598431322219"
+   },
+   "likes": 17022,
+   "replies": 1077,
+   "media": 0
+  },
+  "2129619553705480507": {
+   "kind": "quote",
+   "to": {
+    "handle": "Teslarati",
+    "name": "TESLARATI",
+    "text": "Why does Lewis Hamilton have all these homes when there are starving children in the world?",
+    "url": "https://x.com/Teslarati/status/2129594938127950315"
+   },
+   "likes": 67833,
+   "replies": 2103,
+   "media": 0
+  },
+  "2129619436193685625": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Here’s a chat between Elon Musk and Bill Gates.\n\nBill Gates, the man who constantly lectures the world about climate change, admits he holds a half-billion dollar short position against Tesla, the company doing more than anyone to accelerate the shift to electric vehicles.",
+    "url": "https://x.com/cb_doge/status/2129612385711460353"
+   },
+   "likes": 113702,
+   "replies": 3371,
+   "media": 0
+  },
+  "2129617910088044580": {
+   "kind": "reply",
+   "to": {
+    "handle": "Teslaconomics",
+    "name": "Teslaconomics",
+    "text": "RIP to all the manual drivers out there in the world… Tesla FSD v15 is going to be taking over your job",
+    "url": "https://x.com/Teslaconomics/status/2129271551107408201"
+   },
+   "likes": 7802,
+   "replies": 608,
+   "media": 0
+  },
+  "2129616860215676983": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "ELON MUSK: Bill Gates is not strong in the sciences. He also called long-range electric trucks impossible while Pepsi was already using them.\n\n“You’d think he’d be really quite strong in the sciences. But actually, my direct conversations with him … he is not strong in the",
+    "url": "https://x.com/cb_doge/status/2129575474842267711"
+   },
+   "likes": 87929,
+   "replies": 3853,
+   "media": 0
+  },
+  "2129616421529477139": {
+   "kind": "quote",
+   "to": {
+    "handle": "MikeBenzCyber",
+    "name": "Mike Benz",
+    "text": "In total, USAID awarded $173,704,380,773.42 ($170.70 Billion) in direct or pass-through grants to 621 different Gates Foundation grantees or partners.",
+    "url": "https://x.com/MikeBenzCyber/status/2129535270013882784"
+   },
+   "likes": 121362,
+   "replies": 4402,
+   "media": 0
+  },
+  "2129598794602025036": {
+   "kind": "reply",
+   "to": {
+    "handle": "TimSweeneyEpic",
+    "name": "Tim Sweeney",
+    "text": "@iam_smx @elonmusk I heard “taking my clock out”. Also works.",
+    "url": "https://x.com/TimSweeneyEpic/status/2129582367706628418"
+   },
+   "likes": 624,
+   "replies": 162,
+   "media": 0
+  },
+  "2129509012643238270": {
+   "kind": "reply",
+   "to": {
+    "handle": "tetsuoai",
+    "name": "tetsuo",
+    "text": "@elonmusk Bill Gates is a piece of shit.",
+    "url": "https://x.com/tetsuoai/status/2129489032463945809"
+   },
+   "likes": 1467,
+   "replies": 200,
+   "media": 0
+  },
+  "2129507401728671874": {
+   "kind": "reply",
+   "to": {
+    "handle": "EmanuelTaropa",
+    "name": "Emanuel Taropa",
+    "text": "@elonmusk @OfficialLoganK Worked a bit with folks over the past 5-6 days. Since Nov 29th we cut global cache misses in roughly half. On TPU Neon cells cache hit rate ~roofline. Remaining cells will finish rolling out fixes in the next 2-3 days. More to come from paid TTL. @Oskarlso - lovely working with",
+    "url": "https://x.com/EmanuelTaropa/status/2129215335211335892"
+   },
+   "likes": 756,
+   "replies": 66,
+   "media": 0
+  },
+  "2129481901467488282": {
+   "kind": "quote",
+   "to": {
+    "handle": "tetsuoai",
+    "name": "tetsuo",
+    "text": "Bitcoin is EXTREMELY safe.  \n\nBitcoin's keyspace is about 10^77.\nEvery miner on Earth combined does roughly 10^21 hashes a second. Aim all of it at one key and you wait 10^48 years. The universe is 10^10 years old.\n\nThe best known shortcut still costs 2^128 operations meaning it",
+    "url": "https://x.com/tetsuoai/status/2129182671544947039"
+   },
+   "likes": 73249,
+   "replies": 3033,
+   "media": 0
+  },
+  "2129478288037089565": {
+   "kind": "quote",
+   "to": {
+    "handle": "iam_smx",
+    "name": "SMX 🇺🇸",
+    "text": "That funniest moment when Elon Musk had the funniest idea to test if SNL was actually live\n\n“Is Saturday Night Live really live, or is there a delay? Well, tonight… we’re gonna find out. And the way I’ll do it is by taking my… “🫢🤣",
+    "url": "https://x.com/iam_smx/status/2129472811316257190"
+   },
+   "likes": 39478,
+   "replies": 1912,
+   "media": 0
+  },
+  "2129476414072402287": {
+   "kind": "quote",
+   "to": {
+    "handle": "liz_churchill10",
+    "name": "Liz Churchill",
+    "text": "Bill Gates handed $166,216,526 to 59 media outlets…\n\nThey're not journalists…\nThey're on Bill Gates' payroll…\nThat’s NOT charity…\nTHIS is a PR department…",
+    "url": "https://x.com/liz_churchill10/status/2129222007611130201"
+   },
+   "likes": 18299,
+   "replies": 1010,
+   "media": 0
+  },
+  "2129476167308849571": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk just revealed that SpaceX is actively looking to rent more SI compute for Grok inference so it can dedicate all of its unrented Colossus 2 capacity to training more powerful models\n\nElon also highlighted two very different trends in the GPU rental market:\n\n• Rental",
+    "url": "https://x.com/XFreeze/status/2129252816522977543"
+   },
+   "likes": 1278,
+   "replies": 163,
+   "media": 0
+  },
+  "2129475674222317961": {
+   "kind": "quote",
+   "to": {
+    "handle": "brivael",
+    "name": "Brivael Le Pogam",
+    "text": "USAID was the GATES Foundation.",
+    "url": "https://x.com/brivael/status/2129371437043483081"
+   },
+   "likes": 24608,
+   "replies": 824,
+   "media": 0
+  },
+  "2129475616454094883": {
+   "kind": "reply",
+   "to": {
+    "handle": "AdamLowisz",
+    "name": "Adam Lowisz X Meetup 🇺🇸🇵🇱🇪🇺🇬🇧🇺🇦",
+    "text": "Bill Gates has essentially bought out all of legacy media.",
+    "url": "https://x.com/AdamLowisz/status/2129474187303493720"
+   },
+   "likes": 12253,
+   "replies": 224,
+   "media": 0
+  },
+  "2129475483335115040": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "𝕏 Money is now officially post-quantum ready, protecting users against the next generation of cybersecurity threats\n\nThe latest security upgrades include:\n\n• TLS 1.3 exclusively for browser connections, eliminating older TLS protocols\n\n• X25519MLKEM768 hybrid key exchange,",
+    "url": "https://x.com/XFreeze/status/2129471081077719250"
+   },
+   "likes": 8497,
+   "replies": 1517,
+   "media": 0
+  },
+  "2129474143771140558": {
+   "kind": "reply",
+   "to": {
+    "handle": "GadSaad",
+    "name": "Gad Saad",
+    "text": "Don’t worry. Nothing to see.",
+    "url": "https://x.com/GadSaad/status/2129392236483817518"
+   },
+   "likes": 7914,
+   "replies": 452,
+   "media": 0
+  },
+  "2129474006092832830": {
+   "kind": "own",
+   "to": null,
+   "likes": 175155,
+   "replies": 5366,
+   "media": 0
+  },
+  "2129473889491169357": {
+   "kind": "quote",
+   "to": {
+    "handle": "GuntherEagleman",
+    "name": "Gunther Eagleman™",
+    "text": "INSANE: Bill Gates has nearly 2 MILLION emails with USAID.\n\nThe richest man on the planet doesn’t need your tax dollars… but he sure likes using them to push his agenda around the world.\n\nUSAID is supposed to be foreign aid. \n\nInstead it’s a private ATM for globalist",
+    "url": "https://x.com/GuntherEagleman/status/2129410322263867709"
+   },
+   "likes": 32398,
+   "replies": 790,
+   "media": 0
+  },
+  "2129473747027693683": {
+   "kind": "reply",
+   "to": {
+    "handle": "robbystarbuck",
+    "name": "Robby Starbuck",
+    "text": "Wow. The stones and stupidity this takes is really something to behold. @LewisHamilton, Elon creates technology that advances humanity. What do you do? You’re a professional distraction who drives in circles.\n\nYou wear millions in jewelry while you have the gall to say that $",
+    "url": "https://x.com/robbystarbuck/status/2129430376451920363"
+   },
+   "likes": 36452,
+   "replies": 767,
+   "media": 0
+  },
+  "2129472287548010885": {
+   "kind": "reply",
+   "to": {
+    "handle": "TheCaptainEli",
+    "name": "Captain Eli",
+    "text": "Bill Gates calls Elon a liar and the headlines repeat it word for word. Maybe check who pays for the newsrooms first. In 2020 Columbia Journalism Review went through nearly 20,000 Gates Foundation grants and found more than $250 million going to journalism, with the BBC, NBC, The",
+    "url": "https://x.com/TheCaptainEli/status/2129302431053816185"
+   },
+   "likes": 110430,
+   "replies": 4811,
+   "media": 0
+  },
+  "2129472018609484125": {
+   "kind": "reply",
+   "to": {
+    "handle": "visegrad24",
+    "name": "Visegrád 24",
+    "text": "Asian-Americans are taking to the streets in New York City today after the killing of the Chinese chef Jacky Jie Cai Liang on a subway station in NYC",
+    "url": "https://x.com/visegrad24/status/2129328122525061294"
+   },
+   "likes": 13510,
+   "replies": 218,
+   "media": 0
+  },
+  "2129471943632175239": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "JPMorgan CEO Jamie Dimon says Elon Musk told him Starlink V3 can match the traffic capacity of a cable.\n\nDiscussing the vulnerability of undersea cables, SpaceX President Gwynne Shotwell said: “Starlink can help with that.”\n\nDimon replied: “I’ve spoken to Elon about that. He told",
+    "url": "https://x.com/cb_doge/status/2129450799130382489"
+   },
+   "likes": 2855,
+   "replies": 111,
+   "media": 0
+  },
+  "2129471831119630414": {
+   "kind": "reply",
+   "to": {
+    "handle": "herandrews",
+    "name": "Helen Andrews",
+    "text": "How I came to see the “Great Feminization” as the most significant event of our century—and a potential threat to civilization.",
+    "url": "https://x.com/herandrews/status/1978793394978603116"
+   },
+   "likes": 2492,
+   "replies": 95,
+   "media": 0
+  },
+  "2129471125730050267": {
+   "kind": "reply",
+   "to": {
+    "handle": "MrAndyNgo",
+    "name": "Andy Ngo",
+    "text": "Hey @nytimes, why did you omit race in your post about Jie Cai Liang?",
+    "url": "https://x.com/MrAndyNgo/status/2129338782310654169"
+   },
+   "likes": 4528,
+   "replies": 142,
+   "media": 0
+  },
+  "2129470673395523653": {
+   "kind": "quote",
+   "to": {
+    "handle": "tetsuoai",
+    "name": "tetsuo",
+    "text": "Good take from Asmongold.",
+    "url": "https://x.com/tetsuoai/status/2129429267469722069"
+   },
+   "likes": 17140,
+   "replies": 626,
+   "media": 0
+  },
+  "2129469545266155878": {
+   "kind": "reply",
+   "to": {
+    "handle": "WallStreetApes",
+    "name": "Wall Street Apes",
+    "text": "WOW 🚨 The Gates Foundation pays to run an ENTIRE SECTION of The Guardian, directly involved in pushing USAID and targeting Elon Musk\n\nBill Gates has paid off The Guardian with OVER $17 MILLION DOLLARS\n\nThe Bill Gates funded section ran at least 21 stories since Jan 2025 framing",
+    "url": "https://x.com/WallStreetApes/status/2129432431388410344"
+   },
+   "likes": 4114,
+   "replies": 194,
+   "media": 0
+  },
+  "2129469330492727695": {
+   "kind": "quote",
+   "to": {
+    "handle": "xenocosmography",
+    "name": "Xenocosmography",
+    "text": "Helen Andrews is a civilizational treasure.",
+    "url": "https://x.com/xenocosmography/status/2129417254580424929"
+   },
+   "likes": 8299,
+   "replies": 387,
+   "media": 0
+  },
+  "2129282899773960357": {
+   "kind": "quote",
+   "to": {
+    "handle": "XMoney",
+    "name": "X Money",
+    "text": "X Money is post-quantum ready, with browser connections over TLS 1.3 only, X25519MLKEM768 key exchange (protecting traffic from future decryption), and P-384 certificates that align with interim NSA guidance.",
+    "url": "https://x.com/XMoney/status/2129282497926283285"
+   },
+   "likes": 33252,
+   "replies": 4506,
+   "media": 0
+  },
+  "2129282755578020014": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@SemiAnalysis_ @farzyness SpaceX is seeing GPU rental prices increase significantly for large blocks of GPUs with high-quality networking.\n\nPrices are decreasing for small blocks of GPUs below ~5000 and where network speed is not very important.\n\nWe ourselves desperately want to rent AI/SI compute for",
+    "url": "https://x.com/elonmusk/status/2129238004443009475"
+   },
+   "likes": 4253,
+   "replies": 242,
+   "media": 0
+  },
+  "2129282099828138072": {
+   "kind": "reply",
+   "to": {
+    "handle": "WR4NYGov",
+    "name": "Warren Redlich - Chasing Dreams 🇺🇸",
+    "text": "@elonmusk @wholemars @SemiAnalysis_ @farzyness It’s getting rough out there",
+    "url": "https://x.com/WR4NYGov/status/2129248968920150154"
+   },
+   "likes": 1020,
+   "replies": 86,
+   "media": 0
+  },
+  "2129272563310239873": {
+   "kind": "quote",
+   "to": {
+    "handle": "nima_owji",
+    "name": "Nima Owji",
+    "text": "WHAT FEATURES DID X AND XAI (SPACEXSI) ADD IN 2026?\n\nLET’S TAKE A LOOK!",
+    "url": "https://x.com/nima_owji/status/2129264067567341629"
+   },
+   "likes": 16149,
+   "replies": 1587,
+   "media": 0
+  },
+  "2129248977014988852": {
+   "kind": "quote",
+   "to": {
+    "handle": "whyvert",
+    "name": "Whyvert",
+    "text": "Helen Andrews appearance on Joe Rogan has brought attention to the Great Feminization. \n\nNow that the sex composition of institutions has changed, we should be allowed to appraise the effects of this, both negative and positive. \n\nA contribution solidly based on research is Cory",
+    "url": "https://x.com/whyvert/status/2129038604756496424"
+   },
+   "likes": 18308,
+   "replies": 936,
+   "media": 0
+  },
+  "2129238004443009475": {
+   "kind": "reply",
+   "to": {
+    "handle": "SemiAnalysis_",
+    "name": "SemiAnalysis",
+    "text": "GPU rental contract prices for B300s and GB300s eased 10% MoM in November. For many contracts, it’s the first time we’re seeing prices ease off MoM. What’s going on? (1/3)🧵",
+    "url": "https://x.com/SemiAnalysis_/status/2128883383258239007"
+   },
+   "likes": 16279,
+   "replies": 1052,
+   "media": 0
+  },
+  "2129236091895165171": {
+   "kind": "reply",
+   "to": {
+    "handle": "EndWokeness",
+    "name": "End Wokeness",
+    "text": "\"This is only about Confederate statues\"\n\n9 years later:",
+    "url": "https://x.com/EndWokeness/status/2128894366525882778"
+   },
+   "likes": 13701,
+   "replies": 342,
+   "media": 0
+  },
+  "2129235770393108972": {
+   "kind": "reply",
+   "to": {
+    "handle": "christopherrufo",
+    "name": "Christopher Rufo",
+    "text": "I heard that Helen Andrews podcast with Joe Rogan is full of nonsense that has no bearing on reality",
+    "url": "https://x.com/christopherrufo/status/2128891745673052500"
+   },
+   "likes": 2935,
+   "replies": 183,
+   "media": 0
+  },
+  "2129235237691412976": {
+   "kind": "quote",
+   "to": {
+    "handle": "WallStreetApes",
+    "name": "Wall Street Apes",
+    "text": "I figured out why Bill Gates is targeting Elon Musk about USAID\n\n🚨 USAID sent over $9 BILLION to groups Bill Gates founded and funds\n\nGet this, I also found a former Bill Gates Foundation Director EVEN RAN USAID\n\nBill Gates said Elon Musk is \"killing the world's poorest",
+    "url": "https://x.com/WallStreetApes/status/2129184011629039986"
+   },
+   "likes": 89814,
+   "replies": 3087,
+   "media": 0
+  },
+  "2129233080691147082": {
+   "kind": "reply",
+   "to": {
+    "handle": "BillAckman",
+    "name": "Bill Ackman",
+    "text": "Either the ethnicity of the victim and the attacker(s) are legitimate news or they are not. \n\n@CNN please explain why you have an inconsistent approach in disclosing the ethnicity of victims and attackers depending on their skin color.",
+    "url": "https://x.com/BillAckman/status/2129219784432623783"
+   },
+   "likes": 23548,
+   "replies": 353,
+   "media": 0
+  },
+  "2129225157944238260": {
+   "kind": "reply",
+   "to": {
+    "handle": "GraduatedBen",
+    "name": "Dr. Ben Braddock",
+    "text": "Helen Andrews is what you get when you combine intelligence, bravery, moral clarity, and humility. She is an American original.",
+    "url": "https://x.com/GraduatedBen/status/2128973277892854068"
+   },
+   "likes": 1580,
+   "replies": 171,
+   "media": 0
+  },
+  "2129223135677591556": {
+   "kind": "reply",
+   "to": {
+    "handle": "RebornFatboy",
+    "name": "Smoky Okie (Tim)",
+    "text": "Senator Ashley Moody just secured unanimous passage of the Homeschool Graduation Recognition Act in the Senate.\nHere’s what it actually does:\n- It reclassifies homeschool graduates as official high school graduates under federal law instead of “students who are not high school",
+    "url": "https://x.com/RebornFatboy/status/2128941390641889706"
+   },
+   "likes": 2363,
+   "replies": 181,
+   "media": 0
+  },
+  "2129133414452216240": {
+   "kind": "quote",
+   "to": {
+    "handle": "Techmeme",
+    "name": "Techmeme",
+    "text": "SensorTower: X saw average user time spent surge ~40% YTD through late November; Instagram, YouTube, TikTok have stayed roughly the same, while Reddit declined (@mosessternstein / a16z)\n\n(Visit Techmeme dot com for the link and full context!)",
+    "url": "https://x.com/Techmeme/status/2129110029144117695"
+   },
+   "likes": 7630,
+   "replies": 1346,
+   "media": 0
+  },
+  "2129113688900587662": {
+   "kind": "reply",
+   "to": {
+    "handle": "shrmodelx",
+    "name": "JacksonS",
+    "text": "They call this stretch the \"Nürburgring of autonomous driving,\" and FSD's Mad Max mode set a new lap record.\nThe China-trained version of FSD V14.3.8 performed exceptionally well, leaving the test blogger stunned. This stretch of road is genuinely tough: the Chinese",
+    "url": "https://x.com/shrmodelx/status/2128961147940319704"
+   },
+   "likes": 2092,
+   "replies": 217,
+   "media": 0
+  },
+  "2129110149763633330": {
+   "kind": "reply",
+   "to": {
+    "handle": "dogeofficialceo",
+    "name": "Sir Doge of the Coin ⚔️",
+    "text": "Hearing rumours that a major AI lab has solved P=3N15, while another frontier lab has reportedly cracked P=U55Y.",
+    "url": "https://x.com/dogeofficialceo/status/2129108506313924704"
+   },
+   "likes": 8924,
+   "replies": 733,
+   "media": 0
+  },
+  "2129109851917648135": {
+   "kind": "quote",
+   "to": {
+    "handle": "C_3C_3",
+    "name": "C3",
+    "text": "Did you know?\n\nEvery time you see Bill Gates doing an interview the odds are he pays the Media outlet conducting the interview.\n\nOver 270 Media outlets over $319 million.\n\nOf course it’s all in the name of philanthropy and research.\n\nThe Media are bought propagandists.",
+    "url": "https://x.com/C_3C_3/status/2128959076356809196"
+   },
+   "likes": 58294,
+   "replies": 2636,
+   "media": 0
+  },
+  "2129106064746356990": {
+   "kind": "own",
+   "to": null,
+   "likes": 4746,
+   "replies": 823,
+   "media": 0
+  },
+  "2129098381884817572": {
+   "kind": "reply",
+   "to": {
+    "handle": "saranormous",
+    "name": "sarah guo",
+    "text": "\"When you see that in order to produce, you need to obtain permission from men who produce nothing... you may know that your society is doomed.” - Ayn Rand",
+    "url": "https://x.com/saranormous/status/2129056372822278547"
+   },
+   "likes": 5646,
+   "replies": 277,
+   "media": 0
+  },
+  "2129072740615266595": {
+   "kind": "reply",
+   "to": {
+    "handle": "OfficialLoganK",
+    "name": "Logan Kilpatrick",
+    "text": "We just rolled out instant quota tier upgrades in the Gemini API so you can keep scaling up Neon usage with zero friction.\n\nWe also made some caching improvements which is driving cache hit rates in many cases to be &gt;10% higher!",
+    "url": "https://x.com/OfficialLoganK/status/2128985771411673205"
+   },
+   "likes": 7888,
+   "replies": 274,
+   "media": 0
+  },
+  "2129071694442528869": {
+   "kind": "reply",
+   "to": {
+    "handle": "jukan05",
+    "name": "Jukan @ SEMICON JAPAN",
+    "text": "Reading Nomura’s space data center report and came across a really interesting detail:\nSpaceX never makes prepayments to its supply chain.\n\nAnd if a component has a lead time of 12 to 14+ months? They immediately move to build it internally.\n\nUnless it’s a critical part that",
+    "url": "https://x.com/jukan05/status/2129062045111013451"
+   },
+   "likes": 2613,
+   "replies": 177,
+   "media": 0
+  },
+  "2129050388452249760": {
+   "kind": "reply",
+   "to": {
+    "handle": "Bubblebathgirl",
+    "name": "Paul A. Szypula 🇺🇸",
+    "text": "Lewis Hamilton thought it was a good idea to criticize Elon Musk and the existence of trillionaires while sitting at the Abu Dhabi Grand Prix press conference on Thursday. He said there are kids starving “when there’s a trillionaire out there today” and that “there’s clearly",
+    "url": "https://x.com/Bubblebathgirl/status/2128997662393610553"
+   },
+   "likes": 73410,
+   "replies": 2212,
+   "media": 0
+  },
+  "2129049940332552233": {
+   "kind": "reply",
+   "to": {
+    "handle": "MrAndyNgo",
+    "name": null,
+    "text": "",
+    "url": null
+   },
+   "likes": 2175,
+   "replies": 79,
+   "media": 0
+  },
+  "2129049758509519259": {
+   "kind": "reply",
+   "to": {
+    "handle": "cameron",
+    "name": "Cameron Winklevoss",
+    "text": "The fact that he turns off comments tells you all you need to know about this nonce.",
+    "url": "https://x.com/cameron/status/2128911910045417759"
+   },
+   "likes": 12575,
+   "replies": 348,
+   "media": 0
+  },
+  "2129035369157210433": {
+   "kind": "reply",
+   "to": {
+    "handle": "tyler",
+    "name": "Tyler Winklevoss",
+    "text": "There is no justification for bitcoin to lose 40% of its value in 1 month unless investors don’t believe it will be able to upgrade its encryption schemes over the next 6-12 months. Once the bitcoin community and core devs can demonstrate convincingly to the market that they can,",
+    "url": "https://x.com/tyler/status/2128975052754374997"
+   },
+   "likes": 31754,
+   "replies": 1775,
+   "media": 0
+  },
+  "2129034874950693114": {
+   "kind": "reply",
+   "to": {
+    "handle": "HeidiBriones",
+    "name": "Heidi",
+    "text": "Chinese lives matter",
+    "url": "https://x.com/HeidiBriones/status/2129016006614073622"
+   },
+   "likes": 24034,
+   "replies": 679,
+   "media": 0
+  },
+  "2129034399329263662": {
+   "kind": "reply",
+   "to": {
+    "handle": "nicksortor",
+    "name": null,
+    "text": "",
+    "url": null
+   },
+   "likes": 944,
+   "replies": 60,
+   "media": 0
+  },
+  "2128958339111641387": {
+   "kind": "quote",
+   "to": {
+    "handle": "LH",
+    "name": "Luke Hutchison",
+    "text": "@MartinShkreli Unlike 𝖯 = 𝖭𝖯, 𝖯 = 𝖡𝖰𝖯 violates no widely believed post-quantum assumption (LWE, BPR12, PH infinite, P != NP, ETH all survive unscathed).\n\nEven if true, this would collapse Abelian Cryptomania only (RSA, ECC, DH). Leaves LWE, hashes, PH, 3-SAT, and all 5 post-quantum",
+    "url": "https://x.com/LH/status/2128949990693437755"
+   },
+   "likes": 11291,
+   "replies": 1134,
+   "media": 0
+  },
+  "2128957196318753191": {
+   "kind": "quote",
+   "to": {
+    "handle": "a16z",
+    "name": "a16z",
+    "text": "X is the only big social app Americans are spending way more time on this year\n\nTime spent per user on X is up nearly 40% since January, while Instagram, YouTube, and TikTok have held about flat\n\nCharts of the Week:",
+    "url": "https://x.com/a16z/status/2128909705645101132"
+   },
+   "likes": 57174,
+   "replies": 3181,
+   "media": 0
+  },
+  "2128947003908382800": {
+   "kind": "quote",
+   "to": {
+    "handle": "a16z",
+    "name": "a16z",
+    "text": "The X surge is going global too\n\nTime spent per user since January, ex-US:\n- X up about 20%\n- Instagram up about 5%\n- TikTok, YouTube, and Reddit down\n\nCharts of the Week:",
+    "url": "https://x.com/a16z/status/2128942460063957061"
+   },
+   "likes": 7964,
+   "replies": 1108,
+   "media": 0
+  },
+  "2128946825306730596": {
+   "kind": "reply",
+   "to": {
+    "handle": "joroulette",
+    "name": "Joey Roulette",
+    "text": "New: China attempted to shoot down a missile launched from Earth using a weapon fired from an orbiting satellite, according to three people familiar with the test. Our story on the Shiyan-33 space-based interceptor demo, w/@DavidJeans2:",
+    "url": "https://x.com/joroulette/status/2128898261113262198"
+   },
+   "likes": 3849,
+   "replies": 309,
+   "media": 0
+  },
+  "2128930081397510319": {
+   "kind": "quote",
+   "to": {
+    "handle": "a16z",
+    "name": "a16z",
+    "text": "X is the only big social app Americans are spending way more time on this year\n\nTime spent per user on X is up nearly 40% since January, while Instagram, YouTube, and TikTok have held about flat\n\nCharts of the Week:",
+    "url": "https://x.com/a16z/status/2128909705645101132"
+   },
+   "likes": 24599,
+   "replies": 2472,
+   "media": 0
+  },
+  "2128924861137658213": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "The Economist interviewing Elon Musk: Let's talk about everything wrong with Elon Musk\n\nThe Economist interviewing Bill Gates: Let's continue talking about everything wrong with Elon Musk\n\nSame interviewer, by the way",
+    "url": "https://x.com/XFreeze/status/2128916132216381467"
+   },
+   "likes": 10390,
+   "replies": 432,
+   "media": 0
+  },
+  "2128922502881509634": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "France’s Transport Minister endorses Tesla’s FSD technology, highlighting its massive potential to make European roads safer 🇫🇷",
+    "url": "https://x.com/XFreeze/status/2128858502319984986"
+   },
+   "likes": 5535,
+   "replies": 171,
+   "media": 0
+  },
+  "2128910549874589937": {
+   "kind": "reply",
+   "to": {
+    "handle": "Jason",
+    "name": "@jason",
+    "text": "Who wants @billgates on the pod next week?",
+    "url": "https://x.com/Jason/status/2128889287940653295"
+   },
+   "likes": 34125,
+   "replies": 1268,
+   "media": 0
+  },
+  "2128796949528838610": {
+   "kind": "reply",
+   "to": {
+    "handle": "eastdakota",
+    "name": "Matthew Prince 🌥",
+    "text": "The best advice right now is to follow the NSA guidelines and move to post-quantum cryptographic algorithms. We're not doomed, the researchers have been responsible and we have time before any potential techniques are released, but this is no longer a drill.",
+    "url": "https://x.com/eastdakota/status/2128381823898337691"
+   },
+   "likes": 2660,
+   "replies": 223,
+   "media": 0
+  },
+  "2128796425622552680": {
+   "kind": "own",
+   "to": null,
+   "likes": 46351,
+   "replies": 3531,
+   "media": 1
+  },
+  "2128761109532287270": {
+   "kind": "reply",
+   "to": {
+    "handle": "beffjezos",
+    "name": "Beff (e/acc)",
+    "text": "That would lead to a dequantization of Shor's algorithm and explain the panic today...\n\nWould be cataclysmic for the quantum computing industry though",
+    "url": "https://x.com/beffjezos/status/2128420027062009935"
+   },
+   "likes": 18114,
+   "replies": 1845,
+   "media": 0
+  },
+  "2128758069765325167": {
+   "kind": "reply",
+   "to": {
+    "handle": "as400495",
+    "name": "Edward Coristine",
+    "text": "@AdamLowisz Without Elon, none of these improvements would’ve been made",
+    "url": "https://x.com/as400495/status/2128756537497891096"
+   },
+   "likes": 1121,
+   "replies": 108,
+   "media": 0
+  },
+  "2128749101663854695": {
+   "kind": "quote",
+   "to": {
+    "handle": "c_valenzuelab",
+    "name": "Cristóbal Valenzuela",
+    "text": "2026 so far",
+    "url": "https://x.com/c_valenzuelab/status/2128700941511651776"
+   },
+   "likes": 38622,
+   "replies": 1340,
+   "media": 0
+  },
+  "2128746614563258680": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Elon Musk says conventional money may no longer be relevant in 10 years.\n\n“If you’ve got an economy that is, say, a thousand times bigger than the current economy, it will mean that you’ve completely saturated human demand. And at that scale, I think it will be too clunky for the",
+    "url": "https://x.com/cb_doge/status/2128617711307751558"
+   },
+   "likes": 26529,
+   "replies": 2636,
+   "media": 0
+  },
+  "2128709129623814643": {
+   "kind": "reply",
+   "to": {
+    "handle": "nicksortor",
+    "name": "Nick Sortor",
+    "text": "🚨 JUST NOW: Jensen Huang HITS BACK at Democrats' attack that Nvidia's donated to the White House ballroom for TRUMP\n\n\"We donated $25 million NOT for 'President Trump's ballroom,' but for the UNITED STATES ballroom, because we believe the White House is such a BEAUTIFUL symbol of",
+    "url": "https://x.com/nicksortor/status/2128531839543398555"
+   },
+   "likes": 11639,
+   "replies": 354,
+   "media": 0
+  },
+  "2128708954322801111": {
+   "kind": "reply",
+   "to": {
+    "handle": "as400495",
+    "name": "Edward Coristine",
+    "text": "Have No Fear for The Singularity Is Near",
+    "url": "https://x.com/as400495/status/2128619192186458113"
+   },
+   "likes": 10225,
+   "replies": 941,
+   "media": 0
+  },
+  "2128704400285671667": {
+   "kind": "quote",
+   "to": {
+    "handle": "OwenSparks",
+    "name": "Owen Sparks",
+    "text": "Tesla built a mobile Tesla Diner that looks like Robovan and towed by Cybertruck!",
+    "url": "https://x.com/OwenSparks/status/2128545954173198793"
+   },
+   "likes": 37644,
+   "replies": 2603,
+   "media": 0
+  },
+  "2128704315070009449": {
+   "kind": "reply",
+   "to": {
+    "handle": "brivael",
+    "name": "Brivael Le Pogam",
+    "text": ". @TheEconomist \n\nYOU ARE A FUCKING JOKE",
+    "url": "https://x.com/brivael/status/2128594798525272571"
+   },
+   "likes": 3490,
+   "replies": 151,
+   "media": 0
+  },
+  "2128699528920371393": {
+   "kind": "reply",
+   "to": {
+    "handle": "benjitaylor",
+    "name": "Benji Taylor",
+    "text": "These Senate hearings seem particularly pointless and performative given that the witness barely gets a word in and gets cut off every time they start to answer a question.",
+    "url": "https://x.com/benjitaylor/status/2128576264743387136"
+   },
+   "likes": 159337,
+   "replies": 6949,
+   "media": 0
+  },
+  "2128692595752665252": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "ELON MUSK: Tesla FSD is like a magic cat that looks like a normal cat.\n\n“It’s a good-looking car, but it looks kind of normal. It’s kind of like having a magic cat. So let’s say you’ve got a magic cat, and you tell your friends, ‘I have a magic cat that can sing and dance, and",
+    "url": "https://x.com/cb_doge/status/2128620128518717552"
+   },
+   "likes": 12648,
+   "replies": 1594,
+   "media": 0
+  },
+  "2128692370447458604": {
+   "kind": "reply",
+   "to": {
+    "handle": "roydendsouza",
+    "name": "Royden D'Souza",
+    "text": "This from @GoingBallistic5 will go down in the annals of Tesla shareholder meetings' history as by far the most insightful and profound question to have been asked of Elon. \nThe legend walks among us, @anatomyumea @mehrdad_Frimani @k3street.\nFor anyone interested in understanding",
+    "url": "https://x.com/roydendsouza/status/2128640735373082930"
+   },
+   "likes": 3362,
+   "replies": 202,
+   "media": 0
+  },
+  "2128654246161879123": {
+   "kind": "reply",
+   "to": {
+    "handle": "BillAckman",
+    "name": "Bill Ackman",
+    "text": "At a minimum, the Economist should have disclosed this conflict.",
+    "url": "https://x.com/BillAckman/status/2128628719967260901"
+   },
+   "likes": 5781,
+   "replies": 193,
+   "media": 0
+  },
+  "2128638151044530206": {
+   "kind": "quote",
+   "to": {
+    "handle": "matteosalvinimi",
+    "name": "Matteo Salvini",
+    "text": "Il futuro della mobilità passa dall’Italia. Ho provato il nuovo sistema di guida assistita di Tesla, per le strade del centro di Roma: l’Italia è il primo tra i quattro maggiori Paesi dell’Unione europea ad averlo autorizzato.\n\nVogliamo essere protagonisti a tutto campo di questa",
+    "url": "https://x.com/matteosalvinimi/status/2128574759378223201"
+   },
+   "likes": 17506,
+   "replies": 1469,
+   "media": 0
+  },
+  "2128622506563055705": {
+   "kind": "quote",
+   "to": {
+    "handle": "jefftangx",
+    "name": "Jeff Tang",
+    "text": "i can't stop thinking about these two charts",
+    "url": "https://x.com/jefftangx/status/2126841203895529872"
+   },
+   "likes": 56418,
+   "replies": 2855,
+   "media": 0
+  },
+  "2128597722643251458": {
+   "kind": "reply",
+   "to": {
+    "handle": "HKFinalThird",
+    "name": "HK",
+    "text": "Billionaire Michael Dell reveals he was constantly checking his messages to avoid 3AM phone calls from Elon Musk over delays to his AI supercomputer!\n\nMichael Dell: \"The business we're in, we had done some of this, but no customer is as demanding as Elon.\n\nAnd, you know, he talks",
+    "url": "https://x.com/HKFinalThird/status/2128490714602283219"
+   },
+   "likes": 24302,
+   "replies": 358,
+   "media": 0
+  },
+  "2128597342056014012": {
+   "kind": "quote",
+   "to": {
+    "handle": "Tesla",
+    "name": "Tesla",
+    "text": "Annual Shareholder Meeting 2026",
+    "url": "https://x.com/Tesla/status/2128595112259445027"
+   },
+   "likes": 14961,
+   "replies": 1109,
+   "media": 0
+  },
+  "2128547579759591611": {
+   "kind": "quote",
+   "to": {
+    "handle": "gailalfaratx",
+    "name": "Gail Alfar",
+    "text": "Joe Scarborough Says Legacy Media Gets It Right \"90-95% of the Time\". \n\nSHAME on Joe Scarborough. On Tuesday, on Morning Joe, he went after Elon for calling out legacy media. He said the criticism is \"bullsh*t\". \"That's the only word I could use for it other than possibly",
+    "url": "https://x.com/gailalfaratx/status/2128510822163071098"
+   },
+   "likes": 53352,
+   "replies": 3359,
+   "media": 0
+  },
+  "2128390246526259502": {
+   "kind": "quote",
+   "to": {
+    "handle": "Timcast",
+    "name": "Tim Pool",
+    "text": "THIS IS TERRIFYING",
+    "url": "https://x.com/Timcast/status/2128295290654634386"
+   },
+   "likes": 36181,
+   "replies": 2784,
+   "media": 0
+  },
+  "2128376918789566559": {
+   "kind": "reply",
+   "to": {
+    "handle": "VitalikButerin",
+    "name": "vitalik.eth",
+    "text": "We've all gone too far in letting scifi normalize stuff like \"if aliens came of course the government should hide it, otherwise there would be MASS PANIC and CHAOS IN THE STREETS!!!1!11!1\"\n\nNo. If aliens come I want the government to just come out and tell me.",
+    "url": "https://x.com/VitalikButerin/status/2128284046774120870"
+   },
+   "likes": 3577,
+   "replies": 296,
+   "media": 0
+  },
+  "2128375500145926209": {
+   "kind": "reply",
+   "to": {
+    "handle": "minchoi",
+    "name": "Min Choi",
+    "text": "@elonmusk What did they see though?",
+    "url": "https://x.com/minchoi/status/2128373823976169951"
+   },
+   "likes": 5962,
+   "replies": 602,
+   "media": 0
+  },
+  "2128373091260633307": {
+   "kind": "quote",
+   "to": {
+    "handle": "grok",
+    "name": "Grok",
+    "text": "@EdenAutomation @sscqt @eastdakota @dwjorgeb No, Bitcoin isn’t fucked right now.\n\nIt’s like a really strong lock that today’s computers (and even fancy AI) can’t pick. The only thing that could crack it is a future super-duper quantum computer that doesn’t exist yet.\n\nYour coins are safe for now. People are already working",
+    "url": "https://x.com/grok/status/2128368445200715848"
+   },
+   "likes": 76018,
+   "replies": 8359,
+   "media": 0
+  },
+  "2128372269663519108": {
+   "kind": "quote",
+   "to": {
+    "handle": "tetsuoai",
+    "name": "tetsuo",
+    "text": "Grok Imagine got an upgrade and it's the best video model i've used in my life.\n\nDo you have any idea how hard a shot like this is from a single reference image.\n\nSpaceXAI cooked.",
+    "url": "https://x.com/tetsuoai/status/2128048472159134176"
+   },
+   "likes": 7346,
+   "replies": 920,
+   "media": 0
+  },
+  "2128369136443236620": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Southwest Airlines just released a new video clip of a live gaming tournament at 35,000 feet, powered by Starlink.\n\nTwitch creators competed in Fortnite and livestreamed to fans while flying from Austin to San Diego for TwitchCon, showcasing Starlink’s WiFi.",
+    "url": "https://x.com/cb_doge/status/2128235371310027239"
+   },
+   "likes": 12999,
+   "replies": 627,
+   "media": 0
+  },
+  "2128358917470318873": {
+   "kind": "quote",
+   "to": {
+    "handle": "SawyerMerritt",
+    "name": "Sawyer Merritt",
+    "text": "Tesla has just expanded its Robotaxi service area in Austin, Texas, by 56%, adding 248 square miles and bringing the total coverage to 690 square miles (up from 442 before).",
+    "url": "https://x.com/SawyerMerritt/status/2128230550578053521"
+   },
+   "likes": 17715,
+   "replies": 1075,
+   "media": 0
+  },
+  "2128358091607642482": {
+   "kind": "own",
+   "to": null,
+   "likes": 66383,
+   "replies": 3718,
+   "media": 0
+  },
+  "2128227700875972892": {
+   "kind": "reply",
+   "to": {
+    "handle": "gailalfaratx",
+    "name": "Gail Alfar",
+    "text": "@elonmusk @Doge4Faithful He’s worse than Bono. Bono fabricated a story that tons of delicate, perishable food is rotting in Houston, Texas harbors because one guy couldn’t find the key. 🤣 Nicholas Kristof is making up numbers claiming thousands of children are dying. He’s evil.",
+    "url": "https://x.com/gailalfaratx/status/2127734458233114838"
+   },
+   "likes": 2179,
+   "replies": 290,
+   "media": 0
+  },
+  "2128221428369723712": {
+   "kind": "quote",
+   "to": {
+    "handle": "tabletmag",
+    "name": "Tablet Magazine",
+    "text": "Everyone is asking what artificial intelligence will become. But what about us?\n\nIn the premiere of God Coded, @liel sits down with @elonmusk to discuss faith, technology, and what humanity stands to gain—or lose.\n\nFull episode out now. Watch:",
+    "url": "https://x.com/tabletmag/status/2127761344137232463"
+   },
+   "likes": 2070,
+   "replies": 162,
+   "media": 0
+  },
+  "2128174056138809423": {
+   "kind": "own",
+   "to": null,
+   "likes": 1988,
+   "replies": 118,
+   "media": 1
+  },
+  "2128173903612928478": {
+   "kind": "own",
+   "to": null,
+   "likes": 20884,
+   "replies": 309,
+   "media": 1
+  },
+  "2128173807655649746": {
+   "kind": "reply",
+   "to": {
+    "handle": "yunta_tsai",
+    "name": "Yun-Ta Tsai",
+    "text": "After reading 70+ messages, my context window is drained, and I just woke up 2 hours ago.\n\nI don’t know how Elon did it every day. He must have a &gt;1T context window.",
+    "url": "https://x.com/yunta_tsai/status/2128168112222797836"
+   },
+   "likes": 12836,
+   "replies": 1011,
+   "media": 0
+  },
+  "2128173593163182205": {
+   "kind": "own",
+   "to": null,
+   "likes": 15409,
+   "replies": 434,
+   "media": 1
+  },
+  "2128173581372916065": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Jensen Huang gets a close look at NVIDIA and SpaceX's supercomputer for data centers in space.\n\nAt GTC, NVIDIA VP Ian Buck explains to Jensen how Kyber Galaxy was redesigned to be just one-third the size of its Earth-based counterpart.",
+    "url": "https://x.com/cb_doge/status/2128168443266711622"
+   },
+   "likes": 13016,
+   "replies": 349,
+   "media": 0
+  },
+  "2128173265210483114": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk reveals the deeper purpose connecting Tesla, SpaceX, 𝕏 and everything else he’s building: expanding the future of consciousness\n\n“At least aspirationally, I’m trying to take the set of actions that maximize the future light cone of consciousness. Although, it might not",
+    "url": "https://x.com/XFreeze/status/2128033704996110608"
+   },
+   "likes": 13925,
+   "replies": 2180,
+   "media": 0
+  },
+  "2128160661654090087": {
+   "kind": "reply",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk predicts SpaceX will be deploying more SI compute in space each year than the entire cumulative total operating on Earth within five years\n\n“Five years from now, my prediction is we will launch and be operating every year more AI in space than the cumulative total on",
+    "url": "https://x.com/XFreeze/status/2128117219825684539"
+   },
+   "likes": 2387,
+   "replies": 243,
+   "media": 0
+  },
+  "2128160641538220279": {
+   "kind": "own",
+   "to": null,
+   "likes": 3921,
+   "replies": 232,
+   "media": 1
+  },
+  "2128151829041340540": {
+   "kind": "quote",
+   "to": {
+    "handle": "reduxx",
+    "name": "REDUXX",
+    "text": "A woman has filed a lawsuit after being sexually assaulted in an ambulance by a transgender first responder.\n\n\"Jamilia Raye\" Hurford, who is now classified as a \"female\" sex offender, raped the victim while she was strapped down to a stretcher.",
+    "url": "https://x.com/reduxx/status/2127756522155561024"
+   },
+   "likes": 45061,
+   "replies": 755,
+   "media": 0
+  },
+  "2128151292757627293": {
+   "kind": "reply",
+   "to": {
+    "handle": "JohnCleese",
+    "name": "John Cleese",
+    "text": "Michael Caine...\n\nThe last of the Greats",
+    "url": "https://x.com/JohnCleese/status/2127863111436685608"
+   },
+   "likes": 27516,
+   "replies": 535,
+   "media": 0
+  },
+  "2128150786840633460": {
+   "kind": "reply",
+   "to": {
+    "handle": "WesternLensman",
+    "name": "Western Lensman",
+    "text": "Scarborough, 2026: Elon and others attacking legacy media is bullsh*t. They get it right 90-95% of the time.\n\nScarborough, 2024: F you if you can't handle the truth. This is the best Biden ever. If it weren't the truth, I wouldn't say it.\n\nThey don't just get it wrong. They lie.",
+    "url": "https://x.com/WesternLensman/status/2127805219954430254"
+   },
+   "likes": 12569,
+   "replies": 377,
+   "media": 0
+  },
+  "2128150649443606972": {
+   "kind": "own",
+   "to": null,
+   "likes": 32895,
+   "replies": 806,
+   "media": 0
+  },
+  "2128149926903480361": {
+   "kind": "reply",
+   "to": {
+    "handle": "WesternLensman",
+    "name": "Western Lensman",
+    "text": "Joe Scarborough goes on wild rant defending legacy media, declares \"they get it right 90-95% of the time.\"\n\nSays Elon and others' criticisms are \"Bullsh*t. That's the only word I could use for it other than possibly horsesh*t.\"\n\nLMAO. This is right up there with Scarborough's",
+    "url": "https://x.com/WesternLensman/status/2127758139885846735"
+   },
+   "likes": 25583,
+   "replies": 770,
+   "media": 0
+  },
+  "2128149548279455911": {
+   "kind": "quote",
+   "to": {
+    "handle": "gigafactories",
+    "name": "Tesla Manufacturing",
+    "text": "Congrats to the Fremont Factory team on building their 4 millionth vehicle!",
+    "url": "https://x.com/gigafactories/status/2127849177254109490"
+   },
+   "likes": 2058,
+   "replies": 71,
+   "media": 0
+  },
+  "2128149512556593329": {
+   "kind": "own",
+   "to": null,
+   "likes": 1142,
+   "replies": 62,
+   "media": 1
+  },
+  "2128149467673337943": {
+   "kind": "reply",
+   "to": {
+    "handle": "shivon",
+    "name": "Shivon Zilis",
+    "text": "This is the kind of stellar crossover humor I come to X for 🤣",
+    "url": "https://x.com/shivon/status/2127862973569864140"
+   },
+   "likes": 1843,
+   "replies": 233,
+   "media": 0
+  },
+  "2128149326820262226": {
+   "kind": "own",
+   "to": null,
+   "likes": 157946,
+   "replies": 1966,
+   "media": 1
+  },
+  "2128149229751448024": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk on how briefly human civilization has existed and why entire alien civilizations could have flourished for millions of years and disappeared long before we arrived\n\nConsider the sheer difference in timescales:\n\n• Age of the universe — 13.8 billion years\n• Age of Earth",
+    "url": "https://x.com/XFreeze/status/2127792106119024863"
+   },
+   "likes": 12424,
+   "replies": 1797,
+   "media": 0
+  },
+  "2128148984984432640": {
+   "kind": "own",
+   "to": null,
+   "likes": 36653,
+   "replies": 749,
+   "media": 1
+  },
+  "2128148792512073799": {
+   "kind": "own",
+   "to": null,
+   "likes": 1882,
+   "replies": 188,
+   "media": 1
+  },
+  "2128148315724472759": {
+   "kind": "reply",
+   "to": {
+    "handle": "bchesky",
+    "name": "Brian Chesky",
+    "text": "In 2014, I flew to Omaha to have lunch with Warren Buffett. I was so excited about our conversation that I immediately wrote a long email to my team. I’ve never shared it publicly, but today feels like the right day to.\n\n—\n\nJune 27, 2014\n\nI was expecting a one hour lunch, and I",
+    "url": "https://x.com/bchesky/status/2127956794337366041"
+   },
+   "likes": 1900,
+   "replies": 159,
+   "media": 0
+  },
+  "2128148277224948170": {
+   "kind": "own",
+   "to": null,
+   "likes": 20018,
+   "replies": 611,
+   "media": 0
+  },
+  "2128146651600843248": {
+   "kind": "own",
+   "to": null,
+   "likes": 1593,
+   "replies": 110,
+   "media": 1
+  },
+  "2128052113444139491": {
+   "kind": "reply",
+   "to": {
+    "handle": "DevinSoto",
+    "name": "Devin Soto",
+    "text": "@wudijo Do you think someone will build a better diablo with AI within the year?",
+    "url": "https://x.com/DevinSoto/status/2128005081970954255"
+   },
+   "likes": 798,
+   "replies": 149,
+   "media": 0
+  },
+  "2128050008067104871": {
+   "kind": "own",
+   "to": null,
+   "likes": 2727,
+   "replies": 264,
+   "media": 1
+  },
+  "2128045585643249947": {
+   "kind": "reply",
+   "to": {
+    "handle": "JeffBezos",
+    "name": "Jeff Bezos",
+    "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token.\n\nFine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
+    "url": "https://x.com/JeffBezos/status/2127828099622695164"
+   },
+   "likes": 14552,
+   "replies": 303,
+   "media": 0
+  },
+  "2127994459237540190": {
+   "kind": "own",
+   "to": null,
+   "likes": 3054,
+   "replies": 266,
+   "media": 1
+  },
+  "2127993801721671702": {
+   "kind": "own",
+   "to": null,
+   "likes": 10650,
+   "replies": 242,
+   "media": 17
+  },
+  "2127974776421716386": {
+   "kind": "quote",
+   "to": {
+    "handle": "boringcompany",
+    "name": "The Boring Company",
+    "text": "TBC is hiring exceptional construction and operations leaders to build Vegas Loop and Music City Loop. \n\nIf interested, please email 3 bullet points demonstrating evidence of exceptional ability and your resume to construction@boringcompany.com",
+    "url": "https://x.com/boringcompany/status/2127871765632401480"
+   },
+   "likes": 18422,
+   "replies": 2213,
+   "media": 0
+  },
+  "2127951550530396338": {
+   "kind": "reply",
+   "to": {
+    "handle": "pduan",
+    "name": "Phil Duan",
+    "text": "@wholemars More parking improvements coming in the next release.",
+    "url": "https://x.com/pduan/status/2127841154758824317"
+   },
+   "likes": 3745,
+   "replies": 326,
+   "media": 0
+  },
+  "2127951277493760460": {
+   "kind": "own",
+   "to": null,
+   "likes": 42481,
+   "replies": 2345,
+   "media": 1
+  },
+  "2127934970455117895": {
+   "kind": "quote",
+   "to": {
+    "handle": "gigafactories",
+    "name": "Tesla Manufacturing",
+    "text": "Congrats to the Fremont Factory team on building their 4 millionth vehicle!",
+    "url": "https://x.com/gigafactories/status/2127849177254109490"
+   },
+   "likes": 43051,
+   "replies": 1863,
+   "media": 0
+  },
+  "2127908708143554753": {
+   "kind": "reply",
+   "to": {
+    "handle": "muse_inmotion",
+    "name": "Sara",
+    "text": "Current timeline",
+    "url": "https://x.com/muse_inmotion/status/2127815492262154259"
+   },
+   "likes": 9234,
+   "replies": 326,
+   "media": 0
+  },
+  "2127825665865191718": {
+   "kind": "quote",
+   "to": {
+    "handle": "TheCaptainEli",
+    "name": "Captain Eli",
+    "text": "The New York Times built an entire column on a funding decision Elon never made.\n\nNicholas Kristof's November 28 column says Elon \"slashed humanitarian aid\" and that he found \"the graveyards filling because of his recklessness.\" The heart of the piece is a maternity clinic in",
+    "url": "https://x.com/TheCaptainEli/status/2127671785608880588"
+   },
+   "likes": 120219,
+   "replies": 3634,
+   "media": 0
+  },
+  "2127825268597526656": {
+   "kind": "quote",
+   "to": {
+    "handle": "SERobinsonJr",
+    "name": "S.E. Robinson, Jr.",
+    "text": "TESLA CRYSTAL SUN: Fort Bend County, TX - November 28th, 2026\n\nIt was a beautiful windy day at Tesla's $10.1 billion Project Crystal Sun solar-cell and panel factory in Fort Bend County, Texas. Earthworks continue as the main clearings expand and become leveled for future",
+    "url": "https://x.com/SERobinsonJr/status/2127816117729083658"
+   },
+   "likes": 3202,
+   "replies": 158,
+   "media": 2
+  },
+  "2127823836641128821": {
+   "kind": "own",
+   "to": null,
+   "likes": 12045,
+   "replies": 856,
+   "media": 12
+  },
+  "2127823822657380470": {
+   "kind": "reply",
+   "to": {
+    "handle": "SahilPanhotra",
+    "name": "Sahil Panhotra | Indie Builder",
+    "text": "do NOT ask Gemini 4 Neon to rate your intelligence based on your past chats. \n\nthis model has zero chill 😭",
+    "url": "https://x.com/SahilPanhotra/status/2127746263752081758"
+   },
+   "likes": 3391,
+   "replies": 277,
+   "media": 0
+  },
+  "2127821410739576973": {
+   "kind": "own",
+   "to": null,
+   "likes": 1277,
+   "replies": 62,
+   "media": 1
+  },
+  "2127820661242617866": {
+   "kind": "quote",
+   "to": {
+    "handle": "tabletmag",
+    "name": "Tablet Magazine",
+    "text": "Everyone is asking what artificial intelligence will become. But what about us?\n\nIn the premiere of God Coded, @liel sits down with @elonmusk to discuss faith, technology, and what humanity stands to gain—or lose.\n\nFull episode out now. Watch:",
+    "url": "https://x.com/tabletmag/status/2127761344137232463"
+   },
+   "likes": 7184,
+   "replies": 242,
+   "media": 1
+  },
+  "2127818702121046281": {
+   "kind": "own",
+   "to": null,
+   "likes": 1387,
+   "replies": 86,
+   "media": 1
+  },
+  "2127774582547362167": {
+   "kind": "own",
+   "to": null,
+   "likes": 3124,
+   "replies": 456,
+   "media": 0
+  },
+  "2127773957495595124": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Starlink just helped rescuers locate two men stranded overnight in the snow in Kazakhstan, in an area with ZERO mobile coverage\n\nTheir vehicle became trapped in a snowdrift about 15 km from Bozaygyr in the Akmola region\n\nThe absence of mobile connectivity made locating the",
+    "url": "https://x.com/XFreeze/status/2127664365029499378"
+   },
+   "likes": 10388,
+   "replies": 1320,
+   "media": 0
+  },
+  "2127773684521906581": {
+   "kind": "own",
+   "to": null,
+   "likes": 3968,
+   "replies": 245,
+   "media": 1
+  },
+  "2127770895565595120": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "Nicholas Kristof is indeed a propagandist clown. \n\nBy his own math, he murders hundreds of children per day by not sending his daily income to Africa!\n\nHe is also an incredibly racist, patronizing, disgusting jackass, who thinks people in Africa are too stupid to save themselves",
+    "url": "https://x.com/elonmusk/status/2127646745031053696"
+   },
+   "likes": 3021,
+   "replies": 81,
+   "media": 0
+  },
+  "2127770649729089938": {
+   "kind": "own",
+   "to": null,
+   "likes": 5976,
+   "replies": 196,
+   "media": 1
+  },
+  "2127770466974654515": {
+   "kind": "own",
+   "to": null,
+   "likes": 4702,
+   "replies": 155,
+   "media": 1
+  },
+  "2127769933673091471": {
+   "kind": "own",
+   "to": null,
+   "likes": 3330,
+   "replies": 363,
+   "media": 1
+  },
+  "2127769836105175455": {
+   "kind": "own",
+   "to": null,
+   "likes": 11825,
+   "replies": 461,
+   "media": 1
+  },
+  "2127769606098219479": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceXSI",
+    "name": "SpaceX Super Intelligence",
+    "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
+    "url": "https://x.com/SpaceXSI/status/2127749329909911850"
+   },
+   "likes": 29862,
+   "replies": 2930,
+   "media": 0
+  },
+  "2127767663716040768": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "SpaceX and NVIDIA have officially unveiled their jointly developed supercomputer designed to bring Super Intelligence (SI) compute into space at massive scale\n\nMeet Kyber Galaxy, a space-qualified computing platform based on NVIDIA's Vera Rubin NVL72 architecture, specifically",
+    "url": "https://x.com/XFreeze/status/2127730522420109500"
+   },
+   "likes": 38966,
+   "replies": 1898,
+   "media": 0
+  },
+  "2127767248467034222": {
+   "kind": "own",
+   "to": null,
+   "likes": 2743,
+   "replies": 156,
+   "media": 1
+  },
+  "2127765018171298023": {
+   "kind": "quote",
+   "to": {
+    "handle": "TechyAizen",
+    "name": "Aizen",
+    "text": "Bro just roasted the entire AI industry.",
+    "url": "https://x.com/TechyAizen/status/2127323512234995747"
+   },
+   "likes": 71328,
+   "replies": 2099,
+   "media": 0
+  },
+  "2127650380616266176": {
+   "kind": "reply",
+   "to": {
+    "handle": "riley_trett43",
+    "name": "Riley Trettel",
+    "text": "Incredibly proud of the teams at TVA, SpaceX, and Tesla for achieving energization on the largest grid-connected battery in the USA in record time.\n\nThe load pays a new data center rate, which we developed with TVA to reduce power costs for all of their existing customers",
+    "url": "https://x.com/riley_trett43/status/2127606115537997994"
+   },
+   "likes": 1856,
+   "replies": 244,
+   "media": 0
+  },
+  "2127650279806144524": {
+   "kind": "own",
+   "to": null,
+   "likes": 4503,
+   "replies": 204,
+   "media": 0
+  },
+  "2127649624005509177": {
+   "kind": "quote",
+   "to": {
+    "handle": "JesseBWatters",
+    "name": "Jesse Watters",
+    "text": "NEW: The \"USAID FILES\" are OUT and they're EXPLOSIVE 🔥\n\nUSAID spent MILLIONS on a GLOBAL CENSORSHIP CAMPAIGN... to STOP CONSERVATIVE MEDIA. \n\n\"The BIGGEST Money Laundering Scam perpetrated on the American Taxpayer... IN HISTORY\"\n\nINSANE! 🤯",
+    "url": "https://x.com/JesseBWatters/status/2127580589209371123"
+   },
+   "likes": 59778,
+   "replies": 2148,
+   "media": 0
+  },
+  "2127649498906124355": {
+   "kind": "own",
+   "to": null,
+   "likes": 5176,
+   "replies": 298,
+   "media": 1
+  },
+  "2127648774445261233": {
+   "kind": "own",
+   "to": null,
+   "likes": 4039,
+   "replies": 245,
+   "media": 1
+  },
+  "2127648715968328164": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "BREAKING: Honduras’ President Nasry Asfura announced plans to connect 8,000 schools with Starlink.\n\nThe government aims to bring internet and digital learning tools to students in rural and remote communities, opening new educational opportunities.",
+    "url": "https://x.com/cb_doge/status/2127562560522309869"
+   },
+   "likes": 11908,
+   "replies": 1116,
+   "media": 0
+  },
+  "2127648492063723744": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Deaths in Africa DECREASED after USAID funding was cut, because they’re no longer able to push for violent revolution to install leftist regimes!",
+    "url": "https://x.com/cb_doge/status/2127444901109629294"
+   },
+   "likes": 65101,
+   "replies": 2008,
+   "media": 0
+  },
+  "2127647643577074048": {
+   "kind": "own",
+   "to": null,
+   "likes": 6023,
+   "replies": 178,
+   "media": 4
+  },
+  "2127647580305666079": {
+   "kind": "own",
+   "to": null,
+   "likes": 4004,
+   "replies": 186,
+   "media": 1
+  },
+  "2127646745031053696": {
+   "kind": "quote",
+   "to": {
+    "handle": "benshapiro",
+    "name": "Ben Shapiro",
+    "text": "Nicholas Kristof of The New York Times is now accusing @elonmusk of killing nearly a million children a year. Because he is a propagandist idiot.",
+    "url": "https://x.com/benshapiro/status/2127523325157195894"
+   },
+   "likes": 76837,
+   "replies": 2814,
+   "media": 0
+  },
+  "2127644803215343708": {
+   "kind": "reply",
+   "to": {
+    "handle": "lucaronin",
+    "name": "Luca Rossi ꩜",
+    "text": "I basically run my company on Grok Bot, but not being able to choose a model means that for hard tasks (e.g. coding, video editing, complex SVGs) I just open Claude or Codex, to make sure I use a frontier model.\n\n@elonmusk 👀 is model selection coming, ever?",
+    "url": "https://x.com/lucaronin/status/2127436968577667080"
+   },
+   "likes": 5055,
+   "replies": 336,
+   "media": 0
+  },
+  "2127627067823182209": {
+   "kind": "own",
+   "to": null,
+   "likes": 7158,
+   "replies": 465,
+   "media": 1
+  },
+  "2127601344143859888": {
+   "kind": "reply",
+   "to": {
+    "handle": "Dogetothemoon",
+    "name": "Doge Tipping",
+    "text": "Elon Musk got randomly stopped by a TMZ reporter on the street the other day.\n\nThe dude in the Lambo right behind him realizes it’s Elon… and immediately pulls out his phone 😂",
+    "url": "https://x.com/Dogetothemoon/status/2091215831216869501"
+   },
+   "likes": 1375,
+   "replies": 200,
+   "media": 0
+  },
+  "2127563986463785095": {
+   "kind": "own",
+   "to": null,
+   "likes": 34071,
+   "replies": 1048,
+   "media": 1
+  },
+  "2127560209182896559": {
+   "kind": "own",
+   "to": null,
+   "likes": 2129,
+   "replies": 112,
+   "media": 1
+  },
+  "2127560145911816349": {
+   "kind": "own",
+   "to": null,
+   "likes": 2117,
+   "replies": 89,
+   "media": 1
+  },
+  "2127559783532417046": {
+   "kind": "own",
+   "to": null,
+   "likes": 22563,
+   "replies": 765,
+   "media": 1
+  },
+  "2127559775059915136": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "🚨 KIMBAL MUSK: “It is an interesting life having Elon as my brother. He is my best friend. He is honestly the funniest person I know. His humour is thoughtful, it is almost kind in the way he is funny and laughs with people.\n\nI think if you follow him on X, you will see a lot of",
+    "url": "https://x.com/cb_doge/status/2127530969746055596"
+   },
+   "likes": 9516,
+   "replies": 437,
+   "media": 0
+  },
+  "2127549190494658865": {
+   "kind": "own",
+   "to": null,
+   "likes": 38273,
+   "replies": 2749,
+   "media": 1
+  },
+  "2127541696540164246": {
+   "kind": "reply",
+   "to": {
+    "handle": "RandomSprint",
+    "name": "RandomSprint🧭",
+    "text": "Honey, what are the kids' social security numbers?\n\nAn African prince wants to give them money.\n\nNo, it's real. He made a fortune in America.\n\nTons of stuff. Banking. Rockets. Flying cars.\n\nI promise. It's real. The President set it up for our kids.",
+    "url": "https://x.com/RandomSprint/status/2127381477792854127"
+   },
+   "likes": 16610,
+   "replies": 303,
+   "media": 0
+  },
+  "2127541454490730841": {
+   "kind": "quote",
+   "to": {
+    "handle": "RandomSprint",
+    "name": "RandomSprint🧭",
+    "text": "Honey, what are the kids' social security numbers?\n\nAn African prince wants to give them money.\n\nNo, it's real. He made a fortune in America.\n\nTons of stuff. Banking. Rockets. Flying cars.\n\nI promise. It's real. The President set it up for our kids.",
+    "url": "https://x.com/RandomSprint/status/2127381477792854127"
+   },
+   "likes": 73507,
+   "replies": 2273,
+   "media": 0
+  },
+  "2127447780356710812": {
+   "kind": "own",
+   "to": null,
+   "likes": 1906,
+   "replies": 95,
+   "media": 1
+  },
+  "2127446558535028880": {
+   "kind": "quote",
+   "to": {
+    "handle": "multiplanet1",
+    "name": "Race 🕊️",
+    "text": "SpaceX bought an entire village in south Texas to build a spaceport. They offered every resident a buyout. Most people took the money and left. A few refused. And the way Elon handled the holdouts says something about him that most people wouldn't expect.\n\nBoca Chica Village was",
+    "url": "https://x.com/multiplanet1/status/2127032329948541208"
+   },
+   "likes": 106625,
+   "replies": 3215,
+   "media": 0
+  },
+  "2127445477880979782": {
+   "kind": "quote",
+   "to": {
+    "handle": "WallStreetApes",
+    "name": "Wall Street Apes",
+    "text": "WOW 🚨 After the Taliban took over Afghanistan in August 2021, USAID kept the money flowing. USAID sent $2.5 BILLION of our tax money from 2022-2024 to the Taliban\n\nUSAID actually sent MORE to Taliban-run Afghanistan in 2023 ($1.09 billion) than in 2021, the year before the",
+    "url": "https://x.com/WallStreetApes/status/2127372088453525872"
+   },
+   "likes": 103229,
+   "replies": 5628,
+   "media": 0
+  },
+  "2127439262010507424": {
+   "kind": "own",
+   "to": null,
+   "likes": 3136,
+   "replies": 188,
+   "media": 1
+  },
+  "2127437007588929969": {
+   "kind": "own",
+   "to": null,
+   "likes": 64806,
+   "replies": 1241,
+   "media": 1
+  },
+  "2127428344585114036": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Starlink helped rescue a couple stranded at sea after their yacht’s engine failed. ♥️\n\nFred, 67, and Caroline, 65, were aboard Mustang Sally when engine trouble left them drifting between Venezuela and Trinidad and Tobago, struggling to reach safety. There was no mobile signal.",
+    "url": "https://x.com/cb_doge/status/2127391443899801973"
+   },
+   "likes": 11107,
+   "replies": 1426,
+   "media": 0
+  },
+  "2127427450988892245": {
+   "kind": "quote",
+   "to": {
+    "handle": "magattew",
+    "name": "Magatte Wade",
+    "text": "Everyone is finally following the USAID money.\n\nAfricans have been asking where it goes for decades. In 2014 I was part of Poverty, Inc. (@PovertyINC), a documentary about what aid actually does on the ground, and it holds up even better today.\n\nBillions in aid never made it to",
+    "url": "https://x.com/magattew/status/2126817329644204490"
+   },
+   "likes": 115976,
+   "replies": 3123,
+   "media": 0
+  },
+  "2127309233616277566": {
+   "kind": "reply",
+   "to": {
+    "handle": "AdamLowisz",
+    "name": "Adam Lowisz X Meetup 🇺🇸🇵🇱🇪🇺🇬🇧🇺🇦",
+    "text": "Elon, you should sing Rammstein if you are going to do karaoke. That's what I do. 😆",
+    "url": "https://x.com/AdamLowisz/status/2126958893553074647"
+   },
+   "likes": 2521,
+   "replies": 388,
+   "media": 0
+  },
+  "2127305853518913735": {
+   "kind": "own",
+   "to": null,
+   "likes": 2788,
+   "replies": 209,
+   "media": 1
+  },
+  "2127305785679954297": {
+   "kind": "own",
+   "to": null,
+   "likes": 1992,
+   "replies": 85,
+   "media": 1
+  },
+  "2127304417984868688": {
+   "kind": "quote",
+   "to": {
+    "handle": "jamesdouma",
+    "name": "jimmah",
+    "text": "@LangleyDonovan I do not expect FSD to be rapidly commoditized by new AI. Tesla has at a minimum a multi-year lead on the only approach that can ramp quickly.  To take market share a competitor needs to grow faster than Robotaxi, and the longer they take to start the faster they have to be.",
+    "url": "https://x.com/jamesdouma/status/2127149466268606525"
+   },
+   "likes": 1944,
+   "replies": 90,
+   "media": 0
+  },
+  "2127304143614181644": {
+   "kind": "reply",
+   "to": {
+    "handle": "Mottel",
+    "name": "Rabbi Mordechai Lightstone",
+    "text": "I'm so excited for this interview. \nWhat an incredible conversation between my friend @liel and @elonmusk",
+    "url": "https://x.com/Mottel/status/2127166812379033719"
+   },
+   "likes": 5318,
+   "replies": 321,
+   "media": 0
+  },
+  "2127304012697391533": {
+   "kind": "own",
+   "to": null,
+   "likes": 1926,
+   "replies": 130,
+   "media": 0
+  },
+  "2127299321578098774": {
+   "kind": "reply",
+   "to": {
+    "handle": "gailalfaratx",
+    "name": "Gail Alfar",
+    "text": "Bono has become a shill for money laundering. A proprietor of lies.",
+    "url": "https://x.com/gailalfaratx/status/2127187718551548246"
+   },
+   "likes": 10627,
+   "replies": 288,
+   "media": 0
+  },
+  "2127298350517256286": {
+   "kind": "own",
+   "to": null,
+   "likes": 1501,
+   "replies": 86,
+   "media": 1
+  },
+  "2127295044545806512": {
+   "kind": "reply",
+   "to": {
+    "handle": "PeterShor1",
+    "name": "Peter Shor",
+    "text": "The Internet is officially dead, killed by AI.",
+    "url": "https://x.com/PeterShor1/status/2127195683803586799"
+   },
+   "likes": 6256,
+   "replies": 355,
+   "media": 0
+  },
+  "2127294666638839825": {
+   "kind": "quote",
+   "to": {
+    "handle": "RampCapitalLLC",
+    "name": "Ramp Capital",
+    "text": "Since I’ve been using agents for past few months, specifically @bot, I essentially stopped checking my Gmail (I used to check it hourly). \n\nI have agents set to flag and alert me to important things and mark as read and file unimportant things (&gt;95% of email). I have it give me",
+    "url": "https://x.com/RampCapitalLLC/status/2127224795125207273"
+   },
+   "likes": 5974,
+   "replies": 1369,
+   "media": 0
+  },
+  "2127294350430208429": {
+   "kind": "reply",
+   "to": {
+    "handle": "perrymetzger",
+    "name": "Perry E. Metzger",
+    "text": "My prediction: after SpaceX has successfully launched a huge number of data center satellites, the chattering classes will forget that they ever said that it couldn’t work, and instead scream about environmental implications, or how Musk has a monopoly over a vital service.",
+    "url": "https://x.com/perrymetzger/status/2127174581463171147"
+   },
+   "likes": 11924,
+   "replies": 237,
+   "media": 0
+  },
+  "2127294175271890970": {
+   "kind": "reply",
+   "to": {
+    "handle": "DrewPavlou",
+    "name": "Drew Pavlou 🇦🇺🇺🇸🇫🇷🇺🇦🇹🇼",
+    "text": "Absolutely huge crowd at Southport Magistrate’s Court for the family of the Surfer’s Paradise gang bashing victim\n\nI’ve never seen a crowd like this in Australia",
+    "url": "https://x.com/DrewPavlou/status/2127166641213706428"
+   },
+   "likes": 3490,
+   "replies": 117,
+   "media": 0
+  },
+  "2127293689768644862": {
+   "kind": "reply",
+   "to": {
+    "handle": "Scobleizer",
+    "name": "Robert Scoble",
+    "text": "My Optimus dream.\n\nA single drone shot.\n\nOver a seemingly real neighborhood. Looks like mine and yours, but might be on the back lot at Universal Studios. \n\nIt ducks into a kid's bedroom where he is playing an Optimus.\n\nDucks out of bedroom and heads into kitchen, where one is",
+    "url": "https://x.com/Scobleizer/status/2127280735530975305"
+   },
+   "likes": 1148,
+   "replies": 116,
+   "media": 0
+  },
+  "2127292928003633354": {
+   "kind": "own",
+   "to": null,
+   "likes": 11467,
+   "replies": 367,
+   "media": 1
+  },
+  "2127266074580426900": {
+   "kind": "quote",
+   "to": {
+    "handle": "Debrahj37",
+    "name": "Debby J",
+    "text": "Fun fact, Chris Farley intentionally did not tell the other actors that the table was breakable.\nSo those were their true reactions.",
+    "url": "https://x.com/Debrahj37/status/2127176788128444877"
+   },
+   "likes": 52331,
+   "replies": 1750,
+   "media": 0
+  },
+  "2127264060601184281": {
+   "kind": "own",
+   "to": null,
+   "likes": 8346,
+   "replies": 336,
+   "media": 1
+  },
+  "2127263440658124940": {
+   "kind": "reply",
+   "to": {
+    "handle": "archpng",
+    "name": "Architecture Hub",
+    "text": "Road construction near Psachna on the Greek island of Evia has uncovered a 3,200-year-old Mycenaean tomb dating back to the Late Bronze Age.\n\nArchaeologists have exposed the stone-lined entrance passage and monumental doorway, but the main burial chamber has yet to be excavated.",
+    "url": "https://x.com/archpng/status/2127115384406876209"
+   },
+   "likes": 5118,
+   "replies": 505,
+   "media": 0
+  },
+  "2127242028937310690": {
+   "kind": "own",
+   "to": null,
+   "likes": 1991,
+   "replies": 142,
+   "media": 0
+  },
+  "2127239491551441400": {
+   "kind": "own",
+   "to": null,
+   "likes": 33880,
+   "replies": 1538,
+   "media": 1
+  },
+  "2127238543772934498": {
+   "kind": "own",
+   "to": null,
+   "likes": 27619,
+   "replies": 451,
+   "media": 1
+  },
+  "2127238312217743528": {
+   "kind": "own",
+   "to": null,
+   "likes": 8340,
+   "replies": 253,
+   "media": 1
+  },
+  "2127236680138813847": {
+   "kind": "own",
+   "to": null,
+   "likes": 20189,
+   "replies": 468,
+   "media": 0
+  },
+  "2127220819453518143": {
+   "kind": "reply",
+   "to": {
+    "handle": "TVAnews",
+    "name": "Tennessee Valley Authority",
+    "text": "Colossus 2 is now connected to the TVA grid. Welcome aboard, @SpaceX! ⚡ With large-scale battery storage on site, the project brings American energy and technology together to help the U.S. lead in Super Intelligence while keeping the grid reliable and power affordable for",
+    "url": "https://x.com/TVAnews/status/2127183212132925751"
+   },
+   "likes": 2910,
+   "replies": 278,
+   "media": 0
+  },
+  "2127220795449770020": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "Connecting @SpaceX Colossus 2 to TVA at half a megavolt! ⚡️\n\nThis will provide almost a gigawatt of additional power.",
+    "url": "https://x.com/elonmusk/status/2127108500866126131"
+   },
+   "likes": 8023,
+   "replies": 281,
+   "media": 0
+  },
+  "2127200943133606113": {
+   "kind": "own",
+   "to": null,
+   "likes": 6880,
+   "replies": 318,
+   "media": 4
+  },
+  "2127200563053912548": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Falcon 9’s first stage lands at LZ-40",
+    "url": "https://x.com/SpaceX/status/2127069024223703375"
+   },
+   "likes": 6518,
+   "replies": 231,
+   "media": 0
+  },
+  "2127191436953284846": {
+   "kind": "own",
+   "to": null,
+   "likes": 9057,
+   "replies": 347,
+   "media": 1
+  },
+  "2131660127442989559": {
+   "kind": "reply",
+   "to": {
+    "handle": "JohnCleese",
+    "name": "John Cleese",
+    "text": "The BBC carefully selects what it wants us to know",
+    "url": "https://x.com/JohnCleese/status/2131493771745407002"
+   },
+   "likes": 601,
+   "replies": 76,
+   "media": 0
+  },
+  "2131660054185103361": {
+   "kind": "quote",
+   "to": {
+    "handle": "OtherSideBJ",
+    "name": "另一面",
+    "text": "马斯克最怕SpaceX有一天也变成波音那样，又慢又没冲劲。\n\n但现在管SpaceX所有发射的副总裁，就是一个当年波音看不上的实习生。\n\n他叫基科·邓契夫，本科和研究生读的都是航空航天，然后拿到了梦寐以求的波音实习。\n可在波音没待多久，邓契夫就发现，公司的气氛沉闷又死板，好像不是他想要的。",
+    "url": "https://x.com/OtherSideBJ/status/2131319820226539888"
+   },
+   "likes": 1838,
+   "replies": 332,
+   "media": 0
+  },
+  "2131659581764063556": {
+   "kind": "reply",
+   "to": {
+    "handle": "midjourney",
+    "name": "Midjourney",
+    "text": "Today we’re releasing our V9 image models. Nuanced. Detailed. Thoughtful. V9 comes with live-image previews (as you type), a 4K upscaler, a new edit model, beautiful typography, and \"thinking mode\" for longer, more complex prompts than you've ever seen from Midjourney. Enjoy!",
+    "url": "https://x.com/midjourney/status/2130759354194518145"
+   },
+   "likes": 158,
+   "replies": 21,
+   "media": 0
+  },
+  "2131659360837529719": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Just a reminder on the USAID cuts:\n\nOnly the fraudulent parts were cut. Anything found even slightly useful was transferred to the State Department, not deleted.\n\nDon’t trust the narrative the media is pushing.",
+    "url": "https://x.com/cb_doge/status/2131635577993007292"
+   },
+   "likes": 1894,
+   "replies": 293,
+   "media": 0
+  },
+  "2131659239881850988": {
+   "kind": "reply",
+   "to": {
+    "handle": "yishan",
+    "name": "Yishan",
+    "text": "My wife (screenwriter) noted this as well - Hollywood is no longer making heroic films. The last gasp of this was Marvel.\n\nShe also watched a lot of Chinese media, and they have TONS of heroic films/shows. The theory is that it’s a reflection of a society’s view of itself and its",
+    "url": "https://x.com/yishan/status/2131507505469727154"
+   },
+   "likes": 963,
+   "replies": 254,
+   "media": 0
+  },
+  "2131656444990640444": {
+   "kind": "quote",
+   "to": {
+    "handle": "rhensing",
+    "name": "Electric CyberFarmer (soon) 😳",
+    "text": "WOW!  V15 has definitely improved the speed limit map data issue AND it will roll past a stop sign and stop at the correct place for visibility now like a human would instead of stopping creeping and stopping again!",
+    "url": "https://x.com/rhensing/status/2131398442282795085"
+   },
+   "likes": 3134,
+   "replies": 521,
+   "media": 0
+  },
+  "2131617700577448443": {
+   "kind": "reply",
+   "to": {
+    "handle": "_vltn",
+    "name": "Michelle Valentine",
+    "text": "super babies",
+    "url": "https://x.com/_vltn/status/2131406912407449719"
+   },
+   "likes": 1146,
+   "replies": 114,
+   "media": 0
+  },
+  "2131617206693777835": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@JimCameron How are you feeling about AI/SI these days?",
+    "url": "https://x.com/elonmusk/status/2131616103574966279"
+   },
+   "likes": 1883,
+   "replies": 178,
+   "media": 1
+  },
+  "2131616103574966279": {
+   "kind": "reply",
+   "to": {
+    "handle": "JimCameron",
+    "name": "James Cameron",
+    "text": "It’s not easy to get as many things wrong in one article as The Wrap did in today's piece called “How Disney Lost James Cameron…”  In this fact-free screed the most egregious error is the statement that I have clashed with Steve Asbell and somehow that was a driving factor",
+    "url": "https://x.com/JimCameron/status/2131604535181500878"
+   },
+   "likes": 3205,
+   "replies": 497,
+   "media": 0
+  },
+  "2131600744344404187": {
+   "kind": "quote",
+   "to": {
+    "handle": "PeterDiamandis",
+    "name": "Peter H. Diamandis, MD",
+    "text": "I think 2027 could be one of the most consequential inflection years in human history. What's extraordinary is that you don't need to be running a trillion-dollar company to participate in the discoveries and businesses emerging from it.",
+    "url": "https://x.com/PeterDiamandis/status/2131465799999123850"
+   },
+   "likes": 7470,
+   "replies": 783,
+   "media": 0
+  },
+  "2131600455297892381": {
+   "kind": "quote",
+   "to": {
+    "handle": "Altimor",
+    "name": "Flo Crivello",
+    "text": "Built a Google Flights clone that only shows Starlink flights!",
+    "url": "https://x.com/Altimor/status/2131514692787212643"
+   },
+   "likes": 4808,
+   "replies": 511,
+   "media": 0
+  },
+  "2131587883739861226": {
+   "kind": "quote",
+   "to": {
+    "handle": "Erdayastronaut",
+    "name": "Everyday Astronaut",
+    "text": "Having just flown from LAX to ORD on an @AmericanAir flight that had ZERO WiFi, I can’t wait to never have to think about my inflight WiFi not working in the future. It took 4 hours out of what could’ve been productivity 🫠",
+    "url": "https://x.com/Erdayastronaut/status/2131513331068567748"
+   },
+   "likes": 5240,
+   "replies": 711,
+   "media": 0
+  },
+  "2131587714382434728": {
+   "kind": "reply",
+   "to": {
+    "handle": "willchamberlain",
+    "name": "Will Chamberlain",
+    "text": "No, we don’t. Self-driving is here, you are going to be able to take an unsupervised cybercab to your destination well before the first railroad tie will be laid",
+    "url": "https://x.com/willchamberlain/status/2131519418760843341"
+   },
+   "likes": 1918,
+   "replies": 127,
+   "media": 0
+  },
+  "2131584203816919455": {
+   "kind": "reply",
+   "to": {
+    "handle": "StephenFleming",
+    "name": "Stephen Fleming",
+    "text": "As I’ve posted here before: Elon was absolutely right on lidar/sensor-fusion, and I was absolutely wrong. Smart guy…",
+    "url": "https://x.com/StephenFleming/status/2131529932576874515"
+   },
+   "likes": 1818,
+   "replies": 151,
+   "media": 0
+  },
+  "2131583150673322473": {
+   "kind": "quote",
+   "to": {
+    "handle": "boringcompany",
+    "name": "The Boring Company",
+    "text": "Prufrock-1 has broken through in Vegas, completing its 8th tunnel!  \n\nWhen opened, this tunnel will add 2 additional stations to Vegas Loop, including the first on-property UNLV Station.",
+    "url": "https://x.com/boringcompany/status/2131578918113354158"
+   },
+   "likes": 16455,
+   "replies": 859,
+   "media": 0
+  },
+  "2131572402014331382": {
+   "kind": "reply",
+   "to": {
+    "handle": "EvaLovesDesign",
+    "name": "Elle Lookbook",
+    "text": "America’s warrior ⚔️\nTruth",
+    "url": "https://x.com/EvaLovesDesign/status/2131432874893013499"
+   },
+   "likes": 2806,
+   "replies": 345,
+   "media": 0
+  },
+  "2131571267430240451": {
+   "kind": "reply",
+   "to": {
+    "handle": "EvaLovesDesign",
+    "name": "Elle Lookbook",
+    "text": "We stand with you Elon ⚔️🖤",
+    "url": "https://x.com/EvaLovesDesign/status/2131544905394598189"
+   },
+   "likes": 6265,
+   "replies": 319,
+   "media": 0
+  },
+  "2131564920412266606": {
+   "kind": "reply",
+   "to": {
+    "handle": "xdNiBoR",
+    "name": "Robin",
+    "text": "Elon wasn't joking when he said they could reach 20GW by the end of next year...",
+    "url": "https://x.com/xdNiBoR/status/2131531977992073394"
+   },
+   "likes": 3156,
+   "replies": 169,
+   "media": 0
+  },
+  "2131564147037114842": {
+   "kind": "quote",
+   "to": {
+    "handle": "Starlink",
+    "name": "Starlink",
+    "text": "With tougher materials, a redesigned enclosure, and an IP67 rating, Mini 2 is built to keep you connected, with or without a power outlet. \n\nPreorders are now shipping. \n\nSign up for Residential Max to preorder yours, with a full year of Roam Unlimited included →",
+    "url": "https://x.com/Starlink/status/2131556266866847952"
+   },
+   "likes": 27750,
+   "replies": 1379,
+   "media": 0
+  },
+  "2131517061411356812": {
+   "kind": "reply",
+   "to": {
+    "handle": "tedcruz",
+    "name": "Ted Cruz",
+    "text": "The left loves to demonize Elon Musk, but in one year alone, he paid $11 billion in taxes. \n\nThat’s more in federal taxes than 15 states collect in total taxation.\n\nMore on Verdict: Tax the Rich Socialists Come for us All, plus Massive Welfare Fraud in Pennsylvania",
+    "url": "https://x.com/tedcruz/status/2131510084643823845"
+   },
+   "likes": 3684,
+   "replies": 271,
+   "media": 0
+  },
+  "2131515120668803421": {
+   "kind": "reply",
+   "to": {
+    "handle": "christopherrufo",
+    "name": "Christopher Rufo",
+    "text": "\"If you want a picture of the future, imagine the HR department stamping on a human face—forever\"",
+    "url": "https://x.com/christopherrufo/status/2131514346174046298"
+   },
+   "likes": 6143,
+   "replies": 276,
+   "media": 0
+  },
+  "2131497072415199668": {
+   "kind": "reply",
+   "to": {
+    "handle": "totristaokkj",
+    "name": "Walter Brooks",
+    "text": "THE $SPCX BULL CASE REQUIRES AN 80% ANNUAL GROWTH RATE FOR SIX YEARS STRAIGHT.\n\nTo go from ~$100B revenue in 2027 to $3.5T in 2033, SpaceX needs to compound at roughly 80% per year.\n\nNo company at this scale has ever done that. Not Amazon. Not Apple. Not Google.",
+    "url": "https://x.com/totristaokkj/status/2131051098526162957"
+   },
+   "likes": 18294,
+   "replies": 627,
+   "media": 0
+  },
+  "2131496296737329535": {
+   "kind": "reply",
+   "to": {
+    "handle": "ray4tesla",
+    "name": "Ray",
+    "text": "Bill Gates claims there’s no feud with Elon Musk. But after watching this video, my takeaway is that he’s still the same hypocrite he’s always been, dating back to his $500 million short position against TSLA in 2021.",
+    "url": "https://x.com/ray4tesla/status/2131489487482245391"
+   },
+   "likes": 9011,
+   "replies": 208,
+   "media": 0
+  },
+  "2131494613324120068": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Still trying to figure out how writing $500M+ in checks to the left-wing propaganda machine like CNN, NPR, and the BBC (easily the most evil publication on the planet) helps a single poor person\n\nIf you were actually saving the world, the media would cover it for free. You don't",
+    "url": "https://x.com/XFreeze/status/2131492887460466738"
+   },
+   "likes": 37994,
+   "replies": 2003,
+   "media": 0
+  },
+  "2131491934745264224": {
+   "kind": "reply",
+   "to": {
+    "handle": "scaling01",
+    "name": "Lisan al Gaib",
+    "text": "Anthropic research says there is a &gt;50% chance of ASI by the end of 2028",
+    "url": "https://x.com/scaling01/status/2131163315544154282"
+   },
+   "likes": 14327,
+   "replies": 649,
+   "media": 0
+  },
+  "2131490194809598030": {
+   "kind": "reply",
+   "to": {
+    "handle": "wintonARK",
+    "name": "Brett Winton",
+    "text": "for all the talk of open weight models and regulation, I suspect it's not regulation but economics that will cause them to become decreasingly important\n\nto stay within 6 months of the frontier an open weight model provider would need to spend ~$70+ billion in R&amp;D in 2027.\n\nWhich",
+    "url": "https://x.com/wintonARK/status/2131270820206948844"
+   },
+   "likes": 1162,
+   "replies": 125,
+   "media": 0
+  },
+  "2131482624455745896": {
+   "kind": "quote",
+   "to": {
+    "handle": "a16z",
+    "name": "a16z",
+    "text": "Agents surpassed humans as AI's biggest users in February, and now burn close to 10x more tokens\n\nWeekly tokens on OpenRouter:\n- Agents: 203T\n- Humans: 24T\n- Mixed: 23T\n\nCharts of the Week:",
+    "url": "https://x.com/a16z/status/2131457241001902146"
+   },
+   "likes": 17043,
+   "replies": 1830,
+   "media": 0
+  },
+  "2131482420138410005": {
+   "kind": "reply",
+   "to": {
+    "handle": "TheCaptainEli",
+    "name": "Captain Eli",
+    "text": "He's a good man.\nI love him.\n\nAnyone who speaks badly of him is pure evil.",
+    "url": "https://x.com/TheCaptainEli/status/2131470246221578400"
+   },
+   "likes": 4977,
+   "replies": 411,
+   "media": 0
+  },
+  "2131474779664486502": {
+   "kind": "quote",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Bill Gates is truly evil.\n\nWhen Microsoft cofounder Paul Allen was fighting cancer and going through radiation therapy, he walked past Gates's office one night and overheard Gates and Steve Ballmer plotting to dilute his shares down to almost zero.\n\nWhen Allen caught them, Bill",
+    "url": "https://x.com/cb_doge/status/2131456400245281119"
+   },
+   "likes": 44149,
+   "replies": 1558,
+   "media": 0
+  },
+  "2131467023230353736": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Trust me, this man is who they are afraid of.",
+    "url": "https://x.com/cb_doge/status/2131337800993972478"
+   },
+   "likes": 2819,
+   "replies": 313,
+   "media": 0
+  },
+  "2131450825201356907": {
+   "kind": "reply",
+   "to": {
+    "handle": "lordlamba1",
+    "name": "lordlamba",
+    "text": "Elon musk this is witchcraft 😳",
+    "url": "https://x.com/lordlamba1/status/2131087233763692741"
+   },
+   "likes": 24346,
+   "replies": 748,
+   "media": 0
+  },
+  "2131450210367017159": {
+   "kind": "reply",
+   "to": {
+    "handle": "ryanwang",
+    "name": null,
+    "text": "",
+    "url": null
+   },
+   "likes": 12974,
+   "replies": 412,
+   "media": 0
+  },
+  "2131439521854005452": {
+   "kind": "reply",
+   "to": {
+    "handle": "willdepue",
+    "name": "will depue",
+    "text": "remarkably good visual analogy for AI progress",
+    "url": "https://x.com/willdepue/status/2131237887685578914"
+   },
+   "likes": 2052,
+   "replies": 167,
+   "media": 0
+  },
+  "2131438777344163925": {
+   "kind": "reply",
+   "to": {
+    "handle": "pmddomingos",
+    "name": "Pedro Domingos",
+    "text": "With looped transformers, chain of thought is a crutch we no longer need.",
+    "url": "https://x.com/pmddomingos/status/2131302820771168265"
+   },
+   "likes": 1658,
+   "replies": 152,
+   "media": 0
+  },
+  "2131437252454588587": {
+   "kind": "quote",
+   "to": {
+    "handle": "WesternLensman",
+    "name": "Western Lensman",
+    "text": "Bill Gates attempting to answer a simple question about why he funds media outlets",
+    "url": "https://x.com/WesternLensman/status/2131419449274064957"
+   },
+   "likes": 28338,
+   "replies": 1474,
+   "media": 0
+  }
+ }
+}

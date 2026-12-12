@@ -1,0 +1,1478 @@
+{
+ "at": "2026-12-12T08:59:22.562Z",
+ "note": "Company accounts, from the X syndication widget backend.",
+ "handles": [
+  "SpaceX",
+  "Tesla",
+  "Starlink",
+  "boringcompany",
+  "neuralink"
+ ],
+ "count": 183,
+ "posts": [
+  {
+   "id": "2130916077756457356",
+   "handle": "SpaceX",
+   "t": "2026-12-10T06:42:38.000Z",
+   "text": "We build the world’s largest supercomputers to better understand the universe, advance scientific discovery, and create a more exciting and abundant future for humanity.\n\nWe’re committed to delivering long-lasting value for the communities where we build our supercomputer https://t.co/QT9bX79jKc",
+   "url": "https://x.com/SpaceX/status/2130916077756457356",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130419741298971041",
+   "handle": "SpaceX",
+   "t": "2026-12-08T21:50:22.000Z",
+   "text": "RT @jjfactorykat: Proudly launched by @SpaceX !",
+   "url": "https://x.com/SpaceX/status/2130419741298971041",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130417067530621176",
+   "handle": "SpaceX",
+   "t": "2026-12-08T21:39:44.000Z",
+   "text": "RT @SpaceXMidSouth: In case you missed it, @mayorpaulyoung, @MLGW President Doug McGowen, and city officials discussed the city’s Data Cent…",
+   "url": "https://x.com/SpaceX/status/2130417067530621176",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130413967306592334",
+   "handle": "SpaceX",
+   "t": "2026-12-08T21:27:25.000Z",
+   "text": "Thank you @LAGovJeffLandry, we’re honored to see our investment paying immediate dividends for some of the most deserving Louisianans. Together, we’re building something that will open a pathway to the stars for today’s and future generations",
+   "url": "https://x.com/SpaceX/status/2130413967306592334",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130395223364686063",
+   "handle": "SpaceX",
+   "t": "2026-12-08T20:12:56.000Z",
+   "text": "Falcon 9 will launch @SemperCitiusSDA's SDA-5 mission from Florida, our 36th mission under the NSSL Phase 3 Lane 1 contract",
+   "url": "https://x.com/SpaceX/status/2130395223364686063",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130062563861991644",
+   "handle": "SpaceX",
+   "t": "2026-12-07T22:11:04.000Z",
+   "text": "Falcon 9 launches the @EutelsatGroup OneWeb Launch 21 mission to orbit from California, first stage booster returns to Earth https://t.co/jzsdMl0QzU",
+   "url": "https://x.com/SpaceX/status/2130062563861991644",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2130051577142538496",
+   "handle": "SpaceX",
+   "t": "2026-12-07T21:27:25.000Z",
+   "text": "Starship operations are coming to Florida, with the first Super Heavy booster headed to the Space Coast → https://t.co/2ToW7x5kzk https://t.co/R18VrMHbjm",
+   "url": "https://x.com/SpaceX/status/2130051577142538496",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129990275615576481",
+   "handle": "SpaceX",
+   "t": "2026-12-07T17:23:49.000Z",
+   "text": "Deployment of OneWeb satellites complete https://t.co/zRfJFprayV",
+   "url": "https://x.com/SpaceX/status/2129990275615576481",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129981923045101953",
+   "handle": "SpaceX",
+   "t": "2026-12-07T16:50:38.000Z",
+   "text": "Deployment of OneWeb satellites has begun https://t.co/k6mXWZgqXY",
+   "url": "https://x.com/SpaceX/status/2129981923045101953",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129969075548016825",
+   "handle": "SpaceX",
+   "t": "2026-12-07T15:59:35.000Z",
+   "text": "Falcon 9’s first stage has landed on Landing Zone 4 https://t.co/73kaRgpTyC",
+   "url": "https://x.com/SpaceX/status/2129969075548016825",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129967133912342687",
+   "handle": "SpaceX",
+   "t": "2026-12-07T15:51:52.000Z",
+   "text": "Liftoff! https://t.co/nec5hFMyYy",
+   "url": "https://x.com/SpaceX/status/2129967133912342687",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129963419834908976",
+   "handle": "SpaceX",
+   "t": "2026-12-07T15:37:06.000Z",
+   "text": "Watch Falcon 9 launch the @EutelsatGroup OneWeb Launch 21 mission to orbit https://t.co/eE7zSBBL9C",
+   "url": "https://x.com/SpaceX/status/2129963419834908976",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129952211971240002",
+   "handle": "SpaceX",
+   "t": "2026-12-07T14:52:34.000Z",
+   "text": "Less than one hour until today’s launch of the @EutelsatGroup OneWeb Launch 21 mission from California. Liftoff is targeted for 7:50 a.m. PT. The live webcast will begin about 15 minutes ahead of launch → https://t.co/b7a3R8HeNr https://t.co/AhBZzdxzbZ",
+   "url": "https://x.com/SpaceX/status/2129952211971240002",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129711769769910319",
+   "handle": "Tesla",
+   "t": "2026-12-06T22:57:08.000Z",
+   "text": "RT @3_1_415926: 野生盘山公路测试特斯拉FSD\n\n路的极限到了，FSD的还没到 https://t.co/jnBCAfG8uy",
+   "url": "https://x.com/Tesla/status/2129711769769910319",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129707830320181368",
+   "handle": "Tesla",
+   "t": "2026-12-06T22:41:29.000Z",
+   "text": "RT @jingla: Last weekend, my car drove itself from Seattle to San Francisco along the 101 - over a thousand miles of pouring rain, dense fo…",
+   "url": "https://x.com/Tesla/status/2129707830320181368",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129707106874118502",
+   "handle": "Tesla",
+   "t": "2026-12-06T22:38:36.000Z",
+   "text": "RT @teslaflexx: FSD is handling the snowy weather better than most drivers 🤖 https://t.co/KJv5LDa3fh",
+   "url": "https://x.com/Tesla/status/2129707106874118502",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129625872361525345",
+   "handle": "SpaceX",
+   "t": "2026-12-06T17:15:49.000Z",
+   "text": "Full duration six-engine static fire with Starship 43 https://t.co/fgsNfw4gMf",
+   "url": "https://x.com/SpaceX/status/2129625872361525345",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129398710664823259",
+   "handle": "SpaceX",
+   "t": "2026-12-06T02:13:09.000Z",
+   "text": "Falcon 9 launches NROL-132 to orbit from pad 4E in California https://t.co/wXptdgMhHv",
+   "url": "https://x.com/SpaceX/status/2129398710664823259",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129322881859604679",
+   "handle": "SpaceX",
+   "t": "2026-12-05T21:11:50.000Z",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/9eXYbYtcjT",
+   "url": "https://x.com/SpaceX/status/2129322881859604679",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129320147798397082",
+   "handle": "SpaceX",
+   "t": "2026-12-05T21:00:58.000Z",
+   "text": "Liftoff! https://t.co/wA4ZpfJALA",
+   "url": "https://x.com/SpaceX/status/2129320147798397082",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129316863784210917",
+   "handle": "SpaceX",
+   "t": "2026-12-05T20:47:55.000Z",
+   "text": "Watch Falcon 9 launch the @NRO_gov and @USSF_SSC’s NROL-132 mission from pad 4E in California https://t.co/BlZ002XxtB",
+   "url": "https://x.com/SpaceX/status/2129316863784210917",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129310096324956185",
+   "handle": "SpaceX",
+   "t": "2026-12-05T20:21:02.000Z",
+   "text": "All systems are looking good, and weather is favorable for liftoff. Propellant load is about to begin for Falcon 9’s launch of the @NRO_gov and @USSF_SSC's NROL-132 mission from California → https://t.co/q1l9065ojE https://t.co/cN9NUvvDBO",
+   "url": "https://x.com/SpaceX/status/2129310096324956185",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2129243969599254697",
+   "handle": "SpaceX",
+   "t": "2026-12-05T15:58:16.000Z",
+   "text": "Super Heavy booster positioned horizontally in the Starbase Gigabay in preparation for its transport to Florida https://t.co/Q5z7mCLYSp",
+   "url": "https://x.com/SpaceX/status/2129243969599254697",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128606169279397978",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:43:53.000Z",
+   "text": "Thank you to our shareholders for being a part of this mission with us – we’re building a world of amazing abundance &amp; we’re doing it sustainably, responsibly &amp; safely",
+   "url": "https://x.com/Tesla/status/2128606169279397978",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128606123565748272",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:43:42.000Z",
+   "text": "Our Chip Fab at Giga Texas will commission machinery in the first half of 2027, with the first test chip around June.\n\nVolume production still targeting late 2028.\n\nAt full scale, Terafab will stretch across 100M sq ft as the largest building of any kind on Earth.\n\nAfter 2032, it https://t.co/tRqJM3Mvv1",
+   "url": "https://x.com/Tesla/status/2128606123565748272",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128604219531989330",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:36:08.000Z",
+   "text": "There are now over 1,000 Cybercabs in Texas\n\nAnd our entire fleet has driven over 10 million autonomous miles\n\nRobotaxi brings freedom to travel for everyone in 8 cities today: Austin, Dallas, Houston, San Antonio, Fort Worth, Miami, Tampa, Orlando\n\nComing next: Las Vegas, https://t.co/JdeDF881Qb",
+   "url": "https://x.com/Tesla/status/2128604219531989330",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128603889348030790",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:34:49.000Z",
+   "text": "In Europe, FSD is now available in 25% of countries, saving lives &amp; giving people time back",
+   "url": "https://x.com/Tesla/status/2128603889348030790",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128603802756587776",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:34:28.000Z",
+   "text": "v15 brings 25x improved critical intervention rate, alongside better hazard detection &amp; improved ride comfort\n\nIt's the same tech that’s powering Cybercabs in our Robotaxi fleet",
+   "url": "https://x.com/Tesla/status/2128603802756587776",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128603463282294943",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:33:07.000Z",
+   "text": "There are now 1.7 million customers who’ve paid for or are subscribed to FSD Supervised\n\n3/4 buyers in our most mature market (North America) opt in at purchase, and that was before v15 https://t.co/PoPEjNKvBb",
+   "url": "https://x.com/Tesla/status/2128603463282294943",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128602962062905759",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:31:08.000Z",
+   "text": "Solar is the fastest-growing source of electricity in history\n\nWe turn sand into high-efficiency cells, all in the US, at the world's largest integrated solar factory. Initial goal of 100 GW/year.\n\nInfinite energy to power infinite production! https://t.co/dHURgRjCFe",
+   "url": "https://x.com/Tesla/status/2128602962062905759",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128602591991152881",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:29:40.000Z",
+   "text": "Scaling clean, reliable &amp; low-cost energy powers abundance:\n\n– Powershare: new Teslas + Powerwall get you 2+ days of home backup\n\n– Semi Megachargers: 1.2 MW, 60% in 30 min, at a fraction of diesel cost\n\n– Nevada-made LFP cells now in US Megapacks\n\n– Megafactory Texas builds 200 https://t.co/PuFYqfSO9f",
+   "url": "https://x.com/Tesla/status/2128602591991152881",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128601047035965527",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:23:31.000Z",
+   "text": "We made a flying car \n\nRoadster is about designing products that find the limit &amp; break it https://t.co/JrqMXGZkHG",
+   "url": "https://x.com/Tesla/status/2128601047035965527",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128600450626998699",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:21:09.000Z",
+   "text": "We delivered cleaner, safer transport\n\n– 10 million Teslas built\n– Lithium Refinery is now producing battery-grade lithium\n– Semi Factory has started deliveries w/ long-term goal of 50K/year\n– Cybercab unboxed &amp; RIM processes brought shorter cycle times &amp; no toxic paint emissions https://t.co/PFh2gTdiYT",
+   "url": "https://x.com/Tesla/status/2128600450626998699",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128599777353126182",
+   "handle": "Tesla",
+   "t": "2026-12-03T21:18:29.000Z",
+   "text": "A world of amazing abundance: powered by solar, run on batteries, transported by electric vehicles &amp; supported by humanoid robots\n\nWelcome to this year’s Annual Shareholder Meeting",
+   "url": "https://x.com/Tesla/status/2128599777353126182",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128595112259445027",
+   "handle": "Tesla",
+   "t": "2026-12-03T20:59:56.000Z",
+   "text": "Annual Shareholder Meeting 2026 https://t.co/xj74rN1avZ",
+   "url": "https://x.com/Tesla/status/2128595112259445027",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128589377131671930",
+   "handle": "Tesla",
+   "t": "2026-12-03T20:37:09.000Z",
+   "text": "2026 Annual Shareholder Meeting streaming live at 3pm CT\nhttps://t.co/xj74rN1avZ",
+   "url": "https://x.com/Tesla/status/2128589377131671930",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128560946587283909",
+   "handle": "Tesla",
+   "t": "2026-12-03T18:44:11.000Z",
+   "text": "Showtime https://t.co/OjUcSqvGpn",
+   "url": "https://x.com/Tesla/status/2128560946587283909",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128276952901627982",
+   "handle": "Tesla",
+   "t": "2026-12-02T23:55:41.000Z",
+   "text": "Luxury that's yours for about $3.33 a day",
+   "url": "https://x.com/Tesla/status/2128276952901627982",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128223495670939830",
+   "handle": "Tesla",
+   "t": "2026-12-02T20:23:16.000Z",
+   "text": "RT @wholemars: Tesla Self-Driving 15 handled today's storms in Los Angeles with ease https://t.co/06LsVnVMdk",
+   "url": "https://x.com/Tesla/status/2128223495670939830",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2128201139581788231",
+   "handle": "Tesla",
+   "t": "2026-12-02T18:54:26.000Z",
+   "text": "Last chance to vote your Tesla shares\n\nVoting closes at 11:59pm ET tonight \n\nhttps://t.co/PMQbMR0kgF",
+   "url": "https://x.com/Tesla/status/2128201139581788231",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2127977744365449641",
+   "handle": "boringcompany",
+   "t": "2026-12-02T04:06:44.000Z",
+   "text": "RT @elonmusk: Can you dig it?",
+   "url": "https://x.com/boringcompany/status/2127977744365449641",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2127871765632401480",
+   "handle": "boringcompany",
+   "t": "2026-12-01T21:05:37.000Z",
+   "text": "TBC is hiring exceptional construction and operations leaders to build Vegas Loop and Music City Loop. \n\nIf interested, please email 3 bullet points demonstrating evidence of exceptional ability and your resume to construction@boringcompany.com",
+   "url": "https://x.com/boringcompany/status/2127871765632401480",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2127603915923304531",
+   "handle": "boringcompany",
+   "t": "2026-12-01T03:21:17.000Z",
+   "text": "RT @musiccityloop: December Music City Loop blog post\n\nhttps://t.co/qYOR2BFhrF",
+   "url": "https://x.com/boringcompany/status/2127603915923304531",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2126407733390053383",
+   "handle": "boringcompany",
+   "t": "2026-11-27T20:08:05.000Z",
+   "text": "RT @VitalVegas: During F1, time savings: 1.6 hours.",
+   "url": "https://x.com/boringcompany/status/2126407733390053383",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2126390623947444572",
+   "handle": "boringcompany",
+   "t": "2026-11-27T19:00:05.000Z",
+   "text": "Part 1: Hawthorne tunnel at 127 mph\nhttps://t.co/nnix5jrTaq\n\nPart 2: Las Vegas Convention Center to Encore Resort, with Full Self-Driving enabled in the tunnel\nhttps://t.co/GgrlhsPczE",
+   "url": "https://x.com/boringcompany/status/2126390623947444572",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2126388429919543501",
+   "handle": "boringcompany",
+   "t": "2026-11-27T18:51:22.000Z",
+   "text": "Wanna Race?  \n\nVegas Loop versus Surface Drive along Paradise Road in Las Vegas\n\nThird part of the “Wanna Race Trilogy” https://t.co/XwTB8vnCAu",
+   "url": "https://x.com/boringcompany/status/2126388429919543501",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2125960007321850154",
+   "handle": "boringcompany",
+   "t": "2026-11-26T14:28:58.000Z",
+   "text": "RT @elonmusk: Boring Co has built a lot of tunnels under Vegas",
+   "url": "https://x.com/boringcompany/status/2125960007321850154",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2125742541253300563",
+   "handle": "boringcompany",
+   "t": "2026-11-26T00:04:50.000Z",
+   "text": "2.3 miles through Las Vegas, starting at the Westgate Resort and ending across from UNLV’s Thomas &amp; Mack Center (and then to Airport). When these twin tunnels open to the public, 14 additional Loop stations open too. https://t.co/n4L5uyBWjQ",
+   "url": "https://x.com/boringcompany/status/2125742541253300563",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2124486857719448052",
+   "handle": "boringcompany",
+   "t": "2026-11-22T12:55:12.000Z",
+   "text": "RT @elonmusk: @boringcompany Tunnels will never let you down",
+   "url": "https://x.com/boringcompany/status/2124486857719448052",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2124396352704524494",
+   "handle": "boringcompany",
+   "t": "2026-11-22T06:55:34.000Z",
+   "text": "Prufrock-MB3 is alive in Nashville!  \n\nOne week of commissioning/close-out, and will be tunneling by end of month.  Two of the four grippers are visible on the right, each which push laterally with ~1 million pounds of force. \n\nPrufrock-MB4 then arrives in December and will be https://t.co/sfaAVn0vLI",
+   "url": "https://x.com/boringcompany/status/2124396352704524494",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2124222447855743019",
+   "handle": "Tesla",
+   "t": "2026-11-21T19:24:32.000Z",
+   "text": "FSD v15 now starting to roll out – upgrading every part of the end-to-end driving network \n\nSafety\n25x better handling of safety critical cases\n\nTesla Reality View \nAdds a live visualization of the drive that lets you see &amp; control what FSD is planning to do\n\nNavigation for start https://t.co/Sfjk4wZecW",
+   "url": "https://x.com/Tesla/status/2124222447855743019",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2123538445918224762",
+   "handle": "boringcompany",
+   "t": "2026-11-19T22:06:33.000Z",
+   "text": "The Boring Company and Metropolitan Nashville Airport Authority have signed a 40-year agreement for a Music City Loop station. Great user experience - less than 10 minutes from downtown to a station located 22 feet from the terminal entrance. \n\nThanks so much to @Fly_Nashville",
+   "url": "https://x.com/boringcompany/status/2123538445918224762",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2123157049693626742",
+   "handle": "boringcompany",
+   "t": "2026-11-18T20:51:01.000Z",
+   "text": "RT @elonmusk: Prufrock",
+   "url": "https://x.com/boringcompany/status/2123157049693626742",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2123031703966912551",
+   "handle": "boringcompany",
+   "t": "2026-11-18T12:32:56.000Z",
+   "text": "RT @elonmusk: The machines of @boringcompany were named after:\n\nWaiting for Godot\nA Line-storm Song\nThe Love Song of J. Alfred Prufrock",
+   "url": "https://x.com/boringcompany/status/2123031703966912551",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2122814382363308535",
+   "handle": "boringcompany",
+   "t": "2026-11-17T22:09:23.000Z",
+   "text": "Nashville, we’re hiring! \n\nPrufrock-MB3 has arrived (the third TBM building Music City Loop), and Prufrock-MB4 arrives in the next 8 weeks. \n\nCome dig with us - Engineering, Ops, Weld, Maintenance, Electrical, Facilities, Safety, and Security.\n\nHiring Event: Tuesday, November 24 https://t.co/Jm5plASKeK",
+   "url": "https://x.com/boringcompany/status/2122814382363308535",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2122781227619065942",
+   "handle": "boringcompany",
+   "t": "2026-11-17T19:57:38.000Z",
+   "text": "RT @DavidGeorge83: https://t.co/5MdUz5pYtr",
+   "url": "https://x.com/boringcompany/status/2122781227619065942",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2121316300702056595",
+   "handle": "SpaceX",
+   "t": "2026-11-13T18:56:32.000Z",
+   "text": "Watch Starship Flight 15\nhttps://t.co/xvmIH2diNA",
+   "url": "https://x.com/SpaceX/status/2121316300702056595",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2120735311810728007",
+   "handle": "boringcompany",
+   "t": "2026-11-12T04:27:54.000Z",
+   "text": "Not your typical final exam! \n\n@uaustinorg students completed their final today in the TBC-taught “Engineering Boring Bots” course. Students designed robots to score points on an obstacle course ranging from climbing stairs to shooting beanbags. https://t.co/VzQz5bUmoN",
+   "url": "https://x.com/boringcompany/status/2120735311810728007",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2120286900569456800",
+   "handle": "boringcompany",
+   "t": "2026-11-10T22:46:04.000Z",
+   "text": "29 days from completion of tunneling in Bastrop to initiation of tunneling in San Antonio. https://t.co/HnQnKdxcHX",
+   "url": "https://x.com/boringcompany/status/2120286900569456800",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2120282374823117200",
+   "handle": "boringcompany",
+   "t": "2026-11-10T22:28:05.000Z",
+   "text": "What an inspiring event and a welcoming community.  \n\nTBC is proud to partner w Morgan’s and have officially started digging the Morgan’s Inclusion Tunnel.",
+   "url": "https://x.com/boringcompany/status/2120282374823117200",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2119531885814513936",
+   "handle": "boringcompany",
+   "t": "2026-11-08T20:45:55.000Z",
+   "text": "RT @MorgansOrg: Honored to be recognized at San Antonio City Council!\n\nThank you, District 10 Councilman Marc Whyte, for helping move Morga…",
+   "url": "https://x.com/boringcompany/status/2119531885814513936",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2119181957770928180",
+   "handle": "boringcompany",
+   "t": "2026-11-07T21:35:25.000Z",
+   "text": "Vegas Loop transported 127,566 passengers between 14 stations during SEMA Show 2026",
+   "url": "https://x.com/boringcompany/status/2119181957770928180",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2097916729246810158",
+   "handle": "boringcompany",
+   "t": "2026-09-10T05:15:00.000Z",
+   "text": "The Boring Company is pleased to announce our Series D funding round of $3 billion, led by the United Arab Emirates. The financing now values The Boring Company at $23 billion. \n\nOther key investors in the round include Human Capital, Vy Capital, Valor Equity Partners, Sequoia https://t.co/6rM8s6aleO",
+   "url": "https://x.com/boringcompany/status/2097916729246810158",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089818933952188684",
+   "handle": "Tesla",
+   "t": "2026-08-18T20:57:15.000Z",
+   "text": "RT @cybertruck: Most American made truck\n\nAnd the only one with IIHS Top Safety Pick+ rating this year https://t.co/PgTwawXWTj",
+   "url": "https://x.com/Tesla/status/2089818933952188684",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089799256995713424",
+   "handle": "Starlink",
+   "t": "2026-08-18T19:39:04.000Z",
+   "text": "Starlink and Roam service plans keep you connected on the go 🛰️🛣️",
+   "url": "https://x.com/Starlink/status/2089799256995713424",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089792686601695337",
+   "handle": "Tesla",
+   "t": "2026-08-18T19:12:57.000Z",
+   "text": "BAMF https://t.co/UxvwRUOhl3",
+   "url": "https://x.com/Tesla/status/2089792686601695337",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089780783359869365",
+   "handle": "Tesla",
+   "t": "2026-08-18T18:25:39.000Z",
+   "text": "RT @Tesla_Asia: Giga Shanghai has produced its 6 millionth battery pack 🎉 https://t.co/zDdokkX13B",
+   "url": "https://x.com/Tesla/status/2089780783359869365",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089685256085344560",
+   "handle": "SpaceX",
+   "t": "2026-08-18T12:06:04.000Z",
+   "text": "After approx. 24 days at sea, the SpaceX Recovery team successfully guided Starship to a location just off the coast of Christmas Island. A team of SpaceX engineers is on their way to conduct additional analysis on the vehicle in calmer waters before attempting to return it to https://t.co/h6YYWb0LT5",
+   "url": "https://x.com/SpaceX/status/2089685256085344560",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089462687533244450",
+   "handle": "Tesla",
+   "t": "2026-08-17T21:21:39.000Z",
+   "text": "RT @DirtyTesLa: Tesla YL is an excellent family vehicle! https://t.co/9uXPqn3Gf7",
+   "url": "https://x.com/Tesla/status/2089462687533244450",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089441004982284413",
+   "handle": "Starlink",
+   "t": "2026-08-17T19:55:30.000Z",
+   "text": "Starlink with @Ourfutureprize, has connected more than 67,000 students across 71 schools in Kenya to reliable high-speed internet. Students are now exploring the world online and engaging with Grok for the first time🛰️❤️ https://t.co/ll7lYRDWWG",
+   "url": "https://x.com/Starlink/status/2089441004982284413",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089438117266903447",
+   "handle": "Tesla",
+   "t": "2026-08-17T19:44:01.000Z",
+   "text": "Next thing you know, you've arrived",
+   "url": "https://x.com/Tesla/status/2089438117266903447",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089185911838011486",
+   "handle": "Tesla",
+   "t": "2026-08-17T03:01:51.000Z",
+   "text": "Show us the wildest accident FSD Supervised has helped you avoid\n\nJust reply with your video below",
+   "url": "https://x.com/Tesla/status/2089185911838011486",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089175387440082989",
+   "handle": "Tesla",
+   "t": "2026-08-17T02:20:02.000Z",
+   "text": "RT @t_blom: Just hit 1000 miles of FSD. It is obviously the future. Driving without it feels like going back to the dark ages. https://t.co…",
+   "url": "https://x.com/Tesla/status/2089175387440082989",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089149463097123208",
+   "handle": "Tesla",
+   "t": "2026-08-17T00:37:01.000Z",
+   "text": "Like having a fighter pilot behind the wheel",
+   "url": "https://x.com/Tesla/status/2089149463097123208",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089145646637039882",
+   "handle": "Tesla",
+   "t": "2026-08-17T00:21:51.000Z",
+   "text": "RT @SawyerMerritt: Just got this clip from a follower showing their @Tesla avoiding a collision recently on the highway while on FSD (Super…",
+   "url": "https://x.com/Tesla/status/2089145646637039882",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089139878248472702",
+   "handle": "Tesla",
+   "t": "2026-08-16T23:58:55.000Z",
+   "text": "RT @nerdalert: FSD prevented an accident for me this weekend. https://t.co/uphhgqWNDt",
+   "url": "https://x.com/Tesla/status/2089139878248472702",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089139851396628480",
+   "handle": "Tesla",
+   "t": "2026-08-16T23:58:49.000Z",
+   "text": "RT @ChuckCook: I like to try and make a post like this every time it moves me.  Follow me along on this short story..\n\nI just got off a thr…",
+   "url": "https://x.com/Tesla/status/2089139851396628480",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089139829951123541",
+   "handle": "Tesla",
+   "t": "2026-08-16T23:58:44.000Z",
+   "text": "RT @ST0RM_B0RN: I was on the tail end of a 500 mile drive back from Omaha yesterday with my 77 year old dad and we nearly had a very seriou…",
+   "url": "https://x.com/Tesla/status/2089139829951123541",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2089133557281444184",
+   "handle": "Starlink",
+   "t": "2026-08-16T23:33:48.000Z",
+   "text": "For those impacted by Hurricane Lala in Hawaii, Starlink is providing free service through September 17 to new and existing customers. We are coordinating with local emergency officials to set up Starlink for crews on the ground in the worst-hit communities →",
+   "url": "https://x.com/Starlink/status/2089133557281444184",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088847137115144643",
+   "handle": "SpaceX",
+   "t": "2026-08-16T04:35:41.000Z",
+   "text": "More photos from yesterday's Falcon 9 launches https://t.co/SOBekym0RC",
+   "url": "https://x.com/SpaceX/status/2088847137115144643",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088841930813690331",
+   "handle": "SpaceX",
+   "t": "2026-08-16T04:14:59.000Z",
+   "text": "Teams complete back-to-back Falcon 9 launches from Florida and California https://t.co/6L4dyPAmXz",
+   "url": "https://x.com/SpaceX/status/2088841930813690331",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088812375818567975",
+   "handle": "SpaceX",
+   "t": "2026-08-16T02:17:33.000Z",
+   "text": "Deployment of all @Globalstar 2-R satellites confirmed https://t.co/w05WLSOyac",
+   "url": "https://x.com/SpaceX/status/2088812375818567975",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088811312469905781",
+   "handle": "SpaceX",
+   "t": "2026-08-16T02:13:19.000Z",
+   "text": "Deployment of @Globalstar 2-R satellites has started https://t.co/SMx1j1hLjF",
+   "url": "https://x.com/SpaceX/status/2088811312469905781",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088808869728256385",
+   "handle": "SpaceX",
+   "t": "2026-08-16T02:03:37.000Z",
+   "text": "Falcon 9’s first stage lands on the Of Course I Still Love You droneship https://t.co/XWTfEHhqJp",
+   "url": "https://x.com/SpaceX/status/2088808869728256385",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088805881106309211",
+   "handle": "SpaceX",
+   "t": "2026-08-16T01:51:44.000Z",
+   "text": "Liftoff! https://t.co/53ZEaBXXPC",
+   "url": "https://x.com/SpaceX/status/2088805881106309211",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088802485326537112",
+   "handle": "SpaceX",
+   "t": "2026-08-16T01:38:15.000Z",
+   "text": "Watch Falcon 9 launch the USSF-366 mission from pad 4E in California  https://t.co/FFEzeYOds1",
+   "url": "https://x.com/SpaceX/status/2088802485326537112",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088798288346800619",
+   "handle": "SpaceX",
+   "t": "2026-08-16T01:21:34.000Z",
+   "text": "Falcon 9’s first stage has landed on Landing Zone 40 https://t.co/VzQ793nPdJ",
+   "url": "https://x.com/SpaceX/status/2088798288346800619",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088796165902905540",
+   "handle": "SpaceX",
+   "t": "2026-08-16T01:13:08.000Z",
+   "text": "Liftoff! https://t.co/8Mbybg8lcx",
+   "url": "https://x.com/SpaceX/status/2088796165902905540",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088792643568369850",
+   "handle": "SpaceX",
+   "t": "2026-08-16T00:59:08.000Z",
+   "text": "Watch Falcon 9 launch the @Globalstar 2-R Launch 1 mission to orbit  https://t.co/BM0YS0LPnV",
+   "url": "https://x.com/SpaceX/status/2088792643568369850",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088788878383800811",
+   "handle": "Tesla",
+   "t": "2026-08-16T00:44:11.000Z",
+   "text": "RT @cybertruck: 🇺🇸 Most American made truck 🇺🇸\n\nhttps://t.co/2YHdsy918k https://t.co/CHgDcl4hxP",
+   "url": "https://x.com/Tesla/status/2088788878383800811",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088788846624588115",
+   "handle": "Tesla",
+   "t": "2026-08-16T00:44:03.000Z",
+   "text": "RT @elonmusk: Tesla cars sold in America are the most made in America of any cars",
+   "url": "https://x.com/Tesla/status/2088788846624588115",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088754520247718342",
+   "handle": "Tesla",
+   "t": "2026-08-15T22:27:39.000Z",
+   "text": "Engineered to be the safest cars on the road",
+   "url": "https://x.com/Tesla/status/2088754520247718342",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088743322437193917",
+   "handle": "SpaceX",
+   "t": "2026-08-15T21:43:09.000Z",
+   "text": "@Globalstar Shortly after, another Falcon 9 will launch the USSF-366 mission from pad 4E. Liftoff is targeted for 6:50 p.m. PT → https://t.co/mEvcTCWvEQ",
+   "url": "https://x.com/SpaceX/status/2088743322437193917",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088742762468327897",
+   "handle": "SpaceX",
+   "t": "2026-08-15T21:40:56.000Z",
+   "text": "Up first, Falcon 9 will launch the @Globalstar 2-R Launch 1 mission from pad 40. The 15-minute window opens at 9:12 p.m. ET → https://t.co/qqajTYv8ky https://t.co/YPCelH92gk",
+   "url": "https://x.com/SpaceX/status/2088742762468327897",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088742336503136753",
+   "handle": "SpaceX",
+   "t": "2026-08-15T21:39:14.000Z",
+   "text": "Falcon 9 rockets are vertical in Florida and California ahead of their upcoming launches today → https://t.co/pHNWc7Rlzi https://t.co/xMJdL0Yetg",
+   "url": "https://x.com/SpaceX/status/2088742336503136753",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088709146472517815",
+   "handle": "Starlink",
+   "t": "2026-08-15T19:27:21.000Z",
+   "text": "For those impacted by the earthquake in Indonesia, Starlink is providing free service through September 16 to new and existing customers. We are coordinating with emergency response agencies to provide service and hardware to their teams in the hardest-hit areas, and activating",
+   "url": "https://x.com/Starlink/status/2088709146472517815",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088362117179359505",
+   "handle": "Starlink",
+   "t": "2026-08-14T20:28:23.000Z",
+   "text": "When Starlink Mobile’s next-gen V2 service launches in Japan with @docomo, it will deliver 5G speeds to mobile phones with streaming, browsing and voice calls. \n\nThe V1 service today is already connecting Docomo's 6.5M+ customers with apps and messaging in remote locations 🛰️📱 https://t.co/LPLYvvlZan",
+   "url": "https://x.com/Starlink/status/2088362117179359505",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088340448154993075",
+   "handle": "Tesla",
+   "t": "2026-08-14T19:02:16.000Z",
+   "text": "https://t.co/wc7OPeuFS6",
+   "url": "https://x.com/Tesla/status/2088340448154993075",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088340442672935346",
+   "handle": "Tesla",
+   "t": "2026-08-14T19:02:15.000Z",
+   "text": "Tesla owners share why they love FSD Supervised\n\nCome try it https://t.co/239J4ZY8ZE https://t.co/FlRIl3MQ6g",
+   "url": "https://x.com/Tesla/status/2088340442672935346",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088335369465180604",
+   "handle": "Starlink",
+   "t": "2026-08-14T18:42:06.000Z",
+   "text": "Starlink Mobile with @AirtelRDC, is providing connectivity via apps and messaging to millions of people in the Democratic Republic of Congo. This marks the first country in Africa to activate the satellite-to-mobile service 🛰️📱 https://t.co/GPDej8ZgEs",
+   "url": "https://x.com/Starlink/status/2088335369465180604",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088273031332290611",
+   "handle": "SpaceX",
+   "t": "2026-08-14T14:34:23.000Z",
+   "text": "RT @SpaceXAI: Welcome to the SpaceXAI team!\n\nCursor will help us move faster on the path to the world's most useful AI, starting with softw…",
+   "url": "https://x.com/SpaceX/status/2088273031332290611",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088251714415824911",
+   "handle": "Starlink",
+   "t": "2026-08-14T13:09:41.000Z",
+   "text": "Starlink Mobile has connected 270,000+ people in Spain with their loved ones during a critical time, enabling 625K+ of free SMS and data to @masorange_ES and @movistar_es customers when cell signal was unavailable.\n\nStarlink is always ready to support in emergencies to enable",
+   "url": "https://x.com/Starlink/status/2088251714415824911",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088089992799347155",
+   "handle": "Tesla",
+   "t": "2026-08-14T02:27:03.000Z",
+   "text": "RT @elonmusk: Tesla self-driving is amazing https://t.co/Tgc6Q7rABA",
+   "url": "https://x.com/Tesla/status/2088089992799347155",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2088023630777323854",
+   "handle": "Tesla",
+   "t": "2026-08-13T22:03:21.000Z",
+   "text": "RT @cybertruck: Cybertruck is the only pickup with IIHS Top Safety Pick+ for 2026\n\nAnd with FSD Supervised, it has superhuman crash avoidan…",
+   "url": "https://x.com/Tesla/status/2088023630777323854",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087993516593184825",
+   "handle": "Starlink",
+   "t": "2026-08-13T20:03:42.000Z",
+   "text": "Starlink with Colombia’s national disaster management agency @UNGRD is providing high-speed, reliable internet to areas impacted by the earthquake 🛰️❤️",
+   "url": "https://x.com/Starlink/status/2087993516593184825",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087989011319337387",
+   "handle": "Tesla",
+   "t": "2026-08-13T19:45:47.000Z",
+   "text": "Tesla interns do real work!",
+   "url": "https://x.com/Tesla/status/2087989011319337387",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087940723073224894",
+   "handle": "Starlink",
+   "t": "2026-08-13T16:33:55.000Z",
+   "text": "Starlink is delivering high-speed internet to the Special Olympics Canada Summer Games Medicine Hat 2026, keeping athletes, volunteers, and families connected 🛰️❤️",
+   "url": "https://x.com/Starlink/status/2087940723073224894",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087674573005488534",
+   "handle": "Starlink",
+   "t": "2026-08-12T22:56:19.000Z",
+   "text": "Starlink's high-speed, low-latency internet is now available in Vietnam! 🛰️🇻🇳❤️ → https://t.co/1kvz40yxO5 https://t.co/HWuSyxIz5q",
+   "url": "https://x.com/Starlink/status/2087674573005488534",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087597693829054868",
+   "handle": "Starlink",
+   "t": "2026-08-12T17:50:50.000Z",
+   "text": "Watch the total solar eclipse from 33,000 feet onboard @Iberia, enabled by Starlink 🛰️✈️",
+   "url": "https://x.com/Starlink/status/2087597693829054868",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087585302504472959",
+   "handle": "Starlink",
+   "t": "2026-08-12T17:01:36.000Z",
+   "text": "Starlink is delivering reliable, high-speed internet to @AutoNation, enabling connectivity for sales transactions, service operations, and customer communications 🛰️🚗",
+   "url": "https://x.com/Starlink/status/2087585302504472959",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087511069770072430",
+   "handle": "SpaceX",
+   "t": "2026-08-12T12:06:37.000Z",
+   "text": "Falcon 9 launches 24 @Starlink satellites from California https://t.co/Kur9xGLAj1",
+   "url": "https://x.com/SpaceX/status/2087511069770072430",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087415415651631135",
+   "handle": "SpaceX",
+   "t": "2026-08-12T05:46:32.000Z",
+   "text": "Deployment of 24 @Starlink satellites confirmed",
+   "url": "https://x.com/SpaceX/status/2087415415651631135",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087398770648469917",
+   "handle": "SpaceX",
+   "t": "2026-08-12T04:40:23.000Z",
+   "text": "Watch Falcon 9 launch 24 @Starlink satellites to orbit from California https://t.co/gJh4W1levJ",
+   "url": "https://x.com/SpaceX/status/2087398770648469917",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087321174519001129",
+   "handle": "Tesla",
+   "t": "2026-08-11T23:32:03.000Z",
+   "text": "Model Y w/ FSD Supervised replacing Lincoln Navigator",
+   "url": "https://x.com/Tesla/status/2087321174519001129",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087296412530946490",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:53:39.000Z",
+   "text": "Being driven by your car w/ FSD Supervised is the ultimate luxury",
+   "url": "https://x.com/Tesla/status/2087296412530946490",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289420588384499",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:25:52.000Z",
+   "text": "RT @kaizzi7: @Tesla I have MS and was fully dependent on family as I couldn’t drive anymore. \n\nGot a Model Y and now take my grandsons to t…",
+   "url": "https://x.com/Tesla/status/2087289420588384499",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289361717162031",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:25:38.000Z",
+   "text": "RT @BeaAUrias: @Tesla FSD Supervised has been such a blessing to me and my family! I just got my Model Y this July!  It gives me the comfor…",
+   "url": "https://x.com/Tesla/status/2087289361717162031",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087289159799210209",
+   "handle": "Tesla",
+   "t": "2026-08-11T21:24:50.000Z",
+   "text": "RT @MstrHappyJustin: @Tesla When I was a baby I was diagnosed with Cerebral Palsy (right hemiplegia). At 15 I had to get a left-foot accele…",
+   "url": "https://x.com/Tesla/status/2087289159799210209",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087283977866379361",
+   "handle": "SpaceX",
+   "t": "2026-08-11T21:04:14.000Z",
+   "text": "We made rockets reusable and are rebuilding the internet in space. The next challenge: making life multiplanetary and understanding the true nature of the universe\n\nWatch @ElonMusk deliver a company update to @SpaceX employees https://t.co/5c8rxoCQfu",
+   "url": "https://x.com/SpaceX/status/2087283977866379361",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087248721683882097",
+   "handle": "Starlink",
+   "t": "2026-08-11T18:44:09.000Z",
+   "text": "For those impacted by the devastating earthquake in Colombia, Starlink is providing free service through September 12 to new and existing customers. We are also deploying Starlink to support emergency response agencies and restore connectivity in the hardest-hit areas →",
+   "url": "https://x.com/Starlink/status/2087248721683882097",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087225099640316075",
+   "handle": "SpaceX",
+   "t": "2026-08-11T17:10:17.000Z",
+   "text": "Falcon 9 launches 29 @Starlink satellites from Florida https://t.co/H8qVlb7uBo",
+   "url": "https://x.com/SpaceX/status/2087225099640316075",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087215886054850793",
+   "handle": "Starlink",
+   "t": "2026-08-11T16:33:40.000Z",
+   "text": "RT @elonmusk: You will be able to watch live sports in 4k or movies or games or productivity!",
+   "url": "https://x.com/Starlink/status/2087215886054850793",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2087046652007965122",
+   "handle": "Tesla",
+   "t": "2026-08-11T05:21:11.000Z",
+   "text": "RT @robotaxi: First Cybercab with @Starlink integration https://t.co/8TI6LYSFjl",
+   "url": "https://x.com/Tesla/status/2087046652007965122",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086912909142290901",
+   "handle": "Tesla",
+   "t": "2026-08-10T20:29:45.000Z",
+   "text": "If FSD Supervised has changed your life for the better, come share your story by replying to this post\n\nCan be yours or that of a friend or family member",
+   "url": "https://x.com/Tesla/status/2086912909142290901",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086806400605503871",
+   "handle": "boringcompany",
+   "t": "2026-08-10T13:26:31.000Z",
+   "text": "Thanks to @CISAgov for the great partnership in maximizing safety and security in Vegas Loop.",
+   "url": "https://x.com/boringcompany/status/2086806400605503871",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086665346988314818",
+   "handle": "Tesla",
+   "t": "2026-08-10T04:06:01.000Z",
+   "text": "FSD Supervised can drive you for over 25,000 miles without you having to touch the wheel",
+   "url": "https://x.com/Tesla/status/2086665346988314818",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086568526559805521",
+   "handle": "Starlink",
+   "t": "2026-08-09T21:41:17.000Z",
+   "text": "Starlink Mini is portable and connects to high-speed internet in minutes 🛰️❤️",
+   "url": "https://x.com/Starlink/status/2086568526559805521",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086554724652998764",
+   "handle": "Tesla",
+   "t": "2026-08-09T20:46:27.000Z",
+   "text": "RT @slye: My Tesla sees more than me.\n\nI was confused when FSD started to slow down.\n\nNothing was in the road.\n\nThen I realized the right p…",
+   "url": "https://x.com/Tesla/status/2086554724652998764",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086542238159663544",
+   "handle": "Tesla",
+   "t": "2026-08-09T19:56:50.000Z",
+   "text": "RT @SawyerMerritt: This is 80-year-old Ed from Atlanta. He just sold his $200k Mercedes S-Class and bought a brand new Frost Blue @Tesla Mo…",
+   "url": "https://x.com/Tesla/status/2086542238159663544",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086223358450901095",
+   "handle": "boringcompany",
+   "t": "2026-08-08T22:49:43.000Z",
+   "text": "RT @elonmusk: Boring upgrades",
+   "url": "https://x.com/boringcompany/status/2086223358450901095",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086182038596415978",
+   "handle": "boringcompany",
+   "t": "2026-08-08T20:05:32.000Z",
+   "text": "Prufrock builds tunnel rings fully autonomously.\n\nSix concrete segments (~3,750 lb each), are lifted, translated and placed into final position.\n\nThat's the weight of a Tesla Model 3, placed with millimeter precision in &lt; 1 minute, monitored remotely from the Global OCC in Texas. https://t.co/n8qYBiqoom",
+   "url": "https://x.com/boringcompany/status/2086182038596415978",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086178005504995525",
+   "handle": "Starlink",
+   "t": "2026-08-08T19:49:30.000Z",
+   "text": "Reliable, high-speed internet at home or on the go 🛰️❤️",
+   "url": "https://x.com/Starlink/status/2086178005504995525",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086074788699656330",
+   "handle": "boringcompany",
+   "t": "2026-08-08T12:59:21.000Z",
+   "text": "Great opening week for Vegas Loop at @SAHARALasVegas on the Strip! https://t.co/yL8xLHivnd",
+   "url": "https://x.com/boringcompany/status/2086074788699656330",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2086074132689453517",
+   "handle": "boringcompany",
+   "t": "2026-08-08T12:56:45.000Z",
+   "text": "RT @reviewjournal: The Boring Co.’s Vegas Loop transportation system has reached the northernmost point of the Strip. A Vegas Loop station…",
+   "url": "https://x.com/boringcompany/status/2086074132689453517",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085849477307654360",
+   "handle": "Tesla",
+   "t": "2026-08-07T22:04:03.000Z",
+   "text": "There’s life before FSD Supervised \n\nAnd then there’s life after",
+   "url": "https://x.com/Tesla/status/2085849477307654360",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085838411672227996",
+   "handle": "boringcompany",
+   "t": "2026-08-07T21:20:05.000Z",
+   "text": "Introducing Vertical Cassette 7 (VC7), our latest generation of continuous conveyor which transports muck/rock from the TBM to the surface.\n\n- Height: 37 ft\n- Weight: ~220,000 lb\n- Max muck conveyance rate: 990 tons/hour (w/ 50% loaded belt)\n- Max supported TBM advance rate: 4 https://t.co/kvJi71xZAu",
+   "url": "https://x.com/boringcompany/status/2085838411672227996",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085784415154651577",
+   "handle": "boringcompany",
+   "t": "2026-08-07T17:45:31.000Z",
+   "text": "Introducing Liner Truck 3 — our latest fully electric tunnel vehicle. \n\n- Tesla Model 3 battery and drive units\n- Transports 22,000+ lb of concrete segments to the boring machine\n- 28 miles of range\n- 12 mph max operating speed\n- Remotely piloted from Global OCC in Texas, with https://t.co/XB7FgSXnpy",
+   "url": "https://x.com/boringcompany/status/2085784415154651577",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085633360874102955",
+   "handle": "Tesla",
+   "t": "2026-08-07T07:45:17.000Z",
+   "text": "RT @teslaeurope: FSD Supervised has been trained &amp; tested on 2.2 million km across 19 EU countries, handling edge cases most people wouldn’…",
+   "url": "https://x.com/Tesla/status/2085633360874102955",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085455288090689883",
+   "handle": "Tesla",
+   "t": "2026-08-06T19:57:41.000Z",
+   "text": "RT @cybertruck: Cybertruck &amp; FSD Supervised win over lifelong car guy",
+   "url": "https://x.com/Tesla/status/2085455288090689883",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440737299280056",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:59:52.000Z",
+   "text": "RT @wholemars: Tesla Self-Driving 14.2.2.6 in Amsterdam at night\n\nThe diversity of driving scenarios this model can handle blows my mind ht…",
+   "url": "https://x.com/Tesla/status/2085440737299280056",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440421950529650",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:58:36.000Z",
+   "text": "RT @elonmusk: Terafab https://t.co/ot8vASZnBc",
+   "url": "https://x.com/Tesla/status/2085440421950529650",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085440393861292496",
+   "handle": "Tesla",
+   "t": "2026-08-06T18:58:30.000Z",
+   "text": "RT @tesla_na: Our goal is for no Tesla battery to end up in a landfill.\n\nAcross our US operations, we’re recovering more than 90% of key ba…",
+   "url": "https://x.com/Tesla/status/2085440393861292496",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085374261980696845",
+   "handle": "Tesla",
+   "t": "2026-08-06T14:35:43.000Z",
+   "text": "RT @SpaceX: The foundations for an exciting future are being built in Texas. Next up: Terafab → https://t.co/jGg52Zhn5I https://t.co/SNfSXN…",
+   "url": "https://x.com/Tesla/status/2085374261980696845",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085365278276284803",
+   "handle": "Tesla",
+   "t": "2026-08-06T14:00:01.000Z",
+   "text": "Terafab will be built in Grimes County, Texas\n\nIn April, we broke ground on our research fab on the North Campus of Giga Texas – the precursor to Terafab.\n\nBoth Tesla &amp; SpaceX will need far more chips than current &amp; future global production can supply.\n\nThis is why we're building https://t.co/je4jKXuQrY",
+   "url": "https://x.com/Tesla/status/2085365278276284803",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085174994485571601",
+   "handle": "boringcompany",
+   "t": "2026-08-06T01:23:54.000Z",
+   "text": "Prufrock-MB1 and Prufrock-MB2 mining  at the same time in Nashville.\n\nTunnels are side-by-side, currently separated by ~20 feet laterally. https://t.co/mJKE1grCJB",
+   "url": "https://x.com/boringcompany/status/2085174994485571601",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2085096173359243386",
+   "handle": "Tesla",
+   "t": "2026-08-05T20:10:41.000Z",
+   "text": "The brain vs the body https://t.co/prKUqYTYb0",
+   "url": "https://x.com/Tesla/status/2085096173359243386",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084639452941414666",
+   "handle": "boringcompany",
+   "t": "2026-08-04T13:55:50.000Z",
+   "text": "RT @Mike__Baier: One of the more novel pieces of equipment we run is The Monster — conceived, designed, and built right here in Bastrop.\nIt…",
+   "url": "https://x.com/boringcompany/status/2084639452941414666",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084426387948290127",
+   "handle": "Tesla",
+   "t": "2026-08-03T23:49:12.000Z",
+   "text": "Humans can't look everywhere at once, but FSD Supervised can",
+   "url": "https://x.com/Tesla/status/2084426387948290127",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084417810818617350",
+   "handle": "boringcompany",
+   "t": "2026-08-03T23:15:07.000Z",
+   "text": "https://t.co/fHLiVEZ5Nj",
+   "url": "https://x.com/boringcompany/status/2084417810818617350",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084417577615610232",
+   "handle": "Starlink",
+   "t": "2026-08-03T23:14:11.000Z",
+   "text": "Starlink provides the reliable connectivity needed to run company payroll even in the most remote locations",
+   "url": "https://x.com/Starlink/status/2084417577615610232",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2084417205593141471",
+   "handle": "boringcompany",
+   "t": "2026-08-03T23:12:43.000Z",
+   "text": "Vegas Loop Station at SAHARA Las Vegas is open!  \n\n@SAHARALasVegas",
+   "url": "https://x.com/boringcompany/status/2084417205593141471",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2083789039648268774",
+   "handle": "boringcompany",
+   "t": "2026-08-02T05:36:36.000Z",
+   "text": "Midnight on Saturday at Boring Factory in Bastrop, TX!  \n\nTeam is welding Prufrock-MB3, which ships to Nashville in September. https://t.co/Wu7EjimvCL",
+   "url": "https://x.com/boringcompany/status/2083789039648268774",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2083624518862684644",
+   "handle": "Starlink",
+   "t": "2026-08-01T18:42:51.000Z",
+   "text": "Starlink enables fast, reliable connectivity where traditional infrastructure does not exist 🛰️🏔️",
+   "url": "https://x.com/Starlink/status/2083624518862684644",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2083289308178342081",
+   "handle": "boringcompany",
+   "t": "2026-07-31T20:30:51.000Z",
+   "text": "RT @FutureJurvetson: Just went for a Boring drive  ⚫️\nThe game controller interface makes it easy for beginners. The Mission Control room f…",
+   "url": "https://x.com/boringcompany/status/2083289308178342081",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405473711313358",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:31.000Z",
+   "text": "Neuralink devices are investigational and have not been approved by the FDA or other regulatory authorities. This video features voluntary clinical trial participants sharing their personal experiences, which may not reflect all participants or future outcomes.",
+   "url": "https://x.com/neuralink/status/2080405473711313358",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405471299551630",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:31.000Z",
+   "text": "We're studying how participants can navigate real-world environments using this system.\n\nThere’s more to do, but this provides a glimpse into how Neuralink can help restore independent mobility for people with paralysis. https://t.co/DarvfCCv4W",
+   "url": "https://x.com/neuralink/status/2080405471299551630",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405469407932557",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:30.000Z",
+   "text": "Our participants see a live video feed from a wheelchair mounted camera. As they move the cursor with their thoughts, they can drive forward, reverse, steer, and even adjust seating positions. https://t.co/mlfVQJS5tO",
+   "url": "https://x.com/neuralink/status/2080405469407932557",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405467193360585",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:30.000Z",
+   "text": "A machine learning model maps that neural activity to a computer cursor moving up, down, left, and right. The result is a decoding algorithm that enables the participant to control the cursor with their thoughts. https://t.co/HqFfPyyruJ",
+   "url": "https://x.com/neuralink/status/2080405467193360585",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405465490456693",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:29.000Z",
+   "text": "The Neuralink implant has over 1,000 electrodes sitting across over 100 threads, each thinner than a human hair and inserted into the motor cortex by our surgical robot. The electrodes record the activity of neurons that fire as a participant intends to move. https://t.co/La2oEgi9J0",
+   "url": "https://x.com/neuralink/status/2080405465490456693",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080405463649100114",
+   "handle": "neuralink",
+   "t": "2026-07-23T21:31:29.000Z",
+   "text": "We've been exploring how clinical trial participants can control a powered wheelchair — with their minds.\n\nHere's how we’re doing it 🧵 https://t.co/na5XSNQmnt",
+   "url": "https://x.com/neuralink/status/2080405463649100114",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2080087667119898780",
+   "handle": "Tesla",
+   "t": "2026-07-23T00:28:40.000Z",
+   "text": "FSD Supervised helps save lives https://t.co/3P7URqnQgO",
+   "url": "https://x.com/Tesla/status/2080087667119898780",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2079040141252079776",
+   "handle": "boringcompany",
+   "t": "2026-07-20T03:06:11.000Z",
+   "text": "Thanks to @farzyness for a great day in Vegas Loop.  Come back anytime - was our pleasure hosting you. \n\nOur favorite quote:\n“So we are going to {the Encore Resort} right there…in less than one minute…in a self-driving car. That sounds cool.”  We agree!",
+   "url": "https://x.com/boringcompany/status/2079040141252079776",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078700742899277932",
+   "handle": "boringcompany",
+   "t": "2026-07-19T04:37:32.000Z",
+   "text": "Part 1 of the Boring Factory tour:\n\nhttps://t.co/vtW8ldvljP",
+   "url": "https://x.com/boringcompany/status/2078700742899277932",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078700588393705958",
+   "handle": "boringcompany",
+   "t": "2026-07-19T04:36:55.000Z",
+   "text": "Part 2 of the 3+ hour Boring Factory tour. \n\nEspecially love when John drives a loaded 40,000+ lb Liner Truck with a PS5 controller (1:13:35). \n\nThanks to @teslaownersSV for spending the day with us!",
+   "url": "https://x.com/boringcompany/status/2078700588393705958",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2078532047547834540",
+   "handle": "boringcompany",
+   "t": "2026-07-18T17:27:12.000Z",
+   "text": "In-depth Vegas Loop tour - thanks for visiting!",
+   "url": "https://x.com/boringcompany/status/2078532047547834540",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2074964131082596734",
+   "handle": "boringcompany",
+   "t": "2026-07-08T21:09:34.000Z",
+   "text": "TBC is hiring for the Global Operations Control Center in Bastrop, Texas. \n\nHere, the team operates and monitors boring machines in Bastrop, Las Vegas, Nashville, and soon Dubai. 24/7!\n\nApply here!\nhttps://t.co/ZHKeRCg4Bb https://t.co/fGvcpgAtJ8",
+   "url": "https://x.com/boringcompany/status/2074964131082596734",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2073072460761808912",
+   "handle": "boringcompany",
+   "t": "2026-07-03T15:52:45.000Z",
+   "text": "Precast concrete operation at TBC Dubai. The first phase of Dubai Loop will utilize ~25,000 segments, each weighing ~4,000 pounds.  Total tunnel weight: ~100 million pounds! https://t.co/QPvOYGHq67",
+   "url": "https://x.com/boringcompany/status/2073072460761808912",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2072026728222834787",
+   "handle": "neuralink",
+   "t": "2026-06-30T18:37:23.000Z",
+   "text": "This first-of-its-kind procedure was performed at @UHN Toronto Western Hospital as part of our clinical trials. The participant was controlling a cursor with their thoughts within an hour of surgery, and recovery is progressing as expected.\n\nNeuralink devices are investigational",
+   "url": "https://x.com/neuralink/status/2072026728222834787",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2072026726222168094",
+   "handle": "neuralink",
+   "t": "2026-06-30T18:37:22.000Z",
+   "text": "We like to say “the best step is no step” and deleting the durectomy takes one of the most delicate manual steps out of the procedure. This potentially means a safer, more repeatable surgery, and a real path to scaling Neuralink to the many people who could benefit.",
+   "url": "https://x.com/neuralink/status/2072026726222168094",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2072026724099866974",
+   "handle": "neuralink",
+   "t": "2026-06-30T18:37:22.000Z",
+   "text": "Performing micron-precision insertions under these conditions took extensive engineering work and preclinical study to develop and validate advanced transdural imaging and insertion techniques. https://t.co/Y39QvJpc9L",
+   "url": "https://x.com/neuralink/status/2072026724099866974",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2072026721235181633",
+   "handle": "neuralink",
+   "t": "2026-06-30T18:37:21.000Z",
+   "text": "This isn't easy. The dura can be over 10x thicker than our electrode threads, which are thinner than a human hair. The brain beneath it is constantly moving, and the membrane hides the very blood vessels we need to avoid. https://t.co/tYZvtZl4Sl",
+   "url": "https://x.com/neuralink/status/2072026721235181633",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2072026718467166512",
+   "handle": "neuralink",
+   "t": "2026-06-30T18:37:20.000Z",
+   "text": "The dura is the brain's armor: a membrane so tough that a surgeon normally cuts through it with a scalpel. For the first time in our clinical trials, we inserted the electrode threads of our implant straight through the dura and into the cortex, keeping the dura intact.\n\nHere's https://t.co/Sw2928iXxC",
+   "url": "https://x.com/neuralink/status/2072026718467166512",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2071388998019465264",
+   "handle": "boringcompany",
+   "t": "2026-06-29T00:23:16.000Z",
+   "text": "Thanks to @secduffy for visiting Nashville to see progress on Music City Loop!\n\nTBC is honored to work alongside @USDOT to build inspiring and safe infrastructure in the USA.",
+   "url": "https://x.com/boringcompany/status/2071388998019465264",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2058222522215063708",
+   "handle": "boringcompany",
+   "t": "2026-05-23T16:24:23.000Z",
+   "text": "See how Prufrock continuously mines - pushing and building at the same time. \nThe machines, from Las Vegas to Dubai, are remotely controlled from our Bastrop Operations Center.\n\nThese advances help TBC deliver more miles each year in the battle against soul-destroying traffic. https://t.co/Cy7CHptJzz",
+   "url": "https://x.com/boringcompany/status/2058222522215063708",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2057943189181407505",
+   "handle": "neuralink",
+   "t": "2026-05-22T21:54:25.000Z",
+   "text": "Neuralink devices are investigational and not FDA approved. This video features voluntary clinical trial participants sharing their personal experiences, which may not reflect all participants or future outcomes.",
+   "url": "https://x.com/neuralink/status/2057943189181407505",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2057943187746849002",
+   "handle": "neuralink",
+   "t": "2026-05-22T21:54:25.000Z",
+   "text": "Our goal at Neuralink is to restore abilities that were thought to be lost forever due to injury, accident, or disease.\n\nSee how Audrey, who is paralyzed due to spinal cord injury, uses her brain-computer interface to play video games with her mind. https://t.co/I90O541lww",
+   "url": "https://x.com/neuralink/status/2057943187746849002",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2057222232133210327",
+   "handle": "neuralink",
+   "t": "2026-05-20T22:09:36.000Z",
+   "text": "Neuralink devices are investigational and not FDA approved. This video features voluntary clinical trial participants sharing their personal experiences, which may not reflect all participants or future outcomes.",
+   "url": "https://x.com/neuralink/status/2057222232133210327",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2057222230807830948",
+   "handle": "neuralink",
+   "t": "2026-05-20T22:09:35.000Z",
+   "text": "“That first signature resembled my actual, physical handwriting.” https://t.co/8BEsFgkm7R",
+   "url": "https://x.com/neuralink/status/2057222230807830948",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2055351350381175186",
+   "handle": "neuralink",
+   "t": "2026-05-15T18:15:23.000Z",
+   "text": "Neuralink devices are investigational and not FDA approved. This video features voluntary clinical trial participants sharing their personal experiences, which may not reflect all participants or future outcomes.",
+   "url": "https://x.com/neuralink/status/2055351350381175186",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2055351348728668340",
+   "handle": "neuralink",
+   "t": "2026-05-15T18:15:22.000Z",
+   "text": "After a car accident left her paralyzed from the neck down, Audrey didn’t think she would be able to draw or paint again.\n\n20 years later, she became the first female participant in our clinical trials. Now, she uses her brain-computer interface to create art with her mind. https://t.co/mRkJMDpgrM",
+   "url": "https://x.com/neuralink/status/2055351348728668340",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2052866339287519594",
+   "handle": "neuralink",
+   "t": "2026-05-08T21:40:50.000Z",
+   "text": "Neuralink devices are investigational and not FDA approved.",
+   "url": "https://x.com/neuralink/status/2052866339287519594",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2052866337823682960",
+   "handle": "neuralink",
+   "t": "2026-05-08T21:40:50.000Z",
+   "text": "The needle grasps and inserts each electrode thread of our implant into the brain.\n\nWe've built the technology to produce these needles in-house, using lasers to mill features invisible to the naked eye. https://t.co/29cvtLjlXo",
+   "url": "https://x.com/neuralink/status/2052866337823682960",
+   "tier": "INTERNAL"
+  },
+  {
+   "id": "2052124940254450145",
+   "handle": "neuralink",
+   "t": "2026-05-06T20:34:47.000Z",
+   "text": "Neuralink devices are investigational and not FDA approved. This video features voluntary clinical trial participants sharing their personal experiences, which may not reflect all participants or future outcomes.",
+   "url": "https://x.com/neuralink/status/2052124940254450145",
+   "tier": "INTERNAL"
+  }
+ ]
+}
