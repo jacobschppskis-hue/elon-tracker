@@ -62,6 +62,8 @@ jobs:
         continue-on-error: true
         env:
           HARVEST_CONTACT: ${{ vars.HARVEST_CONTACT || 'elon-tracker maintainer' }}
+          # Optional. Empty unless the repository has this secret; see harvest/run.mjs.
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
         run: node harvest/run.mjs
 
       # Durable store. Orphan branch, single amended commit, force pushed, so

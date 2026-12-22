@@ -12,7 +12,14 @@ export const BROWSER_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36';
 
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* A task's time limit, set by run.mjs. Past it, get() gives up at once instead of
+   retrying, so one dead source cannot use up the whole run. */
+let deadline = Infinity;
+export const setDeadline = (ms) => { deadline = ms == null ? Infinity : Date.now() + ms; };
+
+/* Waits, but never past the current task's time limit. */
+export const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, Math.min(ms, deadline - Date.now()))));
 
 /**
  * Fetch with retries and backoff. Returns null rather than throwing, because a
@@ -23,8 +30,13 @@ export async function get(
   { ua = UA, tries = 3, timeoutMs = 30000, json = true, headers = {}, retryOn403 = false } = {}
 ) {
   for (let i = 0; i < tries; i++) {
+    const left = deadline - Date.now();
+    if (left <= 0) {
+      console.warn(`  out of time for this task, skipping ${new URL(url).host}`);
+      return null;
+    }
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), timeoutMs);
+    const timer = setTimeout(() => ctl.abort(), Math.min(timeoutMs, left));
     try {
       const res = await fetch(url, {
         signal: ctl.signal,
@@ -46,7 +58,7 @@ export async function get(
       clearTimeout(timer);
       const wait = 2000 * Math.pow(2, i);
       console.warn(`  attempt ${i + 1}/${tries} failed (${e.message}); waiting ${wait}ms`);
-      if (i < tries - 1) await sleep(wait);
+      if (i < tries - 1 && Date.now() + wait < deadline) await sleep(wait);
     }
   }
   return null;

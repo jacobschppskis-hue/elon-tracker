@@ -9,7 +9,7 @@
 
    Every task is independent. One dead source never fails the run. */
 
-import { get, writeJSON, readJSON, snowflakeToDate, looksFresh, sleep, UA, BROWSER_UA, nowISO } from './lib.mjs';
+import { get, setDeadline, writeJSON, readJSON, snowflakeToDate, looksFresh, sleep, UA, BROWSER_UA, nowISO } from './lib.mjs';
 
 const OUT = 'data';
 const results = [];
@@ -17,17 +17,25 @@ const results = [];
 /* ONLY=posts:elonmusk,markets runs just those tasks, for a quick refresh. */
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 
-async function task(name, fn) {
+/* Each task gets a time limit (three minutes unless it says otherwise). The
+   workflow stops the harvest at 14 minutes. Before this limit, a quote source that
+   hung used 8 of them on every run, and whatever came after it never updated. */
+async function task(name, fn, { maxMs = 180000 } = {}) {
   if (ONLY.length && !ONLY.includes(name)) return;
   process.stdout.write(`\n[${name}]\n`);
   const t0 = Date.now();
+  setDeadline(maxMs);
   try {
     const r = await fn();
     results.push({ name, ok: r !== false, ms: Date.now() - t0 });
   } catch (e) {
     console.warn(`  FAILED: ${e.message}`);
     results.push({ name, ok: false, ms: Date.now() - t0, error: e.message });
+  } finally {
+    setDeadline(null);
   }
+  /* Written after every task, so a run that is cut short still says how far it got. */
+  if (!ONLY.length) await writeJSON(`${OUT}/health.json`, { at: nowISO(), tasks: results });
 }
 
 /* ---------------- Starlink ----------------
@@ -53,106 +61,6 @@ await task('starlink', async () => {
     objects: sats.length,
     shells: Object.fromEntries(Object.entries(shells).sort((a, b) => b[1] - a[1]).slice(0, 8)),
     source: 'celestrak.org GP element set',
-  });
-});
-
-/* ---------------- Markets ----------------
-   No keyless equity source sends CORS, so quotes must come from here.
-   Yahoo's batch spark endpoint covers every ticker in one request; Nasdaq is
-   the fallback. Both are delayed, and the UI labels them as such. */
-
-const TICKERS = ['TSLA', 'SPCX', 'INTC', 'TSM', 'NVDA', 'AMAT', 'ASML', 'SPY', 'QQQ'];
-
-await task('markets', async () => {
-  let quotes = null;
-
-  /* doctor.mjs found the browser UA gets throttled here while the contact UA
-     succeeds, so try that first and fall back rather than assuming either. */
-  const sparkUrl = `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${TICKERS.join(',')}&range=1d&interval=5m`;
-  let spark = await get(sparkUrl, { ua: UA, tries: 2 });
-  if (!spark) spark = await get(sparkUrl, { ua: BROWSER_UA, tries: 2 });
-  if (spark && typeof spark === 'object') {
-    quotes = {};
-    for (const [sym, v] of Object.entries(spark)) {
-      const c = v?.close?.filter?.((x) => x != null) || [];
-      const prev = v?.previousClose ?? v?.chartPreviousClose;
-      const last = c.length ? c[c.length - 1] : null;
-      if (last == null) continue;
-      quotes[sym] = {
-        price: last,
-        prevClose: prev ?? null,
-        changePct: prev ? ((last - prev) / prev) * 100 : null,
-        spark: c.filter((_, i) => i % 3 === 0).slice(-40),
-      };
-    }
-    if (!Object.keys(quotes).length) quotes = null;
-  }
-
-  if (!quotes) {
-    console.warn('  Yahoo unavailable, falling back to Nasdaq per-symbol');
-    quotes = {};
-    for (const t of TICKERS.slice(0, 5)) {
-      const j = await get(`https://api.nasdaq.com/api/quote/${t}/info?assetclass=stocks`, {
-        ua: BROWSER_UA,
-      });
-      const d = j?.data;
-      if (!d) continue;
-      const num = (s) => Number(String(s || '').replace(/[$,%]/g, '')) || null;
-      quotes[t] = {
-        price: num(d.primaryData?.lastSalePrice),
-        changePct: num(d.primaryData?.percentageChange),
-        prevClose: null,
-        spark: [],
-      };
-      await sleep(1200);
-    }
-  }
-
-  if (!Object.keys(quotes).length) return false;
-
-  /* Six months of daily closes, so each quote can be read as a line and as
-     "up or down since June" rather than as one bare number. Nasdaq's history
-     endpoint is keyless. Fetched at most once a day per ticker; the previous
-     run's history is carried forward otherwise. */
-  const prevM = await readJSON(`${OUT}/markets.json`, {});
-  const today = nowISO().slice(0, 10);
-  const from = new Date(Date.now() - 190 * 864e5).toISOString().slice(0, 10);
-  for (const t of Object.keys(quotes)) {
-    const old = prevM.quotes?.[t];
-    if (old?.history?.length > 20 && old.historyAt === today) {
-      quotes[t].history = old.history;
-      quotes[t].historyAt = old.historyAt;
-      continue;
-    }
-    const cls = t === 'SPY' || t === 'QQQ' ? 'etf' : 'stocks';
-    const h = await get(
-      `https://api.nasdaq.com/api/quote/${t}/historical?assetclass=${cls}&fromdate=${from}&todate=${today}&limit=200`,
-      { ua: BROWSER_UA, tries: 2 }
-    );
-    const rows = h?.data?.tradesTable?.rows || [];
-    const hist = rows
-      .map((r) => {
-        const [mm, dd, yy] = String(r.date).split('/');
-        return { d: `${yy}-${mm}-${dd}`, c: Number(String(r.close).replace(/[$,]/g, '')) };
-      })
-      .filter((r) => r.c > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.d))
-      .sort((a, b) => a.d.localeCompare(b.d));
-    if (hist.length > 20) {
-      quotes[t].history = hist;
-      quotes[t].historyAt = today;
-      console.log(`  ${t}: ${hist.length} daily closes from ${hist[0].d}`);
-    } else if (old?.history) {
-      quotes[t].history = old.history;
-      quotes[t].historyAt = old.historyAt;
-    }
-    await sleep(900);
-  }
-
-  await writeJSON(`${OUT}/markets.json`, {
-    at: nowISO(),
-    delayed: true,
-    note: 'Delayed quotes. Not real time. Never presented as real time.',
-    quotes,
   });
 });
 
@@ -745,98 +653,6 @@ await task('starbase', async () => {
   });
 });
 
-/* ---------------- GDELT news tone and volume ----------------
-   Moved here from the browser deliberately.
-
-   GDELT allows one request every 5 seconds PER IP, and its throttled reply is a
-   429 with no CORS header, so a browser reports a rate limit as "unreachable".
-   Two tabs open on one home connection are enough to knock an axis offline,
-   which made the state panel look broken when it was not.
-
-   Fetching once here and serving a static file removes the failure mode
-   entirely: one request per 15 minutes regardless of how many people are
-   looking. The browser keeps a direct GDELT path as a fallback for a fresh
-   clone with no harvester. */
-
-/* The documented limit is one request per 5 seconds, but a busy IP earns a
-   longer penalty than that: after a burst of testing, a 6.5 second gap kept
-   failing while a 45 second cooldown recovered immediately. The harvester runs
-   every 15 minutes and has time to be patient, so back off generously rather
-   than giving up and leaving an axis dark. */
-const GDELT_GAP = 8000;
-
-async function gdelt(mode, query, timespan) {
-  const url =
-    `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}` +
-    `&mode=${mode}&format=json&timespan=${timespan}`;
-  for (let i = 0; i < 4; i++) {
-    const j = await get(url, { ua: BROWSER_UA, tries: 1, timeoutMs: 45000 });
-    if (j && typeof j === 'object') return j;
-    const wait = GDELT_GAP * Math.pow(2, i); // 8s, 16s, 32s, then give up
-    console.warn(`  ${mode}: throttled, waiting ${wait / 1000}s`);
-    await sleep(wait);
-  }
-  return null;
-}
-
-await task('gdelt', async () => {
-  const toDate = (s) => {
-    const m = String(s || '').match(/^(\d{4})(\d{2})(\d{2})T?(\d{2})?(\d{2})?/);
-    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))).toISOString() : null;
-  };
-  const series = (j) =>
-    (j?.timeline?.[0]?.data || []).map((p) => ({ date: toDate(p.date), value: Number(p.value) }));
-
-  const tone = await gdelt('timelinetone', '"elon musk"', '12m');
-  await sleep(GDELT_GAP);
-  const vol = await gdelt('timelinevol', '"elon musk"', '12m');
-  await sleep(GDELT_GAP);
-  const arts = await gdelt('artlist&maxrecords=12&sort=datedesc', '"elon musk"', '2d');
-
-  const seen = new Set();
-  const articles = [];
-  for (const a of arts?.articles || []) {
-    const t = (a.title || '').trim();
-    const k = t.toLowerCase().slice(0, 60);
-    if (!t || seen.has(k)) continue;
-    seen.add(k);
-    articles.push({ title: t, url: a.url, domain: a.domain, seen: toDate(a.seendate) });
-  }
-
-  /* Never let a throttled run destroy a good one. A failed fetch used to write
-     an empty array over a year of tone history, which is worse than not writing
-     at all: the axis would go dark until a later run happened to succeed.
-     Each series is kept only if the new fetch actually returned something. */
-  const prev = await readJSON(`${OUT}/gdelt.json`, {});
-  const keep = (fresh, old, name) => {
-    const f = series(fresh);
-    if (f.length) return { data: f, from: 'fresh' };
-    if (old?.length) {
-      console.warn(`  ${name}: throttled, keeping ${old.length} points from the last good run`);
-      return { data: old, from: 'retained' };
-    }
-    return { data: [], from: 'none' };
-  };
-
-  const toneOut = keep(tone, prev.tone, 'timelinetone');
-  const volOut = keep(vol, prev.volume, 'timelinevol');
-  const artOut = articles.length ? articles : prev.articles || [];
-
-  if (!toneOut.data.length && !volOut.data.length && !artOut.length) return false;
-
-  await writeJSON(`${OUT}/gdelt.json`, {
-    at: nowISO(),
-    toneAt: toneOut.from === 'fresh' ? nowISO() : prev.toneAt || null,
-    volumeAt: volOut.from === 'fresh' ? nowISO() : prev.volumeAt || null,
-    retained: [toneOut, volOut].some((x) => x.from === 'retained'),
-    tone: toneOut.data,
-    volume: volOut.data,
-    articles: artOut,
-    source: 'GDELT DOC 2.0',
-  });
-  return toneOut.from !== 'none' || volOut.from !== 'none';
-});
-
 /* ---------------- Neuralink clinical trials ----------------
    The only hard, dated, official record of Neuralink's progress. Everything
    else about it is a claim on a stage. */
@@ -997,9 +813,217 @@ await task('launches', async () => {
   });
 });
 
-/* ---------------- run report ---------------- */
+/* The two sources most often throttled go last, so a bad day for them costs
+   nothing else. */
 
-if (!ONLY.length) await writeJSON(`${OUT}/health.json`, { at: nowISO(), tasks: results });
+/* ---------------- Markets ----------------
+   No keyless equity source sends CORS, so quotes must come from here.
+   Yahoo's batch spark endpoint covers every ticker in one request; Nasdaq is
+   the fallback. Both are delayed, and the UI labels them as such. */
+
+const TICKERS = ['TSLA', 'SPCX', 'INTC', 'TSM', 'NVDA', 'AMAT', 'ASML', 'SPY', 'QQQ'];
+
+await task('markets', async () => {
+  let quotes = null;
+
+  /* Optional: a free Finnhub key, stored as the FINNHUB_KEY repository secret. It is
+     the only quote source here that is meant to be called from a server. Without
+     it, or when it fails, the keyless sources below are tried as before. */
+  const key = process.env.FINNHUB_KEY;
+  if (key) {
+    const got = {};
+    for (const t of TICKERS) {
+      const q = await get(`https://finnhub.io/api/v1/quote?symbol=${t}`, { tries: 2, timeoutMs: 8000, headers: { 'X-Finnhub-Token': key } });
+      if (q?.c > 0) got[t] = { price: q.c, prevClose: q.pc || null, changePct: q.dp ?? null, spark: [] };
+    }
+    if (Object.keys(got).length) quotes = got;
+  }
+
+  /* doctor.mjs found the browser UA gets throttled here while the contact UA
+     succeeds, so try that first and fall back rather than assuming either. */
+  const sparkUrl = `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${TICKERS.join(',')}&range=1d&interval=5m`;
+  let spark = quotes ? null : await get(sparkUrl, { ua: UA, tries: 2, timeoutMs: 10000 });
+  if (!quotes && !spark) spark = await get(sparkUrl, { ua: BROWSER_UA, tries: 2, timeoutMs: 10000 });
+  if (spark && typeof spark === 'object') {
+    quotes = {};
+    for (const [sym, v] of Object.entries(spark)) {
+      const c = v?.close?.filter?.((x) => x != null) || [];
+      const prev = v?.previousClose ?? v?.chartPreviousClose;
+      const last = c.length ? c[c.length - 1] : null;
+      if (last == null) continue;
+      quotes[sym] = {
+        price: last,
+        prevClose: prev ?? null,
+        changePct: prev ? ((last - prev) / prev) * 100 : null,
+        spark: c.filter((_, i) => i % 3 === 0).slice(-40),
+      };
+    }
+    if (!Object.keys(quotes).length) quotes = null;
+  }
+
+  if (!quotes) {
+    console.warn('  Yahoo unavailable, falling back to Nasdaq per-symbol');
+    quotes = {};
+    for (const t of TICKERS.slice(0, 5)) {
+      const j = await get(`https://api.nasdaq.com/api/quote/${t}/info?assetclass=stocks`, {
+        ua: BROWSER_UA,
+        tries: 1,
+        timeoutMs: 8000,
+      });
+      const d = j?.data;
+      if (!d) continue;
+      const num = (s) => Number(String(s || '').replace(/[$,%]/g, '')) || null;
+      quotes[t] = {
+        price: num(d.primaryData?.lastSalePrice),
+        changePct: num(d.primaryData?.percentageChange),
+        prevClose: null,
+        spark: [],
+      };
+      await sleep(1200);
+    }
+  }
+
+  if (!Object.keys(quotes).length) return false;
+
+  /* Six months of daily closes, so each quote can be read as a line and as
+     "up or down since June" rather than as one bare number. Nasdaq's history
+     endpoint is keyless. Fetched at most once a day per ticker; the previous
+     run's history is carried forward otherwise. */
+  const prevM = await readJSON(`${OUT}/markets.json`, {});
+  const today = nowISO().slice(0, 10);
+  const from = new Date(Date.now() - 190 * 864e5).toISOString().slice(0, 10);
+  for (const t of Object.keys(quotes)) {
+    const old = prevM.quotes?.[t];
+    if (old?.history?.length > 20 && old.historyAt === today) {
+      quotes[t].history = old.history;
+      quotes[t].historyAt = old.historyAt;
+      continue;
+    }
+    const cls = t === 'SPY' || t === 'QQQ' ? 'etf' : 'stocks';
+    const h = await get(
+      `https://api.nasdaq.com/api/quote/${t}/historical?assetclass=${cls}&fromdate=${from}&todate=${today}&limit=200`,
+      { ua: BROWSER_UA, tries: 1, timeoutMs: 8000 }
+    );
+    const rows = h?.data?.tradesTable?.rows || [];
+    const hist = rows
+      .map((r) => {
+        const [mm, dd, yy] = String(r.date).split('/');
+        return { d: `${yy}-${mm}-${dd}`, c: Number(String(r.close).replace(/[$,]/g, '')) };
+      })
+      .filter((r) => r.c > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.d))
+      .sort((a, b) => a.d.localeCompare(b.d));
+    if (hist.length > 20) {
+      quotes[t].history = hist;
+      quotes[t].historyAt = today;
+      console.log(`  ${t}: ${hist.length} daily closes from ${hist[0].d}`);
+    } else if (old?.history) {
+      quotes[t].history = old.history;
+      quotes[t].historyAt = old.historyAt;
+    }
+    await sleep(900);
+  }
+
+  await writeJSON(`${OUT}/markets.json`, {
+    at: nowISO(),
+    delayed: true,
+    note: 'Delayed quotes. Not real time. Never presented as real time.',
+    quotes,
+  });
+}, { maxMs: 60000 });
+
+/* ---------------- GDELT news tone and volume ----------------
+   Moved here from the browser deliberately.
+
+   GDELT allows one request every 5 seconds PER IP, and its throttled reply is a
+   429 with no CORS header, so a browser reports a rate limit as "unreachable".
+   Two tabs open on one home connection are enough to knock an axis offline,
+   which made the state panel look broken when it was not.
+
+   Fetching once here and serving a static file removes the failure mode
+   entirely: one request per 15 minutes regardless of how many people are
+   looking. The browser keeps a direct GDELT path as a fallback for a fresh
+   clone with no harvester. */
+
+/* The documented limit is one request per 5 seconds, but a busy IP earns a
+   longer penalty than that: after a burst of testing, a 6.5 second gap kept
+   failing while a 45 second cooldown recovered immediately. The harvester runs
+   every 15 minutes and has time to be patient, so back off generously rather
+   than giving up and leaving an axis dark. */
+const GDELT_GAP = 8000;
+
+async function gdelt(mode, query, timespan) {
+  const url =
+    `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}` +
+    `&mode=${mode}&format=json&timespan=${timespan}`;
+  for (let i = 0; i < 4; i++) {
+    const j = await get(url, { ua: BROWSER_UA, tries: 1, timeoutMs: 45000 });
+    if (j && typeof j === 'object') return j;
+    const wait = GDELT_GAP * Math.pow(2, i); // 8s, 16s, 32s, then give up
+    console.warn(`  ${mode}: throttled, waiting ${wait / 1000}s`);
+    await sleep(wait);
+  }
+  return null;
+}
+
+await task('gdelt', async () => {
+  const toDate = (s) => {
+    const m = String(s || '').match(/^(\d{4})(\d{2})(\d{2})T?(\d{2})?(\d{2})?/);
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))).toISOString() : null;
+  };
+  const series = (j) =>
+    (j?.timeline?.[0]?.data || []).map((p) => ({ date: toDate(p.date), value: Number(p.value) }));
+
+  const tone = await gdelt('timelinetone', '"elon musk"', '12m');
+  await sleep(GDELT_GAP);
+  const vol = await gdelt('timelinevol', '"elon musk"', '12m');
+  await sleep(GDELT_GAP);
+  const arts = await gdelt('artlist&maxrecords=12&sort=datedesc', '"elon musk"', '2d');
+
+  const seen = new Set();
+  const articles = [];
+  for (const a of arts?.articles || []) {
+    const t = (a.title || '').trim();
+    const k = t.toLowerCase().slice(0, 60);
+    if (!t || seen.has(k)) continue;
+    seen.add(k);
+    articles.push({ title: t, url: a.url, domain: a.domain, seen: toDate(a.seendate) });
+  }
+
+  /* Never let a throttled run destroy a good one. A failed fetch used to write
+     an empty array over a year of tone history, which is worse than not writing
+     at all: the axis would go dark until a later run happened to succeed.
+     Each series is kept only if the new fetch actually returned something. */
+  const prev = await readJSON(`${OUT}/gdelt.json`, {});
+  const keep = (fresh, old, name) => {
+    const f = series(fresh);
+    if (f.length) return { data: f, from: 'fresh' };
+    if (old?.length) {
+      console.warn(`  ${name}: throttled, keeping ${old.length} points from the last good run`);
+      return { data: old, from: 'retained' };
+    }
+    return { data: [], from: 'none' };
+  };
+
+  const toneOut = keep(tone, prev.tone, 'timelinetone');
+  const volOut = keep(vol, prev.volume, 'timelinevol');
+  const artOut = articles.length ? articles : prev.articles || [];
+
+  if (!toneOut.data.length && !volOut.data.length && !artOut.length) return false;
+
+  await writeJSON(`${OUT}/gdelt.json`, {
+    at: nowISO(),
+    toneAt: toneOut.from === 'fresh' ? nowISO() : prev.toneAt || null,
+    volumeAt: volOut.from === 'fresh' ? nowISO() : prev.volumeAt || null,
+    retained: [toneOut, volOut].some((x) => x.from === 'retained'),
+    tone: toneOut.data,
+    volume: volOut.data,
+    articles: artOut,
+    source: 'GDELT DOC 2.0',
+  });
+  return toneOut.from !== 'none' || volOut.from !== 'none';
+}, { maxMs: 240000 });
+
+/* ---------------- run report ---------------- */
 
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} tasks produced data`);
