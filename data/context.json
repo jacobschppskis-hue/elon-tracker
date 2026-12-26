@@ -1,0 +1,694 @@
+{
+ "at": "2026-12-26T09:03:13.121Z",
+ "note": "What each of his posts was answering or quoting, from X's public single-post endpoint. Other people's text is clipped.",
+ "ctx": {
+  "2128144099165491310": {
+   "kind": "own",
+   "to": null,
+   "likes": 3502,
+   "replies": 208,
+   "media": 1
+  },
+  "2115324467295756543": {
+   "kind": "quote",
+   "to": {
+    "handle": "xdNiBoR",
+    "name": "Robin",
+    "text": "In a comment to the FAA, SpaceX says it wants to launch 10,000 times per year. \n\nThe FAA asked for input on where to build new spaceports and how to give rocket launches priority in US airspace. They're preparing for 10,000 launches a year by 2035.\n\nSpaceX replied that rockets",
+    "url": "https://x.com/xdNiBoR/status/2115179387494465821"
+   },
+   "likes": 15344,
+   "replies": 1062,
+   "media": 0
+  },
+  "2112660557073379683": {
+   "kind": "own",
+   "to": null,
+   "likes": 4954,
+   "replies": 226,
+   "media": 1
+  },
+  "2110566590748258731": {
+   "kind": "quote",
+   "to": {
+    "handle": "KyleReidhead",
+    "name": "Kyle Reidhead | Milk Road",
+    "text": "SpaceX is asking the FAA to approve up to 456 Starship launches and 912 landings a year at Starbase\n\nThe current approval is just 25 launches and 50 landings, so that's roughly 18x more\n\nThe FAA is reviewing it now, and the first phase would allow 100 launches and 200 landings a",
+    "url": "https://x.com/KyleReidhead/status/2110045421020323959"
+   },
+   "likes": 1411,
+   "replies": 43,
+   "media": 2
+  },
+  "2093457976895979734": {
+   "kind": "own",
+   "to": null,
+   "likes": 3991,
+   "replies": 179,
+   "media": 1
+  },
+  "2093059632046448715": {
+   "kind": "quote",
+   "to": {
+    "handle": "Starlink",
+    "name": "Starlink",
+    "text": "SpaceX is building a new spaceport on Louisiana's Gulf Coast.\n\nAs SpaceX invests in the region, we are offering our neighbors in the Vermilion Parish area a 50% discount on Starlink Residential service plans to new and existing customers →",
+    "url": "https://x.com/Starlink/status/2093035331633435007"
+   },
+   "likes": 23395,
+   "replies": 1669,
+   "media": 0
+  },
+  "2092410006872436945": {
+   "kind": "own",
+   "to": null,
+   "likes": 5076,
+   "replies": 214,
+   "media": 1
+  },
+  "2092310680078876734": {
+   "kind": "own",
+   "to": null,
+   "likes": 4723,
+   "replies": 175,
+   "media": 1
+  },
+  "2092300365148635574": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Introducing Starbase, Louisiana – a high-cadence launch site that will enable Starship to open a pathway to the stars for humanity.\n \nThank you to @LAGovJeffLandry and the great people of Louisiana for all of their support as we work together on this audacious project →",
+    "url": "https://x.com/SpaceX/status/2092284173730144732"
+   },
+   "likes": 3239,
+   "replies": 133,
+   "media": 0
+  },
+  "2092295134709002724": {
+   "kind": "own",
+   "to": null,
+   "likes": 29098,
+   "replies": 979,
+   "media": 1
+  },
+  "2092292796405428457": {
+   "kind": "own",
+   "to": null,
+   "likes": 36235,
+   "replies": 2087,
+   "media": 1
+  },
+  "2125482697611169837": {
+   "kind": "own",
+   "to": null,
+   "likes": 1302,
+   "replies": 70,
+   "media": 1
+  },
+  "2124924349710741798": {
+   "kind": "reply",
+   "to": {
+    "handle": "StockSavvyShay",
+    "name": "Shay Boloor",
+    "text": "Say what you want about Elon Musk but the way he stood by Jensen these past few weeks genuinely made me respect him a lot more.\n\nHe didn't need a board vote to tell him what to think.",
+    "url": "https://x.com/StockSavvyShay/status/2124902947335406012"
+   },
+   "likes": 140412,
+   "replies": 5089,
+   "media": 0
+  },
+  "2124606900553863466": {
+   "kind": "quote",
+   "to": {
+    "handle": "julianibarz",
+    "name": "Julian Ibarz",
+    "text": "When we say we do end-to-end embodied AI architectures, it's in prod, shipped to millions of cars. \n\nThe much larger world model is shared between Autopilot and Optimus and is very important for 3D labeling for Optimus. The effort is shared across my team, @lawsonfulton and",
+    "url": "https://x.com/julianibarz/status/2124559848444694824"
+   },
+   "likes": 13278,
+   "replies": 945,
+   "media": 0
+  },
+  "2124468732894347363": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124468665223438425": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124459444620628193": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@BLKMDL3 @wholemars In case anyone is curious:\n\nWe’ve had a ~pixel-perfect world model since last year, which is critical for synthetic data generation. \n\nThe (much) smaller version of that in the car is a conditional mean-flow model, based on the recent sequence of Tesla Universal Vision Encoder",
+    "url": "https://x.com/elonmusk/status/2124458557525397780"
+   },
+   "likes": 8711,
+   "replies": 239,
+   "media": 0
+  },
+  "2123229344936173890": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk just shared an ambitious timeline for Terafab, which is being designed to become the largest building on Earth at 100 million square feet\n\nAnd the first test chip is targeted for June 2027\n\n\"Terafab is still in its infancy, obviously. We only announced it earlier this",
+    "url": "https://x.com/XFreeze/status/2123218308027863259"
+   },
+   "likes": 29041,
+   "replies": 2333,
+   "media": 0
+  },
+  "2122676485651599457": {
+   "kind": "own",
+   "to": null,
+   "likes": 2901,
+   "replies": 157,
+   "media": 1
+  },
+  "2122127355502071854": {
+   "kind": "own",
+   "to": null,
+   "likes": 5158,
+   "replies": 187,
+   "media": 1
+  },
+  "2122068253564350768": {
+   "kind": "own",
+   "to": null,
+   "likes": 5512,
+   "replies": 220,
+   "media": 1
+  },
+  "2121614151768248683": {
+   "kind": "quote",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "Dylan Patel says Nvidia’s next CEO has to hold off OpenAI, Broadcom, Google, Anthropic, Meta, Amazon, and AMD chip teams, who are all 'fucking good'\n\n“It’s not like you’re fighting, no knocks against Palo Alto Networks, but their competitors are not that amazing, versus Nvidia’s",
+    "url": "https://x.com/firesidealpha/status/2120979261851124172"
+   },
+   "likes": 1899,
+   "replies": 78,
+   "media": 1
+  },
+  "2121610300981981497": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@yunta_tsai A petition is underway to reinstate Jensen and I’m signing it too",
+    "url": "https://x.com/elonmusk/status/2121345211959804234"
+   },
+   "likes": 3877,
+   "replies": 185,
+   "media": 1
+  },
+  "2130391088187982112": {
+   "kind": "own",
+   "to": null,
+   "likes": 108930,
+   "replies": 15740,
+   "media": 0
+  },
+  "2128922449806831673": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "You can tell Elon feels bad about having to disappoint customers by cancelling the Cybertruck but doesn't want to cave either",
+    "url": "https://x.com/wholemars/status/2128602307164332196"
+   },
+   "likes": 22654,
+   "replies": 1909,
+   "media": 0
+  },
+  "2127293442019467305": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@rob2628 It’s probably not the overall meta, but I will try Trample. \n\nWill play with an early beta version of Groktimus and livestream (this could be embarrassing btw). \n\nGroktimus uses only video inputs and keyboard/mouse outputs. Next year, Optimus will be able to play video games in",
+    "url": "https://x.com/elonmusk/status/2127098052616016315"
+   },
+   "likes": 1223,
+   "replies": 111,
+   "media": 0
+  },
+  "2127102152858562669": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2127098052616016315": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2124475458150334900": {
+   "kind": "reply",
+   "to": {
+    "handle": "JBrunner8484",
+    "name": "Joey B ⚔️",
+    "text": "@elonmusk @BLKMDL3 @wholemars When will AI5 be in new cars? I feel like I should wait to upgrade from my AI3",
+    "url": "https://x.com/JBrunner8484/status/2124473735629472134"
+   },
+   "likes": 10402,
+   "replies": 550,
+   "media": 0
+  },
+  "2124466805263470612": {
+   "kind": "reply",
+   "to": {
+    "handle": "Indian_Bronson",
+    "name": "ib",
+    "text": "“vision encoder shared between FSD, Robotaxi, and Optimus…trained on millions of internet videos”\n\nThere are going to be humanoid robots EVERYWHERE in big cities the next five years and it is going to be completely insane and world changing.",
+    "url": "https://x.com/Indian_Bronson/status/2124368447362449828"
+   },
+   "likes": 13765,
+   "replies": 434,
+   "media": 0
+  },
+  "2123815027790708972": {
+   "kind": "reply",
+   "to": {
+    "handle": "stuffyokodraws",
+    "name": "Yoko @ NeurIPS",
+    "text": "I use @bot very extensively, but the most mind blowing thing just happened 🤯\n\nOur roof had a small leak because of the rain. @bot called an emergency roof repair business for me, talked to their AI agent on the phone, and a guy showed up and fixed our roof in an hour for $300",
+    "url": "https://x.com/stuffyokodraws/status/2123507070297420193"
+   },
+   "likes": 10613,
+   "replies": 661,
+   "media": 0
+  },
+  "2123462926375821793": {
+   "kind": "own",
+   "to": null,
+   "likes": 21076,
+   "replies": 704,
+   "media": 1
+  },
+  "2122759967413567648": {
+   "kind": "own",
+   "to": null,
+   "likes": 6547,
+   "replies": 445,
+   "media": 1
+  },
+  "2120761716632129873": {
+   "kind": "reply",
+   "to": {
+    "handle": "farzyness",
+    "name": "Farzad 🇺🇸 🇮🇷",
+    "text": "Why Tesla Is Building A School For Robots",
+    "url": "https://x.com/farzyness/status/2120609554777944196"
+   },
+   "likes": 7880,
+   "replies": 506,
+   "media": 0
+  },
+  "2116551446862901623": {
+   "kind": "own",
+   "to": null,
+   "likes": 1558,
+   "replies": 138,
+   "media": 1
+  },
+  "2132501349380001919": {
+   "kind": "quote",
+   "to": {
+    "handle": "sriramk",
+    "name": "Sriram Krishnan",
+    "text": "hard to overstate how much starlink being on flights has changed the experience on flying.",
+    "url": "https://x.com/sriramk/status/2132495047862132761"
+   },
+   "likes": 6523,
+   "replies": 942,
+   "media": 0
+  },
+  "2131600455297892381": {
+   "kind": "quote",
+   "to": {
+    "handle": "Altimor",
+    "name": "Flo Crivello",
+    "text": "Built a Google Flights clone that only shows Starlink flights!",
+    "url": "https://x.com/Altimor/status/2131514692787212643"
+   },
+   "likes": 4808,
+   "replies": 511,
+   "media": 0
+  },
+  "2131587883739861226": {
+   "kind": "quote",
+   "to": {
+    "handle": "Erdayastronaut",
+    "name": "Everyday Astronaut",
+    "text": "Having just flown from LAX to ORD on an @AmericanAir flight that had ZERO WiFi, I can’t wait to never have to think about my inflight WiFi not working in the future. It took 4 hours out of what could’ve been productivity 🫠",
+    "url": "https://x.com/Erdayastronaut/status/2131513331068567748"
+   },
+   "likes": 5240,
+   "replies": 711,
+   "media": 0
+  },
+  "2130705554733682972": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "We've spent two years filming with @neuralink and its patients like @ModdedQuad. Today we release the first of two documentary films capturing this journey. \n\nThis is episode one of The Merge directed by, well, me. \n\nThe films were made by @corememory in partnership with @LIFE",
+    "url": "https://x.com/ashleevance/status/2130694791298257261"
+   },
+   "likes": 13350,
+   "replies": 1188,
+   "media": 0
+  },
+  "2130450595979080047": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "Billy, a Neuralink participant, shared how controlling a robotic arm with his mind made his Thanksgiving.\n\n“This was the first Thanksgiving in nine years that I was able to feed myself, and my mom was able to sit down next to me and eat her own meal as opposed to feeding me… I",
+    "url": "https://x.com/neuralink/status/2130438418547068966"
+   },
+   "likes": 30185,
+   "replies": 1870,
+   "media": 0
+  },
+  "2128381821033279951": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "Well, have been waiting to reveal this for quite some time. We've made two films on @neuralink in conjunction with @LIFE, and they're coming to you all, starting next week. \n\nThx to @zoink and @figma for supporting the project.",
+    "url": "https://x.com/ashleevance/status/2128174420233728080"
+   },
+   "likes": 3207,
+   "replies": 361,
+   "media": 0
+  },
+  "2128377390011191429": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "This is Neuralink 2026",
+    "url": "https://x.com/neuralink/status/2128202254297497908"
+   },
+   "likes": 56539,
+   "replies": 2622,
+   "media": 0
+  },
+  "2127651192591487337": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@Mottel @liel Very enjoyable conversation",
+    "url": "https://x.com/elonmusk/status/2127304143614181644"
+   },
+   "likes": 4107,
+   "replies": 140,
+   "media": 0
+  },
+  "2132980224761688469": {
+   "kind": "quote",
+   "to": {
+    "handle": "AndrewCurran_",
+    "name": "Andrew Curran",
+    "text": "The invisible frontier.",
+    "url": "https://x.com/AndrewCurran_/status/2132908620023206248"
+   },
+   "likes": 11708,
+   "replies": 1242,
+   "media": 0
+  },
+  "2132976188541022464": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "The sheer scale of China’s electricity generation is insane\n\nIn 2025, China alone accounted for more than ONE-THIRD of global electricity generation\n\n• 🇨🇳 China — 33.6% (10,696 TWh)\n• 🇺🇸 United States — 14.2% (4,523 TWh)\n• 🌍 Rest of the world — 52.2%\n\nChina generated nearly",
+    "url": "https://x.com/XFreeze/status/2132962055590486472"
+   },
+   "likes": 11372,
+   "replies": 1087,
+   "media": 0
+  },
+  "2132975366134534633": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk warned about the coming electricity crunch years ago, long before most people realized just how much energy the race for digital superintelligence would demand\n\n“I can't emphasize enough, we need more electricity. However much it is you think we need, it's more than",
+    "url": "https://x.com/XFreeze/status/2132955234939126198"
+   },
+   "likes": 8020,
+   "replies": 863,
+   "media": 0
+  },
+  "2132974018571681861": {
+   "kind": "quote",
+   "to": {
+    "handle": "bot",
+    "name": "Grok Bot",
+    "text": "Your Grok Bot usage now goes much further.\n\nUsing code mode, we transform routines into repeatable scripts. Routines now run twice as fast and uses 30% fewer tokens on complex tasks.",
+    "url": "https://x.com/bot/status/2132945446033133958"
+   },
+   "likes": 7237,
+   "replies": 793,
+   "media": 0
+  },
+  "2132945397379375451": {
+   "kind": "quote",
+   "to": {
+    "handle": "JessePeltan",
+    "name": "Jesse Peltan",
+    "text": "Solar went from a rounding error to China's 2nd largest source in just a few years.\n\nSolar is growing so quickly that coal is slowly falling despite electricity consumption continuing to skyrocket.",
+    "url": "https://x.com/JessePeltan/status/2132913185137262684"
+   },
+   "likes": 6751,
+   "replies": 926,
+   "media": 0
+  },
+  "2132887295749722169": {
+   "kind": "own",
+   "to": null,
+   "likes": 91646,
+   "replies": 5178,
+   "media": 1
+  },
+  "2132871227039416589": {
+   "kind": "quote",
+   "to": {
+    "handle": "teslaeurope",
+    "name": "Tesla Europe, Middle East & Africa",
+    "text": "EU countries have voted to approve Assisted Driving across the continent 🇪🇺",
+    "url": "https://x.com/teslaeurope/status/2132784551839637855"
+   },
+   "likes": 11609,
+   "replies": 890,
+   "media": 0
+  },
+  "2132862090352247122": {
+   "kind": "quote",
+   "to": {
+    "handle": "fermatslibrary",
+    "name": "Fermat's Library",
+    "text": "One of the questions that puzzled Wolfgang Pauli throughout his life was why the fine-structure constant is almost exactly 1/137. In December 1958 he was hospitalized in Zurich and asked his visiting assistant: \"Did you see the room number?\" It was 137. Pauli died in that room on",
+    "url": "https://x.com/fermatslibrary/status/2132785291685437921"
+   },
+   "likes": 4051,
+   "replies": 840,
+   "media": 0
+  },
+  "2132729718835425443": {
+   "kind": "quote",
+   "to": {
+    "handle": "bot",
+    "name": "Grok Bot",
+    "text": "Grok Bot can now build and deploy apps, with hosting, a database, and user sign-in built in.",
+    "url": "https://x.com/bot/status/2132582066567123369"
+   },
+   "likes": 8200,
+   "replies": 1390,
+   "media": 0
+  },
+  "2132716968897634747": {
+   "kind": "quote",
+   "to": {
+    "handle": "anabology",
+    "name": "anabology",
+    "text": "This is actually a singularity indicator\n\nAs agents do more work, what do most people do while the agents are working?\n\nOpen X",
+    "url": "https://x.com/anabology/status/2132658056253034825"
+   },
+   "likes": 6216,
+   "replies": 774,
+   "media": 0
+  },
+  "2132618568198201713": {
+   "kind": "quote",
+   "to": {
+    "handle": "dublerix",
+    "name": "Faruk",
+    "text": "Path of Exile 2'de standart başladığımı farkettim (41 seviye kasmıştım)",
+    "url": "https://x.com/dublerix/status/2132415499506188351"
+   },
+   "likes": 1686,
+   "replies": 241,
+   "media": 0
+  },
+  "2132617939639546102": {
+   "kind": "reply",
+   "to": {
+    "handle": "JessePeltan",
+    "name": "Jesse Peltan",
+    "text": "@elonmusk It’s quite difficult to fit a combined cycle natural gas plant inside a car.",
+    "url": "https://x.com/JessePeltan/status/2132615845629296960"
+   },
+   "likes": 6124,
+   "replies": 474,
+   "media": 0
+  },
+  "2132615448730509378": {
+   "kind": "quote",
+   "to": {
+    "handle": "JessePeltan",
+    "name": "Jesse Peltan",
+    "text": "1 joule of electricity replaces ~8 joules of gas\n\nYou could power every Cybercab entirely on diesel gens and *still* crater oil demand.\n\nObviously we won't, because solar is so much cheaper than diesel.",
+    "url": "https://x.com/JessePeltan/status/2132540971069985038"
+   },
+   "likes": 28802,
+   "replies": 2629,
+   "media": 0
+  },
+  "2132607433767895185": {
+   "kind": "quote",
+   "to": {
+    "handle": "JessePeltan",
+    "name": "Jesse Peltan",
+    "text": "@PhiPho @tphuang New electricity is primarily solar.\n\nCoal is flat (down slightly).",
+    "url": "https://x.com/JessePeltan/status/2132596163870109800"
+   },
+   "likes": 26300,
+   "replies": 2285,
+   "media": 0
+  },
+  "2132602904376680898": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "One month since the first Starship catch.\n\nFlight 16 is targeting to launch as early as Sunday, December 20, pending regulatory approval →",
+    "url": "https://x.com/SpaceX/status/2132551060375933140"
+   },
+   "likes": 6926,
+   "replies": 658,
+   "media": 0
+  },
+  "2132558122975711262": {
+   "kind": "reply",
+   "to": {
+    "handle": "CJHandmer",
+    "name": "Casey Handmer",
+    "text": "Relatively few papers are actually fraudulent. \n\nThe vast majority are merely irrelevant.",
+    "url": "https://x.com/CJHandmer/status/2132549655653384592"
+   },
+   "likes": 1984,
+   "replies": 206,
+   "media": 0
+  },
+  "2132544101979664398": {
+   "kind": "quote",
+   "to": {
+    "handle": "zarathustra5150",
+    "name": "Zarathustra",
+    "text": "For a decade, everyone said Teslas would turn into money pits once they got older. The 10-year data is in, and Tesla finished #1 overall.\n\nBeat Toyota on maintenance. Beat Germany on performance.\n\nPorsche owners spend $5,400 on upkeep by year 5. Tesla owners spend $5,655 by year",
+    "url": "https://x.com/zarathustra5150/status/2132281300329386096"
+   },
+   "likes": 5916,
+   "replies": 774,
+   "media": 0
+  },
+  "2132521192066019339": {
+   "kind": "reply",
+   "to": {
+    "handle": "cb_doge",
+    "name": "DogeDesigner",
+    "text": "Tesla Cybertruck owner says built-in cameras helped her challenge an officer’s 86 mph speeding claim.\n\nCalifornia owner Beth Sandahl shared what happened:\n\n• An officer accused her of driving 86 mph in a 65 mph zone.\n• While he checked her license, she pulled up the truck’s",
+    "url": "https://x.com/cb_doge/status/2132451888184377844"
+   },
+   "likes": 2197,
+   "replies": 198,
+   "media": 0
+  },
+  "2132521024709161288": {
+   "kind": "quote",
+   "to": {
+    "handle": "IterIntellectus",
+    "name": "vittorio",
+    "text": "growing up i was led to believe that a certain degree of dysfunction was a necessary evil one had to accept when living in a large city. you get to have some of the best restaurants in the world, shops, museums, concerts etc all within walking distance of your house but obviously",
+    "url": "https://x.com/IterIntellectus/status/2132450502872859073"
+   },
+   "likes": 7773,
+   "replies": 814,
+   "media": 0
+  },
+  "2132520414291378560": {
+   "kind": "reply",
+   "to": {
+    "handle": "AdamLowisz",
+    "name": "Adam Lowisz X Meetup 🇺🇸🇵🇱🇪🇺🇬🇧🇺🇦",
+    "text": "@elonmusk The cost per mile for the Cybercab is so affordable that it doesn't make sense for many people to own a vehicle when it's much cheaper to just grab a Cybercab. These costs will come down even further in the Robovan when cities adopt it for public transportation.",
+    "url": "https://x.com/AdamLowisz/status/2132279587413410103"
+   },
+   "likes": 3840,
+   "replies": 311,
+   "media": 0
+  },
+  "2132518392594915481": {
+   "kind": "reply",
+   "to": {
+    "handle": "Mercurion5d",
+    "name": "Mercurio",
+    "text": "@elonmusk @eliebakouch We definitely need a better voice model Elon. Grok bot makes too many mistakes when using voice. 😒",
+    "url": "https://x.com/Mercurion5d/status/2132516496203276361"
+   },
+   "likes": 944,
+   "replies": 89,
+   "media": 0
+  }
+ }
+}
