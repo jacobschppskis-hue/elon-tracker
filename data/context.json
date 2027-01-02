@@ -1,0 +1,368 @@
+{
+ "at": "2027-01-02T10:29:56.188Z",
+ "note": "What each of his posts was answering or quoting, from X's public single-post endpoint. Other people's text is clipped.",
+ "ctx": {
+  "2128144099165491310": {
+   "kind": "own",
+   "to": null,
+   "likes": 3502,
+   "replies": 208,
+   "media": 1
+  },
+  "2115324467295756543": {
+   "kind": "quote",
+   "to": {
+    "handle": "xdNiBoR",
+    "name": "Robin",
+    "text": "In a comment to the FAA, SpaceX says it wants to launch 10,000 times per year. \n\nThe FAA asked for input on where to build new spaceports and how to give rocket launches priority in US airspace. They're preparing for 10,000 launches a year by 2035.\n\nSpaceX replied that rockets",
+    "url": "https://x.com/xdNiBoR/status/2115179387494465821"
+   },
+   "likes": 15344,
+   "replies": 1062,
+   "media": 0
+  },
+  "2112660557073379683": {
+   "kind": "own",
+   "to": null,
+   "likes": 4954,
+   "replies": 226,
+   "media": 1
+  },
+  "2110566590748258731": {
+   "kind": "quote",
+   "to": {
+    "handle": "KyleReidhead",
+    "name": "Kyle Reidhead | Milk Road",
+    "text": "SpaceX is asking the FAA to approve up to 456 Starship launches and 912 landings a year at Starbase\n\nThe current approval is just 25 launches and 50 landings, so that's roughly 18x more\n\nThe FAA is reviewing it now, and the first phase would allow 100 launches and 200 landings a",
+    "url": "https://x.com/KyleReidhead/status/2110045421020323959"
+   },
+   "likes": 1411,
+   "replies": 43,
+   "media": 2
+  },
+  "2093457976895979734": {
+   "kind": "own",
+   "to": null,
+   "likes": 3991,
+   "replies": 179,
+   "media": 1
+  },
+  "2093059632046448715": {
+   "kind": "quote",
+   "to": {
+    "handle": "Starlink",
+    "name": "Starlink",
+    "text": "SpaceX is building a new spaceport on Louisiana's Gulf Coast.\n\nAs SpaceX invests in the region, we are offering our neighbors in the Vermilion Parish area a 50% discount on Starlink Residential service plans to new and existing customers →",
+    "url": "https://x.com/Starlink/status/2093035331633435007"
+   },
+   "likes": 23395,
+   "replies": 1669,
+   "media": 0
+  },
+  "2092410006872436945": {
+   "kind": "own",
+   "to": null,
+   "likes": 5076,
+   "replies": 214,
+   "media": 1
+  },
+  "2092310680078876734": {
+   "kind": "own",
+   "to": null,
+   "likes": 4723,
+   "replies": 175,
+   "media": 1
+  },
+  "2092300365148635574": {
+   "kind": "quote",
+   "to": {
+    "handle": "SpaceX",
+    "name": "SpaceX",
+    "text": "Introducing Starbase, Louisiana – a high-cadence launch site that will enable Starship to open a pathway to the stars for humanity.\n \nThank you to @LAGovJeffLandry and the great people of Louisiana for all of their support as we work together on this audacious project →",
+    "url": "https://x.com/SpaceX/status/2092284173730144732"
+   },
+   "likes": 3239,
+   "replies": 133,
+   "media": 0
+  },
+  "2092295134709002724": {
+   "kind": "own",
+   "to": null,
+   "likes": 29098,
+   "replies": 979,
+   "media": 1
+  },
+  "2092292796405428457": {
+   "kind": "own",
+   "to": null,
+   "likes": 36235,
+   "replies": 2087,
+   "media": 1
+  },
+  "2125482697611169837": {
+   "kind": "own",
+   "to": null,
+   "likes": 1302,
+   "replies": 70,
+   "media": 1
+  },
+  "2124924349710741798": {
+   "kind": "reply",
+   "to": {
+    "handle": "StockSavvyShay",
+    "name": "Shay Boloor",
+    "text": "Say what you want about Elon Musk but the way he stood by Jensen these past few weeks genuinely made me respect him a lot more.\n\nHe didn't need a board vote to tell him what to think.",
+    "url": "https://x.com/StockSavvyShay/status/2124902947335406012"
+   },
+   "likes": 140412,
+   "replies": 5089,
+   "media": 0
+  },
+  "2124606900553863466": {
+   "kind": "quote",
+   "to": {
+    "handle": "julianibarz",
+    "name": "Julian Ibarz",
+    "text": "When we say we do end-to-end embodied AI architectures, it's in prod, shipped to millions of cars. \n\nThe much larger world model is shared between Autopilot and Optimus and is very important for 3D labeling for Optimus. The effort is shared across my team, @lawsonfulton and",
+    "url": "https://x.com/julianibarz/status/2124559848444694824"
+   },
+   "likes": 13278,
+   "replies": 945,
+   "media": 0
+  },
+  "2124468732894347363": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124468665223438425": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@DilreetR @gergman91 @aelluswamy 🎯",
+    "url": "https://x.com/elonmusk/status/2124468407919862204"
+   },
+   "likes": 3111,
+   "replies": 188,
+   "media": 1
+  },
+  "2124459444620628193": {
+   "kind": "reply",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@BLKMDL3 @wholemars In case anyone is curious:\n\nWe’ve had a ~pixel-perfect world model since last year, which is critical for synthetic data generation. \n\nThe (much) smaller version of that in the car is a conditional mean-flow model, based on the recent sequence of Tesla Universal Vision Encoder",
+    "url": "https://x.com/elonmusk/status/2124458557525397780"
+   },
+   "likes": 8711,
+   "replies": 239,
+   "media": 0
+  },
+  "2123229344936173890": {
+   "kind": "quote",
+   "to": {
+    "handle": "XFreeze",
+    "name": "X Freeze",
+    "text": "Elon Musk just shared an ambitious timeline for Terafab, which is being designed to become the largest building on Earth at 100 million square feet\n\nAnd the first test chip is targeted for June 2027\n\n\"Terafab is still in its infancy, obviously. We only announced it earlier this",
+    "url": "https://x.com/XFreeze/status/2123218308027863259"
+   },
+   "likes": 29041,
+   "replies": 2333,
+   "media": 0
+  },
+  "2122676485651599457": {
+   "kind": "own",
+   "to": null,
+   "likes": 2901,
+   "replies": 157,
+   "media": 1
+  },
+  "2122127355502071854": {
+   "kind": "own",
+   "to": null,
+   "likes": 5158,
+   "replies": 187,
+   "media": 1
+  },
+  "2122068253564350768": {
+   "kind": "own",
+   "to": null,
+   "likes": 5512,
+   "replies": 220,
+   "media": 1
+  },
+  "2121614151768248683": {
+   "kind": "quote",
+   "to": {
+    "handle": "firesidealpha",
+    "name": "Fireside Alpha",
+    "text": "Dylan Patel says Nvidia’s next CEO has to hold off OpenAI, Broadcom, Google, Anthropic, Meta, Amazon, and AMD chip teams, who are all 'fucking good'\n\n“It’s not like you’re fighting, no knocks against Palo Alto Networks, but their competitors are not that amazing, versus Nvidia’s",
+    "url": "https://x.com/firesidealpha/status/2120979261851124172"
+   },
+   "likes": 1899,
+   "replies": 78,
+   "media": 1
+  },
+  "2130391088187982112": {
+   "kind": "own",
+   "to": null,
+   "likes": 108930,
+   "replies": 15740,
+   "media": 0
+  },
+  "2128922449806831673": {
+   "kind": "reply",
+   "to": {
+    "handle": "wholemars",
+    "name": "Whole Mars Catalog",
+    "text": "You can tell Elon feels bad about having to disappoint customers by cancelling the Cybertruck but doesn't want to cave either",
+    "url": "https://x.com/wholemars/status/2128602307164332196"
+   },
+   "likes": 22654,
+   "replies": 1909,
+   "media": 0
+  },
+  "2127293442019467305": {
+   "kind": "quote",
+   "to": {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "text": "@rob2628 It’s probably not the overall meta, but I will try Trample. \n\nWill play with an early beta version of Groktimus and livestream (this could be embarrassing btw). \n\nGroktimus uses only video inputs and keyboard/mouse outputs. Next year, Optimus will be able to play video games in",
+    "url": "https://x.com/elonmusk/status/2127098052616016315"
+   },
+   "likes": 1223,
+   "replies": 111,
+   "media": 0
+  },
+  "2127102152858562669": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2127098052616016315": {
+   "kind": "reply",
+   "to": {
+    "handle": "rob2628",
+    "name": "Rob2628",
+    "text": "Here's my Tier List with the Best Builds to play for #DiabloIV Season 16. It starts in just 2 days! \n\nOverall balance in S-Tier is a lot better than previous Seasons. Finally Warlock won't be x100 stronger than the rest. Every A &amp; S-Tier Build MELTS T12 Content.\n\nPower Level is",
+    "url": "https://x.com/rob2628/status/2127084524341199356"
+   },
+   "likes": 5422,
+   "replies": 498,
+   "media": 0
+  },
+  "2124475458150334900": {
+   "kind": "reply",
+   "to": {
+    "handle": "JBrunner8484",
+    "name": "Joey B ⚔️",
+    "text": "@elonmusk @BLKMDL3 @wholemars When will AI5 be in new cars? I feel like I should wait to upgrade from my AI3",
+    "url": "https://x.com/JBrunner8484/status/2124473735629472134"
+   },
+   "likes": 10402,
+   "replies": 550,
+   "media": 0
+  },
+  "2124466805263470612": {
+   "kind": "reply",
+   "to": {
+    "handle": "Indian_Bronson",
+    "name": "ib",
+    "text": "“vision encoder shared between FSD, Robotaxi, and Optimus…trained on millions of internet videos”\n\nThere are going to be humanoid robots EVERYWHERE in big cities the next five years and it is going to be completely insane and world changing.",
+    "url": "https://x.com/Indian_Bronson/status/2124368447362449828"
+   },
+   "likes": 13765,
+   "replies": 434,
+   "media": 0
+  },
+  "2123815027790708972": {
+   "kind": "reply",
+   "to": {
+    "handle": "stuffyokodraws",
+    "name": "Yoko @ NeurIPS",
+    "text": "I use @bot very extensively, but the most mind blowing thing just happened 🤯\n\nOur roof had a small leak because of the rain. @bot called an emergency roof repair business for me, talked to their AI agent on the phone, and a guy showed up and fixed our roof in an hour for $300",
+    "url": "https://x.com/stuffyokodraws/status/2123507070297420193"
+   },
+   "likes": 10613,
+   "replies": 661,
+   "media": 0
+  },
+  "2123462926375821793": {
+   "kind": "own",
+   "to": null,
+   "likes": 21076,
+   "replies": 704,
+   "media": 1
+  },
+  "2122759967413567648": {
+   "kind": "own",
+   "to": null,
+   "likes": 6547,
+   "replies": 445,
+   "media": 1
+  },
+  "2130705554733682972": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "We've spent two years filming with @neuralink and its patients like @ModdedQuad. Today we release the first of two documentary films capturing this journey. \n\nThis is episode one of The Merge directed by, well, me. \n\nThe films were made by @corememory in partnership with @LIFE",
+    "url": "https://x.com/ashleevance/status/2130694791298257261"
+   },
+   "likes": 13350,
+   "replies": 1188,
+   "media": 0
+  },
+  "2130450595979080047": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "Billy, a Neuralink participant, shared how controlling a robotic arm with his mind made his Thanksgiving.\n\n“This was the first Thanksgiving in nine years that I was able to feed myself, and my mom was able to sit down next to me and eat her own meal as opposed to feeding me… I",
+    "url": "https://x.com/neuralink/status/2130438418547068966"
+   },
+   "likes": 30185,
+   "replies": 1870,
+   "media": 0
+  },
+  "2128381821033279951": {
+   "kind": "quote",
+   "to": {
+    "handle": "ashleevance",
+    "name": "Ashlee Vance",
+    "text": "Well, have been waiting to reveal this for quite some time. We've made two films on @neuralink in conjunction with @LIFE, and they're coming to you all, starting next week. \n\nThx to @zoink and @figma for supporting the project.",
+    "url": "https://x.com/ashleevance/status/2128174420233728080"
+   },
+   "likes": 3207,
+   "replies": 361,
+   "media": 0
+  },
+  "2128377390011191429": {
+   "kind": "quote",
+   "to": {
+    "handle": "neuralink",
+    "name": "Neuralink",
+    "text": "This is Neuralink 2026",
+    "url": "https://x.com/neuralink/status/2128202254297497908"
+   },
+   "likes": 56539,
+   "replies": 2622,
+   "media": 0
+  }
+ }
+}
